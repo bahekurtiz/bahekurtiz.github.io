@@ -1655,7 +1655,7 @@ ${related.length ? `<section class="wrap section"><div class="section-head"><h2>
     { "@type": "ListItem", position: 3, name: p.feed_title, item: SITE_URL + "/" + p.url }] };
   const myReel = reels.find((r) => r.product === p.slug && r.video);
   const pmini = myReel || p.video ? { video: u(myReel ? myReel.video : p.video), cover: myReel?.cover ? u(myReel.cover) : u(p.images[0] ? (rsHasW(p.images[0], 720) ? rsPath(p.images[0], 720) : p.images[0]) : ""), caption: myReel?.caption || "See it on", product: { title: p.title, url: u(p.url), image: u(p.images[0] || ""), price: priceHtml(p) } } : defaultMini();
-  const ogP = p.price !== null ? `<meta property="product:price:amount" content="${p.price}"><meta property="product:price:currency" content="INR"><meta property="product:availability" content="${p.in_stock ? "in stock" : "preorder"}"><meta property="product:brand" content="${esc(brand)}">` : "";
+  const ogP = p.price !== null ? `${intlOn && p.intl && p.price_usd ? `<meta property="product:price:amount" content="${p.price_usd}"><meta property="product:price:currency" content="USD">` : `<meta property="product:price:amount" content="${p.price}"><meta property="product:price:currency" content="INR">`}<meta property="product:availability" content="${p.in_stock ? "in stock" : "preorder"}"><meta property="product:brand" content="${esc(brand)}">` : "";
   add(p.url + "index.html", page({ og: p.coming ? "" : ogP, noindex: p.coming, mini: pmini, title: p.seo_title || `${p.title} | ${brand}`, description: desc, pathname: p.url, image: p.images[0], body: body.replace('<section class="wrap section recent"', faqHtml + '<section class="wrap section recent"'), ld: [...(p.price !== null && !p.coming ? [ld, crumbs, faqLd] : [crumbs, faqLd]), ...(videoLd(p) ? [videoLd(p)] : [])], type: "product", bodyClass: "pdp" }));
 }
 
@@ -2525,8 +2525,8 @@ add("custom/index.html", page({ title: `Custom Size, Custom Design & Restyle | $
     const WPL = (Array.isArray(S.wholesale_price_list) ? S.wholesale_price_list : []).filter((r) => r && r.type && r.price), WPF = (Array.isArray(S.wholesale_price_fabrics) ? S.wholesale_price_fabrics : []).map((f) => String(f).toLowerCase());
     const ruleFor = (p) => WPF.includes(String(p.fabric || "").toLowerCase()) ? WPL.find((r) => (r.categories || []).includes(p.category) && (!r.print || p.print_work.includes(r.print))) : null;
     const rowsLS = products.filter((p) => !p.coming && p.images[0]).map((p) => { const rl = ruleFor(p), wp = WP[p.slug] || WP[p.sku] || (rl ? `${rl.price} <small class="muted">(${esc(rl.type)})</small>` : "");
-      return `<tr><td><img src="${esc(u(rsHasW(p.images[0], 320) ? rsPath(p.images[0], 320) : p.images[0]))}" alt="" width="80" height="120" loading="lazy"></td><td><b>${esc(p.title)}</b><br><small>${esc(p.category)}</small></td><td>${esc(p.sku || "–")}</td><td>${esc(p.fabric || "–")}</td><td>${esc(p.print_work.filter((w) => w !== "Solid").join(", ") || "–")}</td><td>${esc(p.sizes.join(", ") || "Custom")}</td><td>${wp ? `<b>${rl && !WP[p.slug] && !WP[p.sku] ? wp : esc(String(wp))}</b>` : `<span class="muted">On request</span>`}</td></tr>`; }).join("");
-    const priceTbl = WPL.length ? `<h2>Wholesale prices</h2><div class="tbl-scroll"><table class="ob-table ls-prices"><thead><tr><th>Style</th><th>Price per piece</th></tr></thead><tbody>${WPL.map((r) => `<tr><td>${esc(r.type)}</td><td><b>${esc(r.price)}</b></td></tr>`).join("")}</tbody></table></div><p class="small muted">${esc(S.wholesale_price_note || "Per piece, shipping extra.")} Minimum order: ${esc(moq)}</p>` : "";
+      return `<tr><td><img src="${esc(u(rsHasW(p.images[0], 320) ? rsPath(p.images[0], 320) : p.images[0]))}" alt="" width="80" height="120" loading="lazy"></td><td><b>${esc(p.title)}</b><br><small>${esc(p.category)}</small></td><td>${esc(p.sku || "–")}</td><td>${esc(p.fabric || "–")}</td><td>${esc(p.print_work.filter((w) => w !== "Solid").join(", ") || "–")}</td><td>${esc(p.sizes.join(", ") || "Custom")}</td><td>${wp ? (intlOn ? `<span class="cur-inr"><b>${rl && !WP[p.slug] && !WP[p.sku] ? wp : esc(String(wp))}</b></span><span class="cur-usd muted">US$ on quote</span>` : `<b>${rl && !WP[p.slug] && !WP[p.sku] ? wp : esc(String(wp))}</b>`) : `<span class="muted">On request</span>`}</td></tr>`; }).join("");
+    const priceTbl = WPL.length ? `<h2>Wholesale prices</h2><div class="tbl-scroll"><table class="ob-table ls-prices"><thead><tr><th>Style</th><th>Price per piece</th></tr></thead><tbody>${WPL.map((r) => `<tr><td>${esc(r.type)}</td><td><b>${intlOn ? `<span class="cur-inr">${esc(r.price)}</span><span class="cur-usd">US$ on quote</span>` : esc(r.price)}</b></td></tr>`).join("")}</tbody></table></div><p class="small muted">${intlOn ? `<span class="cur-inr">${esc(S.wholesale_price_note || "Per piece, shipping extra.")}</span><span class="cur-usd">Buyers outside India: we quote per piece in US$ for your styles, quantity and shipping – ask for a quote.</span>` : esc(S.wholesale_price_note || "Per piece, shipping extra.")} Minimum order: ${esc(moq)}</p>` : "";
     const body = `<section class="wrap section linesheet"><nav class="crumbs no-print" aria-label="Breadcrumb"><a href="${u()}">Home</a> / <a href="${u("wholesale/")}">Wholesale</a> / <span>Line sheet</span></nav>
 <div class="ls-head"><div><p class="eyebrow">Wholesale line sheet · ${esc(new Date(Date.parse(TODAY_IST + "T00:00:00Z")).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }))}</p><h1>${esc(brand)} – Wholesale Line Sheet</h1>
 <p>${esc(S.legal_name || brand)} · ${esc(S.address || "Sanganer, Jaipur, India")}${waNumber ? ` · WhatsApp +${waNumber}` : ""}${S.email ? ` · ${esc(S.email)}` : ""}</p></div>
@@ -3393,7 +3393,8 @@ const PUSD = Object.fromEntries(products.filter((p) => p.intl && p.price_usd).ma
 const VOID = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
 let curWrapped = 0, curLeft = 0;
 const curPair = (a, b) => `<span class="cur-inr">${a}</span><span class="cur-usd">${b}</span>`;
-const curText = (html) => {
+const curLog = [];
+const curText = (html, file = "") => {
   if (!intlOn) return html;
   const bi = html.indexOf("<body"); if (bi < 0) return html;
   const parts = html.slice(bi).split(/(<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<textarea\b[\s\S]*?<\/textarea>|<[^>]+>)/);
@@ -3413,21 +3414,23 @@ const curText = (html) => {
     age++;
     if (skip >= 0 || !t.includes("₹")) continue;
     parts[i] = t
+      .replace(/₹[\d,]+\s*[–-]\s*₹[\d,]+ in India;\s*/g, (all) => (curWrapped++, curPair(all, "")))
       .replace(/₹([\d,]+)(\s*\(US\$(\d+(?:\.\d+)?) for orders abroad\))/g, (all, a, rest, u) => (curWrapped++, curPair(`₹${a}${rest}`, `US$${u}`)))
       .replace(/₹([\d,]+)\s*\/\s*US\$(\d+(?:\.\d+)?)/g, (all, a, u) => (curWrapped++, curPair(all, `US$${u}`)))
-      .replace(/(^|[^>])₹([\d,]+)/g, (all, pre, a) => {
+      .split(/(<span class="cur-inr">[\s\S]*?<\/span><span class="cur-usd">[\s\S]*?<\/span>)/).map((seg) => seg.startsWith('<span class="cur-inr">') ? seg : seg.replace(/(^|[^>])₹([\d,]+)/g, (all, pre, a) => {
         const n = +a.replace(/,/g, ""); const lp = last && age <= 2 && PUSD[last];
         const u = lp && lp[0] === n ? lp[1] : INR2USD[n];
         if (!u) { curLeft++; return all; }
-        curWrapped++; return pre + curPair(`₹${a}`, `$${u}`); });
+        curWrapped++; curLog.push(file + " | " + t.trim().slice(0, 90)); return pre + curPair(`₹${a}`, `$${u}`); })).join("");
   }
   return html.slice(0, bi) + parts.join("");
 };
 for (const [file, html] of pages) {
   const f = path.join(OUT, file);
   fs.mkdirSync(path.dirname(f), { recursive: true });
-  fs.writeFileSync(f, /\.html$/.test(file) ? (/^(admin|dashboard|dash)\//.test(file) ? unlinkFuture(html) : curText(unlinkFuture(html))) : html);
+  fs.writeFileSync(f, /\.html$/.test(file) ? (/^(admin|dashboard|dash)\//.test(file) ? unlinkFuture(html) : (/(^|\/)(wholesale|private-label|import-kurtis|[^/]*(manufacturer|supplier|wholesale))[^/]*\//.test(file) ? unlinkFuture(html) : curText(unlinkFuture(html), file))) : html);
 }
+if (process.env.CUR_LOG) fs.writeFileSync(process.env.CUR_LOG, curLog.join("\n"));
 console.log(`currency: ${curWrapped} ₹ amounts in page text now switch to US$ abroad${curLeft ? `, ${curLeft} left as written (no product at that price)` : ""}`);
 if (unlinked) console.log(`Links to not-yet-published blog posts shown as plain text: ${unlinked}`);
 
