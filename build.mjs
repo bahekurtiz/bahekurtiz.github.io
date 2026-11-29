@@ -3385,11 +3385,50 @@ const livePaths = new Set(pages.map(([file]) => "/" + file.replace(/index\.html$
 let unlinked = 0;
 const unlinkFuture = (html) => html.replace(/<a\b([^>]*?)\shref="(?:https?:\/\/[^"/]+)?(\/blog\/[^"#?]+?\/?)(?:[#?][^"]*)?"([^>]*)>([\s\S]*?)<\/a>/g, (m, a, href, b, inner) => {
   const h = href.endsWith("/") ? href : href + "/"; if (livePaths.has(h)) return m; unlinked++; return inner; });
+// owner rule (29 Nov 2026): a visitor outside India must never see an India ₹ price anywhere. Every ₹ amount written in page text
+// (guides, collection intros, Hindi pages…) that is not already inside a cur-inr/cur-usd pair gets one: ₹ for India, the real US$ price abroad
+// (the linked product's own price_usd, else the price_usd of our products at that exact ₹ price – lowest if several). Unknown amounts stay as written.
+const INR2USD = {}; for (const p of products) if (p.price && p.intl && p.price_usd) INR2USD[p.price] = Math.min(INR2USD[p.price] || Infinity, p.price_usd);
+const PUSD = Object.fromEntries(products.filter((p) => p.intl && p.price_usd).map((p) => [p.slug, [p.price, p.price_usd]]));
+const VOID = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
+let curWrapped = 0, curLeft = 0;
+const curPair = (a, b) => `<span class="cur-inr">${a}</span><span class="cur-usd">${b}</span>`;
+const curText = (html) => {
+  if (!intlOn) return html;
+  const bi = html.indexOf("<body"); if (bi < 0) return html;
+  const parts = html.slice(bi).split(/(<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<textarea\b[\s\S]*?<\/textarea>|<[^>]+>)/);
+  const stack = []; let skip = -1, last = null, age = 9;
+  for (let i = 0; i < parts.length; i++) {
+    const t = parts[i]; if (!t) continue;
+    if (t[0] === "<") {
+      if (/^<(!--|script|style|textarea)/i.test(t)) continue;
+      const m = t.match(/^<\/?([a-zA-Z][\w-]*)/); if (!m) continue;
+      if (t[1] === "/") { stack.pop(); if (skip >= 0 && stack.length <= skip) skip = -1; continue; }
+      if (VOID.test(m[1]) || /\/>$/.test(t)) continue;
+      stack.push(m[1]);
+      if (skip < 0 && (/class="[^"]*\bcur-(inr|usd)\b/.test(t) || /^(option|select|title)$/i.test(m[1]))) skip = stack.length - 1;
+      const h = t.match(/^<a\b[^>]*href="(?:https?:\/\/[^"/]+)?\/products\/([^/"#?]+)/); if (h) { last = h[1]; age = 0; }
+      continue;
+    }
+    age++;
+    if (skip >= 0 || !t.includes("₹")) continue;
+    parts[i] = t
+      .replace(/₹([\d,]+)(\s*\(US\$(\d+(?:\.\d+)?) for orders abroad\))/g, (all, a, rest, u) => (curWrapped++, curPair(`₹${a}${rest}`, `US$${u}`)))
+      .replace(/₹([\d,]+)\s*\/\s*US\$(\d+(?:\.\d+)?)/g, (all, a, u) => (curWrapped++, curPair(all, `US$${u}`)))
+      .replace(/(^|[^>])₹([\d,]+)/g, (all, pre, a) => {
+        const n = +a.replace(/,/g, ""); const lp = last && age <= 2 && PUSD[last];
+        const u = lp && lp[0] === n ? lp[1] : INR2USD[n];
+        if (!u) { curLeft++; return all; }
+        curWrapped++; return pre + curPair(`₹${a}`, `$${u}`); });
+  }
+  return html.slice(0, bi) + parts.join("");
+};
 for (const [file, html] of pages) {
   const f = path.join(OUT, file);
   fs.mkdirSync(path.dirname(f), { recursive: true });
-  fs.writeFileSync(f, /\.html$/.test(file) ? unlinkFuture(html) : html);
+  fs.writeFileSync(f, /\.html$/.test(file) ? (/^(admin|dashboard|dash)\//.test(file) ? unlinkFuture(html) : curText(unlinkFuture(html))) : html);
 }
+console.log(`currency: ${curWrapped} ₹ amounts in page text now switch to US$ abroad${curLeft ? `, ${curLeft} left as written (no product at that price)` : ""}`);
 if (unlinked) console.log(`Links to not-yet-published blog posts shown as plain text: ${unlinked}`);
 
 // smaller stylesheet: drop comments and extra spaces (strings and url(...) are kept exactly as written)
