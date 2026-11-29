@@ -26,7 +26,7 @@ Soft colours, full sleeves and a dupatta to cover your head in the gurdwara – 
 📦 Ask us on WhatsApp for the delivery time to your city.
 🔗 Link in bio · DM or WhatsApp us for sizes
 
-#Gurpurab #GuruNanakJayanti #Gurpurab2026 #PunjabiSuit #SikhFestival #BaheKurtiz #HandmadeInJaipur #IndianWear
+#Gurpurab #GuruNanakJayanti #BaheKurtiz
 
 ## Facebook post
 Gurpurab is on 24 November! Looking for something to wear? Soft colours, full sleeves and a dupatta to cover your head in the gurdwara.

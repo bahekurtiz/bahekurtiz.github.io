@@ -26,7 +26,7 @@ Black, gold and velvet party looks with an Indian touch – handmade in Jaipur, 
 📦 India: order by 10 Dec · USA, UK, Canada, UAE & Australia: order by 3 Dec (free shipping, duties paid)
 🔗 Link in bio · DM or WhatsApp us for sizes
 
-#NewYearsEve #NYEOutfit #IndoWestern #PartyWear #NewYear2027 #BaheKurtiz #HandmadeInJaipur #IndianWear
+#NewYearsEve #NYEOutfit #BaheKurtiz
 
 ## Facebook post
 New Year's Eve is on Thursday, 31 December! Looking for something to wear? Black, gold and velvet party looks with an Indian touch.

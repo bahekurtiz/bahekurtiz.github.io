@@ -24,7 +24,7 @@ Anarkalis and suits for every function – haldi, mehendi, sangeet, wedding and 
 📦 Ask us on WhatsApp for the delivery time to your city.
 🔗 Link in bio · DM or WhatsApp us for sizes
 
-#WeddingSeason #IndianWeddingGuest #WeddingGuestOutfit #Anarkali #ShaadiSeason #BaheKurtiz #HandmadeInJaipur #IndianWear
+#WeddingSeason #IndianWeddingGuest #BaheKurtiz
 
 ## Facebook post
 Wedding season is here! Looking for something to wear? Anarkalis and suits for every function – haldi, mehendi, sangeet, wedding and reception – stitched to your measurements.

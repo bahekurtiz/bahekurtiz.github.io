@@ -26,7 +26,7 @@ Bright Punjabi colours with warm layers for the bonfire night – handmade in Ja
 📦 India: order by 23 Dec · USA, UK, Canada, UAE & Australia: order by 16 Dec (free shipping, duties paid)
 🔗 Link in bio · DM or WhatsApp us for sizes
 
-#Lohri #HappyLohri #Lohri2027 #PunjabiOutfit #LohriOutfit #BaheKurtiz #HandmadeInJaipur #IndianWear
+#Lohri #HappyLohri #BaheKurtiz
 
 ## Facebook post
 Lohri is on Wednesday, 13 January! Looking for something to wear? Bright Punjabi colours with warm layers for the bonfire night.

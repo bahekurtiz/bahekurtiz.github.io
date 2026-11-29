@@ -24,7 +24,7 @@ Sunny yellows, greens and festive cottons for the Pongal pot, kite flying and fa
 📦 India: order by 25 Dec · USA, UK, Canada, UAE & Australia: order by 18 Dec (free shipping, duties paid)
 🔗 Link in bio · DM or WhatsApp us for sizes
 
-#Pongal #MakarSankranti #Pongal2027 #Uttarayan #SankrantiOutfit #BaheKurtiz #HandmadeInJaipur #IndianWear
+#Pongal #MakarSankranti #BaheKurtiz
 
 ## Facebook post
 Makar Sankranti & Pongal are on Friday, 15 January! Looking for something to wear? Sunny yellows, greens and festive cottons for the Pongal pot, kite flying and family lunches.
