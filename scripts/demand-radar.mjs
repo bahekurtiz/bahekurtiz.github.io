@@ -36,7 +36,7 @@ async function rows() {
   const base = env.WINDSOR_SC_URL || "https://connectors.windsor.ai/searchconsole";
   const q = new URLSearchParams({ api_key: env.WINDSOR_API_KEY, date_from: B0, date_to: END, fields: "date,query,page,clicks,impressions,position" });
   const r = await fetch(`${base}?${q}`, { signal: AbortSignal.timeout(120000) });
-  if (!r.ok) throw new Error(`Windsor ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  if (!r.ok) { const t = (await r.text()).slice(0, 200); console.log(`::warning::demand-radar skipped – Windsor ${r.status}: ${t} (Windsor trial/connection ended; Search Console data comes from owner screenshots until a free direct Search Console connection is set up)`); process.exit(0); }
   const j = await r.json();
   return Array.isArray(j) ? j : j.data || [];
 }

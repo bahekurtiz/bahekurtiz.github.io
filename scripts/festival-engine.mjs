@@ -31,7 +31,7 @@ function draft(e) {
   const when = season ? `${short(e.date)} – ${short(e.end || e.date)}` : nice(e.date);
   const order = [obI && `India: order by ${short(obI)}`, obX && `USA, UK, Canada, UAE & Australia: order by ${short(obX)} (free shipping, duties paid)`].filter(Boolean);
   const orderTxt = order.length ? order.join(" · ") : "Ask us on WhatsApp for the delivery time to your city.";
-  const H = tag([...(c.hashtags || []), "BaheKurtiz", "HandmadeInJaipur", "IndianWear"]);
+  const H = tag([...new Set([...(c.hashtags || []).slice(0, 2), "BaheKurtiz"])].slice(0, 3)); // Instagram cap: max 3 hashtags (lint-claims)
   const x280 = (() => { let t = `${c.hook}. ${cap(c.wear)} – stitched to your size in Jaipur. ${obX ? `Abroad? Order by ${short(obX)}.` : obI ? `Order by ${short(obI)}.` : ""} ${shop}`; return t.replace(/\s+/g, " ").trim().slice(0, 280); })();
   return `# ${e.name} ${yr} – ready-to-post drafts
 
