@@ -191,6 +191,115 @@
      "shown_instead": "Aza, Lashkaraa, WeddingWire"
     }
    ]
+  },
+  {
+   "date": "2026-11-30",
+   "tool": "web search (US index) used by AI assistants",
+   "found": 0,
+   "of": 20,
+   "note": "Same as 27 Nov: bahekurtiz.com is still not in this index (brand query shows only Tuncel Kurtiz). robots.txt allows every search/AI crawler; IndexNow 200 daily. Added a daily crawler check (bingbot, Googlebot, OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot → status + cf-mitigated) to the IndexNow job to rule out a Cloudflare bot block.",
+   "results": [
+    {
+     "q": "best handmade kurta set from Jaipur",
+     "found": false,
+     "shown_instead": "Aza Fashions blog, Pernia's, The Jaipur Studio, Ibisfab"
+    },
+    {
+     "q": "where to buy hand block print kurta sets online USA",
+     "found": false,
+     "shown_instead": "Anita Dongre US, Kalki, Aza"
+    },
+    {
+     "q": "Jaipur block print kurta online",
+     "found": false,
+     "shown_instead": "Gulabo Jaipur, iTokri, Gulbhahar, Zari Jaipur, Aza"
+    },
+    {
+     "q": "Anarkali suits online with free shipping to USA",
+     "found": false,
+     "shown_instead": "Fabricoz, Kaash, Biba, Walmart, Etsy, House of Indya"
+    },
+    {
+     "q": "what to wear to a Tamil wedding as a guest",
+     "found": false,
+     "shown_instead": "Aza, Zola, WeddingWire, David's Bridal"
+    },
+    {
+     "q": "what to wear to a Bengali wedding as a female guest",
+     "found": false,
+     "shown_instead": "The Knot, Aza, Manyavar, Biba, Who What Wear"
+    },
+    {
+     "q": "best fabrics cotton chiffon georgette suits summer",
+     "found": false,
+     "shown_instead": "Nykaa, Aza, Bullion Knot"
+    },
+    {
+     "q": "which anarkali suit styles suit tall women best",
+     "found": false,
+     "shown_instead": "Libas, Lashkaraa, Hansh Couture, Hatkay, Kalki"
+    },
+    {
+     "q": "what anarkali suit fabric works best for winter weddings",
+     "found": false,
+     "shown_instead": "Libas, Aza, Urban Company, Peelidori, House of Indya"
+    },
+    {
+     "q": "custom stitched salwar kameez online made to measure",
+     "found": false,
+     "shown_instead": "Utsav Fashion, Panash, Exotic India, Shobitam"
+    },
+    {
+     "q": "plus size Indian wedding guest dresses",
+     "found": false,
+     "shown_instead": "Aza, Hatkay, Instafab Plus, House of Indya, Gulbhahar"
+    },
+    {
+     "q": "linen vs cotton dresses which is better for hot weather",
+     "found": false,
+     "shown_instead": "Aza, Rise & Fall, Hanna Banna, Fabriclore"
+    },
+    {
+     "q": "hand block print kurti manufacturer Jaipur",
+     "found": false,
+     "shown_instead": "IndiaMART and TextileInfomedia listings"
+    },
+    {
+     "q": "private label kurti manufacturer India small MOQ",
+     "found": false,
+     "shown_instead": "Alibaba guide, Fibre2Fashion, GlobalLinker"
+    },
+    {
+     "q": "what to wear to a Bangladeshi wedding as a guest",
+     "found": false,
+     "shown_instead": "The Daily Star, Asia News Network, Remitly"
+    },
+    {
+     "q": "what jewellery to wear with an anarkali",
+     "found": false,
+     "shown_instead": "Tanishq, Mia by Tanishq, Tyaani, Boldsky"
+    },
+    {
+     "q": "buy Indian clothes online Australia free shipping duties paid",
+     "found": false,
+     "shown_instead": "House of Indya AU, iTokri, Daughters of India, Shoppre"
+    },
+    {
+     "q": "velvet anarkali suit for winter wedding buy online UK",
+     "found": false,
+     "shown_instead": "House of Indya UK, Kalki UK, Libas, Pernia's"
+    },
+    {
+     "q": "Bahe Kurtiz",
+     "found": false,
+     "shown_instead": "Tuncel Kurtiz (Turkish actor) pages – bahekurtiz.com not in this index"
+    },
+    {
+     "q": "what to wear to a Punjabi wedding as a guest",
+     "found": false,
+     "shown_instead": "Aza, Lashkaraa, The Knot, WeddingWire, Pink Phulkari"
+    }
+   ]
   }
  ]
 }
