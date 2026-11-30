@@ -2735,6 +2735,11 @@ const STORY_URLS = [];
 
 // ---------- SEO landing pages (content/landing/*.json) – rank for "manufacturer / wholesale" searches ----------
 for (const l of landings) {
+  // time-limited pages (sales): after "ends" (IST date) the hero shows "ended_eyebrow"/"ended_lead" so no passed offer is shown as live
+  l.over = !!(l.ends && TODAY_IST > String(l.ends).slice(0, 10));
+  if (l.over && l.ended_body) l.body = l.ended_body;
+  if (l.over && Array.isArray(l.ended_faq)) l.faq = l.ended_faq;
+  if (l.over && l.ended_products_title) l.products_title = l.ended_products_title;
   const words = String(l.match || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
   const sizeRe = l.sizes ? new RegExp(`^(${l.sizes})$`, "i") : null;
   const items = (words.length ? products.filter((p) => words.some((w) => [p.title, p.category, p.fabric, p.print_work.join(" ")].join(" ").toLowerCase().includes(w))) : products).filter((p) => !sizeRe || p.sizes.some((z) => sizeRe.test(z))).filter((p) => !p.coming || !l.sizes).slice(0, num(l.max) || (l.type === "shop" ? 24 : 8));
@@ -2742,9 +2747,9 @@ for (const l of landings) {
   const body = `
 <section class="b2b-hero land-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="${u()}">Home</a> / <span>${esc(l.h1)}</span></nav>
-  <p class="eyebrow">${esc(l.eyebrow || (l.type === "shop" ? "Made in Jaipur · Ships worldwide" : "Manufacturer · Sanganer, Jaipur"))}</p>
+  <p class="eyebrow">${esc((l.over && l.ended_eyebrow) || l.eyebrow || (l.type === "shop" ? "Made in Jaipur · Ships worldwide" : "Manufacturer · Sanganer, Jaipur"))}</p>
   <h1>${esc(l.h1)}</h1>
-  ${l.lead ? `<p class="lead">${esc(l.type === "shop" && !/^(indian-clothes-online|custom-stitched)/.test(l.slug) ? (postClean(l.lead) || l.lead) : l.lead)}</p>` : ""}
+  ${l.over && l.ended_lead ? `<p class="lead">${esc(l.ended_lead)}</p>` : l.lead ? `<p class="lead">${esc(l.type === "shop" && !/^(indian-clothes-online|custom-stitched)/.test(l.slug) ? (postClean(l.lead) || l.lead) : l.lead)}</p>` : ""}
   <div class="hero-cta">${waL ? `<a class="btn btn-wa" href="${esc(waL)}" target="_blank" rel="noopener">${I.wa} WhatsApp us</a>` : ""}${l.type === "shop" ? `<a class="btn btn-light" href="#land-shop">Shop the collection</a>` : `<a class="btn btn-light" href="${u("wholesale/")}#enquiry">Get a quotation</a>`}</div>
 </div></section>
 ${items.length ? `<section class="wrap section" id="land-shop"><div class="section-head"><div><p class="eyebrow">From our collection</p><h2>${esc(l.products_title || "Styles we make")}</h2></div><a class="link" href="${u("shop/")}">View all →</a></div><div class="grid">${items.map((p, i) => card(p, i < 4 ? i + 1 : 9)).join("")}</div></section>` : ""}
@@ -2753,7 +2758,7 @@ ${l.country ? (() => { const evs = CAL_EVENTS.filter((e) => e.kind === "festival
 ${l.faq.length ? `<section class="wrap section faq"><div class="section-head"><h2>Frequently asked questions</h2></div>${l.faq.map((x) => `<details><summary>${esc(x.q)}</summary><div>${paras(x.a)}</div></details>`).join("")}</section>` : ""}`;
   const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" }, { "@type": "ListItem", position: 2, name: l.h1, item: SITE_URL + "/" + l.url }] }];
   if (l.faq.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: l.faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) });
-  add(l.url + "index.html", page({ title: l.seo_title || `${l.h1} | ${brand}`, description: clip(l.seo_description || l.lead || l.h1), pathname: l.url, body, ld, image: items[0]?.images[0], bodyClass: "landing-page" }));
+  add(l.url + "index.html", page({ title: l.seo_title || `${l.h1} | ${brand}`, description: clip((l.over && l.ended_seo_description) || l.seo_description || l.lead || l.h1), pathname: l.url, body, ld, image: items[0]?.images[0], bodyClass: "landing-page" }));
 }
 
 // ---------- Hindi pages (content/hi/*.json): same products and prices, Hindi text, hreflang pair with the English twin ----------
