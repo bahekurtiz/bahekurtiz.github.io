@@ -537,7 +537,8 @@
   if (cc && !cc.pick && cc.c !== "IN" && guessCC() === "IN") { cc = null; try { localStorage.removeItem("bk_country"); localStorage.setItem("bk_cur", "INR"); } catch {} document.documentElement.classList.remove("usd"); }
   try { const qc = (new URLSearchParams(location.search).get("country") || "").toUpperCase(); const row = qc && CL.find((r) => r[0] === qc); if (row) { cc = { c: row[0], n: row[1], cur: row[2] }; document.documentElement.classList.toggle("usd", cc.c !== "IN"); if (guessCC() !== "IN") { localStorage.setItem("bk_country", JSON.stringify(cc)); localStorage.setItem("bk_cur", cc.c === "IN" ? "INR" : "USD"); } } } catch {}
   if (!cc && CL.length) { // first visit: guess from browser
-    const code = guessCC();
+    // Hindi pages are for buyers in India: show ₹ there until the visitor picks a country (search engines render from abroad)
+    const code = document.documentElement.lang === "hi" ? "IN" : guessCC();
     const row = CL.find((r) => r[0] === code); cc = row ? { c: row[0], n: row[1], cur: row[2] } : null;
   }
   // ad landing pages can force an approximate local currency (e.g. CA$) with a build-time fallback rate
