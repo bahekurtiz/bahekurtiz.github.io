@@ -48,7 +48,9 @@ const tagsFor = (p) => { const t = new Set(["#BaheKurtiz", "#MadeInJaipur", "#Ha
   for (const w of p.print_work || []) { if (/block/i.test(w)) ["#HandBlockPrint", "#BlockPrint", "#JaipurPrints"].forEach((x) => t.add(x)); if (/gota/i.test(w)) t.add("#GotaPatti"); if (/zardozi/i.test(w)) t.add("#Zardozi"); if (/embroider/i.test(w)) t.add("#HandEmbroidery"); }
   for (const o of (p.occasion || []).slice(0, 3)) t.add(tag(o + "Outfit"));
   ["#IndianWear", "#EthnicWear", "#DesiFashion"].forEach((x) => t.add(x));
-  return [...t].slice(0, 20).join(" "); };
+  // max 3 hashtags (Instagram cap, checked by lint-claims): the brand, the piece people search for, and its craft or fabric
+  const all = [...t], CAT_T = all.filter((x) => /^#(AnarkaliSuit|KurtaSetForWomen|KurtiForJeans|CoordSet|MaxiDress)$/.test(x)), CRAFT_T = [...all.filter((x) => /^#(HandBlockPrint|GotaPatti|Zardozi|HandEmbroidery)$/.test(x)), ...all.filter((x) => /Kurta$/.test(x) && x !== "#KurtaSet")];
+  return [...new Set(["#BaheKurtiz", CAT_T[0] || all[3], CRAFT_T[0] || "#MadeInJaipur"].filter(Boolean))].slice(0, 3).join(" "); };
 const alt = (p) => `${p.style_name ? p.style_name + " – " : ""}${p.title}${p.color && !p.title.toLowerCase().includes(String(p.color).toLowerCase()) ? " in " + p.color : ""}, ${p.fabric || ""}, made in Jaipur by Bahe Kurtiz`.replace(/, ,/g, ",");
 const url = (p) => `${SITE}/products/${p.slug}/`;
 const sizes = (p) => (p.sizes || []).length ? `${p.sizes[0]}–${p.sizes[p.sizes.length - 1]}` : "";
@@ -80,9 +82,9 @@ fs.writeFileSync(path.join(OUT, "youtube.md"), yt);
 // TikTok – TikTok search reads the caption, the on-screen text and what is said in the video
 const TT = path.join(ROOT, "drafts/social-seo/tiktok"); fs.mkdirSync(TT, { recursive: true });
 let tt = head("TikTok captions, on-screen text and hashtags"); const USED = new Set();
-tt += `**Profile (once):** name **Bahe Kurtiz | Jaipur Kurta Sets** · bio (80 characters): "Handmade kurta sets & Anarkalis from Jaipur 🌸 XS–3XL · custom fit · ships worldwide" · link ${SITE}/\n\nTikTok search tips: say the search words out loud in the first 3 seconds, put them in the on-screen text and the first line of the caption; 3–5 hashtags are enough.\n\n`;
+tt += `**Profile (once):** name **Bahe Kurtiz | Jaipur Kurta Sets** · bio (80 characters): "Handmade kurta sets & Anarkalis from Jaipur 🌸 XS–3XL · custom fit · ships worldwide" · link ${SITE}/\n\nTikTok search tips: say the search words out loud in the first 3 seconds, put them in the on-screen text and the first line of the caption; 3 hashtags are enough.\n\n`;
 for (const p of pick) { const q = realQ(fam(p), p); const clean = q.filter((x) => !/^(is|are|how|what|which|can|does|do|why|should)\b/.test(x) && x.split(" ").length <= 6); const kw = clean.find((x) => !USED.has(x)) || clean[0] || `${p.category} from Jaipur`.toLowerCase(); USED.add(kw);
-  const tags = tagsFor(p).split(" ").filter((t) => !/#DailyOutfit|#IndianWear|#DesiFashion/.test(t)).slice(0, 5).join(" ");
+  const tags = tagsFor(p);
   tt += `## ${p.style_name || p.title}\n\n- **Video:** ${p.video ? SITE + encodeURI(p.video) + " (reel already shot)" : "film a 10–15 s spin + fabric close-up"}\n- **Say in the first 3 seconds:** "${kw.charAt(0).toUpperCase() + kw.slice(1)} – this one is handmade in Jaipur."\n- **On-screen text:** 1) ${kw} · 2) ${[p.fabric, ...(p.print_work || [])].filter(Boolean).slice(0, 2).join(" + ")} · 3) Sizes ${sizes(p)} + custom fit\n- **Caption:** ${kw} ✨ ${p.title}${p.style_name ? " – " + p.style_name : ""}, made in our Jaipur unit. ${money(p)}. Link in bio 💬\n- **Hashtags:** ${tags}\n- **Search words to reuse:** ${q.length ? q.join(" · ") : "–"}\n\n`; }
 fs.writeFileSync(path.join(TT, `${WEEK}.md`), tt);
 
@@ -109,7 +111,7 @@ if (DCX.length) { const ds = Array.from({ length: Math.min(3, DCX.length) }, (_,
   let dc = head("Dress-code carousels & 'save this' videos (Instagram, Facebook, Pinterest, TikTok)");
   dc += `People save and forward dress-code posts before weddings. One carousel per card: 5 slides, big text, one product photo. Link: ${SITE}/wedding-guest-dress-codes/\n\n`;
   for (const c of ds) { const pr = products.find((x) => x.slug === c.product);
-    dc += `## ${c.name}\n\n- **Slide 1 (cover):** What to wear to a ${c.name} as a guest 👇 (photo: ${pr ? SITE + pr.images[0] : "any matching product"})\n- **Slide 2 – Wear:** ${c.wear}\n- **Slide 3 – Colours:** ${c.colours}\n- **Slide 4 – Avoid:** ${c.avoid}\n- **Slide 5 – Tip:** ${c.tip} · Save this for the wedding 📌\n- **Caption:** ${c.name} guest dress code – save it and send it to your group chat. Full guide: ${SITE}/${c.guide}${pr ? ` · Outfit: ${pr.title} (${SITE}/products/${pr.slug}/)` : ""}\n- **Hashtags:** #IndianWedding #WeddingGuestOutfit #${c.name.replace(/[^A-Za-z]/g, "")} #DressCode #BaheKurtiz\n- **TikTok / Reels version:** green-screen the card behind you, read the 4 lines in 10 seconds, end with "save this" – on-screen text: "${c.name}: what to wear"\n- **Alt text:** ${c.name} guest dress code card – wear, colours, avoid${pr ? `, with ${pr.title}` : ""}\n\n`; }
+    dc += `## ${c.name}\n\n- **Slide 1 (cover):** What to wear to a ${c.name} as a guest 👇 (photo: ${pr ? SITE + pr.images[0] : "any matching product"})\n- **Slide 2 – Wear:** ${c.wear}\n- **Slide 3 – Colours:** ${c.colours}\n- **Slide 4 – Avoid:** ${c.avoid}\n- **Slide 5 – Tip:** ${c.tip} · Save this for the wedding 📌\n- **Caption:** ${c.name} guest dress code – save it and send it to your group chat. Full guide: ${SITE}/${c.guide}${pr ? ` · Outfit: ${pr.title} (${SITE}/products/${pr.slug}/)` : ""}\n- **Hashtags:** #BaheKurtiz #WeddingGuestOutfit #${c.name.replace(/[^A-Za-z]/g, "")}\n- **TikTok / Reels version:** green-screen the card behind you, read the 4 lines in 10 seconds, end with "save this" – on-screen text: "${c.name}: what to wear"\n- **Alt text:** ${c.name} guest dress code card – wear, colours, avoid${pr ? `, with ${pr.title}` : ""}\n\n`; }
   fs.writeFileSync(path.join(OUT, "dress-code-carousels.md"), dc); }
 
 // Profiles (same every week unless the keyword map changes)
