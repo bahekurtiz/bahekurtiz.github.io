@@ -17,7 +17,7 @@ for (const l of lines) { const s = l.trim().split(/\s+/)[0]; if (!s || s.startsW
 const exists = (p) => { const f = path.join(OUT, p.replace(/^\//, "")); return fs.existsSync(path.join(f, "index.html")) || (fs.existsSync(f) && fs.statSync(f).isFile()); };
 const live = (p) => p && exists(p);
 const nearest = (p) => {
-  const sec = { products: "/shop/", collections: "/shop/", stories: "/blog/", blog: "/blog/", occasion: "/shop/", craft: "/shop/", festival: "/festival/", hi: "/hi/", fr: "/fr/", ja: "/ja/", ru: "/ru/" };
+  const sec = { products: "/shop/", collections: "/shop/", stories: "/blog/", blog: "/blog/", occasion: "/shop/", craft: "/shop/", festival: "/festival/", hi: "/hi/", fr: "/fr/", de: "/de/", ja: "/ja/", ru: "/ru/" };
   const parts = p.split("/").filter(Boolean);
   for (let i = parts.length - 1; i > 0; i--) { const up = "/" + parts.slice(0, i).join("/") + "/"; if (live(up)) return up; }
   const s = sec[parts[0]]; return s && live(s) ? s : "/";
