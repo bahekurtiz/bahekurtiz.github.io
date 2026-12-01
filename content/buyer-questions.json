@@ -1,39 +1,127 @@
 {
   "_help": "Buyer questions (long, real buyer questions) shown as a visible 'Buyer questions' section + FAQPage schema on the page whose path is the key. First sentence of every answer = the direct answer. Only facts already on the site (settings.wholesale_moq / wholesale_payment, import guide, delivery times). Added 2 Dec 2026 for the December core update (long, complex questions).",
   "wholesale/": [
-    {"q": "What is the minimum order for wholesale kurtis, and can I mix sizes and designs in one order?", "a": "The minimum is 15 to 20 pieces per design, and you can mix sizes within each design. Every design you choose needs its own 15–20 pieces, so an order of three designs is about 45 to 60 pieces. Many boutiques start with three to five designs and reorder the ones that sell."},
-    {"q": "Do I have to buy a sample first, and how much of the sample cost comes back?", "a": "The sample is paid in advance, and half of the sample cost is adjusted in your bulk invoice when you order 15–20 or more pieces of that design. Before the sample is made we send you fabric photos for approval, and the sample itself is ready in 7 to 8 days."},
-    {"q": "How long will a wholesale order take to reach the USA, UK, Canada, Australia, the UAE, Singapore or Malaysia?", "a": "Production takes about 15 days for 100 pieces after you approve the sample, and express courier delivery to these countries typically takes 5 to 10 business days. Bigger orders get a production plan agreed with you before we start."},
-    {"q": "Who pays the shipping and the import duty on a wholesale order sent abroad?", "a": "Shipping is charged extra on wholesale orders, and import duty or VAT in your country is paid by you as the importer. We ship with a commercial invoice and handle the export side (we hold an IEC); our import guide lists the duty, documents and labels for each country."},
-    {"q": "Can my boutique's own brand label and packaging be added to wholesale stock?", "a": "Yes – that is our private label service, at the same 15–20 pieces per design. We add your neck label, wash-care label, hang tags and packaging, and we can arrange the labels if you do not have them yet."},
-    {"q": "What are the payment terms for a wholesale order?", "a": "You pay 50% in advance to start production and the balance before dispatch. We send photos and videos of your finished goods before you pay the balance."},
-    {"q": "Which fabrics and crafts can I order in wholesale?", "a": "Cotton, Kota Doria, chanderi, georgette, chiffon, taffeta silk, velvet and linen. Crafts include hand block printing (Sanganeri, Bagru and Dabu-style), thread embroidery, gota patti, sequins and lace. The wholesale price list on this page covers cotton styles; other fabrics are priced on request."},
-    {"q": "Do your sizes match US and UK sizes for my customers?", "a": "Our standard sizes run from XS to 3XL (4XL in linen and velvet styles), and for bulk orders we can make size sets to your own size chart. As a guide, UK dress sizes are 4 higher than US sizes, and UK 12 is about a 36-inch bust, an Indian M; our size converter shows every size."}
+    {
+      "q": "What is the minimum order for wholesale kurtis, and can I mix sizes and designs in one order?",
+      "a": "The minimum is 15 to 20 pieces per design, and every design you choose needs its own 15–20 pieces – so three designs is about 45 to 60 pieces. Sizes can be mixed within a design (XS–3XL); to mix colours, please confirm on WhatsApp before you order. Many boutiques start with three to five designs and reorder the ones that sell."
+    },
+    {
+      "q": "Do I have to buy a sample first, and how much of the sample cost comes back?",
+      "a": "The sample cost depends on the design and fabric, and we tell you the exact amount on WhatsApp. Half of the sample cost is adjusted in your bulk invoice when you order 15–20 or more pieces of that design; the sample is made in 7 to 8 days, after you approve fabric photos."
+    },
+    {
+      "q": "How long will a wholesale order take to reach the USA, UK, Canada, Australia, the UAE, Singapore or Malaysia?",
+      "a": "Production takes about 15 days for 100 pieces after you approve the sample, and express courier delivery to these countries typically takes 5 to 10 business days. Bigger orders get a production plan agreed with you before we start."
+    },
+    {
+      "q": "Who pays the shipping and the import duty on a wholesale order sent abroad?",
+      "a": "Wholesale shipping is charged extra and quoted by country, weight and quantity, and import duty or VAT in your country is paid by you as the importer. We ship with a commercial invoice and handle the export side (we hold an IEC); our import guide lists the duty, documents and labels for each country."
+    },
+    {
+      "q": "Can my boutique's own brand label and packaging be added to wholesale stock?",
+      "a": "Yes – we can add your neck label, hang tag and packaging. Their cost depends on your design and quantity and is given in your quotation. This is our private label service, at the same 15–20 pieces per design."
+    },
+    {
+      "q": "What are the payment terms for a wholesale order?",
+      "a": "You pay 50% in advance to start production and the balance before dispatch, after we send you photos and videos of your finished goods. Buyers outside India pay by PayPal or bank transfer; buyers in India pay by UPI."
+    },
+    {
+      "q": "Which fabrics and crafts can I order in wholesale?",
+      "a": "Cotton, Kota Doria, chanderi, georgette, chiffon, taffeta silk, velvet and linen. Crafts include hand block printing (Sanganeri, Bagru and Dabu-style), thread embroidery, gota patti, sequins and lace. Prices for each style and fabric are given in your written quotation."
+    },
+    {
+      "q": "Do your sizes match US and UK sizes for my customers?",
+      "a": "Our standard sizes run from XS to 3XL (4XL in linen and velvet styles), and for bulk orders we can make size sets to your own size chart. As a guide, UK dress sizes are 4 higher than US sizes, and UK 12 is about a 36-inch bust, an Indian M; our size converter shows every size."
+    }
   ],
   "private-label-kurti-manufacturer-india/": [
-    {"q": "Can I launch several designs under my label if each design needs 15–20 pieces?", "a": "Yes – each design needs its own 15 to 20 pieces, and sizes can be mixed within a design. Three designs is about 45 to 60 pieces, which is why most new labels start with three to five designs and repeat the best sellers."},
-    {"q": "Is the sample cost refunded if I go ahead with a private label order?", "a": "Half of the sample cost is adjusted in your bulk invoice when you order 15–20 or more pieces of that design. The sample is paid in advance, made in 7 to 8 days, and only after you approve fabric photos."},
-    {"q": "How long from sample approval until my private label order reaches the USA, UK, Canada, Australia, the UAE, Singapore or Malaysia?", "a": "About 15 days to produce 100 pieces after sample approval, plus typically 5 to 10 business days by express courier. Larger orders are planned with you, and we send photos and videos before dispatch."},
-    {"q": "Will my brand be on the neck label, care label, hang tag and packaging – and can you arrange them if I have none yet?", "a": "Yes to both. We add your neck label, wash-care label, hang tags and branded packaging, made to your artwork, or we arrange them for you if you are just starting."},
-    {"q": "Can you produce to my US or UK size chart instead of Indian sizes?", "a": "Yes – private label orders can be made in size sets to your own size chart. Our standard range is XS to 3XL (4XL in linen and velvet styles); UK dress sizes are 4 higher than US sizes, and UK 12 is about a 36-inch bust."},
-    {"q": "Which fabrics can I choose for my private label collection?", "a": "Cotton, Kota Doria, chanderi, georgette, chiffon, taffeta silk, velvet and linen, with hand block printing, thread embroidery, gota patti, sequins or lace. We share fabric and print photos before anything is cut."},
-    {"q": "Who pays import duty when my private label order is shipped abroad?", "a": "You pay the import duty or VAT in your country as the importer. We ship with a commercial invoice and the export papers from our side (we hold an IEC); the import guide explains duty and labelling for the USA, UK, Canada, Australia, the UAE, Singapore and Malaysia."}
+    {
+      "q": "Can I launch several designs under my label if each design needs 15–20 pieces?",
+      "a": "Yes – each design needs its own 15 to 20 pieces, so three designs is about 45 to 60 pieces. Sizes can be mixed within a design (XS–3XL); to mix colours, please confirm on WhatsApp before you order. Most new labels start with three to five designs and repeat the best sellers."
+    },
+    {
+      "q": "Is the sample cost refunded if I go ahead with a private label order?",
+      "a": "The sample cost depends on the design and fabric, and we tell you the exact amount on WhatsApp. Half of the sample cost is adjusted in your bulk invoice when you order 15–20 or more pieces of that design; the sample is made in 7 to 8 days, after you approve fabric photos."
+    },
+    {
+      "q": "How long from sample approval until my private label order reaches the USA, UK, Canada, Australia, the UAE, Singapore or Malaysia?",
+      "a": "About 15 days to produce 100 pieces after sample approval, plus typically 5 to 10 business days by express courier. Larger orders are planned with you, and we send photos and videos before dispatch."
+    },
+    {
+      "q": "Will my brand be on the neck label, care label, hang tag and packaging – and can you arrange them if I have none yet?",
+      "a": "Yes – we can add your neck label, hang tag and packaging. Their cost depends on your design and quantity and is given in your quotation. If you do not have labels yet, we can arrange them for you."
+    },
+    {
+      "q": "Can you produce to my US or UK size chart instead of Indian sizes?",
+      "a": "Yes – private label orders can be made in size sets to your own size chart. Our standard range is XS to 3XL (4XL in linen and velvet styles); UK dress sizes are 4 higher than US sizes, and UK 12 is about a 36-inch bust."
+    },
+    {
+      "q": "Which fabrics can I choose for my private label collection?",
+      "a": "Cotton, Kota Doria, chanderi, georgette, chiffon, taffeta silk, velvet and linen, with hand block printing, thread embroidery, gota patti, sequins or lace. We share fabric and print photos before anything is cut."
+    },
+    {
+      "q": "Who pays import duty when my private label order is shipped abroad?",
+      "a": "You pay the import duty or VAT in your country as the importer, and wholesale shipping is charged extra, quoted by country, weight and quantity. We ship with a commercial invoice and the export papers from our side (we hold an IEC); the import guide explains duty and labelling for the USA, UK, Canada, Australia, the UAE, Singapore and Malaysia."
+    },
+    {
+      "q": "How do I pay for a private label order from outside India?",
+      "a": "You pay 50% in advance to start production and the balance before dispatch, after we send you photos and videos of your finished goods. Buyers outside India pay by PayPal or bank transfer; buyers in India pay by UPI."
+    }
   ],
   "hand-block-print-kurti-manufacturer-jaipur/": [
-    {"q": "What is the minimum order for hand block print kurtis, and can I mix sizes and designs?", "a": "The minimum is 15 to 20 pieces per design, with sizes mixed as you need. Each design needs its own 15–20 pieces, so you can start with a few designs and reorder the ones that sell."},
-    {"q": "Can I see my order while it is being made, before it is shipped?", "a": "Yes – we send fabric and print photos before anything is cut, and photos and videos of your finished goods before dispatch. You pay the balance only after you have seen them."},
-    {"q": "How long does production and delivery take to the USA, UK, Canada, Australia, the UAE, Singapore or Malaysia?", "a": "About 15 days for 100 pieces after sample approval, then typically 5 to 10 business days by express courier. The sample before that takes 7 to 8 days."},
-    {"q": "Do you only sell your own designs, or can you manufacture mine?", "a": "Both. You can order our ready designs, add your own label, or send a sketch, reference photo or tech pack for your own design; every new design starts with a sample in 7 to 8 days."},
-    {"q": "Which block prints and fabrics do you make?", "a": "Hand block prints in Sanganeri, Bagru and Dabu (mud-resist) styles, plus indigo and floral designs, on cotton, cambric, mulmul, rayon and linen blends. We also do thread embroidery, gota patti and sequin work."},
-    {"q": "Do you give a GST invoice and export documents?", "a": "Yes. Anushka Creation is a GST registered business, and export orders ship with proper invoices, including a commercial invoice; we hold an IEC for exports."},
-    {"q": "What are the payment terms for a bulk order?", "a": "50% advance to start production and the balance before dispatch, after you have seen photos and videos of your goods. The sample is paid in advance, and half of its cost is adjusted in your bulk invoice."}
+    {
+      "q": "What is the minimum order for hand block print kurtis, and can I mix sizes and designs?",
+      "a": "The minimum is 15 to 20 pieces per design, and each design needs its own 15–20 pieces. Sizes can be mixed within a design (XS–3XL); to mix colours, please confirm on WhatsApp before you order."
+    },
+    {
+      "q": "Can I see my order while it is being made, before it is shipped?",
+      "a": "Yes – we send fabric and print photos before anything is cut, and photos and videos of your finished goods before dispatch. You pay the balance only after you have seen them."
+    },
+    {
+      "q": "How long does production and delivery take to the USA, UK, Canada, Australia, the UAE, Singapore or Malaysia?",
+      "a": "About 15 days for 100 pieces after sample approval, then typically 5 to 10 business days by express courier. The sample before that takes 7 to 8 days."
+    },
+    {
+      "q": "Do you only sell your own designs, or can you manufacture mine?",
+      "a": "Both. You can order our ready designs, add your own label, or send a sketch, reference photo or tech pack for your own design; every new design starts with a sample in 7 to 8 days."
+    },
+    {
+      "q": "Which block prints and fabrics do you make?",
+      "a": "Hand block prints in Sanganeri, Bagru and Dabu (mud-resist) styles, plus indigo and floral designs, on cotton, cambric, mulmul, rayon and linen blends. We also do thread embroidery, gota patti and sequin work."
+    },
+    {
+      "q": "Do you give a GST invoice and export documents?",
+      "a": "Yes. Anushka Creation is a GST registered business, and export orders ship with proper invoices, including a commercial invoice; we hold an IEC for exports."
+    },
+    {
+      "q": "What are the payment terms for a bulk order?",
+      "a": "You pay 50% in advance to start production and the balance before dispatch, after we send you photos and videos of your finished goods. Buyers outside India pay by PayPal or bank transfer; buyers in India pay by UPI. The sample cost depends on the design and fabric; half of it is adjusted in your bulk invoice."
+    }
   ],
   "indian-clothes-online-uk-canada-australia-uae/": [
-    {"q": "If I order an Anarkali today, how long will it take to reach me in the USA, UK, Canada, Australia or the UAE?", "a": "A ready size takes about 12 to 20 working days in total: 7–10 working days to dispatch from Jaipur, then 5–10 business days by express courier. A custom-fit piece takes 10–15 working days to dispatch, so order it a few days earlier – for a wedding, order 4 to 5 weeks ahead."},
-    {"q": "Which size should I order if I wear a US 8 or a UK 12?", "a": "Order an Indian M. UK 12 is about a 36-inch bust, which is an Indian M, and UK dress sizes are 4 higher than US sizes, so a US 8 is the same. If you are between sizes, use the size converter or choose free custom fit."},
-    {"q": "Can I get my outfit stitched to my own measurements if I live outside India, and does it cost more?", "a": "Yes, and it is free. Send your bust, waist, hip and height at checkout or on WhatsApp; custom-fit pieces are dispatched in 10–15 working days and shipped free, with duties included for the USA, UK, Canada, UAE, Australia, Singapore and Malaysia."},
-    {"q": "What happens if the outfit does not fit after it arrives in my country?", "a": "Ready sizes can be returned within 14 days for a full refund if they are unused with tags. Custom-fit pieces are remade free if we got your measurements wrong."},
-    {"q": "Which fabrics stay comfortable in hot places like the UAE, Singapore and Malaysia?", "a": "Cotton, Kota Doria and linen are the coolest choices. Georgette and chiffon suit air-conditioned evening events, and velvet is best kept for cooler countries and winter weddings."},
-    {"q": "How should I wash my outfit after it arrives?", "a": "Hand wash cotton pieces gently in cold water, separately the first time, and dry them in the shade. Dry cleaning is best for taffeta silk, chiffon and heavily embroidered pieces; each product page lists its own care."}
+    {
+      "q": "If I order an Anarkali today, how long will it take to reach me in the USA, UK, Canada, Australia or the UAE?",
+      "a": "A ready size takes about 12 to 20 working days in total: 7–10 working days to dispatch from Jaipur, then 5–10 business days by express courier. A custom-fit piece takes 10–15 working days to dispatch, so order it a few days earlier – for a wedding, order 4 to 5 weeks ahead."
+    },
+    {
+      "q": "Which size should I order if I wear a US 8 or a UK 12?",
+      "a": "Order an Indian M. UK 12 is about a 36-inch bust, which is an Indian M, and UK dress sizes are 4 higher than US sizes, so a US 8 is the same. If you are between sizes, use the size converter or choose free custom fit."
+    },
+    {
+      "q": "Can I get my outfit stitched to my own measurements if I live outside India, and does it cost more?",
+      "a": "Yes, and it is free. Send your bust, waist, hip and height at checkout or on WhatsApp; custom-fit pieces are dispatched in 10–15 working days and shipped free, with duties included for the USA, UK, Canada, UAE, Australia, Singapore and Malaysia."
+    },
+    {
+      "q": "What happens if the outfit does not fit after it arrives in my country?",
+      "a": "Ready sizes can be returned within 14 days for a full refund if they are unused with tags. Custom-fit pieces are remade free if we got your measurements wrong."
+    },
+    {
+      "q": "Which fabrics stay comfortable in hot places like the UAE, Singapore and Malaysia?",
+      "a": "Cotton, Kota Doria and linen are the coolest choices. Georgette and chiffon suit air-conditioned evening events, and velvet is best kept for cooler countries and winter weddings."
+    },
+    {
+      "q": "How should I wash my outfit after it arrives?",
+      "a": "Hand wash cotton pieces gently in cold water, separately the first time, and dry them in the shade. Dry cleaning is best for taffeta silk, chiffon and heavily embroidered pieces; each product page lists its own care."
+    }
   ]
 }
