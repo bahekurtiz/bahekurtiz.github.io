@@ -89,6 +89,29 @@
 
 **हर सोमवार** weekly routine हर देश के tracked keywords की position (पिछला हफ़्ता → यह हफ़्ता) रिपोर्ट करता है।
 
+## 3 महीने का SEO प्लान (Dec 2026 – Feb 2027) – "King of Kings" (owner, 1 Dec 2026)
+
+रोज़ का SEO round और हर सोमवार का weekly routine इसी प्लान पर चलते हैं। हर सोमवार की रिपोर्ट में: **इस महीने का लक्ष्य vs असली clicks/दिन**, कौन सी queries top 3 में आईं, अगले हफ़्ते क्या।
+
+**शुरुआत (baseline):** Search Console data 20 Nov 2026 – 3 महीने में query rows में 52 clicks, 160 queries top 3 में (ज़्यादातर छोटी)। नया data आते ही असली clicks/दिन यहीं से गिने जाएँगे।
+
+### Dec (महीना 1) – नींव पक्की · लक्ष्य: रोज़ ~40 clicks
+- Position 4–20 वाले सारे pages top 3 के लिए (Tamil, Bengali, fabric, Gurpurab/gurdwara, jewellery, Punjabi, Sikh, Jaipur block print …): title/description में असली query, पहली 2 लाइन में सीधा जवाब, exact-question FAQ, product photo + link।
+- Speed: हर page mobile LCP < 2.5 s, score 90+ (collection pages पहले; 1 Dec: compressed test में 97–99, LCP 1.8–2.4 s)।
+- Christmas, New Year, Eid, wedding season pages अभी से तैयार (festival engine + मौजूदा guides अपडेट)।
+
+### Jan (महीना 2) – कब्ज़ा · लक्ष्य: रोज़ ~70 clicks, 50+ queries top 3
+- हर देश (US, UK, CA, AU, UAE, MY, SG, IN) के "kurta set / anarkali / co-ord" collection pages top 10 – keywords सिर्फ़ उस देश के असली search data से।
+- Product pages पर review schema (Google में stars) – build.mjs में पहले से है, पर **सिर्फ़ असली reviews** से चलता है जो owner admin में product पर डालें (1 Dec: 0 reviews)। Etsy/Myntra ratings कभी schema में नहीं, नकली review कभी नहीं।
+- B2B pages ("kurti manufacturer Jaipur", "private label kurti") top 3।
+
+### Feb (महीना 3) – राजा · लक्ष्य: रोज़ 100+ clicks
+- Valentine's, Holi, Eid pages पहले से rank पर (कम से कम 4–6 हफ़्ते पहले तैयार)।
+- ChatGPT/Gemini/Perplexity में "best Jaipur kurta brand" जैसे सवालों पर नाम (content/ai-visibility.json, llms.txt, Bing/IndexNow)।
+- चलने वाले pages और मज़बूत; कमज़ोर pages merge – सिर्फ़ 301 redirect के साथ, कोई file owner से पूछे बिना delete नहीं।
+
+**हमेशा:** prices 7 Nov वाले (कभी नहीं बदलते), tracking, sale system, feeds, schema, blogs, FR/JP/RU pages नहीं टूटते; हर step पर build check (0 broken links, price mismatch 0), छोटे commits, push।
+
 ## फ़ोल्डर में क्या है
 - `content/products/` – प्रोडक्ट (एडमिन से बदलो)
 - `content/blog/` – ब्लॉग पोस्ट (एडमिन से लिखो)
