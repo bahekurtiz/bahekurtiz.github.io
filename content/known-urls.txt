@@ -265,3 +265,4 @@
 /tools/wedding-dress-code-card/
 /wedding-guest-dress-codes/
 /wholesale/
+/work-with-us/
