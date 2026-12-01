@@ -44,11 +44,11 @@
       "id": "wholesale",
       "title": "4. Wholesale – bulk stock for your shop",
       "answer": "Boutiques, Instagram sellers and stores in India and abroad buy our ready designs in bulk, direct from the maker.",
-      "facts": ["**MOQ:** 15–20 pieces per design, sizes can be mixed", "**Price list:** cotton styles on the wholesale page, other fabrics on request", "**Payment:** 50% advance, balance before dispatch", "**Shipping:** extra for wholesale; export with commercial invoice", "Importing? See duty and documents by country"],
+      "facts": ["**MOQ:** 15–20 pieces per design, sizes can be mixed", "**Prices:** in your written quotation, by style and fabric", "**Payment:** 50% advance, balance before dispatch – PayPal or bank transfer abroad, UPI in India", "**Shipping:** extra, quoted by country, weight and quantity; export with commercial invoice", "Importing? See duty and documents by country"],
       "wa": "Hi Bahe Kurtiz! I want WHOLESALE kurtis for my shop. Styles: ___ Quantity: ___ City/Country: ___",
       "wa_label": "WhatsApp: wholesale",
       "link": "/wholesale/",
-      "link_text": "Wholesale price list"
+      "link_text": "Wholesale details"
     },
     {
       "id": "new-brand",
@@ -66,7 +66,7 @@
     {"q": "Can you make my own kurti design?", "a": "Yes. Send a reference photo, sketch or tech pack on WhatsApp. We share fabric photos for approval, make a sample in 7–8 days, and then produce your order – 15 to 20 pieces per design. The sample is paid in advance and half of its cost is adjusted in your bulk invoice."},
     {"q": "Are you a kurti manufacturer for my brand (private label)?", "a": "Yes. We make kurtis, kurta sets, co-ords, dresses and Anarkalis under your brand with your neck label, care label, hang tags and packaging, from 15–20 pieces per design, in our own unit in Sanganer, Jaipur."},
     {"q": "Do you do private label ethnic wear for brands outside India?", "a": "Yes – for brands and boutiques in the USA, UK, Canada, Australia, the UAE, Malaysia, Singapore and other countries. Export orders ship with a commercial invoice; import duty and taxes in your country are paid by you. Our guide explains duty and documents by country."},
-    {"q": "Where can I buy wholesale kurtis in India?", "a": "Directly from our unit in Sanganer, Jaipur: 15–20 pieces per design with mixed sizes, 50% advance and the balance before dispatch. The cotton price list is on our wholesale page; shipping is extra for wholesale orders."},
+    {"q": "Where can I buy wholesale kurtis in India?", "a": "Directly from our unit in Sanganer, Jaipur: 15–20 pieces per design with mixed sizes, 50% advance and the balance before dispatch. Prices are given in your written quotation, and wholesale shipping is charged extra, quoted by country, weight and quantity."},
     {"q": "Can I buy just one kurta set online for myself?", "a": "Yes. Every style in our shop can be bought as a single piece, in XS–3XL or stitched to your measurements for free, with free shipping in India and free duties-paid shipping to the USA, UK, Canada, UAE and Australia."},
     {"q": "Who will I be working with?", "a": "Bahe Kurtiz is run by founder Suresh Kumar Choudhary (in clothing since 2018, brand started in 2020). The firm is Anushka Creation, GST registered, with its production unit at Rampura Rd, Kankha Ki Dhani, Sanganer, Jaipur."}
   ],
