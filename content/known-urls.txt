@@ -120,6 +120,7 @@
 /collections/tunics/
 /contact/
 /cotton-tunic-tops-short-kurtis-for-jeans/
+/craft/
 /craft/gota-patti/
 /custom-stitched-indian-suits-made-to-measure/
 /de/
@@ -146,6 +147,7 @@
 /fr/tunique-indienne-coton-rose-corail-arunima/
 /fr/tunique-indienne-femme-coton/
 /gift-to-india/
+/group-orders/
 /hand-block-print-kurta-sets/
 /hand-block-print-kurti-manufacturer-jaipur/
 /help/
@@ -183,6 +185,7 @@
 /occasion/office/
 /occasion/summer/
 /plus-size-indian-outfits/
+/press/
 /privacy/
 /private-label-kurti-manufacturer-india/
 /products/aqua-leaf-hand-block-print-cotton-pintuck-tunic-top/
@@ -242,6 +245,7 @@
 /products/wine-velvet-anarkali-suit-set-organza-dupatta/
 /products/women-s-cotton-floral-printed-top-wide-leg-palazzo-set-two-piece-co-ord-set/
 /products/yellow-black-embroidered-cotton-tunic-top/
+/promise/
 /returns/
 /review-policy/
 /ru/
@@ -259,10 +263,15 @@
 /stories/red-and-green-indian-outfits-for-christmas/
 /terms/
 /tools/
+/tools/best-colours-for-your-skin-tone/
 /tools/design-your-own-block-print-kurta/
 /tools/indian-size-converter/
+/tools/indian-wedding-colour-guide/
 /tools/indian-wedding-outfit-finder/
+/tools/indian-wedding-outfit-planner/
 /tools/wedding-dress-code-card/
 /wedding-guest-dress-codes/
 /wholesale/
+/wholesale/quote/
+/widget/
 /work-with-us/
