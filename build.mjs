@@ -520,6 +520,11 @@ const noindexRule = (p) => { p = String(p || "").replace(/^\//, "");
   if (/\/page\/\d+\/$/.test(p)) return true; // blog page 2, 3… (same H1, lists only) – followed, not indexed
   const o = p.match(/^occasion\/([^/]+)\/$/); if (o && !OCC_GUIDES.has(o[1])) return true; // occasion pages without a written guide repeat the shop
   return false; };
+// ---------- Buyer questions (content/buyer-questions.json, keyed by page path): long real buyer questions, first sentence = the answer.
+// Shown as visible text and added to the page's single FAQPage schema. Owner, 2 Dec 2026 (December core update: long, complex questions).
+const BUYER_QS = (() => { try { const j = JSON.parse(fs.readFileSync(path.join(ROOT, "content/buyer-questions.json"), "utf8")); const o = {}; for (const [k, v] of Object.entries(j)) if (!k.startsWith("_") && Array.isArray(v)) o[k.replace(/^\//, "")] = v.filter((x) => x && x.q && x.a); return o; } catch { return {}; } })();
+const buyerQs = (pth) => BUYER_QS[String(pth || "").replace(/^\//, "")] || [];
+const buyerQsHtml = (pth) => { const qs = buyerQs(pth); return qs.length ? `<section class="wrap section prose buyer-qs" id="buyer-questions"><h2>Buyer questions</h2>${qs.map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join("")}</section>` : ""; };
 const B2B_RE = /^\/?(wholesale|private-label|import-kurtis|[a-z-]*manufacturer|[a-z-]*-wholesale|[a-z-]*supplier)/;
 function page({ title, description, pathname, image, body, ld = [], type = "website", noindex = false, bodyClass = "", mini, og = "", lang = "en-IN", alt = null }) {
   { const pn = String(pathname || "").replace(/^\//, ""); if (!alt && HI_TWIN[pn]) alt = HI_TWIN[pn]; }
@@ -2410,6 +2415,7 @@ ${(() => { const b = landings.filter((l) => /(import-kurtis|manufacturer|supplie
   <ol class="steps">${steps.map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ol>
   <div class="terms-box"><p><strong>Minimum order:</strong> ${esc(S.wholesale_moq || "Depends on the design and fabric. Small boutique orders are welcome. Ask us on WhatsApp.")}</p><p><strong>Payment:</strong> ${esc(S.wholesale_payment || "Advance payment only (bank transfer / UPI in India, PayPal or wire transfer for international buyers). No cash on delivery.")}</p><p><strong>Prices:</strong> Shared as a written quotation after we understand your requirement.</p><p><strong>Shipping &amp; duties:</strong> Freight is quoted per order (air or sea). Import duties and taxes in your country are paid by the buyer – the free duties-paid shipping on our shop is for retail orders only.</p></div>
 </section>
+${buyerQsHtml("wholesale/")}
 <section class="wrap section enquiry" id="enquiry">
   <div class="section-head center"><p class="eyebrow">Get a quotation</p><h2>Send your requirement</h2><p><a class="link" href="${u("wholesale/quote/")}">Prefer WhatsApp? Pick category, quantity & country for a quick quote →</a></p><p class="muted">Fill this and tap send. We get your enquiry at once and reply by email. WhatsApp is optional${S.email ? ` – or email us at <a class="link" href="mailto:${esc(S.email)}">${esc(S.email)}</a>` : ""}.</p></div>
   <form class="b2b-form" data-b2b-form>
@@ -2542,7 +2548,7 @@ ${priceTbl}<h2>Styles</h2><div class="tbl-scroll"><table class="ob-table ls-tabl
     add("wholesale/line-sheet/index.html", page({ title: `Wholesale Line Sheet | ${brand}, Jaipur`, description: clip(`Wholesale line sheet of ${brand}: every style with SKU, fabric, craft, sizes and MOQ. Printable PDF for boutiques and retailers.`), pathname: "wholesale/line-sheet/", noindex: true, body, bodyClass: "linesheet-page" }));
   }
   add("wholesale/index.html", page({ title: `Wholesale & Private Label Kurti Manufacturer, Jaipur | ${brand}`, description: clip(`Wholesale and private label women's ethnic wear manufacturer in Sanganer, Jaipur. Hand block print kurtis, kurta sets, dresses and co-ords for boutiques, brands and importers.`), pathname: "wholesale/", body, bodyClass: "wholesale-page",
-    ld: [{ "@context": "https://schema.org", "@type": "Service", serviceType: "Wholesale and private label clothing manufacturing", provider: { "@id": SITE_URL + "/#store" }, areaServed: "Worldwide", url: SITE_URL + "/wholesale/" }] }));
+    ld: [{ "@context": "https://schema.org", "@type": "Service", serviceType: "Wholesale and private label clothing manufacturing", provider: { "@id": SITE_URL + "/#store" }, areaServed: "Worldwide", url: SITE_URL + "/wholesale/" }, ...(buyerQs("wholesale/").length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: buyerQs("wholesale/").map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }] : [])] }));
 }
 
 // ---------- blog ----------
@@ -2778,12 +2784,13 @@ for (const l of landings) {
 ${pathCards(l)}${items.length ? `<section class="wrap section" id="land-shop"><div class="section-head"><div><p class="eyebrow">From our collection</p><h2>${esc(l.products_title || "Styles we make")}</h2></div><a class="link" href="${u("shop/")}">View all →</a></div><div class="grid">${items.map((p, i) => card(p, i < 4 ? i + 1 : 9)).join("")}</div></section>` : ""}
 <section class="wrap section prose land-body">${md(l.type === "shop" && !/^(indian-clothes-online|custom-stitched)/.test(l.slug) ? postClean(l.body || "") : (l.body || ""))}</section>
 ${l.b2b ? b2bBlock(l) : ""}
+${buyerQsHtml(l.url)}
 ${l.country ? (() => { const evs = CAL_EVENTS.filter((e) => e.kind === "festival" && e.audience !== "india" && (!e.markets || e.markets.includes(l.country)) && orderBy(e.date, "intl") >= TODAY_IST).slice(0, 5); return evs.length ? `<section class="wrap section prose"><h2>Last order dates for ${esc(l.h1.replace(/^Indian Clothes Online in /, "").replace(/ – .*$/, ""))}</h2><div class="tbl-scroll"><table class="ob-table"><thead><tr><th>Festival</th><th>Date</th><th>Order by (ready size)</th><th>Order by (custom fit)</th></tr></thead><tbody>${evs.map((e) => `<tr><td>${esc(e.name)}</td><td>${dShort(e.date)} ${e.date.slice(0, 4)}</td><td><b>${dShort(orderBy(e.date, "intl"))}</b></td><td>${orderBy(e.date, "intl", 1) >= TODAY_IST ? dShort(orderBy(e.date, "intl", 1)) : "passed"}</td></tr>`).join("")}</tbody></table></div><p class="small muted">Includes dispatch and the slowest delivery time. Islamic and Hindu festival dates can differ by a day.</p></section>` : ""; })() : ""}
 ${l.faq.length ? `<section class="wrap section faq"><div class="section-head"><h2>Frequently asked questions</h2></div>${l.faq.map((x) => `<details><summary>${esc(x.q)}</summary><div>${paras(x.a)}</div></details>`).join("")}</section>` : ""}`;
   const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" }, { "@type": "ListItem", position: 2, name: l.h1, item: SITE_URL + "/" + l.url }] }];
   if (l.b2b) ld.push({ "@context": "https://schema.org", "@type": "WebPage", "@id": SITE_URL + "/" + l.url + "#page", url: SITE_URL + "/" + l.url, name: l.seo_title || l.h1, author: { "@type": "Person", "@id": SITE_URL + "/founder/#person", name: "Suresh Kumar Choudhary", url: SITE_URL + "/founder/" }, publisher: { "@id": SITE_URL + "/#store" }, ...(/^\d{4}-\d{2}-\d{2}$/.test(String(l.updated || "")) ? { dateModified: String(l.updated) } : {}), ...(UNIT_PHOTOS.length ? { image: UNIT_PHOTOS.map(([f]) => abs(f)) } : {}) });
   for (const sv of Array.isArray(l.services) ? l.services : []) if (sv && sv.name) ld.push({ "@context": "https://schema.org", "@type": "Service", name: sv.name, serviceType: sv.type || sv.name, description: sv.description || "", provider: { "@id": SITE_URL + "/#store" }, areaServed: sv.area || ["IN", "US", "GB", "CA", "AU", "AE", "MY", "SG"], url: SITE_URL + "/" + l.url + (sv.anchor ? "#" + sv.anchor : "") });
-  if (l.faq.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: l.faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) });
+  { const allQ = [...l.faq, ...buyerQs(l.url)]; if (allQ.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: allQ.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }); }
   add(l.url + "index.html", page({ title: l.seo_title || `${l.h1} | ${brand}`, description: clip((l.over && l.ended_seo_description) || l.seo_description || l.lead || l.h1), pathname: l.url, body, ld, image: items[0]?.images[0], bodyClass: "landing-page" }));
 }
 
