@@ -525,6 +525,25 @@ const noindexRule = (p) => { p = String(p || "").replace(/^\//, "");
 const BUYER_QS = (() => { try { const j = JSON.parse(fs.readFileSync(path.join(ROOT, "content/buyer-questions.json"), "utf8")); const o = {}; for (const [k, v] of Object.entries(j)) if (!k.startsWith("_") && Array.isArray(v)) o[k.replace(/^\//, "")] = v.filter((x) => x && x.q && x.a); return o; } catch { return {}; } })();
 const buyerQs = (pth) => BUYER_QS[String(pth || "").replace(/^\//, "")] || [];
 const buyerQsHtml = (pth) => { const qs = buyerQs(pth); return qs.length ? `<section class="wrap section prose buyer-qs" id="buyer-questions"><h2>Buyer questions</h2>${qs.map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join("")}</section>` : ""; };
+// ---------- B2B trust block (landing "b2b": true): founder byline + last updated, ONE set of business facts from settings
+// (same everywhere), real photos from our unit, and links to every way of working with us. Owner, 1 Dec 2026.
+const UNIT_PHOTOS = [
+  ["images/site/bahe-unit-jaipur-3.webp", "Cutting masters laying out fabric with paper patterns at the Bahe Kurtiz unit in Sanganer, Jaipur"],
+  ["images/site/bahe-unit-jaipur-4.webp", "Tailors stitching kurtas on the production floor of the Bahe Kurtiz unit in Jaipur"],
+  ["images/bahe-block-1.webp", "Hand block printing on a long printing table in Sanganer, Jaipur"],
+].filter(([f]) => fs.existsSync(path.join(ROOT, "static", f)));
+const B2B_LINKS = [["work-with-us/", "All ways to work with us"], ["wholesale/", "Wholesale"], ["wholesale/quote/", "Get a quote"], ["hand-block-print-kurti-manufacturer-jaipur/", "Manufacturer in Jaipur"], ["private-label-kurti-manufacturer-india/", "Private label & your own brand"], ["import-kurtis-from-india-wholesale/", "How to import from India"]];
+const b2bBlock = (l) => {
+  const dt = /^\d{4}-\d{2}-\d{2}$/.test(String(l.updated || "")) ? String(l.updated) : "";
+  const rows = [["Firm", `${esc(S.legal_name || brand)} (brand: ${esc(brand)}, since 2020), GST registered`], ["Founder", `<a href="${u("founder/")}">Suresh Kumar Choudhary</a>`], ["Unit", `Our own unit – ${esc(S.address || "Sanganer, Jaipur, Rajasthan, India")}`], ["Phone", esc(S.phone || "") + " (WhatsApp)"],
+    ["Made to order", "Every order is made to order in our own unit"], ["MOQ", "15–20 pieces per design; sizes can be mixed (XS–3XL)"], ["Sample", "7–8 days; cost depends on design and fabric (exact amount on WhatsApp); half adjusted in your bulk invoice"], ["Bulk production", "15–20 days after sample approval"], ["Private label", "Your neck label, hang tag and packaging; their cost is given in your quote"], ["Export", "IEC holder exporter – USA, UK, Canada, Australia, UAE, Malaysia, Singapore and more, with a commercial invoice"], ["Payment", `${esc(S.wholesale_payment || "50% advance, balance before dispatch")} – PayPal or bank transfer from abroad, UPI in India`], ["Prices", "Price on quote – written quote on WhatsApp"]].filter(([, v]) => v);
+  return `<section class="wrap section prose b2b-trust" id="maker"><h2>Who makes your order</h2>
+<p class="byline">By <a href="${u("founder/")}">Suresh Kumar Choudhary</a>, founder of ${esc(brand)}${dt ? ` · Last updated <time datetime="${dt}">${dShort(dt)} ${dt.slice(0, 4)}</time>` : ""}</p>
+<div class="tbl-scroll"><table><tbody>${rows.map(([k, v]) => `<tr><th scope="row" style="white-space:nowrap;width:1%">${k}</th><td>${v}</td></tr>`).join("")}</tbody></table></div>
+${UNIT_PHOTOS.length ? `<div class="unit-photos" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0">${UNIT_PHOTOS.map(([f, a]) => `<img src="${u(f)}" alt="${esc(a)}" loading="lazy" style="width:100%;height:auto;border-radius:10px">`).join("")}</div>` : ""}
+<p>${B2B_LINKS.filter(([h]) => h !== l.url).map(([h, t]) => `<a href="${u(h)}">${t}</a>`).join(" · ")}</p></section>`; };
+// "paths": cards on the work-with-us hub – each a short answer, the real facts and its own WhatsApp message
+const pathCards = (l) => (Array.isArray(l.paths) && l.paths.length ? `<section class="wrap section" id="paths"><div class="path-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">${l.paths.map((x) => `<div class="path-card" id="${esc(x.id || "")}" style="border:1px solid var(--line,#e5ddd3);border-radius:14px;padding:16px;background:#fff"><h2 style="font-size:1.2rem;margin:0 0 6px">${esc(x.title)}</h2><p style="margin:0 0 8px">${esc(x.answer)}</p>${Array.isArray(x.facts) && x.facts.length ? `<ul style="margin:0 0 12px;padding-left:18px">${x.facts.map((f) => `<li>${md(f).replace(/^<p>|<\/p>\s*$/g, "")}</li>`).join("")}</ul>` : ""}<div class="hero-cta" style="margin:0">${x.wa && waLink(x.wa) ? `<a class="btn btn-wa" href="${esc(waLink(x.wa))}" target="_blank" rel="noopener">${I.wa} ${esc(x.wa_label || "WhatsApp us")}</a>` : ""}${x.link ? `<a class="btn btn-light" href="${u(String(x.link).replace(/^\//, ""))}">${esc(x.link_text || "Learn more")}</a>` : ""}</div></div>`).join("")}</div></section>` : "");
 const B2B_RE = /^\/?(wholesale|private-label|import-kurtis|[a-z-]*manufacturer|[a-z-]*-wholesale|[a-z-]*supplier)/;
 function page({ title, description, pathname, image, body, ld = [], type = "website", noindex = false, bodyClass = "", mini, og = "", lang = "en-IN", alt = null }) {
   { const pn = String(pathname || "").replace(/^\//, ""); if (!alt && HI_TWIN[pn]) alt = HI_TWIN[pn]; }
@@ -1092,9 +1111,10 @@ ${fabrics.length > 1 || prints.length > 1 || occasions.length ? `<section class=
 <section class="b2b"${intlOn ? ' style="display:none"' : ""}>
   <div class="wrap b2b-grid">
     <div>
-      <p class="eyebrow">For boutiques, brands & importers</p>
+      <p class="eyebrow">For Boutiques & Brands</p>
       <h2>Wholesale · Private Label · Export</h2>
       <p>Buy directly from our workshop in Sanganer, Jaipur. Your brand label, your designs or ours, low minimums for new boutiques, and photos and videos before every dispatch. <a class="link" href="${u("work-with-us/")}">See all 5 ways to work with us →</a></p>
+      <p class="small"><a class="link" href="${u("private-label-kurti-manufacturer-india/")}">Private label kurti manufacturer, Jaipur</a> · <a class="link" href="${u("wholesale/")}">Wholesale kurti manufacturer, Jaipur</a> · <a class="link" href="${u("hand-block-print-kurti-manufacturer-jaipur/")}">Block print kurti manufacturer, Jaipur</a></p>
       <div class="hero-cta"><a class="btn btn-light" href="${u("wholesale/")}">Wholesale enquiry</a>${waNumber ? `<a class="btn btn-wa" href="${esc(waLink(`Hi ${brand}! I am interested in wholesale / private label.`))}" target="_blank" rel="noopener">${I.wa} WhatsApp</a>` : ""}</div>
     </div>
     <ul class="b2b-list"><li>${I.box}<span><strong>Wholesale</strong>Kurtis, sets, dresses & co-ords in bulk</span></li><li>${I.tag}<span><strong>Private label</strong>Your brand name, tags & packaging</span></li><li>${I.globe}<span><strong>Export</strong>Buyers worldwide</span></li></ul>
@@ -2396,8 +2416,8 @@ add("wishlist/index.html", page({ title: `Wishlist | ${brand}`, description: "Yo
 <section class="b2b-hero">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="${u()}">Home</a> / <span>Wholesale</span></nav>
-    <p class="eyebrow">Manufacturer · Sanganer, Jaipur</p>
-    <h1>Wholesale, Private Label & Export</h1>
+    <p class="eyebrow">Own unit in Sanganer, Jaipur · Export to the USA, UK, Canada, Australia, UAE, Malaysia & Singapore</p>
+    <h1>Wholesale Kurti Manufacturer in Jaipur</h1>
     <p class="lead">${esc(S.wholesale_intro || `Women's ethnic wear made in our own unit in Jaipur, the home of hand block printing. For boutiques, online sellers, fashion brands and importers.`)}</p>
     <div class="hero-cta">${waB2B ? `<a class="btn btn-wa" href="${esc(waB2B)}" target="_blank" rel="noopener">${I.wa} WhatsApp enquiry</a>` : ""}<a class="btn btn-light" href="#enquiry">Send requirement</a></div>
     <p style="margin-top:10px">Private label, your own design, wholesale, one piece for yourself or starting a brand? <a href="${u("work-with-us/")}" style="color:inherit;text-decoration:underline">Find your path →</a></p>
@@ -2419,6 +2439,7 @@ ${(() => { const b = landings.filter((l) => /(import-kurtis|manufacturer|supplie
   <ol class="steps">${steps.map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ol>
   <div class="terms-box"><p><strong>Minimum order:</strong> ${esc(S.wholesale_moq || "Depends on the design and fabric. Small boutique orders are welcome. Ask us on WhatsApp.")}</p><p><strong>Payment:</strong> ${esc(S.wholesale_payment || "Advance payment only (bank transfer / UPI in India, PayPal or wire transfer for international buyers). No cash on delivery.")}</p><p><strong>Prices:</strong> Shared as a written quotation after we understand your requirement.</p><p><strong>Shipping &amp; duties:</strong> Freight is quoted per order (air or sea). Import duties and taxes in your country are paid by the buyer – the free duties-paid shipping on our shop is for retail orders only.</p></div>
 </section>
+${b2bBlock({ url: "wholesale/", updated: "2026-12-02" })}
 ${buyerQsHtml("wholesale/")}
 <section class="wrap section enquiry" id="enquiry">
   <div class="section-head center"><p class="eyebrow">Get a quotation</p><h2>Send your requirement</h2><p><a class="link" href="${u("wholesale/quote/")}">Prefer WhatsApp? Pick category, quantity & country for a quick quote →</a></p><p class="muted">Fill this and tap send. We get your enquiry at once and reply by email. WhatsApp is optional${S.email ? ` – or email us at <a class="link" href="mailto:${esc(S.email)}">${esc(S.email)}</a>` : ""}.</p></div>
@@ -2551,7 +2572,7 @@ add("custom/index.html", page({ title: `Custom Size, Custom Design & Restyle | $
 </section>`;
     add("wholesale/line-sheet/index.html", page({ title: `Wholesale Line Sheet | ${brand}, Jaipur`, description: clip(`Wholesale line sheet of ${brand}: every style with SKU, fabric, craft, sizes and MOQ. Printable PDF for boutiques and retailers.`), pathname: "wholesale/line-sheet/", noindex: true, body, bodyClass: "linesheet-page" }));
   }
-  add("wholesale/index.html", page({ title: `Wholesale & Private Label Kurti Manufacturer, Jaipur | ${brand}`, description: clip(`Wholesale and private label women's ethnic wear manufacturer in Sanganer, Jaipur. Hand block print kurtis, kurta sets, dresses and co-ords for boutiques, brands and importers.`), pathname: "wholesale/", body, bodyClass: "wholesale-page",
+  add("wholesale/index.html", page({ title: `Wholesale Kurti Manufacturer Jaipur | Export US, UK, UAE`, description: clip(`Wholesale kurti manufacturer with its own unit in Jaipur: made to order, MOQ 15–20 pieces per design, sample in 7–8 days, private label, export worldwide.`), pathname: "wholesale/", body, bodyClass: "wholesale-page",
     ld: [{ "@context": "https://schema.org", "@type": "Service", serviceType: "Wholesale and private label clothing manufacturing", provider: { "@id": SITE_URL + "/#store" }, areaServed: "Worldwide", url: SITE_URL + "/wholesale/" }, ...(buyerQs("wholesale/").length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: buyerQs("wholesale/").map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }] : [])] }));
 }
 
@@ -2669,6 +2690,8 @@ const withToc = (html) => {
   html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner) => { const text = inner.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&quot;/g, ""); let id = slugify(text).replace(/^-+|-+$/g, "").slice(0, 60) || "section"; while (seen.has(id)) id += "-2"; seen.add(id); toc.push([id, inner.replace(/<a\b[^>]*>|<\/a>/g, "")]); return `<h2 id="${id}">${inner}</h2>`; });
   return toc.length >= 4 ? `<details class="toc" open><summary>In this article</summary><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol></details>\n${html}` : html;
 };
+// the 10 blog posts with the most Search Console impressions (blog + their old /stories/ twins, 20 Nov data) get a short B2B box – owner, 2 Dec 2026
+const B2B_BLOGS = new Set(["what-to-wear-to-a-bengali-wedding-as-a-guest", "georgette-vs-chiffon-vs-organza", "dhanteras-outfit-ideas", "what-to-wear-to-a-tamil-wedding-as-a-guest", "indian-wedding-guest-outfits-for-tall-women", "what-to-wear-to-a-south-indian-wedding-as-a-guest", "velvet-anarkali-for-winter-weddings-how-to-choose-style-and-care", "jewellery-to-wear-with-an-anarkali", "linen-vs-cotton-dresses-which-is-better-for-hot-weather", "what-to-wear-to-a-punjabi-wedding-as-a-guest"]);
 const RELN = new Map();
 for (const b of posts) {
   const score = (x) => x.tagSlugs.filter((t) => b.tagSlugs.includes(t)).length;
@@ -2691,6 +2714,7 @@ for (const b of posts) {
   ${(() => { const f = FEST.find((x) => (FEST_POSTS[x.slug] || []).some((p) => p.slug === b.slug)); return f ? `<p class="small">Shop the full edit: <a class="link" href="${u(f.url)}">${esc(String(f.pg.h1).replace(/\s*\{year\}/g, ""))} →</a></p>` : ""; })()}
   ${/wedding|sangeet|mehndi|mehendi|haldi|nikah|walima|anand karaj|reception|diwali|holi|eid|lohri|navratri|festival/i.test(b.title + " " + b.tags.join(" ")) ? `<p class="tool-links small">Free tools: <a href="${u("tools/indian-wedding-outfit-finder/")}">What should I wear? quiz</a> · <a href="${u("tools/indian-wedding-colour-guide/")}">wedding colour guide</a> · <a href="${u("tools/best-colours-for-your-skin-tone/")}">colours for your skin tone</a> · <a href="${u("tools/indian-size-converter/")}">size converter</a></p>` : /size|measure|fit|plus|petite|tall/i.test(b.title) ? `<p class="tool-links small">Find your size: <a href="${u("tools/indian-size-converter/")}">Indian size converter (US/UK/AU/EU)</a></p>` : ""}
   ${/wedding|sangeet|mehndi|mehendi|haldi|nikah|walima|anand karaj|reception/i.test(b.title + " " + b.tags.join(" ")) ? `<aside class="dc-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #eadfe2;border-left:4px solid #6d1a36;border-radius:10px;background:#fbf5ea"><p style="margin:0 0 6px;font-weight:600">💌 Planning your own Indian wedding?</p><p style="margin:0 0 10px">Make a free dress code card for your guests – what to wear to the haldi, mehendi, sangeet, wedding and reception, with colours to wear and avoid. Share one link on Zola, The Knot, WithJoy or WhatsApp.</p><a class="btn" href="${u("tools/wedding-dress-code-card/")}">Make your free dress code card →</a></aside>` : ""}
+  ${B2B_BLOGS.has(b.slug) ? `<aside class="b2b-box" style="margin:28px 0;padding:18px 20px;border:1px solid #d9e6e4;border-left:4px solid #0e5b59;border-radius:10px;background:#f4f9f8"><p style="margin:0 0 6px"><strong>Run a boutique or a brand?</strong> We make private label kurtis in our own unit in Jaipur – MOQ 15–20 pieces per design, sizes mixed, your tag and packaging.</p><p style="margin:0"><a class="link" href="${u("wholesale/")}">Wholesale kurtis →</a> · <a class="link" href="${u("private-label-kurti-manufacturer-india/")}">Private label manufacturer →</a></p></aside>` : ""}
   ${authorBox}
   <p class="share">Share: <a href="https://wa.me/?text=${shareText}" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE_URL + "/" + b.url)}" target="_blank" rel="noopener">Facebook</a> · <a href="https://pinterest.com/pin/create/button/?url=${encodeURIComponent(SITE_URL + "/" + b.url)}&description=${encodeURIComponent(b.title)}" target="_blank" rel="noopener">Pinterest</a></p>
 </article>
@@ -2749,24 +2773,6 @@ const STORY_URLS = [];
 }
 
 // ---------- SEO landing pages (content/landing/*.json) – rank for "manufacturer / wholesale" searches ----------
-// ---------- B2B trust block (landing "b2b": true): founder byline + last updated, ONE set of business facts from settings
-// (same everywhere), real photos from our unit, and links to every way of working with us. Owner, 1 Dec 2026.
-const UNIT_PHOTOS = [
-  ["images/site/bahe-unit-jaipur-3.webp", "Cutting masters laying out fabric with paper patterns at the Bahe Kurtiz unit in Sanganer, Jaipur"],
-  ["images/site/bahe-unit-jaipur-4.webp", "Tailors stitching kurtas on the production floor of the Bahe Kurtiz unit in Jaipur"],
-  ["images/bahe-block-1.webp", "Hand block printing on a long printing table in Sanganer, Jaipur"],
-].filter(([f]) => fs.existsSync(path.join(ROOT, "static", f)));
-const B2B_LINKS = [["work-with-us/", "All ways to work with us"], ["wholesale/", "Wholesale"], ["wholesale/quote/", "Get a quote"], ["hand-block-print-kurti-manufacturer-jaipur/", "Manufacturer in Jaipur"], ["private-label-kurti-manufacturer-india/", "Private label & your own brand"], ["import-kurtis-from-india-wholesale/", "How to import from India"]];
-const b2bBlock = (l) => {
-  const dt = /^\d{4}-\d{2}-\d{2}$/.test(String(l.updated || "")) ? String(l.updated) : "";
-  const rows = [["Firm", `${esc(S.legal_name || brand)} (brand: ${esc(brand)}, since 2020), GST registered`], ["Founder", `<a href="${u("founder/")}">Suresh Kumar Choudhary</a>`], ["Unit", esc(S.address || "Sanganer, Jaipur, Rajasthan, India")], ["Phone", esc(S.phone || "") + " (WhatsApp)"], ["MOQ & samples", esc(S.wholesale_moq || "")], ["Payment", esc(S.wholesale_payment || "")]].filter(([, v]) => v);
-  return `<section class="wrap section prose b2b-trust" id="maker"><h2>Who makes your order</h2>
-<p class="byline">By <a href="${u("founder/")}">Suresh Kumar Choudhary</a>, founder of ${esc(brand)}${dt ? ` · Last updated <time datetime="${dt}">${dShort(dt)} ${dt.slice(0, 4)}</time>` : ""}</p>
-<div class="tbl-scroll"><table><tbody>${rows.map(([k, v]) => `<tr><th scope="row" style="white-space:nowrap;width:1%">${k}</th><td>${v}</td></tr>`).join("")}</tbody></table></div>
-${UNIT_PHOTOS.length ? `<div class="unit-photos" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0">${UNIT_PHOTOS.map(([f, a]) => `<img src="${u(f)}" alt="${esc(a)}" loading="lazy" style="width:100%;height:auto;border-radius:10px">`).join("")}</div>` : ""}
-<p>${B2B_LINKS.filter(([h]) => h !== l.url).map(([h, t]) => `<a href="${u(h)}">${t}</a>`).join(" · ")}</p></section>`; };
-// "paths": cards on the work-with-us hub – each a short answer, the real facts and its own WhatsApp message
-const pathCards = (l) => (Array.isArray(l.paths) && l.paths.length ? `<section class="wrap section" id="paths"><div class="path-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">${l.paths.map((x) => `<div class="path-card" id="${esc(x.id || "")}" style="border:1px solid var(--line,#e5ddd3);border-radius:14px;padding:16px;background:#fff"><h2 style="font-size:1.2rem;margin:0 0 6px">${esc(x.title)}</h2><p style="margin:0 0 8px">${esc(x.answer)}</p>${Array.isArray(x.facts) && x.facts.length ? `<ul style="margin:0 0 12px;padding-left:18px">${x.facts.map((f) => `<li>${md(f).replace(/^<p>|<\/p>\s*$/g, "")}</li>`).join("")}</ul>` : ""}<div class="hero-cta" style="margin:0">${x.wa && waLink(x.wa) ? `<a class="btn btn-wa" href="${esc(waLink(x.wa))}" target="_blank" rel="noopener">${I.wa} ${esc(x.wa_label || "WhatsApp us")}</a>` : ""}${x.link ? `<a class="btn btn-light" href="${u(String(x.link).replace(/^\//, ""))}">${esc(x.link_text || "Learn more")}</a>` : ""}</div></div>`).join("")}</div></section>` : "");
 for (const l of landings) {
   // time-limited pages (sales): after "ends" (IST date) the hero shows "ended_eyebrow"/"ended_lead" so no passed offer is shown as live
   l.over = !!(l.ends && TODAY_IST > String(l.ends).slice(0, 10));
