@@ -3,7 +3,7 @@
 > Prepared automatically on 2026-11-12 by the festival engine. **Nothing here is posted** – copy, check and post yourself.
 > Date: **1 Nov – 28 Feb** (source: multi – Shaadi season Nov–Feb. Main muhurat dates resume after Dev Uthani Ekadashi in November; Kharmas (mid-Dec to Makar Sankranti) has few or no dates.)
 > Shop link: https://bahekurtiz.com/occasion/wedding-guest/
-> Guide: https://bahekurtiz.com/blog/indian-wedding-season-guide-november-to-february/
+> Guide: https://bahekurtiz.com/indian-wedding-guest-outfits/
 > Last order dates: Ask us on WhatsApp for the delivery time to your city.
 > No discount is mentioned anywhere. If you want a sale for Indian wedding season (winter), tell Claude first – prices are never changed automatically.
 
@@ -60,7 +60,7 @@ Wedding season is here. Anarkalis and suits for every function – haldi, mehend
 **When to order:** Ask us on WhatsApp for the delivery time to your city.
 
 Every piece is made in our own Jaipur unit, with free custom fit.
-Styling guide: https://bahekurtiz.com/blog/indian-wedding-season-guide-november-to-february/
+Styling guide: https://bahekurtiz.com/indian-wedding-guest-outfits/
 
 [Shop the Indian wedding season (winter) edit](https://bahekurtiz.com/occasion/wedding-guest/)
 
