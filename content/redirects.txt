@@ -420,3 +420,5 @@
 /stories/what-to-wear-to-a-marathi-wedding-as-a-guest /blog/what-to-wear-to-a-marathi-wedding-as-a-guest/ 301
 /stories/what-to-wear-to-a-tamil-wedding-as-a-guest/ /blog/what-to-wear-to-a-tamil-wedding-as-a-guest/ 301
 /stories/what-to-wear-to-a-tamil-wedding-as-a-guest /blog/what-to-wear-to-a-tamil-wedding-as-a-guest/ 301
+/cotton-co-ord-sets-for-women-floral-top-palazzo-styles/ /collections/co-ord-sets/ 301
+/cotton-co-ord-sets-for-women-floral-top-palazzo-styles /collections/co-ord-sets/ 301
