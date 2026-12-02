@@ -767,20 +767,20 @@ const LOW30 = (() => { // lowest US$ price of the last 30 days, per product
   return lo; })();
 const priceHtml = (p, cls = "") => (intlOn ? `<span class="cur-inr">${inrPrice(p, cls)}</span><span class="cur-usd">${usdPrice(p, cls)}</span>` : inrPrice(p, cls));
 
-const card = (p, i = 9) => {
+const card = (p, i = 9, o = {}) => { // o.b2b: B2B pages – no retail price or sale/discount tag, "Wholesale price on quote" instead (owner, 2 Dec 2026)
   const [a, b] = p.images;
   const alt = `${p.title}${p.color && !p.title.toLowerCase().includes(p.color.toLowerCase()) ? " in " + p.color : ""} – ${brand}`;
-  const off = offPct(p);
-  return `<article class="card" data-cat="${esc(p.catSlug)}" data-slug="${esc(p.slug)}" data-fabric="${esc(p.fabric)}" data-print="${esc(p.print_work.join("|"))}" data-sizes="${esc(p.sizes.join("|"))}" data-out="${esc(p.sold_out.join("|"))}" data-color="${esc(p.color || "")}" data-occ="${esc(p.occasion.join("|"))}" data-neck="${esc(p.neckline)}" data-sleeve="${esc(p.sleeve)}" data-len="${esc(p.length_type)}" data-stock="${p.in_stock ? 1 : 0}" data-intl="${p.intl ? 1 : 0}"${intlOn && !p.intl ? " data-india-only" : ""}>
+  const off = o.b2b ? 0 : offPct(p);
+  return `<article class="card${o.b2b ? " card-b2b" : ""}" data-cat="${esc(p.catSlug)}" data-slug="${esc(p.slug)}" data-fabric="${esc(p.fabric)}" data-print="${esc(p.print_work.join("|"))}" data-sizes="${esc(p.sizes.join("|"))}" data-out="${esc(p.sold_out.join("|"))}" data-color="${esc(p.color || "")}" data-occ="${esc(p.occasion.join("|"))}" data-neck="${esc(p.neckline)}" data-sleeve="${esc(p.sleeve)}" data-len="${esc(p.length_type)}" data-stock="${p.in_stock ? 1 : 0}" data-intl="${p.intl ? 1 : 0}"${intlOn && !p.intl ? " data-india-only" : ""}>
   <a href="${u(p.url)}" class="card-link">
     <div class="card-img${b ? " has-alt" : ""}"${phStyle(a)}>
       ${a ? `<img src="${esc(u(a))}" alt="${esc(alt)}" width="1200" height="1600" ${i === 0 ? 'fetchpriority="high"' : i < 2 ? "" : 'loading="lazy"'} decoding="async">` : ""}
       ${b ? `<img class="alt" data-src="${esc(u(b))}" alt="${esc(p.title)} – alternate view" width="1200" height="1600" decoding="async">` : ""}
-      <div class="tags">${p.coming ? `<span class="tag tag-drop">Coming ${esc(dropDate(p).replace(/^\w+,? /, ""))}</span>` : p.isNew ? `<span class="tag tag-new">New this week</span>` : ""}${p.bestseller && BEST_N >= 4 ?`<span class="tag tag-best">★ Bestseller</span>` : ""}${off ? `<span class="tag tag-sale${p.intl ? " cur-inr" : ""}">-${off}%</span>` : ""}${p.intl && p.mrp_usd > p.price_usd ? `<span class="tag tag-sale cur-usd">-${Math.round((1 - p.price_usd / p.mrp_usd) * 100)}%</span>` : ""}${!p.in_stock ? `<span class="tag">Made to order</span>` : ""}${p.video ? `<span class="tag tag-vid">▶ Reel</span>` : ""}</div>
+      <div class="tags">${p.coming ? `<span class="tag tag-drop">Coming ${esc(dropDate(p).replace(/^\w+,? /, ""))}</span>` : p.isNew ? `<span class="tag tag-new">New this week</span>` : ""}${p.bestseller && BEST_N >= 4 ?`<span class="tag tag-best">★ Bestseller</span>` : ""}${off ? `<span class="tag tag-sale${p.intl ? " cur-inr" : ""}">-${off}%</span>` : ""}${!o.b2b && p.intl && p.mrp_usd > p.price_usd ? `<span class="tag tag-sale cur-usd">-${Math.round((1 - p.price_usd / p.mrp_usd) * 100)}%</span>` : ""}${!p.in_stock ? `<span class="tag">Made to order</span>` : ""}${p.video ? `<span class="tag tag-vid">▶ Reel</span>` : ""}</div>
     </div>
     <div class="card-body">
       <h3>${esc(p.title)}</h3>
-      <div class="card-price">${priceHtml(p)}</div>
+      <div class="card-price">${o.b2b ? `<span class="b2b-quote">Wholesale price on quote · MOQ 15–20 pcs</span>` : priceHtml(p)}</div>
     </div>
   </a>
   <button class="wish" type="button" data-wish="${esc(p.slug)}" aria-label="Save ${esc(p.title)} to wishlist" aria-pressed="false">${I.heart}</button>
@@ -2791,7 +2791,7 @@ for (const l of landings) {
   ${l.over && l.ended_lead ? `<p class="lead">${esc(l.ended_lead)}</p>` : l.lead ? `<p class="lead">${esc(l.type === "shop" && !/^(indian-clothes-online|custom-stitched)/.test(l.slug) ? (postClean(l.lead) || l.lead) : l.lead)}</p>` : ""}
   <div class="hero-cta">${waL ? `<a class="btn btn-wa" href="${esc(waL)}" target="_blank" rel="noopener">${I.wa} WhatsApp us</a>` : ""}${l.type === "shop" ? `<a class="btn btn-light" href="#land-shop">Shop the collection</a>` : `<a class="btn btn-light" href="${u("wholesale/")}#enquiry">Get a quotation</a>`}</div>
 </div></section>
-${pathCards(l)}${items.length ? `<section class="wrap section" id="land-shop"><div class="section-head"><div><p class="eyebrow">From our collection</p><h2>${esc(l.products_title || "Styles we make")}</h2></div><a class="link" href="${u("shop/")}">View all →</a></div><div class="grid">${items.map((p, i) => card(p, i < 4 ? i + 1 : 9)).join("")}</div></section>` : ""}
+${pathCards(l)}${items.length ? `<section class="wrap section" id="land-shop"><div class="section-head"><div><p class="eyebrow">From our collection</p><h2>${esc(l.products_title || "Styles we make")}</h2></div><a class="link" href="${u("shop/")}">View all →</a></div><div class="grid">${items.map((p, i) => card(p, i < 4 ? i + 1 : 9, { b2b: !!l.b2b })).join("")}</div></section>` : ""}
 <section class="wrap section prose land-body">${md(l.type === "shop" && !/^(indian-clothes-online|custom-stitched)/.test(l.slug) ? postClean(l.body || "") : (l.body || ""))}</section>
 ${l.b2b ? b2bBlock(l) : ""}
 ${buyerQsHtml(l.url)}
