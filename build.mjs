@@ -1298,6 +1298,10 @@ for (const o of occasions) { const slug = slugify(o), g = OCC_GUIDE[slug];
 const catSeo = Object.fromEntries((Array.isArray(S.category_seo) ? S.category_seo : []).map((x) => [String(x?.category || "").trim(), String(x?.text || "").trim()]));
 // ---------- festival shop pages + festival calendar (content/calendar.json) ----------
 let FEST_PLAN = "";
+// blog posts that are not live yet (future date) or no longer live (draft) must never appear in any public file before/after their time – owner, 2 Dec 2026
+const blogLive = (slug) => { try { const b = JSON.parse(fs.readFileSync(path.join(ROOT, "content/blog", slug + ".json"), "utf8")); return b.draft !== true && String(b.date || today).slice(0, 10) <= today; } catch { return false; } };
+const draftMovedTo = (slug) => { try { const j = JSON.parse(fs.readFileSync(path.join(ROOT, "content/draft-redirects.json"), "utf8")); return typeof j[slug] === "string" ? j[slug].replace(/^\//, "") : ""; } catch { return ""; } };
+const liveGuide = (e) => { const g = String(e?.copy?.guide || ""), m = g.match(/^\/?blog\/([^/]+)\/?$/); if (!m || blogLive(m[1])) return e; return { ...e, copy: { ...e.copy, guide: draftMovedTo(m[1]) } }; };
 // "remind me before the last order date" – joins the Brevo list "Bahe Festival Reminders" (explicit consent; no offers promised)
 const remindForm = (what) => `<form class="remind" data-remind onsubmit="event.preventDefault();var f=this,m=f.querySelector('[data-msg]');if(!f.consent.checked){m.textContent='Please tick the box so we may email you.';return}fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({type:'festival',email:f.email.value,consent:'yes',source:${esc(JSON.stringify(what))}})}).then(function(r){return r.json()}).then(function(d){m.textContent=d&&d.ok?'Done – we will email you before the last order date.':'Sorry, that did not work – please try again or WhatsApp us.'}).catch(function(){m.textContent='Sorry, that did not work – please try again.'})"><label for="rm-${slugify(what)}"><b>📩 Remind me before the last order date</b></label><div class="remind-row"><input id="rm-${slugify(what)}" name="email" type="email" required placeholder="Your email" autocomplete="email"><button class="btn" type="submit">Remind me</button></div><label class="small"><input type="checkbox" name="consent" value="yes"> Email me festival reminders and new edits from ${esc(brand)}. Unsubscribe any time.</label><p class="small muted" data-msg aria-live="polite"></p></form>`;
 const obCell = (d) => (d >= TODAY_IST ? `<b>${dShort(d)}</b>` : `<span class="muted">passed</span>`);
@@ -1384,7 +1388,7 @@ ${remindForm("Festival calendar")}
   const prodsFor = (e) => { const f = FEST.find((x) => x.slug === e.page), th = BANNER_THEMES.find((t) => t.id === e.theme), sc = f ? f.score : th ? themeScorer(th.match) : null;
     return sc ? products.filter((p) => !p.coming && p.price !== null && p.images[0] && sc(p) >= 4).sort((a, b) => sc(b) - sc(a)).slice(0, 6).map((p) => ({ title: p.title, url: `${SITE_URL}/${p.url}`, price: p.price, price_usd: p.intl ? p.price_usd : null, image: abs(p.images[0]) })) : []; };
   FEST_PLAN = JSON.stringify({ today: TODAY_IST, site: SITE_URL, brand, whatsapp: waNumber || "", lead: CAL_LEAD, covers_until: CAL?.covers_until || "", verified_on: CAL?.verified_on || "", banner: { india: AUTO ? AUTO.theme.id : "", abroad: AUTO_INTL ? AUTO_INTL.theme.id : "" }, calendar_page: up.length ? `${SITE_URL}/festival/` : "",
-    events: CAL_EVENTS.map((e) => { const th = BANNER_THEMES.find((t) => t.id === e.theme), sh = shopOf(e); return { ...e, ...st(e), theme_ok: !!th, page_url: sh ? `${SITE_URL}/${sh}` : "", order_by: { india: orderBy(e.date, "india"), india_custom: orderBy(e.date, "india", 1), abroad: orderBy(e.date, "intl"), abroad_custom: orderBy(e.date, "intl", 1) }, products: prodsFor(e) }; }) }, null, 1);
+    events: CAL_EVENTS.map((e0) => { const e = liveGuide(e0); const th = BANNER_THEMES.find((t) => t.id === e.theme), sh = shopOf(e); return { ...e, ...st(e), theme_ok: !!th, page_url: sh ? `${SITE_URL}/${sh}` : "", order_by: { india: orderBy(e.date, "india"), india_custom: orderBy(e.date, "india", 1), abroad: orderBy(e.date, "intl"), abroad_custom: orderBy(e.date, "intl", 1) }, products: prodsFor(e) }; }) }, null, 1);
 }
 
 // ---------- Indian Wedding Guest Style Report (linkable asset): real Search Console numbers + catalogue facts ----------
@@ -3772,5 +3776,7 @@ function shortVid(slug, z) { const suf = "-" + slugify(z), full = slug + suf; if
 
 // never a new 404: every URL ever published keeps a page or a redirect
 await import("./scripts/url-guard.mjs");
+// future/draft blog posts must not appear in any public file (sitemap, RSS, llms.txt, lists, links, data) – a leak stops the build
+await import("./scripts/unlive-guard.mjs");
 // last step: Google merchant-listing rules check – a failure stops the deploy
 await import("./scripts/lint-schema.mjs");
