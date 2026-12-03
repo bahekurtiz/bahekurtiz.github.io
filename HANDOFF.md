@@ -1,4 +1,4 @@
-# HANDOFF – Bahe Kurtiz website (updated 3 Dec 2026)
+# HANDOFF – Bahe Kurtiz website (updated 3 Dec 2026, evening)
 
 Read this first in a new session. Repo: `bahekurtiz/bahekurtiz.github.io` · build: `node build.mjs` → `_site/` · Cloudflare Pages deploys `main` (Pages Functions in `functions/api/`).
 
@@ -16,8 +16,8 @@ Read this first in a new session. Repo: `bahekurtiz/bahekurtiz.github.io` · bui
 - **Customer reviews:** form on every product page (`static/assets/reviews.js`), `functions/api/reviews.js`, dashboard "⭐ Customer reviews" (Pending / Approve / Reject, no delete), approved → `content/site-reviews.json` (daily `publish.yml`) → Review/aggregateRating schema.
 
 ## Open / waiting
-1. **Owner must redeploy the Apps Script once:** paste `apps-script/orders-api.gs` **v5** → Deploy → Manage deployments → Edit → New version (steps in `apps-script/README.md`). Until then: no Cloudflare KV on the live site, so `/api/reviews` answers `no_storage` and the review form stays hidden (nothing broken); step times only from the Sheet after v5. v5 adds the **Reviews** tab and **Paid at / Packing at / In Transit at / Delivered at** columns.
-2. After v5 is live: test on the live site – review form visible → send a test review → Pending in the Reviews tab / dashboard → Approve → shows on the product page → set the test row to Rejected (or delete that one Sheet row by hand). The daily IndexNow job log line `storage check /api/reviews` shows OK/ERROR.
+1. **Apps Script v5 is LIVE** (owner deployed "Version 3", 3 Dec 5:25 PM IST, same link). Live check (GitHub Actions → "Live check (reviews)", `scripts/live-check.mjs`): storage OK (Google Sheet), review form markup + `reviews.js` on product pages, a test review saved as **Pending** and NOT shown publicly ✓.
+2. **Waiting on the owner (needs the owner key – never in chat/repo):** in the dashboard "⭐ Customer reviews" approve the test review **"TEST – please reject"** (product: Mayuri – sage teal kurta palazzo set) → it must show on that product page → then set it to **Rejected** (or delete that one row in the Sheet "Reviews" tab). Re-run "Live check (reviews)" (send_test = false) to confirm it is shown after approval and gone after reject. Step-time columns (Paid at / Packing at / In Transit at / Delivered at) fill from the next status change.
 3. Site-check finding not fixed yet: owner dashboard "Control center" race – `build.mjs` `controlCenter()` writes `$("[data-cc-tests]").innerHTML` without a null check (harmless, one-line fix).
 4. Search Console data via Windsor has been unavailable since 20 Nov (account limit) – SEO rounds use `content/keyword-map.json` + say "data <date>".
 5. Test orders BK-TEST-1001/1002/1003 existed only in a local mock (scratchpad) – never in the real Sheet or repo.
