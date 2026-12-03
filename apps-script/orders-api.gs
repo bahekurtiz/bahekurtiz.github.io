@@ -16,7 +16,7 @@
  *
  * No secrets live in this file. Safe to keep in the public repo.
  */
-var VERSION = 5; // 5 = Reviews tab (customer reviews, owner approves) + step time columns (Paid at / Packing at / In Transit at / Delivered at) · 2 = Help Center (Help tab) · 3 = Payments + Abandoned tabs (server-verified payments) · 4 = Track by order number + email, Payments tab too, full courier list + 17TRACK
+var VERSION = 6; // 6 = order not found → a line in the 'Order Status' tab (no duplicates), ref matched without case/space/# differences · 5 = Reviews tab (customer reviews, owner approves) + step time columns (Paid at / Packing at / In Transit at / Delivered at) · 2 = Help Center (Help tab) · 3 = Payments + Abandoned tabs (server-verified payments) · 4 = Track by order number + email, Payments tab too, full courier list + 17TRACK
 
 // ---- courier → OFFICIAL tracking link (same list as the website dashboard). {n} = number in the link; without {n} = the courier's official tracking page ----
 var COURIERS = {
@@ -112,6 +112,10 @@ var ALIAS = {
   note: ['statusnote', 'note', 'notes'],
   payment: ['payment', 'paymentmethod', 'method', 'paidby'],
   country: ['country'],
+  city: ['city', 'town', 'citystate', 'cityandstate'],
+  items: ['items', 'products', 'orderitems', 'item'],
+  total: ['total', 'ordertotal', 'grandtotal', 'amount'],
+  cur: ['currency', 'cur'],
   emails: ['customeremails', 'emailssent', 'emaillog']
 };
 var NEW_HEADERS = { courier: 'Courier', tracking: 'Tracking', trackurl: 'Tracking link', updated: 'Status updated', emails: 'Customer emails' };
@@ -127,12 +131,30 @@ function findOrder(ref) {
     var hdr = v[0].map(norm), cS = colOf(hdr, 'status'); if (cS < 0) continue;
     var cR = colOf(hdr, 'ref'), rows = [];
     for (var r = 1; r < v.length; r++) {
-      if (cR >= 0) { if (String(v[r][cR]).trim() === ref) rows.push(r + 1); }
-      else if (v[r].some(function (x) { return String(x).trim() === ref; })) rows.push(r + 1);
+      if (cR >= 0) { if (normRef(v[r][cR]) === normRef(ref)) rows.push(r + 1); }
+      else if (v[r].some(function (x) { return normRef(x) === normRef(ref); })) rows.push(r + 1);
     }
     if (rows.length) return { sh: sh, hdr: hdr, rows: rows };
   }
   return null;
+}
+function tabsInfo() { return book().getSheets().map(function (sh) { var h = sh.getLastColumn() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(norm) : []; return { tab: sh.getName(), rows: Math.max(0, sh.getLastRow() - 1), ref: colOf(h, 'ref') >= 0, status: colOf(h, 'status') >= 0 }; }); } // names + yes/no only, no customer data
+function normRef(x) { return String(x === null || x === undefined ? '' : x).trim().replace(/^#/, '').replace(/\s+/g, '').toUpperCase(); }
+// v6: where is an order that findOrder can not use? (a tab without a Status column – e.g. where the old Sheet script writes paid orders)
+var SYS_TABS = /^(payments|abandoned|help|reviews|order status)$/i;
+function findAnywhere(ref) {
+  var sheets = book().getSheets(), want = normRef(ref);
+  for (var s = 0; s < sheets.length; s++) { var sh = sheets[s]; if (SYS_TABS.test(sh.getName())) continue; var v = sh.getDataRange().getValues(); if (v.length < 2) continue; var hdr = v[0].map(norm);
+    for (var r = v.length - 1; r >= 1; r--) if (v[r].some(function (x) { return normRef(x) === want; })) return { tab: sh.getName(), row: r + 1, hdr: hdr, vals: v[r], hasStatus: colOf(hdr, 'status') >= 0 }; }
+  return null;
+}
+var OS_HEAD = ['Ref', 'Status', 'Name', 'Email', 'Phone', 'Country', 'City', 'Payment', 'Order date', 'Items', 'Total', 'Currency', 'Courier', 'Tracking', 'Tracking link', 'Status updated', 'Ship cost', 'Note', 'Source'];
+// one line per order in the "Order Status" tab, filled from the order's own row (or from the dashboard), never twice
+function addOrderLine(ref, given) {
+  var any = findAnywhere(ref), d = given || {}, pick = function (k, alt) { if (any) { var c = colOf(any.hdr, k); if (c >= 0 && String(any.vals[c]).trim()) return any.vals[c]; } return alt === undefined ? '' : alt; };
+  var line = [String(ref).trim(), 'Paid', pick('name', clean(d.name, 80)), pick('email', clean(d.email, 120)), "'" + String(pick('phone', clean(d.phone, 30))).replace(/^'/, ''), pick('country', clean(d.country, 60)), pick('city', clean(d.city, 60)), pick('payment', clean(d.payment, 30)), pick('day', clean(d.day, 40)), pick('items', clean(d.items, 500)), pick('total', clean(d.total, 20)), pick('cur', clean(d.cur, 5)), '', '', '', new Date(), '', '', any ? 'from tab "' + any.tab + '" row ' + any.row + (any.hasStatus ? '' : ' (no Status column)') : 'from the dashboard'];
+  tab('Order Status', OS_HEAD).appendRow(line); SpreadsheetApp.flush();
+  return any ? any.tab + (any.hasStatus ? '' : ' (no Status column)') : 'not in any tab';
 }
 function ensureCol(f, k) {
   var c = colOf(f.hdr, k); if (c >= 0) return c;
@@ -164,7 +186,7 @@ function doGet(e) {
         var v = sheets[s1].getDataRange().getValues(); if (v.length < 2) continue; var h = v[0].map(norm);
         var cR = colOf(h, 'ref'), cS = colOf(h, 'status'); if (cR < 0 || cS < 0 || !/order/i.test(sheets[s1].getName())) continue;
         var cC = colOf(h, 'courier'), cT = colOf(h, 'tracking'), cU = colOf(h, 'trackurl'), cE = colOf(h, 'emails'), cSt = {}; Object.keys(STEP_COL).forEach(function (k) { var j = h.indexOf(norm(STEP_COL[k])); if (j >= 0) cSt[k] = j; });
-        for (var r1 = 1; r1 < v.length; r1++) { var ref1 = String(v[r1][cR]).trim(); if (!ref1) continue; res[ref1] = { status: String(v[r1][cS]), courier: cC >= 0 ? String(v[r1][cC]) : '', tracking: cT >= 0 ? String(v[r1][cT]) : '', tracking_url: cU >= 0 ? String(v[r1][cU]) : '', emails: cE >= 0 ? String(v[r1][cE]) : '', steps: (function () { var o = {}; Object.keys(cSt).forEach(function (k) { var x = v[r1][cSt[k]]; if (x) o[k] = x instanceof Date ? x.toISOString() : String(x); }); return o; })() }; }
+        for (var r1 = 1; r1 < v.length; r1++) { var ref1 = String(v[r1][cR]).trim(); if (!ref1) continue; res[ref1] = res[normRef(ref1)] = { status: String(v[r1][cS]), courier: cC >= 0 ? String(v[r1][cC]) : '', tracking: cT >= 0 ? String(v[r1][cT]) : '', tracking_url: cU >= 0 ? String(v[r1][cU]) : '', emails: cE >= 0 ? String(v[r1][cE]) : '', steps: (function () { var o = {}; Object.keys(cSt).forEach(function (k) { var x = v[r1][cSt[k]]; if (x) o[k] = x instanceof Date ? x.toISOString() : String(x); }); return o; })() }; }
       }
       return out({ ok: true, orders: res, payments: payments() });
     }
@@ -391,7 +413,9 @@ function doPost(e) {
     if (!st) return out({ ok: false, error: 'no_status' });
     var courier = String(b.courier || '').trim().slice(0, 60), num = String(b.tracking || '').trim().slice(0, 60);
     if (/^shipped$/i.test(st) && (!courier || !num)) return out({ ok: false, error: 'courier_tracking_required' });
-    var f = findOrder(ref); if (!f) return out({ ok: false, error: 'not_found', ref: ref });
+    var f = findOrder(ref), made = '';
+    if (!f && b.create === true) { made = addOrderLine(ref, b.order); f = findOrder(ref); }
+    if (!f) { var any0 = findAnywhere(ref); return out({ ok: false, error: 'not_found', ref: ref, seen_in: any0 ? any0.tab + ' row ' + any0.row + (any0.hasStatus ? '' : ' (no Status column)') : '', sheet: book().getName(), tabs: tabsInfo() }); }
     var cS = colOf(f.hdr, 'status'), set = {}; set[cS] = st;
     if (courier || num) { set[ensureCol(f, 'courier')] = courier; set[ensureCol(f, 'tracking')] = num; set[ensureCol(f, 'trackurl')] = trackingUrl(courier, num, b.tracking_url); }
     set[ensureCol(f, 'updated')] = new Date();
@@ -402,7 +426,7 @@ function doPost(e) {
     if (/^paid$/i.test(st)) addPayment({ ref: ref, ok: true, method: 'Owner confirmed', note: 'marked Paid in dashboard' });
     SpreadsheetApp.flush();
     var o = read(f); // read back what is really in the sheet now
-    return out({ ok: o.status === st, order: o, error: o.status === st ? undefined : 'not_saved' });
+    return out({ ok: o.status === st, order: o, created_line: made || undefined, error: o.status === st ? undefined : 'not_saved' });
   } catch (err) { return out({ ok: false, error: 'server', detail: String(err).slice(0, 200) }); }
   finally { try { lock.releaseLock(); } catch (x) {} }
 }

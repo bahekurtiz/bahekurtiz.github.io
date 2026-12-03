@@ -92,6 +92,7 @@ export async function onRequestPost({ request, env }) {
     const email = String(o.email || "").trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { await log(false, "no email"); return J({ ok: false, error: "no_email" }); }
     const dk = `mail:${o.ref}:${st}:${st === "shipped" ? o.tracking : ""}`;
     if (SENT.has(dk)) return J({ ok: false, error: "duplicate" });
+    if (new RegExp("(^|\\| )" + status.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + " ✓", "i").test(String(o.emails || ""))) return J({ ok: false, error: "duplicate" }); // already sent (Sheet log) – works without KV
     if (env.ORDERS) { try { if (await env.ORDERS.get(dk)) return J({ ok: false, error: "duplicate" }); } catch {} }
     const brevo = env.BREVO_API_KEY; if (!brevo) { await log(false, "no Brevo key"); return J({ ok: false, error: "no_brevo_key" }); }
     const m = buildEmail(o, settings);

@@ -9,7 +9,20 @@ Aapka **purana Sheet script waise hi chalta rahega** (orders likhna, dashboard k
 
 Code: is folder ki file `orders-api.gs`.
 
-## Naya version (v5 – Reviews tab + step time) lagana – 2 minute
+## Naya version (v6 – "order Google Sheet mein nahi mila" fix) lagana – 2 minute
+
+**Problem (3 Dec 2026):** paid orders purana Sheet script likhta hai. Orders API sirf un tabs mein order dhoondhta tha jinmein **Status** column ho aur ref bilkul same likha ho – isliye "Mark as Shipped" par "Ye order number Google Sheet mein nahi mila" aata tha.
+**v6 kya karta hai:** ref ko bina space / `#` / chhote-bade akshar ke farq ke milata hai; agar paid order phir bhi kisi Status-wale tab mein nahi milta to Sheet mein naya **"Order Status"** tab banakar us order ki **ek** line (naam, city, items, total – purane tab se ya dashboard se) daalta hai aur status / courier / tracking wahin save karta hai. Agli baar wahi line milti hai – **duplicate nahi banti**. Purane tabs ka koi data delete / overwrite nahi hota.
+
+1. https://script.google.com → **Bahe Orders API** project kholo.
+2. Editor mein `Code.gs` (ya jo file hai) ka **sab code select (Ctrl+A) → Delete** → GitHub se `apps-script/orders-api.gs` ka naya code (pehli line ke paas `VERSION = 6`) paste karo → **Save** (💾).
+3. **Deploy → Manage deployments → ✏️ (Edit) → Version: "New version" → Deploy.** Link wahi rehta hai, website / Script properties mein kuch nahi badalna (SHEET_ID aur OWNER_KEY wahi rahenge).
+4. Check: browser mein Orders API link ke aage `?action=ping` lagao → `"version":6` dikhna chahiye.
+5. Dashboard reload karo → order par courier + tracking daal kar **Mark as Shipped** dabao → "✅ Saved … Order Status tab mein iski ek line bana di" aayega, order **In Transit** mein chala jayega, customer ko tracking email **ek hi baar** jayega (dobara Save dabane par "pehle hi bhej chuke hain").
+
+Agar phir bhi "nahi mila" aaye to error ke saath Sheet ka naam aur tabs ki list dikhegi – wahi screenshot bhej dena.
+
+## Pichhla version (v5 – Reviews tab + step time) lagana – 2 minute
 
 1. https://script.google.com → **Bahe Orders API** project kholo.
 2. Editor ka sab code select karke delete karo → GitHub se `apps-script/orders-api.gs` ka naya code paste karo → **Save**.
