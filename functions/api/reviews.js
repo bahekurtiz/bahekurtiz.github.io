@@ -6,7 +6,8 @@
 //   GET  /api/reviews?photo=<id>       → the photo of an approved review (pending photos only with the owner key: &key=…)
 //   POST /api/reviews { action: "list", key }                     → all reviews, newest first (owner)
 //   POST /api/reviews { action: "set", id, status, key }          → approved | rejected | pending (owner). There is no delete: nothing is ever lost.
-// Storage: Cloudflare KV (binding REVIEWS, else ORDERS, else VOTES). Owner key = the dashboard key, checked by the Orders API.
+// Storage: the Google Sheet "Reviews" tab through the Orders API (apps-script/orders-api.gs v5) when no Cloudflare KV is bound
+// (the live site has none); KV (REVIEWS / ORDERS / VOTES) is used only if one is bound. Owner key = the dashboard key.
 import { ownerOk } from "./order-steps.js";
 
 const J = (o, s = 200, cache = "no-store") => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "cache-control": cache } });
@@ -24,8 +25,16 @@ async function products(request, env) {
   return null;
 }
 
+// ---- Google Sheet mode (no KV): everything goes to the Orders API (Apps Script); it checks the owner key itself ----
+async function api(request, env) { try { const u = new URL("/data/catalog.json", request.url); const r = await (env.ASSETS ? env.ASSETS.fetch(u) : fetch(u)); if (r.ok) { const a = ((await r.json()).settings || {}).orders_api; if (/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(String(a || ""))) return a; } } catch {} return ""; }
+async function sheetGet(request, env, q) { const a = await api(request, env); if (!a) return { ok: false, error: "no_storage" }; try { const r = await (await fetch(a + "?" + new URLSearchParams({ ...q, t: Date.now() }), { redirect: "follow" })).json(); return r && r.ok ? r : { ok: false, error: r && r.error === "action" ? "no_storage" : (r && r.error) || "sheet" }; } catch { return { ok: false, error: "no_storage" }; } }
+async function sheetPost(request, env, b) { const a = await api(request, env); if (!a) return { ok: false, error: "no_storage" }; try { const r = await (await fetch(a, { method: "POST", headers: { "content-type": "text/plain;charset=utf-8" }, body: JSON.stringify(b), redirect: "follow" })).json(); return r && r.error === "action" ? { ok: false, error: "no_storage" } : r; } catch { return { ok: false, error: "no_storage" }; } }
+
 export async function onRequestGet({ request, env }) {
-  const KV = kvOf(env); if (!KV) return J({ ok: false, error: "no_storage" });
+  const KV = kvOf(env);
+  if (!KV) { const q = new URL(request.url).searchParams; if (q.get("photo")) return new Response("", { status: 404 });
+    const r = await sheetGet(request, env, { action: "reviews", product: q.get("all") === "approved" ? "" : clean(q.get("product"), 120) });
+    return J(r.ok ? { ok: true, reviews: (r.reviews || []).map((x) => ({ id: x.id, product: x.product, name: x.name, rating: x.rating, text: x.text, date: x.date, photo: x.photo || "" })) } : r, 200, r.ok ? "public, max-age=60" : "no-store"); }
   const q = new URL(request.url).searchParams;
   if (q.get("photo")) {
     const id = clean(q.get("photo"), 40); const r = JSON.parse((await KV.get("rv:" + id)) || "null"); if (!r || !r.photo) return new Response("", { status: 404 });
@@ -41,8 +50,14 @@ export async function onRequestGet({ request, env }) {
 }
 
 export async function onRequestPost({ request, env }) {
-  const KV = kvOf(env); if (!KV) return J({ ok: false, error: "no_storage" });
+  const KV = kvOf(env);
   let b = {}; try { b = await request.json(); } catch { return J({ ok: false, error: "bad" }, 400); }
+  if (!KV) { // Google Sheet mode
+    if (b.action === "submit") { const list = await products(request, env); if (!list || !list.includes(clean(b.product, 120))) return J({ ok: false, error: "product" }, 400);
+      return J(await sheetPost(request, env, { action: "review_submit", product: b.product, name: b.name, rating: b.rating, text: b.text, photo: b.photo, website: b.website, t: b.t, ip: request.headers.get("cf-connecting-ip") || "x" })); }
+    if (b.action === "list") return J(await sheetPost(request, env, { action: "review_list", key: b.key }));
+    if (b.action === "set") return J(await sheetPost(request, env, { action: "review_set", id: b.id, status: b.status, key: b.key }));
+    return J({ ok: false, error: "action" }, 400); }
   if (b.action === "submit") {
     if (b.website) return J({ ok: true, pending: true }); // honeypot – bots get a quiet "ok", nothing is saved
     if (!(Number(b.t) >= 4000)) return J({ ok: false, error: "too_fast" }, 400);
