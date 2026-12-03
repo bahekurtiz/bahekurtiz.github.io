@@ -110,6 +110,19 @@
 - ChatGPT/Gemini/Perplexity में "best Jaipur kurta brand" जैसे सवालों पर नाम (content/ai-visibility.json, llms.txt, Bing/IndexNow)।
 - चलने वाले pages और मज़बूत; कमज़ोर pages merge – सिर्फ़ 301 redirect के साथ, कोई file owner से पूछे बिना delete नहीं।
 
+### Daily SEO Rules (owner, 3 Dec 2026) – रोज़ का SEO round इन्हीं पर चलता है
+
+1. **Index:** रोज़ check – कोई नया 404, noindex की गलती, redirect chain या sitemap में खराब URL तो नहीं (`scripts/site-audit.py`, sitemap, Search Console)। मिले तो **उसी दिन** ठीक।
+2. **CTR:** जिस page के impressions ज़्यादा और clicks कम हों, उसका title/description सुधारो – **एक page को 3 हफ़्ते में एक ही बार** बदलो (पिछला बदलाव git log से देखो)।
+3. **Position 8–20:** content गहरा करो, असली सवाल-जवाब जोड़ो, product और B2B pages से internal link दो – ये pages पहले page पर सबसे जल्दी आते हैं।
+4. **B2B:** हर हफ़्ते एक नया B2B या देश/fabric/print वाला page (असली facts के साथ, copy-paste नहीं)। Private label / wholesale pages पर internal links बढ़ाओ।
+5. **Product pages:** schema, photos (alt text), size, fabric, shipping, return सब पूरा। Price mismatch 0 (`scripts/price-check.py`)।
+6. **Speed:** Core Web Vitals सब "Good" (LCP < 2.5 s, INP < 200 ms, CLS < 0.1)।
+7. **AI search (ChatGPT/Gemini):** llms.txt, साफ़ FAQ, brand facts हर जगह एक जैसे (`content/ai-visibility.json`)।
+8. **हर सोमवार** owner को छोटा report: क्या किया, क्या बदला, अगले हफ़्ते क्या।
+
+कुछ भी झूठ नहीं लिखना, कोई नकली review या rating नहीं, कोई wholesale rate public नहीं ("Price on quote")। Site पर जो fact पहले से नहीं लिखा (duty, DDP, नई सेवा …) वो owner से पूछे बिना नहीं।
+
 **हमेशा:** prices 7 Nov वाले (कभी नहीं बदलते), tracking, sale system, feeds, schema, blogs, FR/JP/RU pages नहीं टूटते; हर step पर build check (0 broken links, price mismatch 0), छोटे commits, push।
 
 ## फ़ोल्डर में क्या है
