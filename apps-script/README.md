@@ -9,7 +9,21 @@ Aapka **purana Sheet script waise hi chalta rahega** (orders likhna, dashboard k
 
 Code: is folder ki file `orders-api.gs`.
 
-## Naya version (v6 – "order Google Sheet mein nahi mila" fix) lagana – 2 minute
+## Naya version (v7 – Delivered apne aap + review email + Verified Buyer) lagana – 3 minute
+
+v7 mein v6 ka "order nahi mila" fix bhi shaamil hai (v6 alag se lagane ki zaroorat nahi).
+
+1. https://script.google.com → **Bahe Orders API** project kholo.
+2. Editor ka **sab code select (Ctrl+A) → Delete** → GitHub se `apps-script/orders-api.gs` ka naya code paste karo (upar `VERSION = 7`) → **Save** (💾).
+3. **Ek baar ka setup (auto Delivered):** editor ke upar function list (▶ Run ke paas) mein **`setupAutoDelivered`** chuno → **▶ Run** → Google permission maange to **Review permissions → apna account → Advanced → Go to Bahe Orders API → Allow** (naya: "external service se connect" – website ki live tracking padhne ke liye, aur "triggers"). Neeche log mein `ok – autoDelivered runs every 6 hours` aayega.
+4. **Deploy → Manage deployments → ✏️ (Edit) → Version: "New version" → Deploy.** Link wahi rahega; Script properties (SHEET_ID, OWNER_KEY) mat badlo.
+5. Check: Orders API link ke aage `?action=ping` → `"version":7`.
+
+**Kya hoga:** har 6 ghante In Transit (Shipped) orders ki tracking website ki live tracking (17TRACK) se check hogi; courier "Delivered" bole to Sheet mein status **Delivered** + customer ko **ek baar** "delivered – review likhiye" email (product ke review form ka link, order number pehle se bhara). Jis courier ka data na mile wo In Transit rahega → dashboard mein order par **✅ Delivered** dabao → "Mark as delivered" → wahi email ek baar.
+Customer review form par order number daale aur wo order Delivered ho (aur wahi product) → review par **✓ Verified Buyer** tag. Bina order number ke bhi review de sakte hain (tag nahi lagega).
+Sheet ke **Reviews** tab mein 2 naye column right side mein banenge: "Order", "Verified buyer" (purani lines nahi badlengi).
+
+## Pichhla version (v6 – "order Google Sheet mein nahi mila" fix) lagana – 2 minute
 
 **Problem (3 Dec 2026):** paid orders purana Sheet script likhta hai. Orders API sirf un tabs mein order dhoondhta tha jinmein **Status** column ho aur ref bilkul same likha ho – isliye "Mark as Shipped" par "Ye order number Google Sheet mein nahi mila" aata tha.
 **v6 kya karta hai:** ref ko bina space / `#` / chhote-bade akshar ke farq ke milata hai; agar paid order phir bhi kisi Status-wale tab mein nahi milta to Sheet mein naya **"Order Status"** tab banakar us order ki **ek** line (naam, city, items, total – purane tab se ya dashboard se) daalta hai aur status / courier / tracking wahin save karta hai. Agli baar wahi line milti hai – **duplicate nahi banti**. Purane tabs ka koi data delete / overwrite nahi hota.

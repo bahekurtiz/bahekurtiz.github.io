@@ -2,13 +2,15 @@
 //   Paid      → order confirmed, being made in our Jaipur unit (skipped for PayPal / Razorpay: they got it at checkout)
 //   Packed    → packed; photos of the piece before dispatch
 //   Shipped   → courier, tracking number, tracking link, expected delivery
-//   Delivered → thank you + one-tap Google review link (same link for everyone – no reward, no gating)
+//   Delivered → thank you + "write a review" link to each ordered product's review form (order number filled in → Verified Buyer);
+//               sent ONCE per order (Sheet log "Review mail ✓"); no reward, no gating – every customer gets the same ask
 // POST /api/order-status-email  { ref, key }
 // Safety: the owner key is checked by the Orders API (Google Apps Script). Email address, status and tracking are read
 // from the Google Sheet through the Orders API – never trusted from the browser. Each result is written back to the
 // sheet ("Customer emails" column) so the dashboard can show ✓ / ✗.
 // Needs the Cloudflare secret BREVO_API_KEY and settings → orders_api_url.
 import { wrap } from "./order-notify.js";
+import { orderProducts, reviewLink } from "./order-products.js";
 
 const B = "https://api.brevo.com/v3";
 const SITE = "https://bahekurtiz.com";
@@ -56,20 +58,23 @@ export function shippedEmail(o, ship = {}) {
     + (o.tracking ? `<p style="margin:0 0 16px;font-size:14px;text-align:center">Or track on <a href="${esc(track17(o.tracking))}" style="color:${TEAL}">17TRACK</a> (works for every courier).</p>` : "")
     + `<p style="margin:0 0 14px;font-size:13px;color:#7a6f66;line-height:1.6">The first tracking scan can take up to 24 hours to appear. Questions? <a href="${esc(WA + "?text=" + encodeURIComponent("Hi Bahe Kurtiz! I need help with my order " + o.ref))}" style="color:${TEAL}">WhatsApp us</a>.</p>` + foot(o) };
 }
-export function deliveredEmail(o, review) {
-  const stars = [1, 2, 3, 4, 5].map(() => `<a href="${esc(review)}" style="font-size:34px;line-height:1;color:#c99a2e;text-decoration:none;padding:0 3px">★</a>`).join("");
-  return { subject: `Your Bahe Kurtiz order ${o.ref} was delivered 💚`, tag: "order-delivered", inner: head("DELIVERED", `Your order has arrived, ${firstName(o)} 💚`)
+export function deliveredEmail(o, review, products) {
+  const CP = products || {}, list = orderProducts(o, CP);
+  const links = list.length ? list.map((slug) => btn(reviewLink(SITE, CP[slug], o.ref), list.length > 1 ? "REVIEW: " + String(CP[slug].title || "").split(" – ")[0].toUpperCase() : "WRITE A REVIEW")).join("")
+    : btn(`${SITE}/review/?ref=${encodeURIComponent(o.ref)}`, "WRITE A REVIEW");
+  return { subject: `Your Bahe Kurtiz order ${o.ref} was delivered – how do you like it? 💚`, tag: "order-delivered", inner: head("DELIVERED", `Your order has arrived, ${firstName(o)} 💚`)
     + P(`Thank you for choosing handmade! Your order <b>${esc(o.ref)}</b> is marked as delivered – we hope you love it.`)
-    + P(`If you have a minute, an honest review on Google helps a small Jaipur studio a lot. Tap a star:`)
-    + `<p style="margin:0 0 10px;text-align:center">${stars}</p>` + btn(review, "REVIEW US ON GOOGLE")
+    + P(`Could you write a short review${list.length === 1 ? ` of <b>${esc(String(CP[list[0]].title || "").split(" – ")[0])}</b>` : ""}? Fit, fabric, colour – a few honest words (and a photo, if you like) help other shoppers and a small Jaipur studio a lot. Your order number is already filled in, so your review shows as <b>Verified Buyer</b>.`)
+    + links
+    + P(`<span style="font-size:13px;color:#7a6f66">You can also <a href="${esc(review)}" style="color:${TEAL}">review us on Google</a>.</span>`)
     + P(`Something not right – size, colour, anything? <a href="${helpLink(o)}" style="color:${TEAL}">Tell us here</a> and we will fix it.`) + foot(o, "Thank you,") };
 }
-export function buildEmail(o, settings = {}) {
+export function buildEmail(o, settings = {}, products = {}) {
   const st = String(o.status || "").trim().toLowerCase(), ship = settings.ship || {}, review = /^https:\/\//.test(settings.google_review_url || "") ? settings.google_review_url : REVIEW_FALLBACK;
   if (st === "paid") return paidEmail(o, ship);
   if (st === "packed") return packedEmail(o);
   if (st === "shipped") return shippedEmail(o, ship);
-  if (st === "delivered") return deliveredEmail(o, review);
+  if (st === "delivered") return deliveredEmail(o, review, products);
   return null;
 }
 
@@ -90,12 +95,14 @@ export async function onRequestPost({ request, env }) {
     if (st === "paid" && /paypal|razorpay/i.test(o.payment || "")) return J({ ok: false, error: "already_confirmed" }); // checkout already sent the confirmation
     if (st === "shipped" && !(o.courier && o.tracking)) { await log(false, "no tracking"); return J({ ok: false, error: "no_tracking" }); }
     const email = String(o.email || "").trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { await log(false, "no email"); return J({ ok: false, error: "no_email" }); }
+    const label = st === "delivered" ? "Review mail" : status.trim(); // log label in the Sheet "Customer emails" column
     const dk = `mail:${o.ref}:${st}:${st === "shipped" ? o.tracking : ""}`;
     if (SENT.has(dk)) return J({ ok: false, error: "duplicate" });
-    if (new RegExp("(^|\\| )" + status.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + " ✓", "i").test(String(o.emails || ""))) return J({ ok: false, error: "duplicate" }); // already sent (Sheet log) – works without KV
+    if (new RegExp("(^|\\| )" + label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + " ✓", "i").test(String(o.emails || ""))) return J({ ok: false, error: "duplicate" }); // already sent (Sheet log) – works without KV
     if (env.ORDERS) { try { if (await env.ORDERS.get(dk)) return J({ ok: false, error: "duplicate" }); } catch {} }
+    status = label; // the Sheet log then says "Review mail ✓ …" for the delivered email
     const brevo = env.BREVO_API_KEY; if (!brevo) { await log(false, "no Brevo key"); return J({ ok: false, error: "no_brevo_key" }); }
-    const m = buildEmail(o, settings);
+    const m = buildEmail(o, settings, (cat && cat.products) || {});
     const body = { sender: FROM, to: [{ email, name: String(o.name || "").slice(0, 60) || undefined }], replyTo: FROM, subject: m.subject, htmlContent: wrap(m.inner, `Handmade in Jaipur, India · <a href="${SITE}" style="color:#7a6f66">bahekurtiz.com</a>`), tags: [m.tag] };
     let sent = false; try { const x = await fetch(B + "/smtp/email", { method: "POST", headers: { "api-key": brevo, accept: "application/json", "content-type": "application/json" }, body: JSON.stringify(body) }); sent = x.ok; } catch {}
     if (sent) { SENT.set(dk, Date.now()); if (env.ORDERS) { try { await env.ORDERS.put(dk, "1", { expirationTtl: 7776000 }); } catch {} } }

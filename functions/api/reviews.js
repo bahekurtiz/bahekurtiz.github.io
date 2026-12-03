@@ -1,5 +1,6 @@
 // Bahe Kurtiz – customer product reviews (owner approves before anything is shown).
-//   POST /api/reviews { action: "submit", product, name, rating 1–5, text, photo?: dataURL, website (honeypot), t (ms the form was open) }
+//   POST /api/reviews { action: "submit", product, name, rating 1–5, text, photo?: dataURL, order?: order number, website (honeypot), t (ms the form was open) }
+//        order number of a Delivered order (with this product) → the review gets the "Verified Buyer" tag (checked in the Google Sheet, Orders API v7)
 //        → saved as "pending"; spam guards: honeypot, minimum fill time, no links, 3 reviews per IP per hour, real product only
 //   GET  /api/reviews?product=<slug>   → approved reviews of that product (public)
 //   GET  /api/reviews?all=approved     → every approved review (public; the daily publish job copies them into content/site-reviews.json for the Review schema)
@@ -34,7 +35,7 @@ export async function onRequestGet({ request, env }) {
   const KV = kvOf(env);
   if (!KV) { const q = new URL(request.url).searchParams; if (q.get("photo")) return new Response("", { status: 404 });
     const r = await sheetGet(request, env, { action: "reviews", product: q.get("all") === "approved" ? "" : clean(q.get("product"), 120) });
-    return J(r.ok ? { ok: true, reviews: (r.reviews || []).map((x) => ({ id: x.id, product: x.product, name: x.name, rating: x.rating, text: x.text, date: x.date, photo: x.photo || "" })) } : r, 200, r.ok ? "public, max-age=60" : "no-store"); }
+    return J(r.ok ? { ok: true, reviews: (r.reviews || []).map((x) => ({ id: x.id, product: x.product, name: x.name, rating: x.rating, text: x.text, date: x.date, photo: x.photo || "", verified: !!x.verified })) } : r, 200, r.ok ? "public, max-age=60" : "no-store"); }
   const q = new URL(request.url).searchParams;
   if (q.get("photo")) {
     const id = clean(q.get("photo"), 40); const r = JSON.parse((await KV.get("rv:" + id)) || "null"); if (!r || !r.photo) return new Response("", { status: 404 });
@@ -54,7 +55,7 @@ export async function onRequestPost({ request, env }) {
   let b = {}; try { b = await request.json(); } catch { return J({ ok: false, error: "bad" }, 400); }
   if (!KV) { // Google Sheet mode
     if (b.action === "submit") { const list = await products(request, env); if (!list || !list.includes(clean(b.product, 120))) return J({ ok: false, error: "product" }, 400);
-      return J(await sheetPost(request, env, { action: "review_submit", product: b.product, name: b.name, rating: b.rating, text: b.text, photo: b.photo, website: b.website, t: b.t, ip: request.headers.get("cf-connecting-ip") || "x" })); }
+      return J(await sheetPost(request, env, { action: "review_submit", product: b.product, name: b.name, rating: b.rating, text: b.text, photo: b.photo, website: b.website, t: b.t, order: clean(b.order, 30), ip: request.headers.get("cf-connecting-ip") || "x" })); }
     if (b.action === "list") return J(await sheetPost(request, env, { action: "review_list", key: b.key }));
     if (b.action === "set") return J(await sheetPost(request, env, { action: "review_set", id: b.id, status: b.status, key: b.key }));
     return J({ ok: false, error: "action" }, 400); }

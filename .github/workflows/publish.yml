@@ -20,7 +20,7 @@ jobs:
           import json
           d = json.load(open('/tmp/rv.json'))
           if d.get('ok') is True and isinstance(d.get('reviews'), list):
-              keep = [{k: r.get(k) for k in ('id', 'product', 'name', 'rating', 'text', 'date', 'photo')} for r in d['reviews'] if r.get('id') and r.get('product')]
+              keep = [{k: r.get(k) for k in ('id', 'product', 'name', 'rating', 'text', 'date', 'photo', 'verified')} for r in d['reviews'] if r.get('id') and r.get('product')]
               json.dump({'_help': 'Approved customer reviews, copied daily from /api/reviews?all=approved (do not edit by hand).', 'reviews': keep}, open('content/site-reviews.json', 'w'), ensure_ascii=False, indent=1)
               print('approved reviews:', len(keep))
           PY

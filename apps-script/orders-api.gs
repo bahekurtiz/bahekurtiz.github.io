@@ -16,7 +16,7 @@
  *
  * No secrets live in this file. Safe to keep in the public repo.
  */
-var VERSION = 6; // 6 = order not found → a line in the 'Order Status' tab (no duplicates), ref matched without case/space/# differences · 5 = Reviews tab (customer reviews, owner approves) + step time columns (Paid at / Packing at / In Transit at / Delivered at) · 2 = Help Center (Help tab) · 3 = Payments + Abandoned tabs (server-verified payments) · 4 = Track by order number + email, Payments tab too, full courier list + 17TRACK
+var VERSION = 7; // 7 = Delivered comes by itself (17TRACK via the website, every 6 h) + review email once; reviews with a delivered order number get 'Verified Buyer' ·  6 = order not found → a line in the 'Order Status' tab (no duplicates), ref matched without case/space/# differences · 5 = Reviews tab (customer reviews, owner approves) + step time columns (Paid at / Packing at / In Transit at / Delivered at) · 2 = Help Center (Help tab) · 3 = Payments + Abandoned tabs (server-verified payments) · 4 = Track by order number + email, Payments tab too, full courier list + 17TRACK
 
 // ---- courier → OFFICIAL tracking link (same list as the website dashboard). {n} = number in the link; without {n} = the courier's official tracking page ----
 var COURIERS = {
@@ -116,6 +116,7 @@ var ALIAS = {
   items: ['items', 'products', 'orderitems', 'item'],
   total: ['total', 'ordertotal', 'grandtotal', 'amount'],
   cur: ['currency', 'cur'],
+  skus: ['skus', 'sku'],
   emails: ['customeremails', 'emailssent', 'emaillog']
 };
 var NEW_HEADERS = { courier: 'Courier', tracking: 'Tracking', trackurl: 'Tracking link', updated: 'Status updated', emails: 'Customer emails' };
@@ -165,7 +166,7 @@ function fmt(v) { if (v instanceof Date) return Utilities.formatDate(v, Session.
 function read(f) {
   var row = f.rows[f.rows.length - 1], vals = f.sh.getRange(row, 1, 1, f.sh.getLastColumn()).getValues()[0];
   var g = function (k) { var c = colOf(f.hdr, k); return c >= 0 ? fmt(vals[c]) : ''; };
-  return { ref: g('ref'), status: g('status'), courier: g('courier'), tracking: g('tracking'), tracking_url: g('trackurl'), updated: g('updated'), day: g('day'), name: g('name'), email: g('email'), phone: g('phone'), note: g('note'), payment: g('payment'), country: g('country'), emails: g('emails'), tab: f.sh.getName(), row: row };
+  return { ref: g('ref'), status: g('status'), courier: g('courier'), tracking: g('tracking'), tracking_url: g('trackurl'), updated: g('updated'), day: g('day'), name: g('name'), email: g('email'), phone: g('phone'), note: g('note'), payment: g('payment'), country: g('country'), emails: g('emails'), items: g('items'), skus: g('skus'), tab: f.sh.getName(), row: row };
 }
 
 // ---- web app ----
@@ -200,7 +201,7 @@ function doGet(e) {
       if (!okEm && !okPh) return out({ ok: false, error: 'not_found' });
       if (!o) { if (!pay || !pay.ok) return out({ ok: false, error: 'not_found' }); return out({ ok: true, ref: ref, status: 'Paid', day: pay.at, updated: pay.at, courier: '', tracking: '', tracking_url: '', track17: '' }); }
       var turl = o.tracking_url || trackingUrl(o.courier, o.tracking, '');
-      return out({ ok: true, ref: o.ref, status: o.status || (pay && pay.ok ? 'Paid' : ''), courier: o.courier, tracking: o.tracking, tracking_url: turl, track17: o.tracking ? TRACK17.replace('{n}', encodeURIComponent(o.tracking)) : '', group: COURIER_GROUP[o.courier] || '', updated: o.updated, day: o.day, note: o.note, country: o.country });
+      return out({ ok: true, ref: o.ref, status: o.status || (pay && pay.ok ? 'Paid' : ''), courier: o.courier, tracking: o.tracking, tracking_url: turl, track17: o.tracking ? TRACK17.replace('{n}', encodeURIComponent(o.tracking)) : '', group: COURIER_GROUP[o.courier] || '', updated: o.updated, day: o.day, note: o.note, country: o.country, items: /^delivered$/i.test(o.status) ? o.items : '', skus: /^delivered$/i.test(o.status) ? o.skus : '' });
     }
     return out({ ok: false, error: 'action' });
   } catch (err) { return out({ ok: false, error: 'server', detail: String(err).slice(0, 200) }); }
@@ -333,11 +334,11 @@ function colByName(f, name) { var j = f.hdr.indexOf(norm(name)); if (j >= 0) ret
 // REVIEWS (v5) – customer reviews from product pages. Tab "Reviews": every review starts as Pending;
 // only Approved ones are ever shown on the website. Nothing is deleted by the website.
 // =====================================================================================
-var RV_HEAD = ['ID', 'Created', 'Status', 'Product', 'Name', 'Rating', 'Text', 'Photo', 'Decided', 'Source'];
-function rvSheet() { return tab('Reviews', RV_HEAD); }
+var RV_HEAD = ['ID', 'Created', 'Status', 'Product', 'Name', 'Rating', 'Text', 'Photo', 'Decided', 'Source', 'Order', 'Verified buyer'];
+function rvSheet() { var sh = tab('Reviews', RV_HEAD); if (sh.getLastColumn() < RV_HEAD.length) for (var i = sh.getLastColumn(); i < RV_HEAD.length; i++) sh.getRange(1, i + 1).setValue(RV_HEAD[i]); return sh; } // v7 adds 2 columns at the right, old rows untouched
 function rvFolder() { var it = DriveApp.getFoldersByName('Bahe Review photos'); return it.hasNext() ? it.next() : DriveApp.createFolder('Bahe Review photos'); }
 function rvPhotoUrl(id) { return id ? 'https://drive.google.com/thumbnail?id=' + id + '&sz=w800' : ''; }
-function rvObj(r) { return { id: String(r[0]), at: r[1] instanceof Date ? r[1].toISOString() : String(r[1]), date: (r[1] instanceof Date ? r[1].toISOString() : String(r[1])).slice(0, 10), status: String(r[2]).toLowerCase(), product: String(r[3]), name: String(r[4]), rating: Number(r[5]) || 5, text: String(r[6]), photo: rvPhotoUrl(String(r[7] || '')) }; }
+function rvObj(r) { return { id: String(r[0]), at: r[1] instanceof Date ? r[1].toISOString() : String(r[1]), date: (r[1] instanceof Date ? r[1].toISOString() : String(r[1])).slice(0, 10), status: String(r[2]).toLowerCase(), product: String(r[3]), name: String(r[4]), rating: Number(r[5]) || 5, text: String(r[6]), photo: rvPhotoUrl(String(r[7] || '')), verified: /^yes$/i.test(String(r[11] || '')) }; }
 function reviewsPublic(product) {
   var v = rvSheet().getDataRange().getValues(), out = [];
   for (var r = 1; r < v.length; r++) if (/^approved$/i.test(String(v[r][2])) && (!product || String(v[r][3]) === product)) out.push(rvObj(v[r]));
@@ -358,12 +359,14 @@ function reviews(b) {
     var id = 'R' + Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyMMdd') + '-' + (1000 + Math.floor(Math.random() * 9000)), fid = '';
     var m = String(b.photo || '').match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+\/=]+)$/);
     if (m && m[2].length <= 1600000) { try { fid = rvFolder().createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), m[1], id + '.' + m[1].split('/')[1])).getId(); } catch (x) {} }
-    rvSheet().appendRow([id, new Date(), 'Pending', product, name, rating, text, fid, '', 'website']);
+    var oref = clean(b.order, 30), ver = '';
+    if (oref) { var fo = findOrder(oref); if (fo) { var od = read(fo); if (/^delivered$/i.test(od.status) && (!od.skus || String(od.skus).indexOf(product + '|') >= 0)) { ver = 'Yes'; var pv = rvSheet().getDataRange().getValues(); for (var q = 1; q < pv.length; q++) if (normRef(pv[q][10]) === normRef(oref) && String(pv[q][3]) === product && /^yes$/i.test(String(pv[q][11]))) ver = ''; } } } // Verified Buyer = this order is Delivered (once per order + product)
+    rvSheet().appendRow([id, new Date(), 'Pending', product, name, rating, text, fid, '', 'website', oref, ver]);
     return { ok: true, pending: true };
   }
   if (!keyOk(b.key)) return { ok: false, error: 'key' };
   var v = rvSheet().getDataRange().getValues();
-  if (a === 'review_list') { var all = []; for (var r = 1; r < v.length; r++) if (v[r][0]) all.push(rvObj(v[r])); return { ok: true, reviews: all.reverse() }; }
+  if (a === 'review_list') { var all = []; for (var r = 1; r < v.length; r++) if (v[r][0]) { var ro = rvObj(v[r]); ro.order = String(v[r][10] || ''); all.push(ro); } return { ok: true, reviews: all.reverse() }; }
   if (a === 'review_set') {
     var st = { approved: 'Approved', rejected: 'Rejected', pending: 'Pending' }[String(b.status)]; if (!st) return { ok: false, error: 'status' };
     for (var i = 1; i < v.length; i++) if (String(v[i][0]) === String(b.id)) {
@@ -429,4 +432,39 @@ function doPost(e) {
     return out({ ok: o.status === st, order: o, created_line: made || undefined, error: o.status === st ? undefined : 'not_saved' });
   } catch (err) { return out({ ok: false, error: 'server', detail: String(err).slice(0, 200) }); }
   finally { try { lock.releaseLock(); } catch (x) {} }
+}
+
+// =====================================================================================
+// AUTO DELIVERED (v7) – every 6 hours: every Shipped order with a tracking number is checked on the website's
+// live tracking (/api/track-live → 17TRACK). Delivered there → status Delivered here (same code as the dashboard)
+// and the "delivered – please review" email goes ONCE (the website checks the Customer emails log).
+// Couriers 17TRACK does not know stay In Transit → the owner taps "✅ Delivered" in the dashboard.
+// One-time setup: in the editor choose setupAutoDelivered → ▶ Run → Allow.
+// =====================================================================================
+var SITE = 'https://bahekurtiz.com';
+function setupAutoDelivered() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'autoDelivered') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('autoDelivered').timeBased().everyHours(6).create();
+  return 'ok – autoDelivered runs every 6 hours';
+}
+function autoDelivered() {
+  var key = String(props().getProperty('OWNER_KEY') || ''); if (!key) return 'no OWNER_KEY';
+  var sheets = book().getSheets(), seen = {}, done = [], checked = 0;
+  for (var s = 0; s < sheets.length && checked < 40; s++) {
+    if (!/order/i.test(sheets[s].getName())) continue;
+    var v = sheets[s].getDataRange().getValues(); if (v.length < 2) continue; var h = v[0].map(norm);
+    var cR = colOf(h, 'ref'), cS = colOf(h, 'status'), cT = colOf(h, 'tracking'); if (cR < 0 || cS < 0 || cT < 0) continue;
+    for (var r = 1; r < v.length && checked < 40; r++) {
+      var ref = String(v[r][cR]).trim(), num = String(v[r][cT]).replace(/\s+/g, '').toUpperCase();
+      if (!ref || seen[normRef(ref)] || stepOf(v[r][cS]) !== 'Shipped' || !/^[A-Z0-9-]{5,40}$/.test(num)) continue;
+      seen[normRef(ref)] = 1; checked++;
+      var t = {}; try { t = JSON.parse(UrlFetchApp.fetch(SITE + '/api/track-live?num=' + encodeURIComponent(num), { muteHttpExceptions: true }).getContentText()); } catch (x) { continue; }
+      if (!t.ok || !/^delivered$/i.test(String(t.status || ''))) continue;
+      var res = JSON.parse(doPost({ postData: { contents: JSON.stringify({ action: 'status', key: key, ref: ref, status: 'Delivered', note: 'Delivered (courier tracking, auto)' }) } }).getContent());
+      if (!res.ok) continue;
+      try { UrlFetchApp.fetch(SITE + '/api/order-status-email', { method: 'post', contentType: 'application/json', payload: JSON.stringify({ ref: ref, key: key }), muteHttpExceptions: true }); } catch (x) {}
+      done.push(ref);
+    }
+  }
+  return 'checked ' + checked + ', delivered ' + done.length + (done.length ? ': ' + done.join(', ') : '');
 }

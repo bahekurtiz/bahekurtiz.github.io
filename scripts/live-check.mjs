@@ -14,3 +14,6 @@ if (process.env.SEND_TEST) {
   const p = await j(`/api/reviews?product=${SLUG}&t=${Date.now()}`);
   console.log(`   public list right after (must NOT contain the test): ${p.b && p.b.ok ? (p.b.reviews.some((r) => /^TEST/.test(r.name)) ? "SHOWN – PROBLEM" : "not shown ✓ (Pending)") : JSON.stringify(p.b)}`);
 }
+// 4) Orders API version (public ping, no data) + live courier tracking (auto Delivered needs the Cloudflare secret TRACK17_KEY)
+try { const cat = await (await fetch(SITE + "/data/catalog.json")).json(); const api = (cat.settings || {}).orders_api; const p = await (await fetch(api + "?action=ping", { redirect: "follow" })).json(); console.log(`4) Orders API: version ${p.version} · owner key set ${p.owner_key_set} · sheet id set ${p.sheet_id_set}${p.version >= 7 ? "" : " – paste apps-script/orders-api.gs v7 + Deploy → New version"}`); } catch (e) { console.log("4) Orders API ping →", e.message); }
+try { const t = await j("/api/track-live?num=303020143370"); console.log(`5) live tracking /api/track-live → ${t.status} ${t.b && t.b.reason === "nokey" ? "NO 17TRACK KEY – auto Delivered can not work; use the dashboard ✅ Delivered button" : JSON.stringify({ ok: t.b && t.b.ok, status: t.b && t.b.status, pending: t.b && t.b.pending, reason: t.b && t.b.reason })}`); } catch (e) { console.log("5) track-live →", e.message); }
