@@ -3,12 +3,14 @@
    and shows approved reviews that arrived after the page was built. */
 (function () {
   var form = document.querySelector("[data-rv-form]"); if (!form) return;
+  var wrap = form.closest("section"); if (wrap) wrap.hidden = true; // shown only after the server confirms reviews can be saved
   var slug = form.getAttribute("data-product"), msg = form.querySelector("[data-rv-msg]"), opened = Date.now();
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var stars = function (n) { var s = ""; for (var i = 1; i <= 5; i++) s += i <= n ? "★" : "☆"; return '<span class="stars" aria-label="' + n + ' out of 5 stars">' + s + "</span>"; };
 
   // newly approved reviews (not yet in the built page)
   fetch("/api/reviews?product=" + encodeURIComponent(slug)).then(function (r) { return r.json(); }).then(function (d) {
+    if (d && d.ok && wrap) wrap.hidden = false; // storage works → the form appears
     if (!d || !d.ok || !d.reviews || !d.reviews.length) return;
     var box = document.querySelector(".pdp-revs > div");
     if (!box) { var det = document.createElement("details"); det.className = "pdp-revs"; det.id = "reviews"; det.open = true; det.innerHTML = "<summary>Reviews for this style</summary><div></div>"; form.closest("section").before(det); box = det.querySelector("div"); }
