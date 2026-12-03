@@ -10,10 +10,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # approved customer reviews (owner approved them in the dashboard) → content/site-reviews.json → Review schema on the next build.
+      # Only a valid answer replaces the file; on any error the old file stays as it is (no review is ever lost).
+      - name: Copy approved customer reviews
+        continue-on-error: true
+        run: |
+          curl -fsS --max-time 30 "https://bahekurtiz.com/api/reviews?all=approved" -o /tmp/rv.json || exit 0
+          python3 - <<'PY'
+          import json
+          d = json.load(open('/tmp/rv.json'))
+          if d.get('ok') is True and isinstance(d.get('reviews'), list):
+              keep = [{k: r.get(k) for k in ('id', 'product', 'name', 'rating', 'text', 'date', 'photo')} for r in d['reviews'] if r.get('id') and r.get('product')]
+              json.dump({'_help': 'Approved customer reviews, copied daily from /api/reviews?all=approved (do not edit by hand).', 'reviews': keep}, open('content/site-reviews.json', 'w'), ensure_ascii=False, indent=1)
+              print('approved reviews:', len(keep))
+          PY
       - run: |
           date -u +%F > .publish-tick
           git config user.name "bahe-bot"
           git config user.email "bot@bahekurtiz.com"
-          git add .publish-tick
+          git add .publish-tick content/site-reviews.json
           git commit -m "Daily publish tick $(date -u +%F)" || exit 0
           git push
