@@ -16,6 +16,8 @@ const get = async (u) => { const r = await fetch(u, { headers: { "user-agent": "
 for (const u of ["http://www.bahekurtiz.com/", "https://www.bahekurtiz.com/", "http://bahekurtiz.com/", "https://www.bahekurtiz.com/collections/anarkali-suits/"]) {
   try { const r = await fetch(u, { redirect: "manual" }); console.log(`host check ${u} → ${r.status} ${r.headers.get("location") || ""}`); } catch (e) { console.log(`host check ${u} → ${e.message}`); }
 }
+// storage check (logged daily): customer reviews + order step times need a Cloudflare KV binding (REVIEWS, ORDERS or VOTES)
+try { const r = await (await fetch(SITE_URL + "/api/reviews?product=__check__")).json(); console.log(`storage check /api/reviews → ${r.ok || r.error === "product" ? "KV connected" : "ERROR " + (r.error || "?")}`); } catch (e) { console.log(`storage check /api/reviews → ${e.message}`); }
 // crawler check (logged daily): search and AI crawlers must get a 200, not a Cloudflare challenge (cf-mitigated) or 403
 for (const [name, ua] of [["bingbot", "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)"], ["Googlebot", "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"], ["OAI-SearchBot", "Mozilla/5.0 (compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)"], ["GPTBot", "Mozilla/5.0 (compatible; GPTBot/1.1; +https://openai.com/gptbot)"], ["PerplexityBot", "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)"], ["ClaudeBot", "Mozilla/5.0 (compatible; ClaudeBot/1.0; +claudebot@anthropic.com)"]]) {
   for (const pth of ["/", "/products.json"]) {
