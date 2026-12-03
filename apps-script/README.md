@@ -9,6 +9,15 @@ Aapka **purana Sheet script waise hi chalta rahega** (orders likhna, dashboard k
 
 Code: is folder ki file `orders-api.gs`.
 
+## Naya version (v5 – Reviews tab + step time) lagana – 2 minute
+
+1. https://script.google.com → **Bahe Orders API** project kholo.
+2. Editor ka sab code select karke delete karo → GitHub se `apps-script/orders-api.gs` ka naya code paste karo → **Save**.
+3. **Deploy → Manage deployments → ✏️ (Edit) → Version: "New version" → Deploy.** (Link wahi rehta hai, website mein kuch nahi badalna.)
+4. Agar Google permission maange (Drive – review photos ke liye) to **Allow** dabao.
+
+Iske baad: Sheet mein **Reviews** tab apne aap banega (pehla review aate hi), aur Orders tab mein "Paid at / Packing at / In Transit at / Delivered at" columns status badalte hi bharenge.
+
 ---
 
 ## Pehli baar lagana (≈ 10 minute, laptop/PC par)

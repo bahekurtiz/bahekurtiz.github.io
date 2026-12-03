@@ -16,7 +16,7 @@
  *
  * No secrets live in this file. Safe to keep in the public repo.
  */
-var VERSION = 4; // 2 = Help Center (Help tab) · 3 = Payments + Abandoned tabs (server-verified payments) · 4 = Track by order number + email, Payments tab too, full courier list + 17TRACK
+var VERSION = 5; // 5 = Reviews tab (customer reviews, owner approves) + step time columns (Paid at / Packing at / In Transit at / Delivered at) · 2 = Help Center (Help tab) · 3 = Payments + Abandoned tabs (server-verified payments) · 4 = Track by order number + email, Payments tab too, full courier list + 17TRACK
 
 // ---- courier → OFFICIAL tracking link (same list as the website dashboard). {n} = number in the link; without {n} = the courier's official tracking page ----
 var COURIERS = {
@@ -150,6 +150,7 @@ function read(f) {
 function doGet(e) {
   var p = (e && e.parameter) || {}, a = String(p.action || 'ping');
   try {
+    if (a === 'reviews') return out({ ok: true, reviews: reviewsPublic(String(p.product || '')) }); // public: approved reviews only
     if (a === 'ping') return out({ ok: true, app: 'bk-orders-api', version: VERSION, owner_key_set: !!props().getProperty('OWNER_KEY'), sheet_id_set: !!props().getProperty('SHEET_ID') });
     if (a === 'get') {
       if (!keyOk(p.key)) return out({ ok: false, error: 'key' });
@@ -162,8 +163,8 @@ function doGet(e) {
       for (var s1 = 0; s1 < sheets.length; s1++) {
         var v = sheets[s1].getDataRange().getValues(); if (v.length < 2) continue; var h = v[0].map(norm);
         var cR = colOf(h, 'ref'), cS = colOf(h, 'status'); if (cR < 0 || cS < 0 || !/order/i.test(sheets[s1].getName())) continue;
-        var cC = colOf(h, 'courier'), cT = colOf(h, 'tracking'), cU = colOf(h, 'trackurl'), cE = colOf(h, 'emails');
-        for (var r1 = 1; r1 < v.length; r1++) { var ref1 = String(v[r1][cR]).trim(); if (!ref1) continue; res[ref1] = { status: String(v[r1][cS]), courier: cC >= 0 ? String(v[r1][cC]) : '', tracking: cT >= 0 ? String(v[r1][cT]) : '', tracking_url: cU >= 0 ? String(v[r1][cU]) : '', emails: cE >= 0 ? String(v[r1][cE]) : '' }; }
+        var cC = colOf(h, 'courier'), cT = colOf(h, 'tracking'), cU = colOf(h, 'trackurl'), cE = colOf(h, 'emails'), cSt = {}; Object.keys(STEP_COL).forEach(function (k) { var j = h.indexOf(norm(STEP_COL[k])); if (j >= 0) cSt[k] = j; });
+        for (var r1 = 1; r1 < v.length; r1++) { var ref1 = String(v[r1][cR]).trim(); if (!ref1) continue; res[ref1] = { status: String(v[r1][cS]), courier: cC >= 0 ? String(v[r1][cC]) : '', tracking: cT >= 0 ? String(v[r1][cT]) : '', tracking_url: cU >= 0 ? String(v[r1][cU]) : '', emails: cE >= 0 ? String(v[r1][cE]) : '', steps: (function () { var o = {}; Object.keys(cSt).forEach(function (k) { var x = v[r1][cSt[k]]; if (x) o[k] = x instanceof Date ? x.toISOString() : String(x); }); return o; })() }; }
       }
       return out({ ok: true, orders: res, payments: payments() });
     }
@@ -299,9 +300,64 @@ function payments() { // ref → latest record
 function addPayment(rec) { tab('Payments', PAY_HEAD).appendRow([rec.ref, rec.ok ? 'Yes' : 'No', rec.method || '', "'" + (rec.id || ''), rec.amount || '', rec.currency || '', rec.name || '', rec.email || '', new Date(), rec.note || '']); }
 function addAbandoned(b, stage, note) { tab('Abandoned', AB_HEAD).appendRow([new Date(), stage, clean(b.ref, 30), clean(b.name, 80), clean(b.email, 120), "'" + clean(b.phone, 30), clean(b.country, 60), clean(b.items, 500), b.total || '', clean(b.currency, 5), clean(note, 200)]); }
 
+// =====================================================================================
+// STEP TIMES (v5) – Orders tab columns, filled the first time an order reaches the step (never overwritten)
+// =====================================================================================
+var STEP_COL = { Paid: 'Paid at', Packed: 'Packing at', Shipped: 'In Transit at', Delivered: 'Delivered at' };
+function stepOf(s) { var x = String(s || '').trim().toLowerCase(); return /^(shipped|in transit|in-transit|dispatched|out for delivery)$/.test(x) ? 'Shipped' : /^(packed|packing)$/.test(x) ? 'Packed' : /^(delivered|completed?)$/.test(x) ? 'Delivered' : /^paid$/.test(x) ? 'Paid' : ''; }
+function colByName(f, name) { var j = f.hdr.indexOf(norm(name)); if (j >= 0) return j; var last = f.sh.getLastColumn(); f.sh.getRange(1, last + 1).setValue(name); f.hdr.push(norm(name)); return last; }
+
+// =====================================================================================
+// REVIEWS (v5) – customer reviews from product pages. Tab "Reviews": every review starts as Pending;
+// only Approved ones are ever shown on the website. Nothing is deleted by the website.
+// =====================================================================================
+var RV_HEAD = ['ID', 'Created', 'Status', 'Product', 'Name', 'Rating', 'Text', 'Photo', 'Decided', 'Source'];
+function rvSheet() { return tab('Reviews', RV_HEAD); }
+function rvFolder() { var it = DriveApp.getFoldersByName('Bahe Review photos'); return it.hasNext() ? it.next() : DriveApp.createFolder('Bahe Review photos'); }
+function rvPhotoUrl(id) { return id ? 'https://drive.google.com/thumbnail?id=' + id + '&sz=w800' : ''; }
+function rvObj(r) { return { id: String(r[0]), at: r[1] instanceof Date ? r[1].toISOString() : String(r[1]), date: (r[1] instanceof Date ? r[1].toISOString() : String(r[1])).slice(0, 10), status: String(r[2]).toLowerCase(), product: String(r[3]), name: String(r[4]), rating: Number(r[5]) || 5, text: String(r[6]), photo: rvPhotoUrl(String(r[7] || '')) }; }
+function reviewsPublic(product) {
+  var v = rvSheet().getDataRange().getValues(), out = [];
+  for (var r = 1; r < v.length; r++) if (/^approved$/i.test(String(v[r][2])) && (!product || String(v[r][3]) === product)) out.push(rvObj(v[r]));
+  return out.reverse();
+}
+function reviews(b) {
+  var a = String(b.action);
+  if (a === 'review_submit') { // public, sent by the website server (functions/api/reviews.js)
+    if (b.website) return { ok: true, pending: true }; // honeypot
+    if (!(Number(b.t) >= 4000)) return { ok: false, error: 'too_fast' };
+    var product = clean(b.product, 120), name = clean(b.name, 40), text = clean(b.text, 1200), rating = Math.round(Number(b.rating));
+    if (!/^[a-z0-9-]{3,120}$/.test(product)) return { ok: false, error: 'product' };
+    if (name.length < 2) return { ok: false, error: 'name' };
+    if (!(rating >= 1 && rating <= 5)) return { ok: false, error: 'rating' };
+    if (text.length < 10) return { ok: false, error: 'text' };
+    if (/https?:\/\/|www\.|\.(com|net|ru|xyz|top)\b/i.test(name + ' ' + text)) return { ok: false, error: 'links' };
+    if (!rateOk('rv:' + clean(b.ip, 80), 3)) return { ok: false, error: 'too_many' };
+    var id = 'R' + Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyMMdd') + '-' + (1000 + Math.floor(Math.random() * 9000)), fid = '';
+    var m = String(b.photo || '').match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+\/=]+)$/);
+    if (m && m[2].length <= 1600000) { try { fid = rvFolder().createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), m[1], id + '.' + m[1].split('/')[1])).getId(); } catch (x) {} }
+    rvSheet().appendRow([id, new Date(), 'Pending', product, name, rating, text, fid, '', 'website']);
+    return { ok: true, pending: true };
+  }
+  if (!keyOk(b.key)) return { ok: false, error: 'key' };
+  var v = rvSheet().getDataRange().getValues();
+  if (a === 'review_list') { var all = []; for (var r = 1; r < v.length; r++) if (v[r][0]) all.push(rvObj(v[r])); return { ok: true, reviews: all.reverse() }; }
+  if (a === 'review_set') {
+    var st = { approved: 'Approved', rejected: 'Rejected', pending: 'Pending' }[String(b.status)]; if (!st) return { ok: false, error: 'status' };
+    for (var i = 1; i < v.length; i++) if (String(v[i][0]) === String(b.id)) {
+      rvSheet().getRange(i + 1, 3).setValue(st); rvSheet().getRange(i + 1, 9).setValue(new Date());
+      if (st === 'Approved' && v[i][7]) { try { DriveApp.getFileById(String(v[i][7])).setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (x) {} }
+      v[i][2] = st; return { ok: true, review: rvObj(v[i]) };
+    }
+    return { ok: false, error: 'not_found' };
+  }
+  return { ok: false, error: 'action' };
+}
+
 function doPost(e) {
   var b = {}; try { b = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (x) { return out({ ok: false, error: 'bad_json' }); }
   var a = String(b.action || b.type || '');
+  if (a.indexOf('review_') === 0) { var lr = LockService.getScriptLock(); try { lr.waitLock(15000); } catch (x) { return out({ ok: false, error: 'busy' }); } try { return out(reviews(b)); } catch (err) { return out({ ok: false, error: 'server', detail: String(err).slice(0, 200) }); } finally { try { lr.releaseLock(); } catch (x) {} } }
   if (a.indexOf('help_') === 0) {
     var lk = LockService.getScriptLock(); try { lk.waitLock(15000); } catch (x) { return out({ ok: false, error: 'busy' }); }
     try { return out(help(b)); } catch (err) { return out({ ok: false, error: 'server', detail: String(err).slice(0, 200) }); } finally { try { lk.releaseLock(); } catch (x) {} }
@@ -341,6 +397,7 @@ function doPost(e) {
     set[ensureCol(f, 'updated')] = new Date();
     var cShip = colOf(f.hdr, 'shipcost'); if (cShip >= 0 && b.ship_cost !== undefined && String(b.ship_cost) !== '') set[cShip] = Number(b.ship_cost) || 0;
     var cNote = colOf(f.hdr, 'note'); if (cNote >= 0 && b.note) set[cNote] = String(b.note).slice(0, 300);
+    var stp = STEP_COL[stepOf(st)]; if (stp) { var cT = colByName(f, stp); f.rows.forEach(function (row) { var cell = f.sh.getRange(row, cT + 1); if (!cell.getValue()) set[cT] = new Date(); }); }
     f.rows.forEach(function (row) { Object.keys(set).forEach(function (c) { f.sh.getRange(row, Number(c) + 1).setValue(set[c]); }); });
     if (/^paid$/i.test(st)) addPayment({ ref: ref, ok: true, method: 'Owner confirmed', note: 'marked Paid in dashboard' });
     SpreadsheetApp.flush();
