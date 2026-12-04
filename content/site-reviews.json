@@ -1,1 +1,4 @@
-{"_help": "Approved customer reviews, copied daily from /api/reviews?all=approved (do not edit by hand).", "reviews": []}
+{
+ "_help": "Approved customer reviews, copied daily from /api/reviews?all=approved (do not edit by hand).",
+ "reviews": []
+}
