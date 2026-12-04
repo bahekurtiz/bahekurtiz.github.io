@@ -2,6 +2,7 @@
 /about/
 /accessibility/
 /bahe-block/
+/bestsellers/
 /black-friday-indian-clothes-sale-usa-uk-canada/
 /blog/
 /blog/5-ways-to-style-a-sheer-embroidered-kurti/
