@@ -30,3 +30,9 @@ for (const u of OLD) {
     console.log(`6) redirect ${u} → ${r.status} ${loc}${end}`);
   } catch (e) { console.log(`6) redirect ${u} → error ${e.message}`); }
 }
+// 7) Redirect diagnosis: headers, long-standing rules, no-slash variant, is /_redirects served as a file
+for (const u of ["/mirror/", "/products/", "/anarkali-suits-online-usa-uk", "/_redirects", "/_headers", "/collections/anarkali-suits/"]) {
+  try { const r = await fetch(SITE + u, { redirect: "manual" }); const t = r.status === 200 ? (await r.text()).slice(0, 80).replace(/\s+/g, " ") : "";
+    console.log(`7) ${u} → ${r.status} loc=${r.headers.get("location") || "-"} server=${r.headers.get("server")} cf-ray=${r.headers.get("cf-ray") ? "yes" : "no"} x-robots=${r.headers.get("x-robots-tag") || "-"} ${t}`);
+  } catch (e) { console.log(`7) ${u} → error ${e.message}`); }
+}
