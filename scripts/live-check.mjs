@@ -21,3 +21,12 @@ try { const t = await j("/api/track-live?num=303020143370"); console.log(`5) liv
 try { const vs = await (await fetch(SITE + "/video-sitemap.xml")).text(); const mp4 = [...vs.matchAll(/<video:content_loc>([^<]+)<\/video:content_loc>/g)].map((m) => m[1].replace(/&amp;/g, "&"));
   const rob = await (await fetch(SITE + "/robots.txt")).text(); console.log(`6) video-sitemap.xml: ${mp4.length} videos · robots.txt lists it: ${/video-sitemap\.xml/.test(rob)} · /media/ blocked: ${/Disallow:\s*\/media/.test(rob)}`);
   for (const u of mp4) { const r = await fetch(u, { method: "HEAD", headers: { "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" } }); console.log(`   ${r.status} ${r.headers.get("content-type")} ${decodeURIComponent(u.split("/").pop())}`); } } catch (e) { console.log("6) videos →", e.message); }
+
+// 6) Redirect check (read-only GET, no redirect follow): old URLs from the Search Console 404 report must answer 301 to a live page.
+const OLD = ["/anarkali-suits-online-usa-uk/", "/stories/what-to-wear-to-a-sangeet-as-a-guest/", "/shop/purple-kurta-pant-dupatta-sets/", "/indian-kurta-sets-for-women-usa/", "/blog/diwali-outfit-ideas-for-women-in-the-uk-usa-and-canada/", "/import-kurtis-from-india-to-uk-wholesale/", "/bestsellers/", "/occasion/mehendi/", "/blog/tag/mehndi/"];
+for (const u of OLD) {
+  try { const r = await fetch(SITE + u, { redirect: "manual" }); const loc = r.headers.get("location") || "";
+    let end = ""; if (loc) { const f = await fetch(new URL(loc, SITE), { redirect: "follow" }); end = ` → final ${f.status}`; }
+    console.log(`6) redirect ${u} → ${r.status} ${loc}${end}`);
+  } catch (e) { console.log(`6) redirect ${u} → error ${e.message}`); }
+}
