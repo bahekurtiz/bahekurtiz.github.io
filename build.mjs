@@ -1294,7 +1294,7 @@ function listing({ file, pathname, h1, intro, items, title, description, crumbs,
 listing({ file: "shop/index.html", pathname: "shop/", h1: "Shop All", intro: `${products.length} styles, made in Jaipur`, items: products, crumbs: "<span>Shop All</span>",
   title: `Shop Women's Kurtis & Dresses Online | ${brand}`, description: `Browse all kurtis and dresses by ${brand}, Jaipur. Embroidered kurtis, floral dresses and more with secure online payment and ${intlOn ? "worldwide shipping" : "pan-India delivery"}.` });
 { const best = products.filter((p) => p.bestseller); if (best.length >= 4) listing({ file: "bestsellers/index.html", pathname: "bestsellers/", h1: "Bestsellers", intro: `Our most loved styles, made in Jaipur`, items: best, crumbs: "<span>Bestsellers</span>",
-  title: `Bestsellers – Most Loved Kurtis & Dresses | ${brand}`, description: `Shop the bestselling kurtis, kurta sets and dresses by ${brand}, Jaipur. Hand block prints loved by our customers.` }); }
+  title: `Bestsellers – Most Loved Kurtis & Dresses | ${brand}`, description: `Our most-ordered styles: ${[...new Set(best.map((p) => String(p.category || "").toLowerCase()).filter(Boolean))].slice(0, 3).map((c) => c + "s").join(", ")} by ${brand}, made in our own unit in Jaipur.` }); }
 // ---------- Fabric & print guide + one page per fabric / print that has products ----------
 { const sec = (type, title) => { const names = uniq([...Object.keys(CRAFT[type]), ...(type === "fabric" ? fabrics : prints)]);
     const rows = names.map((n) => ({ n, c: craftInfo(type, n), k: craftCount(type, n) })).sort((a, b) => b.k - a.k || a.n.localeCompare(b.n));
