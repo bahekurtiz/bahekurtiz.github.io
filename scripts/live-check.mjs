@@ -43,3 +43,5 @@ for (const [u, needle] of [["/blog/what-to-wear-to-an-indian-wedding-in-australi
 for (const u of ["/cart", "/policies/refund-policy", "/products/olive-green-silk-flared-anarkali-kurta-set-with-fully-flared-dupatta-for-womens/", "/collections/a-line-kurtis/", "/canada/"]) {
   try { const r = await fetch(SITE + u, { redirect: "manual" }); console.log(`8) rule ${u} → ${r.status} ${r.headers.get("location") || ""}`); } catch (e) { console.log(`8) rule ${u} → error ${e.message}`); }
 }
+// 9) Where does Cloudflare stop reading _redirects? (sources at file lines 60…240)
+for (const u of ["/collections/front-slit-kurtis", "/collections/afghani-suits", "/collections/tiered-dresses", "/collections/cape-sets", "/collections/ready-to-wear-lehengas", "/collections/crop-tops", "/collections/salwars-churidars", "/collections/dupattas", "/collections/fabric-by-metre", "/shop/hand-embroidered-anarkali-suits", "/shop/college-dresses", "/shop/jaipuri-print-tunics"]) { try { const r = await fetch(SITE + u, { redirect: "manual" }); console.log(`9) ${u} → ${r.status} ${r.headers.get("location") || ""}`); } catch (e) { console.log(`9) ${u} → error`); } }
