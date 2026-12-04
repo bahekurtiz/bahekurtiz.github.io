@@ -298,8 +298,8 @@
 /indian-kurta-sets-for-women-usa /collections/kurta-pant-dupatta-sets/ 301
 /cotton-co-ord-sets-for-women/ /collections/co-ord-sets/ 301
 /cotton-co-ord-sets-for-women /collections/co-ord-sets/ 301
-/block-print-dress-manufacturer-jaipur/ /wholesale/ 301
-/block-print-dress-manufacturer-jaipur /wholesale/ 301
+/block-print-dress-manufacturer-jaipur/ /hand-block-print-kurti-manufacturer-jaipur/ 301
+/block-print-dress-manufacturer-jaipur /hand-block-print-kurti-manufacturer-jaipur/ 301
 /sanganeri-print-kurti-wholesale/ /wholesale/ 301
 /sanganeri-print-kurti-wholesale /wholesale/ 301
 /indian-kurti-supplier-usa-uk-europe/ /wholesale/ 301
