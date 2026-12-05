@@ -43,7 +43,7 @@
 ## Short 5 – Wed 16 Dec (Reel 5)
 - **Title:** What to Wear to a Mehndi as a Guest – GRWM 2026
 - **Description:**
-  What to wear to a mehndi as a guest – get ready with me. Gulaal is a rani pink cotton Anarkali (easy for a long day on the floor) with pearls, gold-tone beads and small mirrors stitched by hand on the neckline in our Jaipur unit. Cotton pants with side pockets and a printed organza dupatta with a scalloped cutwork edge.
+  What to wear to a mehndi as a guest – get ready with me. Shagun is a rani pink cotton Anarkali (easy for a long day on the floor) with pearls, gold-tone beads and small mirrors stitched by hand on the neckline in our Jaipur unit. Cotton pants with side pockets and a printed organza dupatta with a scalloped cutwork edge.
   $62, duties and taxes included to the USA, UK, Canada, Australia and the UAE.
   Shop: https://bahekurtiz.com/products/pink-cotton-anarkali-suit-pearl-mirror-hand-work-printed-organza-cutwork-dupatta/?utm_source=youtube&utm_medium=organic&utm_campaign=social-2026-12
   Mehndi guest guide: https://bahekurtiz.com/blog/what-to-wear-to-a-mehndi-as-a-guest/

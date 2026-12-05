@@ -91,7 +91,7 @@ Sources: Metricool "Instagram trends 2026" (https://metricool.com/instagram-tren
 - Mon 7 Dec – Gulnar (wine velvet) – "velvet anarkali suit for winter wedding"
 - Tue 8 Dec – Raas (red aari) – "Lohri outfit idea"
 - Thu 10 Dec – Neelima (indigo kota doria) – "Jaipur hand block print kurta set"
-- Sat 12 Dec – Gulaal (pink cotton Anarkali) – "mehndi outfit for guests"
+- Sat 12 Dec – Shagun (pink cotton Anarkali) – "mehndi outfit for guests"
 
 ### Stories this week
 **Story 1 – Mon 7 Dec – poll**
@@ -127,7 +127,7 @@ Sources: Metricool "Instagram trends 2026" (https://metricool.com/instagram-tren
   #newyearseveoutfit #anarkalisuit #handmadeinjaipur
 
 ### Reel 5 – Wed 16 Dec – GRWM for a mehndi (wedding season)
-- **Product:** Gulaal – Pink Cotton Anarkali Suit Set with Pearl & Mirror Hand Work and Printed Organza Cutwork Dupatta – ₹2,699 / $62
+- **Product:** Shagun – Pink Cotton Anarkali Suit Set with Pearl & Mirror Hand Work and Printed Organza Cutwork Dupatta – ₹2,699 / $62
 - **Link:** https://bahekurtiz.com/products/pink-cotton-anarkali-suit-pearl-mirror-hand-work-printed-organza-cutwork-dupatta/?utm_source=instagram&utm_medium=organic&utm_campaign=social-2026-12
 - **Hook:** What to wear to a mehndi as a guest – GRWM
 - **Format:** GRWM, raw and unfiltered.
