@@ -1706,3 +1706,10 @@ body.is-b2b .card-ship,body.is-b2b .cart-welcome,body.is-b2b .cart-perks{display
 .pdp-video{margin:6px auto 14px}.pdp-video figure{margin:0}
 .pdp-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:min(60vh,560px);background:#1d1a17;border-radius:12px;object-fit:contain}
 .pdp-video figcaption{font-size:.85rem;line-height:1.5;color:var(--muted,#6b625a);margin:8px 2px 0}
+
+/* season push (homepage + /blog/): guide links in one swipeable row */
+.season-guides{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:6px;margin:4px 0 14px;scrollbar-width:thin;justify-content:flex-start}
+.season-guides .pill{white-space:nowrap;flex:0 0 auto}
+.season-push .section-head .muted{max-width:60ch;margin:.3em 0 0}
+.season-box{margin:28px 0;padding:18px 20px;border:1px solid var(--line);border-left:4px solid #6d1a36;border-radius:10px;background:var(--surface)}
+.season-box h2{margin:0 0 8px;font-size:1.25rem}.season-box ul{margin:0 0 10px;padding-left:1.1em}.season-box .grid{margin-top:8px}

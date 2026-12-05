@@ -1,0 +1,131 @@
+{
+ "_help": "Season sections at the top of the homepage and /blog/ (build.mjs seasonPush). Each block shows from 'from' to 'to' (YYYY-MM-DD, India date of the daily build) and hides by itself after. 'guides' = live blog posts or pages (missing / draft ones are skipped), 'products' = product slugs (sold-out / coming ones skipped). Owner, 5 Dec 2026.",
+ "blocks": [
+  {
+   "id": "christmas-new-year",
+   "from": "2026-12-01",
+   "to": "2027-01-01",
+   "eyebrow": "Christmas 25 Dec · New Year's Eve 31 Dec",
+   "title": "Christmas & New Year",
+   "text": "Velvet, silk and gota work for Christmas dinner, office parties and New Year's Eve – made in our own unit in Jaipur.",
+   "guides": [
+    "blog/christmas-outfit-ideas-indian-ethnic-wear-for-women/",
+    "blog/office-christmas-party-indo-western-outfit-ideas/",
+    "blog/new-years-eve-indian-party-outfit-ideas/",
+    "blog/christmas-gift-ideas-indian-outfits-for-her/",
+    "blog/what-to-wear-for-lohri-outfit-ideas/",
+    {
+     "url": "festival/christmas-new-year/",
+     "label": "Christmas & New Year: order-by dates"
+    }
+   ],
+   "products": [
+    "wine-velvet-anarkali-suit-set-organza-dupatta",
+    "black-velvet-anarkali-kurta-gold-brocade-palazzo-set",
+    "wine-jam-silk-anarkali-suit-set-hand-embroidered-organza-cutwork-dupatta",
+    "red-aari-embroidered-cotton-suit-set-anarkali-or-straight-kurta-mulmul-dupatta",
+    "sage-green-taffeta-silk-gota-work-anarkali-suit-set-with-sequin-organza-dupatta",
+    "mauve-chinon-sequin-embroidered-anarkali-suit-set-deep-back-dupatta",
+    "royal-blue-georgette-anarkali-suit-gota-handwork-dupatta",
+    "magenta-georgette-angrakha-anarkali-suit-set-zardozi-handwork-dupatta"
+   ]
+  },
+  {
+   "id": "lohri",
+   "from": "2027-01-02",
+   "to": "2027-01-14",
+   "eyebrow": "Lohri 13 Jan",
+   "title": "Lohri outfits",
+   "text": "Warm reds, mustard and rust for the bonfire night – velvet and festive suits made in our own unit in Jaipur.",
+   "guides": [
+    "blog/what-to-wear-for-lohri-outfit-ideas/",
+    {
+     "url": "festival/lohri/",
+     "label": "Lohri: order-by dates"
+    },
+    "blog/how-to-layer-indian-outfits-in-winter-abroad/",
+    "blog/velvet-anarkali-for-winter-weddings-how-to-choose-style-and-care/"
+   ],
+   "products": [
+    "red-aari-embroidered-cotton-suit-set-anarkali-or-straight-kurta-mulmul-dupatta",
+    "rust-red-kalamkari-print-cotton-anarkali-suit-set-kota-doria-dupatta",
+    "mustard-floral-print-cotton-anarkali-suit-set-kota-doria-dupatta",
+    "wine-velvet-anarkali-suit-set-organza-dupatta",
+    "black-velvet-anarkali-kurta-gold-brocade-palazzo-set",
+    "magenta-georgette-angrakha-anarkali-suit-set-zardozi-handwork-dupatta"
+   ]
+  },
+  {
+   "id": "winter-wedding",
+   "from": "2026-12-01",
+   "to": "2027-02-28",
+   "eyebrow": "Winter wedding season · Dec – Feb",
+   "title": "Winter Wedding",
+   "text": "Velvet Anarkalis, taffeta and jam silk for sangeet, reception and evening weddings – and how to keep warm in them.",
+   "guides": [
+    "blog/velvet-anarkali-for-winter-weddings-how-to-choose-style-and-care/",
+    "blog/what-to-wear-to-an-indian-wedding-in-winter-guest-guide/",
+    "blog/how-to-layer-indian-outfits-in-winter-abroad/",
+    {
+     "url": "indian-wedding-guest-outfits/",
+     "label": "Indian wedding guest outfits"
+    },
+    {
+     "url": "wedding-guest-dress-codes/",
+     "label": "Wedding guest dress codes (16 cards)"
+    }
+   ],
+   "products": [
+    "wine-velvet-anarkali-suit-set-organza-dupatta",
+    "black-velvet-anarkali-kurta-gold-brocade-palazzo-set",
+    "lavender-taffeta-silk-gota-work-anarkali-suit-set-with-organza-dupatta",
+    "wine-jam-silk-anarkali-suit-set-hand-embroidered-organza-cutwork-dupatta",
+    "lavender-georgette-anarkali-suit-zardozi-handwork-gota-lace-dupatta",
+    "purple-bandhani-chiffon-anarkali-suit-set",
+    "magenta-georgette-angrakha-anarkali-suit-set-zardozi-handwork-dupatta",
+    "sage-green-taffeta-silk-gota-work-anarkali-suit-set-with-sequin-organza-dupatta"
+   ]
+  }
+ ],
+ "post_box": {
+  "_help": "Box inside each of these guides (after the article): 2026–27 dates + order-by dates (same formula as the festival pages), links to the other season guides, and winter products not already in the guide's own 'Shop this story'. Shown until 'to'.",
+  "from": "2026-12-01",
+  "to": "2027-02-28",
+  "title": "Winter season 2026–27: dates and guides",
+  "dates": [
+   [
+    "Christmas",
+    "2026-12-25"
+   ],
+   [
+    "New Year's Eve",
+    "2026-12-31"
+   ],
+   [
+    "Lohri",
+    "2027-01-13"
+   ]
+  ],
+  "wedding_note": "Winter wedding season runs from December to February. Velvet is the warmest fabric we make; taffeta and jam silk are heavier than cotton or georgette and layer well under a shawl or coat.",
+  "posts": [
+   "christmas-outfit-ideas-indian-ethnic-wear-for-women",
+   "office-christmas-party-indo-western-outfit-ideas",
+   "new-years-eve-indian-party-outfit-ideas",
+   "christmas-gift-ideas-indian-outfits-for-her",
+   "what-to-wear-for-lohri-outfit-ideas",
+   "velvet-anarkali-for-winter-weddings-how-to-choose-style-and-care",
+   "what-to-wear-to-an-indian-wedding-in-winter-guest-guide",
+   "how-to-layer-indian-outfits-in-winter-abroad"
+  ],
+  "products": [
+   "wine-velvet-anarkali-suit-set-organza-dupatta",
+   "black-velvet-anarkali-kurta-gold-brocade-palazzo-set",
+   "wine-jam-silk-anarkali-suit-set-hand-embroidered-organza-cutwork-dupatta",
+   "lavender-taffeta-silk-gota-work-anarkali-suit-set-with-organza-dupatta",
+   "sage-green-taffeta-silk-gota-work-anarkali-suit-set-with-sequin-organza-dupatta",
+   "magenta-georgette-angrakha-anarkali-suit-set-zardozi-handwork-dupatta",
+   "mauve-chinon-sequin-embroidered-anarkali-suit-set-deep-back-dupatta",
+   "red-aari-embroidered-cotton-suit-set-anarkali-or-straight-kurta-mulmul-dupatta"
+  ]
+ }
+}
