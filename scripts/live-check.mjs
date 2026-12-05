@@ -32,3 +32,14 @@ for (const u of OLD) {
 }
 // 8) pages that must answer 200 (not a redirect): /bestsellers/ is a live page again since 4 Dec 2026
 for (const u of ["/bestsellers/"]) { try { const r = await fetch(SITE + u, { redirect: "manual" }); console.log(`8) ${r.status === 200 ? "OK " : "BAD"} ${u} → ${r.status}`); } catch (e) { console.log(`8) ${u} → error ${e.message}`); } }
+// 9) one host: http://, http://www. and https://www. must reach https://bahekurtiz.com/<same path> in ONE 301 (no chain) – on every page, not only the homepage
+for (const pth of ["/", "/shop/", "/products/purple-bandhani-chiffon-anarkali-suit-set/", "/blog/christmas-outfit-ideas-indian-ethnic-wear-for-women/", "/products/wine-velvet-anarkali-suit-set-organza-dupatta/?size=4XL"]) {
+  for (const h of ["http://www.bahekurtiz.com", "http://bahekurtiz.com", "https://www.bahekurtiz.com"]) {
+    try { const hops = []; let u = h + pth; for (let i = 0; i < 4; i++) { const r = await fetch(u, { redirect: "manual" }); const loc = r.headers.get("location"); hops.push(`${r.status}${loc ? " " + loc : ""}`); if (!loc) break; u = new URL(loc, u).href; }
+      const ok = hops.length === 2 && hops[0].startsWith("301 https://bahekurtiz.com" + pth.split("?")[0]) && hops[1].startsWith("200");
+      console.log(`9) ${ok ? "OK " : "BAD"} ${h}${pth} → ${hops.join(" → ")}`); } catch (e) { console.log(`9) ${h}${pth} → error ${e.message}`); } } }
+// 10) ?size= product URLs: 200, canonical = clean URL, no ?size anywhere in the HTML (schema, links)
+for (const pth of ["/products/wine-velvet-anarkali-suit-set-organza-dupatta/?size=4XL", "/products/purple-bandhani-chiffon-anarkali-suit-set/?size=XS", "/products/royal-blue-georgette-anarkali-suit-gota-handwork-dupatta/?size=M"]) {
+  try { const r = await fetch(SITE + pth, { redirect: "manual" }); const t = await r.text(); const can = (t.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || "none";
+    const leak = (t.match(/[?&]size=/g) || []).length - (t.match(/get\("size"\)|has\("size"\)|delete\("size"\)/g) || []).length;
+    console.log(`10) ${r.status === 200 && can === SITE + pth.split("?")[0] && leak <= 0 ? "OK " : "BAD"} ${pth} → ${r.status} · canonical ${can} · ?size= in HTML: ${Math.max(0, leak)}`); } catch (e) { console.log(`10) ${pth} → error ${e.message}`); } }
