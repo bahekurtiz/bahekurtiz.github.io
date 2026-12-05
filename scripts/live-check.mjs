@@ -43,3 +43,5 @@ for (const pth of ["/products/wine-velvet-anarkali-suit-set-organza-dupatta/?siz
   try { const r = await fetch(SITE + pth, { redirect: "manual" }); const t = await r.text(); const can = (t.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || "none";
     const leak = (t.match(/[?&]size=/g) || []).length - (t.match(/get\("size"\)|has\("size"\)|delete\("size"\)/g) || []).length;
     console.log(`10) ${r.status === 200 && can === SITE + pth.split("?")[0] && leak <= 0 ? "OK " : "BAD"} ${pth} → ${r.status} · canonical ${can} · ?size= in HTML: ${Math.max(0, leak)}`); } catch (e) { console.log(`10) ${pth} → error ${e.message}`); } }
+// 11) season push (5 Dec 2026): the date-gated season sections are live on the homepage and /blog/
+for (const pth of ["/", "/blog/", "/blog/what-to-wear-for-lohri-outfit-ideas/"]) { try { const t = await (await fetch(SITE + pth)).text(); const ids = [...t.matchAll(/id="season-([a-z-]+)"|class="season-box"/g)].map((m) => m[1] || "post-box"); console.log(`11) ${ids.length ? "OK " : "BAD"} ${pth} → ${ids.join(", ") || "no season section"}`); } catch (e) { console.log(`11) ${pth} → error ${e.message}`); } }
