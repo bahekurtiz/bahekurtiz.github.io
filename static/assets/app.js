@@ -355,6 +355,10 @@
   }
   const waUrl = (txt) => `https://wa.me/${BK.wa}?text=${encodeURIComponent(txt)}`;
   // Order emails (owner alert + customer confirmation) after a PAID order. Never blocks or breaks checkout.
+  // PayPal shows these on the transaction, so the owner always sees item + size even if the Sheet line misses them
+  const ppDesc = (cat, its, ref) => (`${ref}: ` + (its || []).map((i) => `${String(cat.products[i.slug]?.title || i.slug).split(" – ")[0].slice(0, 34)} ${i.size || ""} x${i.qty}`).join("; ")).slice(0, 127);
+  const ppSkus = (its) => (its || []).map((i) => `${(cat0(i.slug))}|${i.size || ""}|${i.qty}`).join(";").slice(0, 127);
+  const cat0 = (s) => String(s || "").slice(0, 40);
   const notifyOrder = (cat, f, ref, t, cur, pay, its) => { try {
     const fit = (() => { try { return JSON.parse(localStorage.getItem("bk_fit") || "null") || {}; } catch { return {}; } })();
     const unitP = (p) => (cur === "USD" ? p?.price_usd : p?.price) || 0;
@@ -399,7 +403,7 @@
       try { $("[data-ppx-box]", box).innerHTML = "";
         window.paypal.Buttons({ style: { layout: "vertical", shape: "rect", label: "paypal", tagline: false },
           createOrder: (d, actions) => { t = totals(cat, "paypal"); ref = orderRef(); items = okItems().map((i) => ({ slug: i.slug, size: i.size, qty: i.qty }));
-            return actions.order.create({ purchase_units: [{ reference_id: ref, invoice_id: ref, description: `${BK.brand} order ${ref}`, amount: { currency_code: "USD", value: t.total.toFixed(2) } }], application_context: { shipping_preference: "GET_FROM_FILE", brand_name: BK.brand } }); },
+            return actions.order.create({ purchase_units: [{ reference_id: ref, invoice_id: ref, description: ppDesc(cat, items, ref), custom_id: ppSkus(items), amount: { currency_code: "USD", value: t.total.toFixed(2) } }], application_context: { shipping_preference: "GET_FROM_FILE", brand_name: BK.brand } }); },
           onApprove: (d, actions) => actions.order.capture().then((res) => {
             const cap = res?.purchase_units?.[0]?.payments?.captures?.[0]?.id || d.orderID, sh = res?.purchase_units?.[0]?.shipping || {}, ad = sh.address || {}, py = res?.payer || {};
             const nm = sh.name?.full_name || [py.name?.given_name, py.name?.surname].filter(Boolean).join(" ") || "PayPal customer";
@@ -440,7 +444,7 @@
         s2.onerror = () => { s2.remove(); const s3 = document.createElement("script"); s3.src = ppSrc + "&r=1"; s3.onerror = invoiceDone; s3.onload = s2.onload; setTimeout(() => document.head.appendChild(s3), 1200); };
         s2.onload = () => { try { $("[data-pp-box]").innerHTML = "";
           window.paypal.Buttons({ style: { layout: "vertical", shape: "rect", label: "pay" },
-            createOrder: (d, actions) => actions.order.create({ ...(() => { const fc = String(f.country || "").trim().toLowerCase(), row = (BK.countries || []).find((x) => String(x[1]).toLowerCase() === fc || String(x[0]).toLowerCase() === fc), cc2 = row && /^[A-Z]{2}$/.test(row[0]) ? row[0] : ""; const nm = String(f.name || "").trim().split(/\s+/); const py = {}; if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(f.email || ""))) py.email_address = String(f.email).trim(); if (nm[0]) py.name = { given_name: nm[0].slice(0, 140), surname: (nm.slice(1).join(" ") || nm[0]).slice(0, 140) }; if (cc2) py.address = { country_code: cc2 }; return Object.keys(py).length ? { payer: py } : {}; })(), purchase_units: [{ reference_id: ref, invoice_id: ref, description: `${BK.brand} order ${ref}`, amount: { currency_code: "USD", value: t.total.toFixed(2) } }] }),
+            createOrder: (d, actions) => actions.order.create({ ...(() => { const fc = String(f.country || "").trim().toLowerCase(), row = (BK.countries || []).find((x) => String(x[1]).toLowerCase() === fc || String(x[0]).toLowerCase() === fc), cc2 = row && /^[A-Z]{2}$/.test(row[0]) ? row[0] : ""; const nm = String(f.name || "").trim().split(/\s+/); const py = {}; if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(f.email || ""))) py.email_address = String(f.email).trim(); if (nm[0]) py.name = { given_name: nm[0].slice(0, 140), surname: (nm.slice(1).join(" ") || nm[0]).slice(0, 140) }; if (cc2) py.address = { country_code: cc2 }; return Object.keys(py).length ? { payer: py } : {}; })(), purchase_units: [{ reference_id: ref, invoice_id: ref, description: ppDesc(cat, ppItems, ref), custom_id: ppSkus(ppItems), amount: { currency_code: "USD", value: t.total.toFixed(2) } }] }),
             onApprove: (d, actions) => actions.order.capture().then((res) => { const cap = res?.purchase_units?.[0]?.payments?.captures?.[0]?.id || d.orderID;
               sendSheet({ type: "paid", name: f.name, phone: ph, email: f.email, country: f.country, city: f.city, state: f.state || "", pincode: f.pincode, address: String(f.address || "").slice(0, 300), ref_order: ref, total: t.total, currency: "USD", payment: "PayPal " + cap + " (check in PayPal)", items: ppItems.map((i) => `${cat.products[i.slug]?.title} ${i.size || ""} x${i.qty}`).join("; ") + (t.coupon ? " | coupon " + t.coupon : ""), skus: ppItems.map((i) => `${i.slug}|${i.size || ""}|${i.qty}`).join(";") });
               notifyOrder(cat, f, ref, t, "USD", { method: "PayPal", id: cap, paypal_order: d.orderID, total: t.total, phone: ph }, ppItems);
