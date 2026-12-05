@@ -7,6 +7,7 @@
 /blog/
 /blog/5-ways-to-style-a-sheer-embroidered-kurti/
 /blog/bandhani-anarkali-gown-styling-guide/
+/blog/basant-panchami-outfit-ideas-yellow-kurta-sets/
 /blog/beige-and-maroon-block-print-kurta-set-style-guide/
 /blog/bhai-dooj-outfit-ideas-for-sisters/
 /blog/bridesmaid-outfit-ideas-for-an-indian-wedding/
@@ -29,6 +30,7 @@
 /blog/guru-nanak-gurpurab-outfit-ideas-for-women/
 /blog/haldi-outfit-ideas-for-guests/
 /blog/hand-block-print-vs-screen-print-how-to-tell-the-difference/
+/blog/holi-outfit-ideas-for-women/
 /blog/how-to-choose-an-anarkali-for-a-wedding/
 /blog/how-to-drape-a-dupatta-7-ways/
 /blog/how-to-layer-indian-outfits-in-winter-abroad/
@@ -131,7 +133,10 @@
 /diwali-outfits-for-women/
 /festival/
 /festival/christmas-new-year/
+/festival/eid/
+/festival/holi/
 /festival/lohri/
+/festival/valentines-day/
 /founder/
 /fr/
 /fr/ensemble-kurta-block-print-bleu-poudre-nabha/

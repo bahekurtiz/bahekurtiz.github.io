@@ -510,6 +510,33 @@
       }
     },
     {
+      "id": "basant-panchami",
+      "name": "Basant Panchami",
+      "festival": "basant-panchami",
+      "eyebrow": "Basant Panchami · {date} · Order by {order_by}",
+      "headline": "Yellow for Basant Panchami",
+      "line": "Mustard and sunshine-yellow cottons for Saraswati Puja, college and the first day of spring.",
+      "button": "Basant Panchami outfit ideas",
+      "link": "blog/basant-panchami-outfit-ideas-yellow-kurta-sets/",
+      "fallback_link": "occasion/festive/",
+      "trending": [
+        "Yellow & mustard",
+        "Cotton Anarkali",
+        "Yellow kurti",
+        "Saraswati Puja"
+      ],
+      "match": {
+        "occasion": [
+          "Puja",
+          "Haldi"
+        ],
+        "words": [
+          "yellow",
+          "mustard"
+        ]
+      }
+    },
+    {
       "id": "bridesmaid",
       "name": "Bridesmaids",
       "from": "01-15",

@@ -30,15 +30,17 @@
     { "id": "thaipusam", "name": "Thaipusam", "date": "2027-01-22", "audience": "intl", "kind": "global", "markets": ["MY", "SG"], "source": "mys", "note": "Public holiday in several Malaysian states (KL, Putrajaya, Selangor, Penang, Perak, Johor, Negeri Sembilan, Kedah). No homepage banner: it is not relevant for most visitors abroad.", "drafts": false },
     { "id": "republic-day", "name": "Republic Day", "date": "2027-01-26", "audience": "india", "kind": "public", "source": "fixed", "drafts": false },
     { "id": "chinese-new-year", "name": "Chinese New Year", "date": "2027-02-06", "audience": "intl", "kind": "festival", "markets": ["SG", "MY"], "source": "mom", "note": "Public holiday 6–7 Feb 2027 in Singapore (MOM) and Malaysia. Indian families visiting open houses often wear red and gold.", "drafts": false },
-    { "id": "ramadan", "name": "Ramadan begins", "date": "2027-02-08", "audience": "both", "kind": "global", "source": "gulf", "note": "Expected 8 Feb 2027 (some countries 9 Feb) – moon sighting decides.", "drafts": false },
-    { "id": "valentines", "name": "Valentine's Day", "date": "2027-02-14", "audience": "both", "kind": "festival", "theme": "valentines", "source": "fixed",
+    { "id": "ramadan", "name": "Ramadan begins", "date": "2027-02-08", "audience": "both", "kind": "global", "source": "gulf", "note": "Expected 8 Feb 2027 (some countries 9 Feb) – moon sighting decides.", "page": "eid", "drafts": false },
+    { "id": "basant-panchami", "name": "Basant Panchami", "date": "2027-02-11", "audience": "india", "kind": "festival", "theme": "basant-panchami", "source": "drik", "note": "Vasant Panchami / Saraswati Puja: Thursday 11 Feb 2027 (Drik Panchang, Prokerala).",
+      "copy": { "hook": "Basant Panchami is on Thursday, 11 February", "wear": "yellow and mustard kurta sets and Anarkalis for Saraswati Puja, college and the first day of spring", "colours": ["yellow", "mustard", "marigold", "white with yellow"], "hashtags": ["BasantPanchami", "SaraswatiPuja", "VasantPanchami", "YellowOutfit", "BasantPanchami2027"], "guide": "blog/basant-panchami-outfit-ideas-yellow-kurta-sets/" } },
+    { "id": "valentines", "name": "Valentine's Day", "date": "2027-02-14", "audience": "both", "kind": "festival", "theme": "valentines", "source": "fixed", "page": "valentines-day",
       "copy": { "hook": "Valentine's Day is on Sunday, 14 February", "wear": "pinks, reds and soft pastels for date night – or a handmade gift for someone special", "colours": ["rani pink", "red", "blush", "lavender", "ivory"], "hashtags": ["ValentinesDay", "ValentinesOutfit", "DesiValentine", "GiftForHer", "PinkKurta"], "guide": "blog/valentines-day-indian-outfit-ideas-for-women/" } },
     { "id": "white-day-jp", "name": "White Day", "date": "2027-03-14", "audience": "intl", "kind": "festival", "markets": ["JP"], "source": "fixed", "note": "Japan: gifts in return for Valentine's Day, 14 March.", "drafts": false },
     { "id": "maha-shivratri", "name": "Maha Shivratri", "date": "2027-03-06", "audience": "india", "kind": "festival", "source": "multi", "drafts": false },
     { "id": "mothering-sunday-uk", "name": "Mothering Sunday (UK)", "date": "2027-03-07", "audience": "intl", "kind": "global", "markets": ["GB"], "source": "fixed", "note": "Three weeks before Easter Sunday (28 Mar 2027).", "drafts": false },
-    { "id": "eid-al-fitr", "name": "Eid al-Fitr", "date": "2027-03-09", "audience": "both", "kind": "festival", "theme": "eid-al-fitr", "source": "gulf", "note": "Expected 9 Mar 2027, or 10 Mar if Ramadan has 30 days – moon sighting decides.",
+    { "id": "eid-al-fitr", "name": "Eid al-Fitr", "date": "2027-03-09", "audience": "both", "kind": "festival", "theme": "eid-al-fitr", "source": "gulf", "note": "Expected 9 Mar 2027, or 10 Mar if Ramadan has 30 days – moon sighting decides.", "page": "eid",
       "copy": { "hook": "Eid al-Fitr is expected on 9 or 10 March", "wear": "modest Anarkalis and kurta sets with full sleeves and a graceful dupatta", "colours": ["emerald", "ivory", "pastel mint", "royal blue", "gold"], "hashtags": ["EidMubarak", "EidOutfit", "Eid2027", "EidUlFitr", "ModestFashion"], "guide": "blog/eid-outfit-ideas-anarkali-and-kurta-sets-abroad/" } },
-    { "id": "holi", "name": "Holi", "date": "2027-03-22", "audience": "both", "kind": "festival", "theme": "holi", "source": "drik", "note": "Holika Dahan 21 Mar, Rangwali Holi 22 Mar (one calendar says 23 Mar).",
+    { "id": "holi", "name": "Holi", "date": "2027-03-22", "audience": "both", "kind": "festival", "theme": "holi", "source": "drik", "note": "Holika Dahan 21 Mar, Rangwali Holi 22 Mar (one calendar says 23 Mar).", "page": "holi",
       "copy": { "hook": "Holi is on Monday, 22 March", "wear": "breathable white and colourful cotton outfits that love a splash of colour", "colours": ["white", "yellow", "pink", "turquoise", "green"], "hashtags": ["Holi", "HappyHoli", "Holi2027", "HoliOutfit", "WhiteKurta"], "guide": "blog/holi-outfit-ideas-for-women/" } },
     { "id": "gudi-padwa-ugadi", "name": "Gudi Padwa & Ugadi", "date": "2027-04-07", "audience": "india", "kind": "festival", "source": "multi", "note": "Chaitra Navratri also begins 7 Apr 2027 (one calendar lists Ugadi on 8 Apr).", "drafts": false },
     { "id": "india-summer-weddings", "name": "Indian wedding season (summer)", "date": "2027-04-15", "end": "2027-06-30", "audience": "india", "kind": "season", "source": "multi", "note": "Second shaadi season (Apr–Jun); light georgette, chanderi and cotton silk for the heat.", "drafts": false },
@@ -129,6 +131,348 @@
           ["What colour is worn on Makar Sankranti?", "Yellow, orange and green are the most common festive colours. In Maharashtra many women wear black on Sankranti, as it is a winter festival."],
           ["Can I wear a kurta set for Pongal?", "Yes. Many women wear silk sarees, but a kurta set or Anarkali in yellow, green or white with gold is a comfortable choice for a temple visit or a family lunch."],
           ["Is Makar Sankranti on 14 or 15 January 2027?", "In 2027 the sun enters Makara on the night of 14 January (India time), so most Indian calendars observe Makar Sankranti and Pongal on Friday, 15 January. Some calendars and temples abroad list 14 January."]
+        ]
+      }
+    },
+    "valentines-day": {
+      "post_match": "valentine|galentine",
+      "h1": "Valentine's Day Indian Outfits",
+      "title": "Valentine's Day Indian Outfits {year} – Date Night & Galentine's",
+      "description": "Indian outfits for Valentine's Day and Galentine's: rani pink kurtis, pastel kurta sets and Anarkalis for a desi date night, with last order dates for India and abroad.",
+      "intro": "Pinks, corals and soft pastels for a dinner date, brunch or Galentine's – stitched to your size in Jaipur.",
+      "theme": "valentines",
+      "match": {
+        "occasion": [
+          "Party",
+          "Gifting"
+        ],
+        "words": [
+          "pink",
+          "rani",
+          "red",
+          "rose",
+          "coral",
+          "peach",
+          "blush",
+          "magenta",
+          "wine",
+          "lavender"
+        ]
+      },
+      "exclude_sleeve": [],
+      "guide": {
+        "heading": "What to wear on Valentine's Day in Indian style",
+        "sections": [
+          {
+            "h": "Pick the outfit by plan",
+            "p": [
+              "Valentine's Day 2027 is on Sunday, 14 February, so many dinners and Galentine's brunches fall on Saturday the 13th. Match the outfit to the plan rather than the date: a fitted kurti for a restaurant, a kurta set with a dupatta for a family lunch, an Anarkali for a party."
+            ],
+            "table": {
+              "head": [
+                "Plan",
+                "What to wear",
+                "Our pick"
+              ],
+              "rows": [
+                [
+                  "Dinner date",
+                  "Embroidered kurti with slim trousers or jeans",
+                  "[Rani pink embroidered kurti](/products/rani-pink-embroidered-kurti/)"
+                ],
+                [
+                  "Brunch or day date",
+                  "Pastel embroidered kurta set",
+                  "[Peach pink kurta set with organza dupatta](/products/peach-pink-embroidered-cotton-flex-kurta-pant-organza-dupatta-set/)"
+                ],
+                [
+                  "Galentine's with friends",
+                  "Cotton kurta set or co-ord in pink",
+                  "[Rose pink block print kurta set](/products/rose-pink-hand-block-print-cotton-kurta-pant-kota-doria-dupatta-set/)"
+                ],
+                [
+                  "Meeting his or her family",
+                  "Kurta set with a dupatta",
+                  "[Coral pink chanderi kurta set](/products/coral-pink-chanderi-hand-embroidered-kurta-pant-dupatta-set/)"
+                ],
+                [
+                  "Valentine's party or dinner dance",
+                  "Anarkali with handwork",
+                  "[Magenta georgette Angrakha Anarkali](/products/magenta-georgette-angrakha-anarkali-suit-set-zardozi-handwork-dupatta/)"
+                ]
+              ]
+            }
+          },
+          {
+            "h": "Dressing for the weather on 14 February",
+            "list": [
+              "UK, Canada and the northern USA: mid-winter. Choose full or 3/4 sleeves, wear thermal leggings under straight pants and a long coat over the outfit – take the coat off at the table, not the dupatta.",
+              "Australia and the UAE: warm. Cotton and light georgette are comfortable; a maxi dress with a stole works for an outdoor dinner.",
+              "India: pleasant days and cool evenings in the north – cotton, chanderi or georgette with a light shawl for a rooftop dinner."
+            ]
+          },
+          {
+            "h": "Order in time",
+            "p": [
+              "Every piece is cut and stitched in our Jaipur unit. Use the last order dates at the top of this page – they add our dispatch time and the slowest delivery time. Our full [Valentine's Day outfit guide](/blog/valentines-day-indian-outfit-ideas-for-women/) has more looks and styling tips."
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "What Indian outfit can I wear on a Valentine's dinner date?",
+            "An embroidered kurti in rani pink or peach with slim trousers or jeans and heels is the easiest choice. For a dressier restaurant, an Anarkali with handwork."
+          ],
+          [
+            "What should I wear for Galentine's Day?",
+            "Something comfortable you can sit and laugh in for hours: a cotton kurta set, a co-ord set or a tunic with jeans. Pink, coral and pastels photograph well together in a group."
+          ],
+          [
+            "Is red or pink better for Valentine's Day?",
+            "Both work. Red is the classic; rani pink, coral and peach feel just as romantic and are easier to wear again for Diwali, Eid or a wedding."
+          ],
+          [
+            "Can you deliver before 14 February outside India?",
+            "Yes, if you order by the last order date shown on this page. Shipping to the USA, UK, Canada, Australia and the UAE is free with tracking, and duties and taxes are included."
+          ]
+        ]
+      }
+    },
+    "holi": {
+      "post_match": "\\bholi\\b|holika",
+      "post_max": 12,
+      "h1": "Holi Outfits for Women",
+      "title": "Holi Outfits for Women {year} – White & Pastel Cotton Kurta Sets",
+      "description": "White, off-white and pastel cotton kurta sets, tunics and co-ords for Holi on 22 March 2027 – what to wear in India, the UK, USA, Canada and Australia, with last order dates.",
+      "intro": "Breathable cotton in white, off-white and soft pastels – easy to move in, lovely in photos, and fine to get colourful. Stitched in Jaipur.",
+      "theme": "holi",
+      "match": {
+        "fabric": [
+          "Cotton",
+          "Pure Cotton",
+          "Cotton Flex",
+          "Kota Doria"
+        ],
+        "words": [
+          "white",
+          "off white",
+          "yellow",
+          "mustard",
+          "pink",
+          "floral",
+          "mint",
+          "aqua",
+          "sky",
+          "powder blue",
+          "tie dye"
+        ]
+      },
+      "guide": {
+        "heading": "What to wear for Holi 2027",
+        "sections": [
+          {
+            "h": "The short answer",
+            "p": [
+              "Holi 2027 is on Monday, 22 March, with Holika Dahan on the evening of Sunday, 21 March. Wear breathable cotton in white, off-white or a soft pastel, with straight pants or palazzos you can run in and closed shoes. Keep your best embroidered set for a gulal-only gathering or the evening party, and wear a printed tunic with old jeans for wet colour play."
+            ]
+          },
+          {
+            "h": "Outfit by Holi plan",
+            "table": {
+              "head": [
+                "Your plan",
+                "What to wear",
+                "Our pick"
+              ],
+              "rows": [
+                [
+                  "Wet colour play outdoors",
+                  "Cotton tunic with jeans or leggings",
+                  "[White tunic with red floral embroidery](/products/white-red-floral-embroidered-cotton-tunic-top/)"
+                ],
+                [
+                  "Family or gulal-only Holi",
+                  "White or off-white kurta set with a dupatta",
+                  "[Off-white embroidered kurta set](/products/off-white-embroidered-cotton-flex-kurta-pant-organza-dupatta-set/)"
+                ],
+                [
+                  "Temple or community Holi abroad",
+                  "Pastel kurta set with sleeves",
+                  "[Powder blue block print kurta set](/products/powder-blue-floral-hand-block-print-cotton-kurta-set-kota-dupatta/)"
+                ],
+                [
+                  "Holi party or brunch",
+                  "Co-ord set or tie-dye set",
+                  "[White and blue floral co-ord set](/products/white-blue-floral-cotton-halter-peplum-top-with-palazzo-co-ord-set/)"
+                ],
+                [
+                  "Holika Dahan bonfire evening",
+                  "Cotton Anarkali or suit in yellow or red",
+                  "[Mustard floral cotton Anarkali](/products/mustard-floral-print-cotton-anarkali-suit-set-kota-doria-dupatta/)"
+                ]
+              ]
+            }
+          },
+          {
+            "h": "Holi weather by country",
+            "list": [
+              "India: warm, sunny days in late March in most of the country – light cotton, sunscreen and a cap.",
+              "UK, Canada and the northern USA: still cold in late March, and many Holi events move to the weekend. Wear thermal leggings under straight pants, a long-sleeved layer under a white tunic and a jacket you don't mind getting coloured.",
+              "Southern USA, Australia and the UAE: mild to warm – cotton kurta sets and co-ords are comfortable all day."
+            ]
+          },
+          {
+            "h": "Colours and fabrics",
+            "p": [
+              "White and off-white make every colour show; pastels such as mint, powder blue and blush look fresh before and after; block prints hide small marks that refuse to wash out. Choose cotton or cotton blends – they breathe and wash well. Avoid silk, velvet and dry-clean-only pieces for colour play."
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "What colour should I wear for Holi?",
+            "White or off-white is the classic choice because the colours show beautifully. Soft pastels and light prints are a good alternative if you want to wear the outfit again."
+          ],
+          [
+            "What should you not wear to Holi?",
+            "Silk, velvet, sheer fabrics, dry-clean-only pieces, long trailing dupattas and new shoes. Leave fine jewellery at home."
+          ],
+          [
+            "Is Holi 2027 on 21 or 22 March?",
+            "Rangwali Holi, the day of colours, is on Monday, 22 March 2027. Holika Dahan, the bonfire, is on the evening of Sunday, 21 March. Events abroad are often held on the nearest weekend."
+          ],
+          [
+            "What should I wear to Holi if it is cold?",
+            "Layer: thermal leggings under straight pants, a thin long-sleeved top under a white tunic, and a jacket or hoodie you are happy to get colourful."
+          ],
+          [
+            "When should I order my Holi outfit from abroad?",
+            "Use the last order dates at the top of this page. They include our dispatch time and the slowest delivery time to the USA, UK, Canada, Australia and the UAE."
+          ]
+        ]
+      }
+    },
+    "eid": {
+      "post_match": "\\beid\\b|ramadan|iftar",
+      "h1": "Eid Outfits for Women",
+      "title": "Eid Outfits for Women {year} – Anarkalis for the UK, USA & Canada",
+      "description": "Full-sleeve Anarkalis and kurta sets for Ramadan iftars and Eid al-Fitr 2027 in the UK, USA, Canada and Australia – with dupattas, weather tips and last order dates.",
+      "intro": "Graceful Anarkalis and kurta sets with sleeves and a dupatta – for iftar, Eid prayers and the evening dawat. Stitched in Jaipur, duties paid.",
+      "theme": "eid-al-fitr",
+      "match": {
+        "occasion": [
+          "Festive"
+        ],
+        "fabric": [
+          "Georgette",
+          "Chiffon",
+          "Taffeta Silk",
+          "Jam Silk",
+          "Chinon",
+          "Chanderi",
+          "Kota Doria",
+          "Velvet"
+        ],
+        "words": [
+          "anarkali",
+          "suit",
+          "green",
+          "mint",
+          "ivory",
+          "white",
+          "royal",
+          "teal",
+          "sage",
+          "emerald"
+        ]
+      },
+      "exclude_sleeve": [
+        "Sleeveless",
+        "Short Sleeves"
+      ],
+      "guide": {
+        "heading": "What to wear for Ramadan and Eid al-Fitr 2027",
+        "sections": [
+          {
+            "h": "Dates",
+            "p": [
+              "Ramadan 2027 is expected to begin around 8 February and Eid al-Fitr on 9 or 10 March – the moon sighting decides, and some mosques in the UK, USA, Canada and Australia follow a different sighting from their neighbours. Plan for the earlier date."
+            ]
+          },
+          {
+            "h": "Outfit by moment",
+            "table": {
+              "head": [
+                "Moment",
+                "What to wear",
+                "Our pick (full sleeves)"
+              ],
+              "rows": [
+                [
+                  "Iftar at home or the mosque",
+                  "Cotton Anarkali or kurta set with a dupatta",
+                  "[Rust red Kalamkari cotton Anarkali](/products/rust-red-kalamkari-print-cotton-anarkali-suit-set-kota-doria-dupatta/)"
+                ],
+                [
+                  "Office or community iftar",
+                  "Georgette Anarkali in a calm colour",
+                  "[Royal blue georgette Anarkali](/products/royal-blue-georgette-anarkali-suit-gota-handwork-dupatta/)"
+                ],
+                [
+                  "Eid prayers",
+                  "Light kurta set and a dupatta for your hair",
+                  "[Indigo block print Kota Doria set](/products/indigo-hand-block-print-kota-doria-kurta-pant-dupatta-set/)"
+                ],
+                [
+                  "Eid lunch and family visits",
+                  "Embroidered cotton suit",
+                  "[Red aari embroidered cotton suit set](/products/red-aari-embroidered-cotton-suit-set-anarkali-or-straight-kurta-mulmul-dupatta/)"
+                ],
+                [
+                  "Eid evening dawat or party",
+                  "Georgette or silk Anarkali with handwork",
+                  "[Lavender georgette Anarkali with zardozi](/products/lavender-georgette-anarkali-suit-zardozi-handwork-gota-lace-dupatta/)"
+                ]
+              ]
+            }
+          },
+          {
+            "h": "Eid weather in the UK, USA, Canada and Australia",
+            "list": [
+              "UK: around 10 °C in early March, often wet – a georgette or cotton Anarkali under a long wool coat, with closed shoes for the walk to the mosque.",
+              "Canada and the northern USA: still below freezing on many March mornings – thermal leggings under the pants, a warm coat and boots, and change into juttis indoors.",
+              "Southern USA: mild – cotton and georgette are comfortable all day.",
+              "Australia: late summer and warm – breathable cotton or chiffon for daytime, a light shawl for air-conditioned halls."
+            ]
+          },
+          {
+            "h": "Dupatta and modest styling",
+            "p": [
+              "Every pick in the table above has full sleeves and comes with a dupatta. If your dupatta is sheer, wear a thin inner cap or scarf underneath. For hijab-friendly styling see our [modest and hijabi outfit guide](/blog/modest-hijabi-indian-wedding-guest-outfits/), and for the full Eid edit our [Eid outfit ideas](/blog/eid-outfit-ideas-anarkali-and-kurta-sets-abroad/)."
+            ]
+          }
+        ],
+        "faq": [
+          [
+            "When is Eid al-Fitr 2027 in the UK and USA?",
+            "Eid al-Fitr 2027 is expected on Tuesday 9 March or Wednesday 10 March, depending on the moon sighting your mosque follows. Ramadan is expected to begin around 8 February 2027."
+          ],
+          [
+            "What do women wear for Eid in the UK?",
+            "Many wear a shalwar kameez, an Anarkali or a kurta set with a dupatta, often under a long coat because Eid falls in early spring. Full sleeves and a dupatta that can cover the hair are the usual choice for the mosque."
+          ],
+          [
+            "What should I wear to an iftar as a guest?",
+            "A modest, comfortable outfit with sleeves: a cotton kurta set or Anarkali for a home iftar, a georgette Anarkali for an office or hotel iftar. Carry a scarf in case you visit the prayer area."
+          ],
+          [
+            "What colours are popular for Eid?",
+            "Green, white and ivory, royal blue, purple and soft pastels are all popular. There is no rule – choose what feels joyful."
+          ],
+          [
+            "Do you deliver before Eid to Canada and Australia?",
+            "Yes, if you order by the last order date on this page. Shipping is free with tracking, and duties and taxes are included for Canada, Australia, the USA and the UK."
+          ]
         ]
       }
     }
