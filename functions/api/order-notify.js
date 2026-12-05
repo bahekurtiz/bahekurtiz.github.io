@@ -187,6 +187,9 @@ export async function onRequestPost({ request, env }) {
     out.owner = await send(key, ownerEmail(o, owner, ok === true));
     if (!out.owner) SENT.delete(o.ref); // let a retry try again
     if (ok === true && pid && env.ORDERS) { try { await env.ORDERS.put("pay:" + pid, o.ref, { expirationTtl: 7776000 }); } catch {} }
+    // full order copy for the owner dashboard (/api/order-details) – complete packing slip even if the Sheet line is short
+    const KV = env.ORDERS || env.VOTES;
+    if (KV && (ok === true || ok === "unchecked")) { try { const { rzp_sig, ...keep } = o; await KV.put("order:" + o.ref, JSON.stringify({ ...keep, verified: ok === true, saved: new Date().toISOString() }), { expirationTtl: 34560000 }); } catch {} }
     if ((ok === true || ok === "unchecked") && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(o.email) && mailOk(o.email)) out.customer = await send(key, customerEmail(o, ok === true));
     return J(out);
   } catch { return J({ ok: false, error: "down" }); }
