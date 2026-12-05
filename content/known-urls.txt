@@ -160,6 +160,7 @@
 /help/
 /hi/
 /hi/anarkali-suit/
+/hi/haldi-outfit/
 /hi/jaipuri-block-print-kurta-set/
 /hi/kurta-set/
 /hi/kurti/

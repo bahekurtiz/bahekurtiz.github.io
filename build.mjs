@@ -2876,6 +2876,7 @@ for (const h of HI_PAGES) {
   <div class="hero-cta">${waL ? `<a class="btn btn-wa" href="${esc(waL)}" target="_blank" rel="noopener">${I.wa} WhatsApp करें</a>` : ""}<a class="btn btn-light" href="#land-shop">${esc(h.cta || "डिज़ाइन देखें")}</a></div>
   ${enUrl ? `<p class="small" style="margin-top:10px"><a href="${u(enUrl)}" hreflang="en" lang="en">Read in English</a></p>` : ""}
 </div></section>
+${h.intro ? `<section class="wrap section prose land-body" lang="hi">${md(h.intro)}</section>` : ""}
 ${items.length ? `<section class="wrap section" id="land-shop"><div class="section-head"><div><p class="eyebrow" lang="hi">हमारे कलेक्शन से</p><h2 lang="hi">${esc(h.products_title || "चुनिंदा डिज़ाइन")}</h2></div><a class="link" href="${u("shop/")}" lang="hi">सब देखें →</a></div><div class="grid">${items.map((p, i) => card(p, i < 4 ? i + 1 : 9)).join("")}</div></section>` : ""}
 <section class="wrap section prose land-body" lang="hi">${md(h.body || "")}</section>
 ${h.faq.length ? `<section class="wrap section faq" lang="hi"><div class="section-head"><h2>अक्सर पूछे जाने वाले सवाल</h2></div>${h.faq.map((x) => `<details><summary>${esc(x.q)}</summary><div>${paras(x.a)}</div></details>`).join("")}</section>` : ""}
