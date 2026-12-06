@@ -86,7 +86,9 @@ const LOGO_SQ = fs.existsSync(path.join(ROOT, "static/images/site/logo-square-51
 const favImg0 = String(S.favicon || "").trim() || siteFile("favicon.png");
 const favImg = favImg0 && fs.existsSync(path.join(ROOT, "static/images/_r/site/favicon-96.png")) && /favicon\.png$/.test(favImg0) ? "/images/_r/site/favicon-96.png" : favImg0;
 if (!String(S.hero_image || "").trim() && siteFile("hero-teal.jpg")) S.hero_image = "/images/site/hero-teal.jpg";
-const logoMark = () => (logoImg ? `<img decoding="async" class="logo-img" src="${esc(u(logoImg))}" alt="${esc(brand)}" width="300" height="100">` : `${esc(brand)}<small>JAIPUR</small>`);
+// width/height follow the logo file's real shape (the logo is 2:1; a fixed 300x100 made the header jump once the logo loaded = layout shift)
+const logoMark = () => { if (!logoImg) return `${esc(brand)}<small>JAIPUR</small>`; const d = imgDims(logoImg), w = d && d[0] > 0 && d[1] > 0 ? Math.round((100 * d[0]) / d[1]) : 300;
+  return `<img decoding="async" class="logo-img" src="${esc(u(logoImg))}" alt="${esc(brand)}" width="${w}" height="100">`; };
 const waNumber = (() => { let d = digits(S.whatsapp); if (d.length === 10) d = "91" + d; return d; })();
 const waLink = (msg) => (waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}` : "");
 const usdRate = num(S.usd_rate);
@@ -878,8 +880,10 @@ const withSrcset = (html) => html.replace(/<img\b[^>]*>/g, (tag) => {
   return tag.replace(/\ssrc="/, () => ` srcset="${srcsetFor(local, raw)}" sizes="${imgSizes(tag)}" src="`); });
 // LCP: keep fetchpriority="high" on the first such image only and preload it (with the same srcset/sizes) from <head>
 const lcpPreload = (html) => {
-  let first = null;
-  html = html.replace(/<img\b[^>]*\sfetchpriority="high"[^>]*>/g, (tag) => { if (!first) { tag = tag.replace(/\sdecoding="async"/, ""); if (!/class="aud-in"/.test(tag)) tag = tag.replace(/\sloading="lazy"/, ""); first = tag; return tag; } return tag.replace(/\sfetchpriority="high"/, ""); });
+  let first = null, wide = false;
+  // data-lcp-wide: photo sits just below a text hero – below the first screen on phones, at the bottom of it on tablets/desktops.
+  // Phones: lazy (fetched after the stylesheet, so the text hero paints sooner). Screens ≥768px: preloaded as before (media query).
+  html = html.replace(/<img\b[^>]*\sfetchpriority="high"[^>]*>/g, (tag) => { const w = /\sdata-lcp-wide/.test(tag); tag = tag.replace(/\sdata-lcp-wide/, ""); if (!first) { tag = tag.replace(/\sdecoding="async"/, ""); if (w) { wide = true; if (!/\sloading="lazy"/.test(tag)) tag = tag.replace("<img ", '<img loading="lazy" '); } else if (!/class="aud-in"/.test(tag)) tag = tag.replace(/\sloading="lazy"/, ""); first = tag; return tag; } return tag.replace(/\sfetchpriority="high"/, ""); });
   if (!first || !/<\/head>/.test(html)) return html;
   const at = (n, t = first) => (t.match(new RegExp(`\\s${n}="([^"]*)"`)) || [])[1];
   // audience split (India vs abroad hero photo): preload only the photo this visitor will see (same currency rule as the head script)
@@ -890,7 +894,7 @@ const lcpPreload = (html) => {
     const js = `<script>(function(){var c;try{c=localStorage.getItem("bk_cur")}catch(e){}if(!c){var z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}c=/Calcutta|Kolkata/.test(z)||!z?"INR":"USD"}var a=c==="USD"?${B}:${A},l=document.createElement("link");l.rel="preload";l.as="image";l.href=a[0];if(a[1]){l.setAttribute("imagesrcset",a[1]);l.setAttribute("imagesizes",a[2])}l.setAttribute("fetchpriority","high");document.head.appendChild(l)})()</script>`;
     return html.replace(/<link rel="stylesheet" href="[^"]*assets\/style\.css/, (x) => js + "\n" + x); }
   const src = at("src"); if (!src || src.startsWith("data:")) return html;
-  const link = `<link rel="preload" as="image" href="${src}"${at("srcset") ? ` imagesrcset="${at("srcset")}" imagesizes="${at("sizes") || "100vw"}"` : ""} fetchpriority="high">`;
+  const link = `<link rel="preload" as="image" href="${src}"${at("srcset") ? ` imagesrcset="${at("srcset")}" imagesizes="${at("sizes") || "100vw"}"` : ""}${wide ? ' media="(min-width: 768px)"' : ""} fetchpriority="high">`;
   return html.replace(/<link rel="stylesheet" href="[^"]*assets\/style\.css/, (x) => link + "\n" + x);
 };
 const REMOVED = new Set(["mirror/index.html", "studio/index.html", "print-kundli/index.html"]); // features switched off
@@ -1278,11 +1282,11 @@ function listing({ file, pathname, h1, intro, items, title, description, crumbs,
 
     ${(() => { const sel = (key, label, vals, always) => vals.length > (always ? 0 : 1) ? `<label class="sort">${label} <select data-filter="${key}"><option value="">All</option>${vals.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select></label>` : "";
       const sizesAll = [...new Set(items.flatMap((p) => p.sizes))].sort((a, b) => sizeRank(a) - sizeRank(b));
-      return sel("size", "Size", sizesAll, 1) + sel("color", "Colour", COLOR_FAMILIES.filter((f) => items.some((p) => new RegExp("(^|[^a-z])" + f.toLowerCase().replace(/[^a-z0-9 ]/g, ".") + "([^a-z]|$)").test(String(p.color || "").toLowerCase()))), 1) + `<label class="sort">Price <select data-filter="price"><option value="">All</option></select></label>` + sel("fabric", "Fabric", fullOpts(FLT.fabrics, items.map((p) => p.fabric).filter((f) => f && f !== "Other")), 1) + sel("print", "Craft", fullOpts(Object.keys(CRAFT.print || {}).filter((x) => x !== "Other"), items.flatMap((p) => p.print_work)), 1) + sel("occ", "Occasion", fullOpts(TAX.occ, items.flatMap((p) => p.occasion)), 1) + (items.some((p) => p.neckline) ? sel("neck", "Neckline", fullOpts(TAX.neck, items.map((p) => p.neckline).filter(Boolean)), 1) : "") + (items.some((p) => p.sleeve) ? sel("sleeve", "Sleeves", fullOpts(TAX.sleeve, items.map((p) => p.sleeve).filter(Boolean)), 1) : "") + (items.some((p) => p.length_type) ? sel("len", "Length", fullOpts(TAX.length, items.map((p) => p.length_type).filter(Boolean)), 1) : "") + (items.some((p) => !p.in_stock) ? `<label class="sort">Stock <select data-filter="stock"><option value="">All</option><option value="1">Ready stock</option></select></label>` : ""); })()}
+      return sel("size", "Size", sizesAll, 1) + sel("color", "Colour", COLOR_FAMILIES.filter((f) => items.some((p) => new RegExp("(^|[^a-z])" + f.toLowerCase().replace(/[^a-z0-9 ]/g, ".") + "([^a-z]|$)").test(String(p.color || "").toLowerCase()))), 1) + `<label class="sort">Price <select data-filter="price"><option value="">All</option>${FLT.inr.map(([lo, hi]) => { const f = (n) => "₹" + Number(n).toLocaleString("en-IN"); return `<option value="${lo}-${hi || ""}">${!lo ? `Under ${f(hi)}` : !hi ? `${f(lo)}+` : `${f(lo)} – ${f(hi)}`}</option>`; }).join("")}</select></label>` + sel("fabric", "Fabric", fullOpts(FLT.fabrics, items.map((p) => p.fabric).filter((f) => f && f !== "Other")), 1) + sel("print", "Craft", fullOpts(Object.keys(CRAFT.print || {}).filter((x) => x !== "Other"), items.flatMap((p) => p.print_work)), 1) + sel("occ", "Occasion", fullOpts(TAX.occ, items.flatMap((p) => p.occasion)), 1) + (items.some((p) => p.neckline) ? sel("neck", "Neckline", fullOpts(TAX.neck, items.map((p) => p.neckline).filter(Boolean)), 1) : "") + (items.some((p) => p.sleeve) ? sel("sleeve", "Sleeves", fullOpts(TAX.sleeve, items.map((p) => p.sleeve).filter(Boolean)), 1) : "") + (items.some((p) => p.length_type) ? sel("len", "Length", fullOpts(TAX.length, items.map((p) => p.length_type).filter(Boolean)), 1) : "") + (items.some((p) => !p.in_stock) ? `<label class="sort">Stock <select data-filter="stock"><option value="">All</option><option value="1">Ready stock</option></select></label>` : ""); })()}
     <label class="sort">Sort <select data-sort><option value="">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
   </div></div>
   <p class="filter-empty muted" data-filter-empty hidden>No styles match this filter. <button class="link" type="button" data-filter-clear>Show all</button></p>
-  <p class="muted small" data-count aria-live="polite"></p>
+  <p class="muted small" data-count aria-live="polite">${items.length ? `Showing ${Math.min(items.length, 48)} of ${items.length} styles` : ""}</p>
   <h2 class="sr-only">Products</h2>
   <div class="grid" data-grid>${items.map((p, i) => card(p, i).replace('<article class="card"', `<article class="card" data-price="${p.price ?? ""}" data-usd="${p.intl ? p.price_usd : ""}" data-i="${i}"`)).join("")}</div>
   <div class="center" data-more-wrap hidden><button class="btn btn-ghost" type="button" data-more>Load more</button></div>
@@ -1611,7 +1615,7 @@ ${pvid ? `<section class="wrap pdp-video" id="video" aria-label="Product video">
     <div class="slides" data-slides>
       ${gal.map((m, i) => m.video
         ? `<figure class="slide slide-video"><video src="${esc(u(m.video))}"${p.images[0] ? ` poster="${esc(u(rsHasW(p.images[0], 960) ? rsPath(p.images[0], 960) : p.images[0]))}"` : ""} muted loop playsinline preload="none" data-pvideo aria-label="${esc(p.title)} – video"></video><span class="vid-badge" aria-hidden="true">▶ Reel</span></figure>`
-        : (i === 0 ? `<figure class="slide"${phStyle(m.img)}><img data-rs="big" data-pg src="${esc(u(m.img))}" alt="${esc(p.title)} – photo ${i + 1}" width="1200" height="1600" fetchpriority="high" decoding="async"></figure>` : i === 1 ? `<figure class="slide"${phStyle(m.img)}><img data-rs="big" data-pg src="${esc(u(m.img))}" alt="${esc(p.title)} – photo ${i + 1}" width="1200" height="1600" decoding="async"></figure>` : `<figure class="slide"${phStyle(m.img)}><img data-rs="big" data-pg data-gal data-src="${esc(u(m.img))}" alt="${esc(p.title)} – photo ${i + 1}" width="1200" height="1600" decoding="async"><noscript><img src="${esc(u(m.img))}" alt="" width="1200" height="1600"></noscript></figure>`)).join("")}
+        : (i === 0 ? `<figure class="slide"${phStyle(m.img)}><img data-rs="big" data-pg src="${esc(u(m.img))}" alt="${esc(p.title)} – photo ${i + 1}" width="1200" height="1600" fetchpriority="high" decoding="async"></figure>` : i === 1 ? `<figure class="slide"${phStyle(m.img)}><img data-rs="big" data-pg src="${esc(u(m.img))}" alt="${esc(p.title)} – photo ${i + 1}" width="1200" height="1600" loading="lazy" decoding="async"></figure>` : `<figure class="slide"${phStyle(m.img)}><img data-rs="big" data-pg data-gal data-src="${esc(u(m.img))}" alt="${esc(p.title)} – photo ${i + 1}" width="1200" height="1600" decoding="async"><noscript><img src="${esc(u(m.img))}" alt="" width="1200" height="1600"></noscript></figure>`)).join("")}
     </div>
     ${gal.length > 1 ? `<div class="dots" data-dots>${gal.map((_, i) => `<button aria-label="Slide ${i + 1}"${i === 0 ? ' class="on"' : ""}></button>`).join("")}</div>
     <div class="thumbs">${gal.map((m, i) => `<button class="thumb${i === 0 ? " on" : ""}${m.video ? " thumb-video" : ""}" data-go="${i}" aria-label="${m.video ? "Video" : "Photo " + (i + 1)}"><img decoding="async" src="${esc(u(m.video ? (p.images[0] || "") : m.img))}" alt="" width="120" height="180" loading="lazy"></button>`).join("")}</div>` : ""}
@@ -2889,7 +2893,7 @@ for (const x of INTL_PAGES) {
   const T = INTL_UI[x.lang], words = String(x.match || "").toLowerCase().split(",").map((w) => w.trim()).filter(Boolean);
   const P = x.product ? products.find((q) => q.slug === x.product && !q.coming && q.price !== null) : null; if (x.product && !P) { console.log("intl page skipped (product not live):", x.url); continue; }
   if (P && !x.en) x.en = P.url;
-  const prodBlock = P ? `<section class="wrap section intl-prod"><div class="intl-prod-grid">${P.images.slice(0, 2).map((im, k) => `<img src="${esc(u(im))}" alt="${esc(k ? x.alt2 || x.alt || x.h1 : x.alt || x.h1)}" width="1200" height="1600"${k ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">`).join("")}</div>
+  const prodBlock = P ? `<section class="wrap section intl-prod"><div class="intl-prod-grid">${P.images.slice(0, 2).map((im, k) => `<img src="${esc(u(im))}" alt="${esc(k ? x.alt2 || x.alt || x.h1 : x.alt || x.h1)}" width="1200" height="1600"${k ? ' loading="lazy"' : ' fetchpriority="high" data-lcp-wide'} decoding="async">`).join("")}</div>
 <div class="intl-prod-buy"><p class="intl-price"><b>${P.intl && P.price_usd ? `${esc(x.price_label || "")} US$ ${P.price_usd}` : ""}</b></p>${P.sizes.length ? `<p>${esc(x.sizes_label || "")} ${esc(P.sizes.filter((z) => !/custom/i.test(z)).join(" · "))}</p>` : ""}<a class="btn btn-block" href="${u(P.url)}" hreflang="en">${esc(x.buy || "Buy")}</a>${x.buy_note ? `<p class="small muted">${esc(x.buy_note)}</p>` : ""}</div></section>` : "";
   const items = P || x.match === undefined || x.max === 0 ? [] : (words.length ? products.filter((p) => words.some((w) => [p.title, p.category, p.fabric, p.print_work.join(" ")].join(" ").toLowerCase().includes(w))) : products).filter((p) => !p.coming && p.intl).slice(0, num(x.max) || 12);
   const waL = waLink(x.wa_text || `Hello ${brand}! (${x.lang.toUpperCase()}) ${x.h1}`);
@@ -2913,7 +2917,7 @@ for (const x of INTL_PAGES) {
   ${x.type === "b2b" && cat ? `<p class="small" style="margin-top:10px"><a class="link" href="${esc(cat)}" target="_blank" rel="noopener">${esc(x.catalogue_label || "Print catalogue")}</a></p>` : ""}
   ${x.en ? `<p class="small" style="margin-top:10px"><a href="${u(x.en)}" hreflang="en" lang="en">${esc(T.en)}</a></p>` : ""}
 </div></section>
-${prodBlock}${items.length ? `<section class="wrap section" id="land-shop"><div class="section-head"><div><p class="eyebrow">${esc(T.from)}</p><h2>${esc(x.products_title || T.from)}</h2></div><a class="link" href="${u("shop/")}">${esc(T.all)}</a></div><div class="grid">${items.map((p, i) => card(p, i < 2 ? i : 9)).join("")}</div></section>` : ""}
+${prodBlock}${items.length ? `<section class="wrap section" id="land-shop"><div class="section-head"><div><p class="eyebrow">${esc(T.from)}</p><h2>${esc(x.products_title || T.from)}</h2></div><a class="link" href="${u("shop/")}">${esc(T.all)}</a></div><div class="grid">${items.map((p, i) => (i ? card(p, 9) : card(p, 0).replace(' fetchpriority="high"', ' fetchpriority="high" data-lcp-wide'))).join("")}</div></section>` : ""}
 <section class="wrap section prose land-body">${md(x.body || "")}</section>
 ${form}
 ${x.faq.length ? `<section class="wrap section faq"><div class="section-head"><h2>${esc(T.faq)}</h2></div>${x.faq.map((q) => `<details><summary>${esc(q.q)}</summary><div>${paras(q.a)}</div></details>`).join("")}</section>` : ""}

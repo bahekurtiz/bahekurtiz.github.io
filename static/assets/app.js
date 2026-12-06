@@ -632,7 +632,8 @@
     if (psel) { const usd = isUSD(), cur = usd ? "$" : "₹", f = (n) => cur + Number(n).toLocaleString("en-IN");
       const raw = (BK.bands && (BK.bands[usd ? "usd" : "inr"] || []).length ? BK.bands[usd ? "usd" : "inr"] : null) || (usd ? [[0, 25], [25, 50], [50, 80], [80, 0]] : [[0, 800], [800, 1500], [1500, 2500], [2500, 0]]);
       const bands = raw.map(([lo, hi]) => [`${lo}-${hi || ""}`, !lo ? `Under ${f(hi)}` : !hi ? `${f(lo)}+` : `${f(lo)} – ${f(hi)}`]);
-      psel.insertAdjacentHTML("beforeend", bands.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")); }
+      const keep = psel.value; [...psel.options].forEach((o) => { if (o.value) o.remove(); }); // the page ships the ₹ bands (no layout shift for India); rebuilt here for the visitor's currency
+      psel.insertAdjacentHTML("beforeend", bands.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")); if (keep && !usd) psel.value = keep; }
     const KEYS = ["size", "color", "price", "fabric", "print", "occ", "neck", "sleeve", "len", "stock"];
     const test = (c, k, v) => { const d = c.dataset, list = (x) => String(x || "").split("|");
       if (k === "size") return list(d.sizes).includes(v) && !list(d.out).includes(v);
