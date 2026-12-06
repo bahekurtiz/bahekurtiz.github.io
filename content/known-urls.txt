@@ -187,6 +187,7 @@
 /ja/india-fuku-oroshi-oem/
 /ja/india-men-tunic/
 /ja/one-piece-anarkali/
+/occasion/haldi/
 /occasion/mehendi/
 /occasion/mehndi/
 /occasion/navratri/
@@ -267,12 +268,14 @@
 /ru/
 /shipping/
 /shop/
+/shop/college-tunics/
 /shop/embroidered-anarkali-suits/
 /shop/embroidered-kurta-pant-dupatta-sets/
 /shop/embroidered-tunics/
 /shop/gold-anarkali-suits/
 /shop/hand-block-print-kurta-pant-dupatta-sets/
 /shop/pink-kurta-pant-dupatta-sets/
+/shop/sanganeri-print-kurta-pant-dupatta-sets/
 /stories/bridesmaid-outfit-ideas-for-an-indian-wedding/
 /stories/how-to-style-a-white-linen-dress/
 /stories/indian-wedding-guest-outfits-under-60-dollars/

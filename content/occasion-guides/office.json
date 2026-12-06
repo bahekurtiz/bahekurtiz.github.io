@@ -1,24 +1,91 @@
 {
- "_help": "Guide for /occasion/office/ – 'office ethnic wear' cluster.",
+ "_help": "Guide for /occasion/office/ – 'office ethnic wear' / 'office wear kurta set' cluster. Prices in the table must match content/products (scripts/price-check.py). Owner plan 4 Dec: straight vs A-line, dupatta optional, winter layering, India + abroad delivery.",
  "h1": "Office Ethnic Wear: Kurta Sets & Kurtis for Work",
  "title": "Office Ethnic Wear: Kurta Sets for Work",
  "description": "Office ethnic wear for women: breathable cotton kurta sets, block print suits and tunics that look polished from desk to dinner. Made in Jaipur, XS–3XL.",
- "intro": "Polished, breathable kurta sets and tunics for the office – made in Jaipur",
+ "intro": "Office wear kurta sets, cotton kurtis and tunics for work – straight cuts and calm colours, made in our own unit in Sanganer, Jaipur",
  "heading": "Dressing ethnic for work",
  "sections": [
   {
    "h": "Quick answer",
    "p": [
-    "The best office ethnic wear is a straight cotton or cotton-blend kurta set with straight pants – breathable, easy to iron and neat enough for meetings. Hand block prints and subtle embroidery in muted or pastel colours look professional; keep heavy sequins and gota for festive days. Short tunic tops with trousers or jeans work for casual offices."
+    "The best office wear kurta set is a straight cotton kurta with straight pants, in a calm colour or a small hand block print – breathable, easy to wash and iron, and neat enough for meetings. Our office kurta pant sets cost ₹1,499 to ₹1,999 with free delivery across India, cotton co-ord and palazzo sets start at ₹1,199, and short cotton tunics to wear with your own trousers are ₹499. Keep heavy sequins and gota for festive days.",
+    "Every set is stitched in our own unit in Sanganer, Jaipur, in sizes XS–3XL, or to your bust, waist and hip at no extra cost."
    ]
   },
   {
-   "h": "What works at work",
+   "h": "Which office wear kurta set for which workplace",
+   "p": [
+    "Our real styles and India prices. All sizes XS–3XL; 3-piece = kurta, pants and dupatta."
+   ],
+   "table": {
+    "head": [
+     "Where you work",
+     "What works",
+     "Our pick"
+    ],
+    "rows": [
+     [
+      "Corporate office, client meetings",
+      "Straight kurta, straight pants, small print, collar or notched neck",
+      "[Megha grey hand block print set](/products/grey-hand-block-print-cotton-kurta-pant-kota-doria-dupatta-set/) – ₹1,799; [Nabha powder blue Sanganeri print set](/products/powder-blue-floral-hand-block-print-cotton-kurta-set-kota-dupatta/) – ₹1,999"
+     ],
+     [
+      "Bank, government office, formal days",
+      "3-piece set in a deep, quiet colour; full or 3/4 sleeves",
+      "[Neelima indigo kota doria set, full sleeves](/products/indigo-hand-block-print-kota-doria-kurta-pant-dupatta-set/) – ₹1,999; [Rajvi plum embroidered suit](/products/plum-purple-embroidered-cotton-3-piece-suit/) – ₹1,599"
+     ],
+     [
+      "School teacher, long days on your feet",
+      "Soft cotton that washes daily, pants with an easy waist",
+      "[Sheetal mint green block print set](/products/mint-green-hand-block-print-cotton-kurta-pant-dupatta-set-with-hand-work-yoke/) – ₹1,499; [Pankhuri rose pink block print set](/products/rose-pink-hand-block-print-cotton-kurta-pant-kota-doria-dupatta-set/) – ₹1,999"
+     ],
+     [
+      "No dupatta, please",
+      "2-piece kurta and pants",
+      "[Kokila baby pink embroidered kurta pant set](/products/baby-pink-bird-embroidered-cotton-kurta-pant-set/) – ₹1,599"
+     ],
+     [
+      "Office puja, Diwali or annual day",
+      "Embroidered cotton flex with an organza dupatta",
+      "[Shubhra off-white embroidered set](/products/off-white-embroidered-cotton-flex-kurta-pant-organza-dupatta-set/) – ₹1,799"
+     ],
+     [
+      "Casual Friday, start-ups",
+      "Short cotton tunic with your own trousers",
+      "[Neelambari navy embroidered tunic](/products/navy-blue-floral-embroidered-cotton-tunic-top/) – ₹499; [Mehr wine embroidered tunic](/products/wine-brown-embroidered-cotton-tunic-top/) – ₹499"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Straight or A-line for the office?",
+   "p": [
+    "Straight kurtas with side slits look sharper at a desk and under a cardigan – most of our office sets are straight. An A-line kurta, like the Kokila set, flares gently from the yoke and is kinder if you want room at the hip or sit for long hours. Both work; keep the length at the calf or knee and the pants straight rather than very wide palazzo."
+   ]
+  },
+  {
+   "h": "Dupatta or no dupatta?",
+   "p": [
+    "Most offices do not expect one. For daily wear skip it, or pin a light kota doria dupatta on one shoulder so it stays out of the way. Keep a printed or organza dupatta for presentations, office puja and festival days."
+   ]
+  },
+  {
+   "h": "Winter at work",
    "list": [
-    "Straight or A-line kurtas at knee or calf length.",
-    "Straight pants or cigarette pants rather than very wide palazzo for a sharper look.",
-    "A light dupatta, or none, for everyday; a printed one for presentations or office Diwali.",
-    "Colours: indigo, grey, powder blue, sage, peach and off-white."
+    "North India (December to February): a cotton set under a long cardigan, shawl or blazer, with warm leggings under straight pants if you need them.",
+    "Cold air-conditioned offices: pick full sleeves, like the Neelima set, or 3/4 sleeves with a light jacket.",
+    "South and West India: the same cotton and kota doria sets work all winter."
+   ]
+  },
+  {
+   "h": "Buying in India",
+   "list": [
+    "Delivery: free across India.",
+    "Ready sizes: dispatched in 7–10 working days, then about 3–5 days to reach you.",
+    "Custom fit (your measurements, no extra cost): dispatched in 10–15 working days.",
+    "Returns: ready sizes within 7 days of delivery, unused with tags.",
+    "Payment: prepaid only – UPI, cards or netbanking. No cash on delivery."
    ]
   },
   {
@@ -40,6 +107,22 @@
   [
    "Can I wear a kurti with trousers to work?",
    "Yes – a short tunic or kurti with straight trousers is a smart-casual office look in India and abroad."
+  ],
+  [
+   "What is the price of an office wear kurta set?",
+   "Our office kurta pant sets cost ₹1,499 to ₹1,999 in India with free delivery; cotton co-ord and palazzo sets start at ₹1,199 and short cotton tunics for work are ₹499."
+  ],
+  [
+   "Should an office kurta be straight or A-line?",
+   "Straight looks sharper and layers well under a cardigan or blazer; A-line gives more room at the hip. Most of our office sets are straight, and the Kokila set is A-line."
+  ],
+  [
+   "Can I wear a cotton kurta set to the office in winter?",
+   "Yes. Wear it under a long cardigan, shawl or blazer, or choose full sleeves for cold offices. In South and West India the same cotton sets work all winter."
+  ],
+  [
+   "How long does delivery take in India, and is COD available?",
+   "Ready sizes are dispatched in 7–10 working days and reach you in about 3–5 days more; custom fit takes 10–15 working days to dispatch. Delivery is free. Payment is prepaid only – there is no cash on delivery."
   ]
  ]
 }

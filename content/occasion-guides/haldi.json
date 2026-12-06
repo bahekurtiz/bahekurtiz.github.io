@@ -1,0 +1,78 @@
+{
+ "_help": "Guide + matching rule for /occasion/haldi/ – India searches 'haldi outfit', 'yellow suit for haldi'. Products tagged 'Haldi' come first, then yellow, mustard and mint styles (not dresses or co-ords). The haldi guest guide (blog) owns 'what to wear to a haldi'; this page is the shop. Prices next to product links must match content/products (scripts/price-check.py).",
+ "match_words": "yellow|mustard|mint",
+ "exclude_category": "dress|co-ord",
+ "h1": "Haldi Outfits: Yellow Suits & Cotton Anarkalis",
+ "title": "Haldi Outfit – Yellow Suits for Haldi",
+ "description": "Haldi outfits for women: yellow and mustard suits, cotton Anarkalis and short kurtis that wash easily after the haldi. Made in Jaipur, XS–3XL, free delivery in India.",
+ "intro": "Yellow suits for haldi, mustard cotton Anarkalis and bright kurtis – cotton you can wash after the ceremony",
+ "heading": "Choosing a haldi outfit",
+ "sections": [
+  {
+   "h": "Quick answer",
+   "p": [
+    "The classic haldi outfit is a yellow or mustard suit in cotton – bright like the haldi itself, cool for a morning ceremony and easy to wash if the paste lands on you. Our closest match is the [Swarna mustard cotton Anarkali suit](/products/mustard-floral-print-cotton-anarkali-suit-set-kota-doria-dupatta/) – ₹1,999, with a kota doria dupatta. Mint and pink work too if you do not want yellow."
+   ]
+  },
+  {
+   "h": "Our haldi outfits and prices",
+   "table": {
+    "head": [
+     "Outfit",
+     "Why it works for haldi"
+    ],
+    "rows": [
+     [
+      "[Swarna – mustard cotton Anarkali suit](/products/mustard-floral-print-cotton-anarkali-suit-set-kota-doria-dupatta/) – ₹1,999",
+      "The traditional yellow look; cotton with a light kota doria dupatta"
+     ],
+     [
+      "[Shagun – rani pink cotton Anarkali, pearl and mirror hand work](/products/pink-cotton-anarkali-suit-pearl-mirror-hand-work-printed-organza-cutwork-dupatta/) – ₹2,699",
+      "For the sister or bhabhi – bright, and still cotton"
+     ],
+     [
+      "[Sheetal – mint green block print suit](/products/mint-green-hand-block-print-cotton-kurta-pant-dupatta-set-with-hand-work-yoke/) – ₹1,499",
+      "Fresh pastel, 3-piece cotton set, easy to sit on the floor in"
+     ],
+     [
+      "[Champa – yellow cotton kurti, black embroidery](/products/yellow-black-embroidered-cotton-tunic-top/) – ₹499",
+      "Budget yellow look with a white palazzo and a bright dupatta"
+     ],
+     [
+      "[Sunehri – mustard ikat cotton kurti](/products/mustard-yellow-ikat-print-cotton-tunic-top/) – ₹499",
+      "Young guests, Indo-western with palazzo or jeans"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Tips for the day",
+   "list": [
+    "Fabric: cotton or kota doria. Keep silk, velvet and delicate organza for the evening functions.",
+    "Colour: yellow and mustard are the tradition; mint, coral and pink also look good in daylight photos. Plain white shows every haldi stain.",
+    "Fit: a kurta set or a flared Anarkali lets you sit on the floor and dance.",
+    "Timing: ready sizes are dispatched in 7–10 working days and reach you in about 3–5 days; custom fit is dispatched in 10–15 working days. Delivery is free across India, prepaid only (no cash on delivery), with 7-day returns on unused ready sizes."
+   ]
+  },
+  {
+   "h": "More haldi ideas",
+   "p": [
+    "Guest outfit ideas, colours and what to avoid: [haldi outfit ideas for guests](/blog/haldi-outfit-ideas-for-guests/). In Hindi: [हल्दी में क्या पहनें](/hi/haldi-outfit/)."
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What colour should I wear to a haldi?",
+   "Yellow or mustard is the tradition. Mint, coral, peach and pink also work. Avoid plain white – haldi stains show at once."
+  ],
+  [
+   "Which fabric is best for a haldi outfit?",
+   "Cotton – it is cool for a daytime ceremony and washes easily if haldi gets on it."
+  ],
+  [
+   "What is the price of a yellow suit for haldi?",
+   "Our mustard cotton Anarkali suit is ₹1,999 with a dupatta; yellow cotton kurtis are ₹499. Delivery is free across India."
+  ]
+ ]
+}
