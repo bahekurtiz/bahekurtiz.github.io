@@ -300,6 +300,14 @@
      "shown_instead": "Aza, Lashkaraa, The Knot, WeddingWire, Pink Phulkari"
     }
    ]
+  },
+  {
+   "date": "2026-12-07",
+   "tool": "web search (US index) used by AI assistants",
+   "found": 0,
+   "of": 20,
+   "checked": 10,
+   "note": "10 of 20 checked (brand 'Bahe Kurtiz', site:bahekurtiz.com, Q1–Q5, Q6, Q13, Q14, Q18): 0 found. Brand query still shows only Tuncel Kurtiz and site: returns nothing, so the other 10 were not run (same index, same result). Shown instead: Aza Fashions (Jaipur kurta, Tamil guide), House of Indya + Libas (velvet Anarkali UK), Kalki + Anita Dongre (block print USA), Fabricoz/Kaash (Anarkali free US shipping), IndiaMART/TextileInfomedia (Jaipur manufacturer, private label). Crawlers 200, IndexNow Bing/api/Yandex 200 daily."
   }
  ]
 }
