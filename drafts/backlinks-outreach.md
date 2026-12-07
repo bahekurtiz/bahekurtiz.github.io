@@ -14,7 +14,7 @@ Before sending, open each site and check it is still active and takes contributi
 | IndiaMART, TradeIndia, ExportersIndia (free plans) | B2B buyers search here; profile links count as citations | Wholesale page link: https://bahekurtiz.com/wholesale/ – same NAP |
 | Etsy shop "BaheKurtiz" (live) | Shop "About" → website link | Add https://bahekurtiz.com in the shop announcement / About |
 | Pinterest business (live) | Image traffic | Claim website, enable Rich Pins (product feed already at /feeds/pinterest-products.xml) |
-| Jaipur / Rajasthan business directories (JustDial, Sulekha) | Local citations | Same NAP: Bahe Kurtiz, Rampura Road, Sanganer, Jaipur, Rajasthan 302029, India, +91 7073350886 |
+| Jaipur / Rajasthan business directories (JustDial, Sulekha) | Local citations | Same NAP: Bahe Kurtiz, Plot No. 140, Kanak Vihar, Kankha Ki Dhani, Sanganer, Jaipur, Rajasthan 302029, India, +91 7073350886 |
 
 ## 2. Craft and block print (strongest topical links)
 

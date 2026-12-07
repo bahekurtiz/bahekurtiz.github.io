@@ -18,7 +18,7 @@ Last checked: 7 December 2026.
 | In clothing since | 2018 |
 | Brand started | 2020 (during the lockdown), in Jaipur |
 | Made in | Own stitching unit in Sanganer, Jaipur, Rajasthan, India |
-| Address | Rampura Road, Sanganer, Jaipur, Rajasthan 302029, India |
+| Address | Plot No. 140, Kanak Vihar, Kankha Ki Dhani, Sanganer, Jaipur, Rajasthan 302029, India |
 | Phone / WhatsApp | +91 7073350886 |
 | Email | bahekurti@gmail.com |
 | Website | https://bahekurtiz.com |
@@ -77,7 +77,7 @@ Kurtis, kurta sets & Anarkalis from our own unit in Sanganer, Jaipur 🇮🇳 Sh
 Kurtis, kurta sets & Anarkali suits made in our own unit in Sanganer, Jaipur. Retail + wholesale.
 
 ### Facebook Page – About (long)
-Use **Story – Long** (section 2). Website: https://bahekurtiz.com · Phone: +91 7073350886 · Address: Rampura Road, Sanganer, Jaipur, Rajasthan 302029, India.
+Use **Story – Long** (section 2). Website: https://bahekurtiz.com · Phone: +91 7073350886 · Address: Plot No. 140, Kanak Vihar, Kankha Ki Dhani, Sanganer, Jaipur, Rajasthan 302029, India.
 
 ### X (Twitter) bio (max 160 characters)
 Bahe Kurtiz – kurtis, kurta sets & Anarkali suits made in our own unit in Sanganer, Jaipur. Ships worldwide. Wholesale & private label. bahekurtiz.com
@@ -126,7 +126,7 @@ Suresh Kumar Choudhary is the founder of Bahe Kurtiz, a women's ethnic wear bran
 
 ## 4. Rules
 1. Name is always **Bahe Kurtiz** (two words, capital B and K). Not "BaheKurtiz", "Bahe Kurti" or "Bahe Kurtis" – except the Etsy shop handle "BaheKurtiz", which is fixed by Etsy.
-2. Address, phone and website exactly as in section 1, on every profile.
+2. Address, phone and website exactly as in section 1, on every profile. Google Business Profile still shows "Rampura Road, Jaipur, Rajasthan 302029" (7 Dec 2026) – update it there to this same address and fix the map pin; then add the pin coordinates to settings.json (geo_latitude / geo_longitude).
 3. Ratings: only quote them with the date they were checked; update when re-checked. Never copy them into a profile that has its own ratings.
 4. No wholesale prices anywhere public.
 5. Do not promise duties paid for France or Japan.
