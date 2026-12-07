@@ -412,6 +412,13 @@ const socialIcon = (n) => {
 // trust strip: real ratings from our marketplace shops (settings.trust_ratings) – visible text only, deliberately NOT in any schema
 const MOQ_SHORT = esc(String(S.wholesale_moq || "15–20 pieces per design").split(/[.(]/)[0].trim()); // short MOQ text from settings.wholesale_moq
 const TRUST = (Array.isArray(S.trust_ratings) ? S.trust_ratings : []).filter((t) => t && t.name && num(t.rating) && t.count);
+// Quick answer (owner 7 Dec, AI search): 2–3 plain lines at the top of important pages – what Bahe Kurtiz is, what it makes, where, who it sells to. Facts only (settings + site).
+const FOUNDER_NAME = S.founder_name || "Suresh Kumar Choudhary";
+const QA_TXT = {
+  brand: `${brand} is a women's Indian ethnic wear brand from Jaipur, India, founded by ${FOUNDER_NAME}. It makes kurta sets, Anarkali suits, kurtis and dresses – many hand block printed – in its own unit in Sanganer, Jaipur, and sells them direct to shoppers in India (₹) and worldwide (US$, free duties-paid shipping to the USA, UK, Canada, UAE, Australia and more), and to boutiques as wholesale and private label from ${MOQ_SHORT}.`,
+  b2b: `${brand} (${S.legal_name || brand}) is a manufacturer of kurtis, kurta sets, Anarkali suits and dresses with its own stitching unit in Sanganer, Jaipur, founded by ${FOUNDER_NAME}. It supplies boutiques, online sellers and brands in India and abroad: wholesale and private label from ${MOQ_SHORT}, samples in 7–8 days, prices on quote only.`,
+};
+const quickAnswer = (kind = "brand", extra = "", cls = "") => `<aside class="quick-answer${cls ? " " + cls : ""}" aria-label="Quick answer"><p><b>Quick answer:</b> ${QA_TXT[kind] || QA_TXT.brand}${extra ? " " + extra : ""}</p></aside>`;
 const trustStrip = (cls = "") => !TRUST.length ? "" : `<div class="trust-strip${cls ? " " + cls : ""}"><p class="trust-h"><span aria-hidden="true">★</span> Loved by customers on ${esc(TRUST.map((t) => t.name).join(" & "))}</p><ul>${TRUST.map((t) => `<li>${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">` : ""}<b>${esc(t.name)}</b> ${num(t.rating).toFixed(1)}★ <span class="muted">· ${esc(t.count)}</span>${t.url ? "</a>" : ""}</li>`).join("")}</ul><p class="trust-note small muted">Ratings on our ${esc(TRUST.map((t) => `${t.name} shop “${t.shop || brand}”`).join(" and "))}${S.trust_ratings_checked ? `, checked ${esc(S.trust_ratings_checked)}` : ""}. Same team, same Jaipur unit.</p></div>`;
 // local business (Google Business Profile: Clothing Shop + Wholesaler) – address, hours and Maps link from settings
 const HOURS = S.store_hours && Array.isArray(S.store_hours.days) ? S.store_hours : null;
@@ -423,7 +430,7 @@ const MAPS_URL = String(S.google_maps_url || "").trim() || `https://www.google.c
 const orgLd = {
   "@context": "https://schema.org", "@type": ["ClothingStore", "WholesaleStore", "OnlineStore"], "@id": SITE_URL + "/#store", name: brand, alternateName: ["Bahe Kurti", "Bahe Kurtis", "BaheKurtiz", "Bahe Kurtiz Jaipur", "बाहे कुर्तीज़"], url: SITE_URL + "/", founder: { "@type": "Person", "@id": SITE_URL + "/founder/#person", name: S.founder_name || "Suresh Kumar Choudhary", url: SITE_URL + "/founder/" }, foundingDate: "2020", foundingLocation: { "@type": "Place", name: "Jaipur, Rajasthan, India" },
   logo: LOGO_SQ ? { "@type": "ImageObject", url: abs(LOGO_SQ), contentUrl: abs(LOGO_SQ), width: 512, height: 512, caption: "BAHE कुर्तीज़ – Bahe Kurtiz logo" } : abs(logoImg || favImg || "images/site/logo-square-512.png"), image: LOGO_SQ ? [abs(LOGO_SQ), abs(S.hero_image || "images/site/hero.jpg")] : abs(S.hero_image || "images/site/hero.jpg"), description: `${S.tagline || "Handcrafted kurtis & dresses from Jaipur"}. Independent maker of women's Indian ethnic wear – hand block print kurta sets, Anarkali suits, co-ords and linen dresses – designed and stitched in its own unit in Sanganer, Jaipur, India. Sizes XS–3XL or free custom fit; retail in India and worldwide, plus wholesale and private label.`,
-  slogan: "Handmade in our Jaipur unit", knowsAbout: ["Hand block printing", "Sanganeri print", "Anarkali suits", "Kurta sets", "Indian wedding guest outfits", "Custom tailoring / made to measure", "Gota patti work", "Linen dresses", "Wholesale kurtis", "Private label clothing manufacturing"], areaServed: ["IN", "US", "GB", "CA", "AU", "AE", "SG", "MY", "NZ"],
+  slogan: "Handmade in our Jaipur unit", knowsAbout: ["Hand block printing", "Sanganeri print", "Anarkali suits", "Kurta sets", "Indian wedding guest outfits", "Custom tailoring / made to measure", "Gota patti work", "Linen dresses", "Wholesale kurtis", "Private label clothing manufacturing"], areaServed: ["IN", "US", "GB", "CA", "AU", "AE", "SG", "MY", "NZ", "FR", "JP"],
   address: { "@type": "PostalAddress", streetAddress: S.address_street || S.address || undefined, addressLocality: S.address_city || "Jaipur", addressRegion: S.address_region || "Rajasthan", postalCode: S.address_postcode || undefined, addressCountry: "IN" },
   hasMap: MAPS_URL, geo: GEO, openingHoursSpecification: HOURS ? [{ "@type": "OpeningHoursSpecification", dayOfWeek: HOURS.days.map((d) => "https://schema.org/" + d), opens: HOURS.opens, closes: HOURS.closes }] : undefined,
   telephone: PHONE || undefined, email: S.email || undefined, sameAs: [...sameAs, ...(S.google_maps_url ? [String(S.google_maps_url).trim()] : [])], contactPoint: waNumber ? [{ "@type": "ContactPoint", contactType: "customer service", telephone: PHONE, url: "https://wa.me/" + waNumber, email: S.email || undefined, areaServed: "Worldwide", availableLanguage: ["English", "Hindi"] }] : undefined, priceRange: intlOn ? "$$" : "₹₹", legalName: S.legal_name || undefined,
@@ -1087,7 +1094,7 @@ ${AUTO.chips.length ? `<div class="trend-chips">${AUTO.chips.map((c) => `<a clas
   const body = `
 ${storiesData.length ? `<nav class="stories" aria-label="Stories"><div class="stories-row">${storiesData.map((st, i) => `<button class="story" type="button" data-story="${i}"><span class="story-ring"><img decoding="async" src="${esc(u(st.c))}" alt="${esc(st.t)}" width="120" height="120" loading="lazy"></span><em>${esc(st.t)}</em></button>`).join("")}<a class="story" href="${u("feed/")}"><span class="story-ring story-feed">▶</span><em>Feed</em></a></div></nav>` : ""}
 ${live.on && live.url ? `<a class="live-strip" href="#live"><span class="live-dot"></span> LIVE NOW · ${esc(live.title)} <b>Watch & shop →</b></a>` : liveNextText ? `<div class="live-strip next">📺 Next live shopping: <b>${esc(liveNextText)}</b>${ytChan ? ` · <a href="${esc(ytChan)}" target="_blank" rel="noopener">Subscribe on YouTube</a>` : ""}</div>` : ""}
-<section class="brand-intro"><h1>${esc(brand)}<span style="display:block;font-size:.5em;font-weight:400;letter-spacing:.02em;margin-top:.3em">Indian Ethnic Wear, Handmade in Our Jaipur Unit</span></h1><p>Kurta sets, Anarkalis &amp; co-ords, hand block printed by our own karigars.</p><div class="bi-cta"><a class="btn" href="${u("shop/")}">Shop collection</a><a class="btn btn-ghost" href="${u("custom-stitched-indian-suits-made-to-measure/")}">Custom fit</a><a class="btn btn-ghost" href="${u("wholesale/")}">Wholesale</a></div></section>
+<section class="brand-intro"><h1>${esc(brand)}<span style="display:block;font-size:.5em;font-weight:400;letter-spacing:.02em;margin-top:.3em">Indian Ethnic Wear, Handmade in Our Jaipur Unit</span></h1><p>Kurta sets, Anarkalis &amp; co-ords, hand block printed by our own karigars.</p><div class="bi-cta"><a class="btn" href="${u("shop/")}">Shop collection</a><a class="btn btn-ghost" href="${u("custom-stitched-indian-suits-made-to-measure/")}">Custom fit</a><a class="btn btn-ghost" href="${u("wholesale/")}">Wholesale</a></div>${quickAnswer("brand", "", "qa-home")}</section>
 <section class="hero-wrap" aria-label="Featured" data-hero>
 <div class="hero-track" data-hero-track>
 ${slides.map((sl, i) => `<div class="hero hero-slide hero-full hero-same${sl.clean ? " hero-clean" : ""}${sl.auto ? " hero-auto" : ""}${i === 0 ? " on" : ""}"${sl.start ? ` data-start="${sl.start}"` : ""}${sl.end ? ` data-end="${sl.end}"` : ""}${i ? ' aria-hidden="true" inert' : ""}>
@@ -1273,11 +1280,11 @@ function listing({ file, pathname, h1, intro, items, title, description, crumbs,
   if (PG) { if (PG.h1) h1 = PG.h1; if (PG.title) title = `${PG.title} | ${brand}`; if (PG.description) description = clip(PG.description); if (PG.intro) intro = PG.intro; if (PG.sections) guide = PG;
     if (Array.isArray(PG.extra_categories)) items = [...items, ...products.filter((p) => !items.includes(p) && !p.coming && PG.extra_categories.includes(p.category))]; }
   const thin = ((/^(shop|craft|occasion)\/[^/]+\/$/.test(pathname) && items.length < 4 || DUP_SHOP.has(pathname)) && !(guide && guideWords(guide) >= 250)) || (/^collections\/[^/]+\/$/.test(pathname) && items.length < 3); if (thin) THIN.add(pathname);
-  const body = `
+  let body = `
 <section class="wrap section">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="${u()}">Home</a> / ${crumbs}</nav>
   <div class="list-head"><h1>${esc(h1)}</h1><p class="muted">${esc(intro)}</p></div>
-  ${top}${circles(pathname)}
+  <!--QA-->${top}${circles(pathname)}
   ${links.length ? `<nav class="auto-links" aria-label="Popular searches"><span class="muted small">Popular:</span> ${links.map(([t, h]) => `<a class="pill" href="${u(h)}">${esc(t)}</a>`).join("")}</nav>` : ""}
   <div class="filt"><button class="filt-btn" type="button" aria-expanded="false" onclick="var o=this.parentNode.classList.toggle('fopen');this.setAttribute('aria-expanded',o)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filter &amp; Sort</button>
   <div class="chips">
@@ -1298,6 +1305,7 @@ function listing({ file, pathname, h1, intro, items, title, description, crumbs,
   <p class="brand-facts small muted">${esc(brand)} – women's Indian ethnic wear designed and stitched in our own unit in Sanganer, Jaipur · wholesale from ${MOQ_SHORT}. <a class="link" href="${u("about/")}">About us</a></p>
   ${seo ? `<div class="seo-text">${paras(seo)}<p><a class="link" href="${u("wholesale/")}">Wholesale & private label →</a></p></div>` : ""}
 </section>`;
+  body = body.replace("<!--QA-->", /Quick answer/i.test(body) ? "" : quickAnswer());
   add(file, page({
     title, description, pathname, body, image: items[0]?.images[0], noindex: thin,
     ld: [...guideLd(guide), ...(!guide && /^(collections|occasion|craft)\/[^/]+\/$/.test(pathname) ? autoLd(autoCopy(h1, items)) : []), crumbLd([[h1, pathname]]), { "@context": "https://schema.org", "@type": "CollectionPage", name: h1, url: SITE_URL + "/" + pathname,
@@ -1845,7 +1853,43 @@ add("review/index.html", page({ title: `Write a Review | ${brand}`, description:
   <fieldset class="stars"><legend>Rating</legend>${[5, 4, 3, 2, 1].map((n) => `<label><input type="radio" name="rating" value="${n}"${n === 5 ? " checked" : ""}><span>${"★".repeat(n)}</span></label>`).join("")}</fieldset>
   <label>Your review<textarea name="msg" rows="4" required maxlength="800"></textarea></label><label class="check"><input type="checkbox" name="ok" value="yes" required> I agree that ${esc(brand)} may show my review and first name on the website.</label><button class="btn" type="submit">Send review</button></form><div data-svc-out aria-live="polite"></div>${REVIEW_URL ? "</details>" : ""}</section>
 <script>(function(){var q=new URLSearchParams(location.search).get("ref");var f=document.querySelector("[data-svc=review] [name=ref_order]");if(q&&f)f.value=q.slice(0,24);document.querySelectorAll("[data-rv-star]").forEach(function(a){a.addEventListener("pointerenter",function(){var n=+a.dataset.rvStar;document.querySelectorAll("[data-rv-star]").forEach(function(b){b.classList.toggle("on",+b.dataset.rvStar<=n)})})})})();</script>` }));
-infoPage("about/index.html", "about/", `Our Story – ${brand}, Jaipur`, S.about_title || "Our Story", paras(S.about_text) + `<p><a class="btn btn-ghost" href="${u("founder/")}">Meet our founder →</a></p><h2>Get in touch</h2>` + contactHtml, clip(`The story of ${brand}, Jaipur: hand block print kurtas, sets & dresses made in our own studio and shipped worldwide duties-paid.`));
+{ // About = the brand page (owner 7 Dec, AI search): facts only – founder, years, own unit, what we make, who we sell to, countries, marketplace ratings (visible text only, never schema), contact
+  const CP_LINKS = [["USA", "indian-clothes-online-usa/"], ["UK", "indian-clothes-online-uk/"], ["Canada", "indian-clothes-online-canada/"], ["Australia", "indian-clothes-online-australia/"], ["UAE", "indian-clothes-online-uae/"], ["Singapore", "indian-clothes-online-singapore/"], ["Malaysia", "indian-clothes-online-malaysia/"]].filter(([, l]) => landings.some((x) => x.url === l));
+  const row = (k, v) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`;
+  const html = quickAnswer() + paras(S.about_text) + `
+<h2>${esc(brand)} at a glance</h2>
+<table class="facts-table"><tbody>
+${row("Brand", esc(brand))}${S.legal_name ? row("Business name", esc(S.legal_name)) : ""}
+${row("Founder", `<a class="link" href="${u("founder/")}">${esc(FOUNDER_NAME)}</a>`)}
+${row("History", "Working with clothing since 2018 · the brand started in 2020, during the lockdown, in Jaipur")}
+${row("Made in", "Our own design and stitching unit in Sanganer, Jaipur – the home of hand block printing")}
+${row("What we make", categories.map((c) => `<a class="link" href="${u(c.url)}">${esc(c.plural)}</a>`).join(", "))}
+${row("Who we sell to", `Shoppers in India (prices in ₹) and worldwide (prices in US$) · boutiques, online sellers and brands: <a class="link" href="${u("wholesale/")}">wholesale</a> and <a class="link" href="${u("private-label-kurti-manufacturer-india/")}">private label</a> from ${MOQ_SHORT}`)}
+${row("Sizes", "XS–3XL (4XL in linen and velvet styles), plus free custom fit on every style")}
+${row("Payment", "Prepaid only – UPI and cards in India; PayPal or any debit/credit card abroad. No cash on delivery.")}
+${row("Dispatch", `Ready sizes ${SHIP.dMin}–${SHIP.dMax} working days · custom fit ${SHIP.cMin}–${SHIP.cMax} working days`)}
+${S.address ? row("Address", `${esc(S.address)} – <a class="link" href="${esc(MAPS_URL)}" target="_blank" rel="noopener">Find us on Google</a>`) : ""}
+${PHONE ? row("Phone / WhatsApp", `<a class="link" href="${esc(waLink(`Hi ${brand}!`))}" target="_blank" rel="noopener">${esc(PHONE)}</a>`) : ""}
+${S.email ? row("Email", `<a class="link" href="mailto:${esc(S.email)}">${esc(S.email)}</a>`) : ""}
+${HOURS ? row("Hours", esc(HOURS.text)) : ""}
+</tbody></table>
+<h2>Our story</h2>
+<p>${esc(FOUNDER_NAME)} started working with clothes in Jaipur in 2018 – sourcing fabric, sitting with block printers and tailors, and learning what women actually want to wear. When the lockdown stopped everything in 2020, he started ${esc(brand)} with one promise: real Jaipur craft and good designs at a fair price. Today every piece is designed by us and cut, stitched, checked and packed in our own unit in Sanganer. <a class="link" href="${u("founder/")}">Read the founder's story →</a></p>
+<h2>Who we sell to</h2>
+<ul>
+<li><b>Shoppers in India:</b> prices in ₹, prepaid, delivered ${SHIP.inMin}–${SHIP.inMax} days after dispatch – <a class="link" href="${u("shipping/")}">India shipping</a>.</li>
+<li><b>Shoppers abroad:</b> prices in US$, free express shipping with tracking, ${SHIP.intlMin}–${SHIP.intlMax} business days after dispatch – <a class="link" href="${u("international-shipping/")}">international shipping</a>.</li>
+<li><b>Boutiques, online sellers and brands:</b> wholesale, private label and export from ${MOQ_SHORT}, samples in 7–8 days, prices on quote only – <a class="link" href="${u("work-with-us/")}">all ways to work with us</a>.</li>
+</ul>
+<h2>Where we ship</h2>
+<p>All over India, and worldwide. Duties and taxes are included (DDP, nothing to pay on delivery) for the USA, UK, Canada, UAE, Australia, New Zealand, Saudi Arabia, Qatar, Singapore, Malaysia, Ireland, Germany, the Netherlands, Italy, Spain and South Africa. ${esc(NO_DDP_TXT)}</p>
+${CP_LINKS.length ? `<p>Country guides: ${CP_LINKS.map(([n, l]) => `<a class="link" href="${u(l)}">${n}</a>`).join(" · ")} · <a class="link" href="${u("fr/")}">France (FR)</a> · <a class="link" href="${u("ja/")}">Japan (JA)</a> · <a class="link" href="${u("international-shipping/")}">all countries</a></p>` : ""}
+${TRUST.length ? `<h2>Ratings on marketplaces</h2>${trustStrip()}` : ""}
+<p><a class="btn btn-ghost" href="${u("founder/")}">Meet our founder →</a></p><h2>Get in touch</h2>` + contactHtml;
+  // title + description unchanged (title rule: no change without 3 weeks since the last one – history not available before 4 Dec)
+  const desc = clip(`The story of ${brand}, Jaipur: hand block print kurtas, sets & dresses made in our own studio and shipped worldwide duties-paid.`);
+  add("about/index.html", page({ title: `Our Story – ${brand}, Jaipur`, description: desc, pathname: "about/", ld: [crumbLd([[S.about_title || "Our Story", "about/"]]), { "@context": "https://schema.org", "@type": "AboutPage", "@id": SITE_URL + "/about/#page", url: SITE_URL + "/about/", name: `About ${brand}`, mainEntity: { "@id": SITE_URL + "/#store" }, about: { "@id": SITE_URL + "/#store" } }], body: `<section class="wrap section prose"><nav class="crumbs" aria-label="Breadcrumb"><a href="${u()}">Home</a> / <span>${esc(S.about_title || "Our Story")}</span></nav><h1>${esc(S.about_title || "Our Story")}</h1>${html}</section>` }));
+}
 // ---------- Free style tools (size converter, wedding colour guide, outfit planner, squad order) ----------
 const TOOL_URLS = ["widget/", "tools/", "tools/indian-size-converter/", "tools/indian-wedding-colour-guide/", "tools/best-colours-for-your-skin-tone/", "tools/indian-wedding-outfit-finder/", "tools/indian-wedding-outfit-planner/", "tools/wedding-dress-code-card/", "tools/design-your-own-block-print-kurta/"];
 {
@@ -2314,6 +2358,7 @@ ${intlOn ? `<h2>🛃 No customs bill at your door</h2><p>Retail orders to the US
 <h1>${esc(FN)}</h1>
 <p class="lead"><em>Founder, ${esc(brand)} · Jaipur</em></p>
 <p class="lead">A Jaipur man with one stubborn idea: real Indian craft should not cost a fortune – and should never fall apart.</p>
+${quickAnswer()}
 ${FPHOTO ? `<figure class="founder-photo"><img src="${esc(u(FPHOTO))}" alt="${esc(FN)}, founder of ${esc(brand)}, Jaipur" width="600" height="750" decoding="async" style="max-width:340px;height:auto;border-radius:12px"><figcaption>${esc(FN)}, founder of ${esc(brand)}</figcaption></figure>` : ""}
 <figure><img src="${u("images/site/bahe-unit-jaipur-1.webp")}" alt="Inside the ${esc(brand)} unit in Jaipur – fabrics and cutting table" width="760" height="507" decoding="async"><figcaption>Inside our unit in Jaipur.</figcaption></figure>
 <h2>Where it began</h2>
@@ -2341,7 +2386,7 @@ ${waNumber ? `<p class="muted">Want to talk to us? <a class="link" href="https:/
 </section>`;
   add("founder/index.html", page({ title: `${FN} – Founder of ${brand}, Jaipur`, description: clip(`Meet ${FN}, founder of ${brand}. Working with clothes since 2018, he started the brand in Jaipur during the lockdown with one promise: real craft and the best designs at a fair price.`), pathname: "founder/", image: "images/site/bahe-unit-jaipur-1.webp", body, ld: [crumbLd([["Our Story", "about/"], ["Meet the Founder", "founder/"]]), person, prof], type: "profile" }));
 }
-infoPage("contact/index.html", "contact/", `Contact ${brand} – Order Help on WhatsApp, Jaipur`, "Contact Us", contactHtml, `Contact ${brand}, Jaipur for orders, sizes, custom requests and bulk enquiries. Chat with us on WhatsApp${S.email ? " or write to us by email" : ""}.`);
+infoPage("contact/index.html", "contact/", `Contact ${brand} – Order Help on WhatsApp, Jaipur`, "Contact Us", quickAnswer() + contactHtml, `Contact ${brand}, Jaipur for orders, sizes, custom requests and bulk enquiries. Chat with us on WhatsApp${S.email ? " or write to us by email" : ""}.`);
 infoPage("shipping/index.html", "shipping/", `Shipping Policy (India) – Dispatch & Delivery Times | ${brand}`, "Shipping Policy", (intlOn && S.intl_shipping_policy ? `<p class="intl-note cur-usd">🌍 Shopping from outside India? See our <a href="${u("international-shipping/")}">International Shipping</a> / <a href="${u("international-returns/")}">International Returns</a> policy.</p>` : "") + paras(S.shipping_policy), `Shipping policy of ${brand}: dispatch time from Jaipur, delivery time across India, tracking details and made-to-order timelines.`);
 infoPage("returns/index.html", "returns/", `Returns, Exchange & Refund Policy | ${brand}`, "Returns, Exchange & Refunds", (intlOn && S.intl_return_policy ? `<p class="intl-note cur-usd">🌍 Shopping from outside India? See our <a href="${u("international-shipping/")}">International Shipping</a> / <a href="${u("international-returns/")}">International Returns</a> policy.</p>` : "") + paras(S.return_policy), `Return, exchange and refund policy of ${brand}: how to request an exchange, eligible products and refund timelines for online payments.`);
 infoPage("privacy/index.html", "privacy/", `Privacy Policy – How We Use Your Details | ${brand}`, "Privacy Policy", paras(S.privacy_policy), `Privacy policy of ${brand}: what details we collect for your order, how we use them, secure payments via Razorpay and how to delete your data.`);
@@ -2363,7 +2408,7 @@ if (S.intl_shipping_policy) {
 <p class="small muted">Dispatch first: ready sizes ${SHIP.dMin}–${SHIP.dMax} working days, custom fit ${SHIP.cMin}–${SHIP.cMax} working days. Prices are in US dollars; your card or PayPal is charged in USD and your bank converts to your currency. Shipping somewhere else? Ask us on WhatsApp.</p>
 ${local.length ? `<h2>Local festivals we prepare for</h2><ul>${local.map((e) => `<li><b>${esc(e.name)}</b> – ${dShort(e.date)} ${e.date.slice(0, 4)}${e.markets ? ` (${e.markets.join(", ")})` : ""}${pubNote(e.note) ? `. ${esc(pubNote(e.note))}` : ""}</li>`).join("")}</ul>` : ""}
 <p>Every upcoming festival with last order dates: <a href="${u("festival/")}">festival calendar</a>. Sending a gift to family in India instead? <a href="${u("gift-to-india/")}">Gift to India</a>.</p>`;
-  infoPage("international-shipping/index.html", "international-shipping/", `International Shipping: Delivery Times by Country | ${brand}`, "International Shipping", paras(S.intl_shipping_policy) + extra, `Free duties-paid express shipping from Jaipur to the USA, UK, Canada, Australia, UAE and more: delivery times by country and festival order dates.`);
+  infoPage("international-shipping/index.html", "international-shipping/", `International Shipping: Delivery Times by Country | ${brand}`, "International Shipping", quickAnswer() + paras(S.intl_shipping_policy) + extra, `Free duties-paid express shipping from Jaipur to the USA, UK, Canada, Australia, UAE and more: delivery times by country and festival order dates.`);
 }
 if (S.intl_return_policy) infoPage("international-returns/index.html", "international-returns/", `International Returns & Refunds | ${brand}`, "International Returns & Refunds", paras(S.intl_return_policy), `International returns at ${brand}: ${num(S.intl_return_days) || 14}-day returns on ready sizes, faulty or wrong items sorted at our cost, and how refunds are paid.`);
 
@@ -2463,6 +2508,7 @@ add("wishlist/index.html", page({ title: `Wishlist | ${brand}`, description: "Yo
     <p style="margin-top:10px">Private label, your own design, wholesale, one piece for yourself or starting a brand? <a href="${u("work-with-us/")}" style="color:inherit;text-decoration:underline">Find your path →</a></p>
   </div>
 </section>
+<div class="wrap">${quickAnswer("b2b")}</div>
 <section class="wrap section">
   <div class="svc">
     <article>${I.box}<h2>Wholesale</h2><p>Ready designs and running styles for boutiques, retailers and online sellers. Mixed sizes and colours per design.</p></article>
@@ -2855,6 +2901,7 @@ for (const l of landings) {
   ${l.over && l.ended_lead ? `<p class="lead">${esc(l.ended_lead)}</p>` : l.lead ? `<p class="lead">${esc(l.type === "shop" && !/^(indian-clothes-online|custom-stitched)/.test(l.slug) ? (postClean(l.lead) || l.lead) : l.lead)}</p>` : ""}
   <div class="hero-cta">${waL ? `<a class="btn btn-wa" href="${esc(waL)}" target="_blank" rel="noopener">${I.wa} WhatsApp us</a>` : ""}${l.type === "shop" ? `<a class="btn btn-light" href="#land-shop">Shop the collection</a>` : `<a class="btn btn-light" href="${u("wholesale/")}#enquiry">Get a quotation</a>`}</div>
 </div></section>
+${/## Quick answer/i.test(l.body || "") ? "" : `<div class="wrap">${quickAnswer(l.b2b ? "b2b" : "brand")}</div>`}
 ${pathCards(l)}${items.length ? `<section class="wrap section" id="land-shop"><div class="section-head"><div><p class="eyebrow">From our collection</p><h2>${esc(l.products_title || "Styles we make")}</h2></div><a class="link" href="${u("shop/")}">View all →</a></div><div class="grid">${items.map((p, i) => card(p, i < 4 ? i + 1 : 9, { b2b: !!l.b2b })).join("")}</div></section>` : ""}
 <section class="wrap section prose land-body">${md(l.type === "shop" && !/^(indian-clothes-online|custom-stitched)/.test(l.slug) ? postClean(l.body || "") : (l.body || ""))}</section>
 ${l.b2b ? b2bBlock(l) : ""}

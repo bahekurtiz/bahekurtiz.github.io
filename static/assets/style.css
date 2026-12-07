@@ -1713,3 +1713,11 @@ body.is-b2b .card-ship,body.is-b2b .cart-welcome,body.is-b2b .cart-perks{display
 .season-push .section-head .muted{max-width:60ch;margin:.3em 0 0}
 .season-box{margin:28px 0;padding:18px 20px;border:1px solid var(--line);border-left:4px solid #6d1a36;border-radius:10px;background:var(--surface)}
 .season-box h2{margin:0 0 8px;font-size:1.25rem}.season-box ul{margin:0 0 10px;padding-left:1.1em}.season-box .grid{margin-top:8px}
+/* Quick answer box (AI search, 7 Dec) + about facts table */
+.quick-answer{max-width:780px;margin:12px auto 4px;padding:10px 14px;border-left:3px solid #b5651d;background:#faf6f0;border-radius:6px;text-align:left}
+.quick-answer p{margin:0;font-size:.9rem;line-height:1.5;color:#3b332d}
+.brand-intro .quick-answer{margin-top:16px}
+.prose .quick-answer{margin:10px 0 16px}
+.facts-table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:.93rem}
+.facts-table th,.facts-table td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid #eee3d6}
+.facts-table th{width:32%;font-weight:600;color:#3b332d}
