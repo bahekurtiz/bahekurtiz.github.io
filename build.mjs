@@ -1728,7 +1728,7 @@ ${related.length ? `<section class="wrap section"><div class="section-head"><h2>
     { "@type": "ListItem", position: 3, name: p.feed_title, item: SITE_URL + "/" + p.url }] };
   const myReel = reels.find((r) => r.product === p.slug && r.video);
   const pmini = myReel || p.video ? { video: u(myReel ? myReel.video : p.video), cover: myReel?.cover ? u(myReel.cover) : u(p.images[0] ? (rsHasW(p.images[0], 720) ? rsPath(p.images[0], 720) : p.images[0]) : ""), caption: myReel?.caption || "See it on", product: { title: p.title, url: u(p.url), image: u(p.images[0] || ""), price: priceHtml(p) } } : defaultMini();
-  const ogP = p.price !== null ? `${intlOn && p.intl && p.price_usd ? `<meta property="product:price:amount" content="${p.price_usd}"><meta property="product:price:currency" content="USD">` : `<meta property="product:price:amount" content="${p.price}"><meta property="product:price:currency" content="INR">`}<meta property="product:availability" content="${p.in_stock ? "in stock" : "preorder"}"><meta property="product:brand" content="${esc(brand)}">` : "";
+  const ogP = p.price !== null ? `${intlOn && p.intl && p.price_usd ? `<meta property="product:price:amount" content="${p.price_usd}"><meta property="product:price:currency" content="USD">` : `<meta property="product:price:amount" content="${p.price}"><meta property="product:price:currency" content="INR">`}<meta property="product:availability" content="${p.in_stock ? "in stock" : "preorder"}"><meta property="og:availability" content="${p.in_stock ? "instock" : "preorder"}"><meta property="product:brand" content="${esc(brand)}">` : "";
   add(p.url + "index.html", page({ og: p.coming ? "" : ogP, noindex: p.coming, mini: pmini, title: p.seo_title || `${p.title} | ${brand}`, description: desc, pathname: p.url, image: p.images[0], body: body.replace('<section class="wrap section recent"', faqHtml + '<section class="wrap section recent"'), ld: [...(p.price !== null && !p.coming ? [ld, crumbs, faqLd] : [crumbs, faqLd]), ...(videoLd(p) ? [videoLd(p)] : [])], type: "product", bodyClass: "pdp" }));
 }
 
@@ -3705,6 +3705,13 @@ ${items.map((p) => gitems(p, cur)).join("\n")}
     } }
   if (intlItems.length) fs.writeFileSync(path.join(OUT, "feeds/google-merchant-usd.xml"), gfeed(intlItems, "USD", `${brand} – International`));
   fs.writeFileSync(path.join(OUT, "feeds/google-merchant.xml"), gfeed(feedItems, "INR", brand));
+  // Pinterest catalog (owner 7 Dec): same items as the Google feed (RSS 2.0 + g: namespace, which Pinterest reads), but the link is the clean product URL
+  // (no ?size / #size), availability in Pinterest wording, one row per size grouped by item_group_id. INR feed = India, USD feed = abroad.
+  const pfeed = (items, cur, title) => gfeed(items, cur, title)
+    .replace(/(<g:link>[^<#]*)#size=[^<]*(<\/g:link>)/g, "$1$2")
+    .replace(/<g:availability>in_stock</g, "<g:availability>in stock<").replace(/<g:availability>out_of_stock</g, "<g:availability>out of stock<");
+  fs.writeFileSync(path.join(OUT, "feeds/pinterest.xml"), pfeed(feedItems, "INR", `${brand} – India (INR)`));
+  if (intlItems.length) fs.writeFileSync(path.join(OUT, "feeds/pinterest-usd.xml"), pfeed(intlItems, "USD", `${brand} – International (USD)`));
 }
 
 // installable app (PWA): manifest + a small service worker (network-first pages, cached assets)
