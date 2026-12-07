@@ -416,9 +416,10 @@ const TRUST = (Array.isArray(S.trust_ratings) ? S.trust_ratings : []).filter((t)
 const FOUNDER_NAME = S.founder_name || "Suresh Kumar Choudhary";
 const QA_TXT = {
   brand: `${brand} is a women's Indian ethnic wear brand from Jaipur, India, founded by ${FOUNDER_NAME}. It makes kurta sets, Anarkali suits, kurtis and dresses – many hand block printed – in its own unit in Sanganer, Jaipur, and sells them direct to shoppers in India (₹) and worldwide (US$, free duties-paid shipping to the USA, UK, Canada, UAE, Australia and more), and to boutiques as wholesale and private label from ${MOQ_SHORT}.`,
+  hi: `${brand} जयपुर (राजस्थान) का महिलाओं के एथनिक वियर का ब्रांड है, जिसके संस्थापक सुरेश कुमार चौधरी हैं। कुर्ता सेट, अनारकली सूट, कुर्ती और ड्रेस – कई हाथ की ब्लॉक छपाई वाले – सांगानेर, जयपुर के हमारे अपने यूनिट में बनते हैं। पूरे भारत में ऑनलाइन (₹, सिर्फ़ प्रीपेड, कैश ऑन डिलीवरी नहीं) और विदेश में (US$) बिकते हैं, और बुटीक के लिए होलसेल व प्राइवेट लेबल 15–20 पीस प्रति डिज़ाइन से।`,
   b2b: `${brand} (${S.legal_name || brand}) is a manufacturer of kurtis, kurta sets, Anarkali suits and dresses with its own stitching unit in Sanganer, Jaipur, founded by ${FOUNDER_NAME}. It supplies boutiques, online sellers and brands in India and abroad: wholesale and private label from ${MOQ_SHORT}, samples in 7–8 days, prices on quote only.`,
 };
-const quickAnswer = (kind = "brand", extra = "", cls = "") => `<aside class="quick-answer${cls ? " " + cls : ""}" aria-label="Quick answer"><p><b>Quick answer:</b> ${QA_TXT[kind] || QA_TXT.brand}${extra ? " " + extra : ""}</p></aside>`;
+const quickAnswer = (kind = "brand", extra = "", cls = "") => `<aside class="quick-answer${cls ? " " + cls : ""}"${kind === "hi" ? ' lang="hi"' : ""} aria-label="Quick answer"><p><b>${kind === "hi" ? "सीधा जवाब:" : "Quick answer:"}</b> ${QA_TXT[kind] || QA_TXT.brand}${extra ? " " + extra : ""}</p></aside>`;
 const trustStrip = (cls = "") => !TRUST.length ? "" : `<div class="trust-strip${cls ? " " + cls : ""}"><p class="trust-h"><span aria-hidden="true">★</span> Loved by customers on ${esc(TRUST.map((t) => t.name).join(" & "))}</p><ul>${TRUST.map((t) => `<li>${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">` : ""}<b>${esc(t.name)}</b> ${num(t.rating).toFixed(1)}★ <span class="muted">· ${esc(t.count)}</span>${t.url ? "</a>" : ""}</li>`).join("")}</ul><p class="trust-note small muted">Ratings on our ${esc(TRUST.map((t) => `${t.name} shop “${t.shop || brand}”`).join(" and "))}${S.trust_ratings_checked ? `, checked ${esc(S.trust_ratings_checked)}` : ""}. Same team, same Jaipur unit.</p></div>`;
 // local business (Google Business Profile: Clothing Shop + Wholesaler) – address, hours and Maps link from settings
 const HOURS = S.store_hours && Array.isArray(S.store_hours.days) ? S.store_hours : null;
@@ -2931,6 +2932,7 @@ for (const h of HI_PAGES) {
   <div class="hero-cta">${waL ? `<a class="btn btn-wa" href="${esc(waL)}" target="_blank" rel="noopener">${I.wa} WhatsApp करें</a>` : ""}<a class="btn btn-light" href="#land-shop">${esc(h.cta || "डिज़ाइन देखें")}</a></div>
   ${enUrl ? `<p class="small" style="margin-top:10px"><a href="${u(enUrl)}" hreflang="en" lang="en">Read in English</a></p>` : ""}
 </div></section>
+${/सीधा जवाब/.test(String(h.body || "") + String(h.intro || "")) ? "" : `<div class="wrap">${quickAnswer("hi")}</div>`}
 ${h.intro ? `<section class="wrap section prose land-body" lang="hi">${md(h.intro)}</section>` : ""}
 ${items.length ? `<section class="wrap section" id="land-shop"><div class="section-head"><div><p class="eyebrow" lang="hi">हमारे कलेक्शन से</p><h2 lang="hi">${esc(h.products_title || "चुनिंदा डिज़ाइन")}</h2></div><a class="link" href="${u("shop/")}" lang="hi">सब देखें →</a></div><div class="grid">${items.map((p, i) => card(p, i < 4 ? i + 1 : 9)).join("")}</div></section>` : ""}
 <section class="wrap section prose land-body" lang="hi">${md(h.body || "")}</section>
@@ -2979,7 +2981,7 @@ ${sib.length ? `<section class="wrap section prose"><h2>${esc(T.more)}</h2><ul>$
   add(x.url + "index.html", page({ title: x.seo_title || `${x.h1} | ${brand}`, description: clip(x.seo_description || x.lead || x.h1), pathname: x.url, body, ld, image: items[0]?.images[0], bodyClass: "landing-page intl-page", lang: x.lang }));
 }
 if (HI_PAGES.length) add("hi/index.html", page({ title: `बहे कुर्तीज़ – जयपुर के हाथ से बने कुर्ते, सूट और अनारकली | ${brand}`, description: "जयपुर के सांगानेर में हमारे अपने यूनिट में बने कुर्ती, कुर्ता सेट और अनारकली सूट। पूरे भारत में फ्री डिलीवरी, फ्री कस्टम फिट।", pathname: "hi/", lang: "hi", alt: "",
-  body: `<section class="wrap section prose" lang="hi"><nav class="crumbs" aria-label="Breadcrumb"><a href="${u()}">होम</a> / <span>हिंदी</span></nav><h1>बहे कुर्तीज़ – हिंदी में</h1><p class="lead">हम जयपुर के सांगानेर में अपने यूनिट में कुर्ती, कुर्ता सेट, अनारकली सूट और ड्रेस बनाते हैं। बीच में कोई ट्रेडर नहीं, इसलिए हाथ का काम सही दाम पर।</p><ul>${HI_PAGES.map((x) => `<li><a href="${u(x.url)}">${esc(x.h1)}</a> – ${esc(x.lead || "")}</li>`).join("")}</ul></section>` }));
+  body: `<section class="wrap section prose" lang="hi"><nav class="crumbs" aria-label="Breadcrumb"><a href="${u()}">होम</a> / <span>हिंदी</span></nav><h1>बहे कुर्तीज़ – हिंदी में</h1>${quickAnswer("hi")}<p class="lead">हम जयपुर के सांगानेर में अपने यूनिट में कुर्ती, कुर्ता सेट, अनारकली सूट और ड्रेस बनाते हैं। बीच में कोई ट्रेडर नहीं, इसलिए हाथ का काम सही दाम पर।</p><ul>${HI_PAGES.map((x) => `<li><a href="${u(x.url)}">${esc(x.h1)}</a> – ${esc(x.lead || "")}</li>`).join("")}</ul></section>` }));
 
 const WIDGET_FILES = [];
 // ---------- Bahe Widget: free embeddable size converter other websites can add with one line ----------
