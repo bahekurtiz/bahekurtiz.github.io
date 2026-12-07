@@ -18,8 +18,8 @@ Last checked: 7 December 2026.
 | In clothing since | 2018 |
 | Brand started | 2020 (during the lockdown), in Jaipur |
 | Made in | Own stitching unit in Sanganer, Jaipur, Rajasthan, India |
-| Address | Rampura Rd, Kankha Ki Dhani, Sanganer, Jaipur, Rajasthan 302029, India |
-| Phone / WhatsApp | +91 70733 50886 (same number: 7073350886) |
+| Address | Rampura Road, Sanganer, Jaipur, Rajasthan 302029, India |
+| Phone / WhatsApp | +91 7073350886 |
 | Email | bahekurti@gmail.com |
 | Website | https://bahekurtiz.com |
 | Hours | Mon–Sat 10:00–19:00 IST · Sunday closed · online store open 24/7 |
@@ -68,16 +68,16 @@ Bahe Kurtiz is a women's ethnic wear brand from Jaipur, India. Founder Suresh Ku
 ## 3. Platform-ready text
 
 ### Google Business Profile – description (max 750 characters)
-Bahe Kurtiz is a women's clothing manufacturer and store in Sanganer, Jaipur. Founded by Suresh Kumar Choudhary (in clothing since 2018, brand started in 2020), we design and stitch hand block print kurta sets, kurtis, Anarkali suits and dresses in our own unit. Shop online at bahekurtiz.com in India and worldwide – free express shipping with duties paid to the USA, UK, Canada, UAE, Australia and more. Wholesale and private label for boutiques from 15–20 pieces per design, samples in 7–8 days. Sizes XS–3XL plus free custom fit. Visits Mon–Sat 10:00–19:00. WhatsApp +91 70733 50886.
+Bahe Kurtiz is a women's clothing manufacturer and store in Sanganer, Jaipur. Founded by Suresh Kumar Choudhary (in clothing since 2018, brand started in 2020), we design and stitch hand block print kurta sets, kurtis, Anarkali suits and dresses in our own unit. Shop online at bahekurtiz.com in India and worldwide – free express shipping with duties paid to the USA, UK, Canada, UAE, Australia and more. Wholesale and private label for boutiques from 15–20 pieces per design, samples in 7–8 days. Sizes XS–3XL plus free custom fit. Visits Mon–Sat 10:00–19:00. WhatsApp +91 7073350886.
 
 ### Instagram bio (max 150 characters)
-Kurtis, kurta sets & Anarkalis from our own unit in Sanganer, Jaipur 🇮🇳 Ships worldwide · Wholesale & private label · WA +91 70733 50886
+Kurtis, kurta sets & Anarkalis from our own unit in Sanganer, Jaipur 🇮🇳 Ships worldwide · Wholesale & private label · WA +91 7073350886
 
 ### Facebook Page – intro (max 101 characters)
 Kurtis, kurta sets & Anarkali suits made in our own unit in Sanganer, Jaipur. Retail + wholesale.
 
 ### Facebook Page – About (long)
-Use **Story – Long** (section 2). Website: https://bahekurtiz.com · Phone: +91 70733 50886 · Address: Rampura Rd, Kankha Ki Dhani, Sanganer, Jaipur, Rajasthan 302029, India.
+Use **Story – Long** (section 2). Website: https://bahekurtiz.com · Phone: +91 7073350886 · Address: Rampura Road, Sanganer, Jaipur, Rajasthan 302029, India.
 
 ### X (Twitter) bio (max 160 characters)
 Bahe Kurtiz – kurtis, kurta sets & Anarkali suits made in our own unit in Sanganer, Jaipur. Ships worldwide. Wholesale & private label. bahekurtiz.com
@@ -89,7 +89,7 @@ Bahe Kurtiz makes hand block print kurta sets, kurtis, Anarkali suits and dresse
 Use **Story – Long** (section 2), then add:
 Shop: https://bahekurtiz.com
 Wholesale & private label: https://bahekurtiz.com/wholesale/
-WhatsApp: +91 70733 50886
+WhatsApp: +91 7073350886
 
 ### LinkedIn – headline / tagline (max 120 characters)
 Women's ethnic wear manufacturer, Sanganer, Jaipur – retail, wholesale & private label (kurtis, kurta sets, Anarkalis)
@@ -104,7 +104,7 @@ Kurta sets, kurtis & Anarkalis made in Jaipur
 Use **Story – Long** (section 2). Do not add a website link on Etsy (Etsy rules); say "made in our own unit in Sanganer, Jaipur".
 
 ### Telegram (wholesale channel) – description
-Bahe Kurtiz wholesale: kurtis, kurta sets and Anarkali suits direct from our own unit in Sanganer, Jaipur. 15–20 pieces per design, samples in 7–8 days, private label available. Prices on quote only – WhatsApp +91 70733 50886 · bahekurtiz.com/wholesale/
+Bahe Kurtiz wholesale: kurtis, kurta sets and Anarkali suits direct from our own unit in Sanganer, Jaipur. 15–20 pieces per design, samples in 7–8 days, private label available. Prices on quote only – WhatsApp +91 7073350886 · bahekurtiz.com/wholesale/
 
 ### B2B directories (IndiaMART, TradeIndia, JustDial, Exporters India etc.)
 - Company name: Anushka Creation (brand: Bahe Kurtiz)
@@ -117,7 +117,7 @@ Bahe Kurtiz wholesale: kurtis, kurta sets and Anarkali suits direct from our own
 
 ### Email / WhatsApp signature
 Suresh Kumar Choudhary · Founder, Bahe Kurtiz (Anushka Creation)
-Sanganer, Jaipur, India · +91 70733 50886 · https://bahekurtiz.com
+Sanganer, Jaipur, India · +91 7073350886 · https://bahekurtiz.com
 
 ### Press / media bio (third person)
 Suresh Kumar Choudhary is the founder of Bahe Kurtiz, a women's ethnic wear brand from Jaipur. Working with clothing since 2018, he started the brand in 2020 during the lockdown and runs its own stitching unit in Sanganer, Jaipur, selling to customers in India and abroad and to boutiques as wholesale and private label.
