@@ -8,7 +8,7 @@
 > No discount is mentioned anywhere. If you want a sale for Lohri, tell Claude first – prices are never changed automatically.
 
 ## Products to feature
-- Swarna – Mustard Floral Print Cotton Anarkali Suit Set with Kota Doria Dupatta – ₹1,999 / $52: https://bahekurtiz.com/products/mustard-floral-print-cotton-anarkali-suit-set-kota-doria-dupatta/
+- Swarna – Mustard Floral Print Cotton Anarkali Suit Set with Kota Doria Dupatta – ₹2,399 / $52: https://bahekurtiz.com/products/mustard-floral-print-cotton-anarkali-suit-set-kota-doria-dupatta/
 - Pankhuri – Rose Pink Hand Block Print Cotton Kurta Pant Set with Kota Doria Dupatta – ₹1,999 / $52: https://bahekurtiz.com/products/rose-pink-hand-block-print-cotton-kurta-pant-kota-doria-dupatta-set/
 - Kokila – Baby Pink Embroidered Cotton Kurta Pant Set with Bird Motif & Tassels – ₹1,599 / $48: https://bahekurtiz.com/products/baby-pink-bird-embroidered-cotton-kurta-pant-set/
 
@@ -31,7 +31,7 @@ Bright Punjabi colours with warm layers for the bonfire night – handmade in Ja
 ## Facebook post
 Lohri is on Wednesday, 13 January! Looking for something to wear? Bright Punjabi colours with warm layers for the bonfire night.
 Our picks:
-- Swarna – Mustard Floral Print Cotton Anarkali Suit Set with Kota Doria Dupatta – ₹1,999 / $52: https://bahekurtiz.com/products/mustard-floral-print-cotton-anarkali-suit-set-kota-doria-dupatta/
+- Swarna – Mustard Floral Print Cotton Anarkali Suit Set with Kota Doria Dupatta – ₹2,399 / $52: https://bahekurtiz.com/products/mustard-floral-print-cotton-anarkali-suit-set-kota-doria-dupatta/
 - Pankhuri – Rose Pink Hand Block Print Cotton Kurta Pant Set with Kota Doria Dupatta – ₹1,999 / $52: https://bahekurtiz.com/products/rose-pink-hand-block-print-cotton-kurta-pant-kota-doria-dupatta-set/
 - Kokila – Baby Pink Embroidered Cotton Kurta Pant Set with Bird Motif & Tassels – ₹1,599 / $48: https://bahekurtiz.com/products/baby-pink-bird-embroidered-cotton-kurta-pant-set/
 India: order by 23 Dec · USA, UK, Canada, UAE & Australia: order by 16 Dec (free shipping, duties paid)
@@ -50,7 +50,7 @@ Lohri is on Wednesday, 13 January. Bright Punjabi colours with warm layers for t
 ## WhatsApp broadcast
 *Lohri is on Wednesday, 13 January* ✨
 Bright Punjabi colours with warm layers for the bonfire night.
-• Swarna – Mustard Floral Print Cotton Anarkali Suit Set with Kota Doria Dupatta – ₹1,999 / $52
+• Swarna – Mustard Floral Print Cotton Anarkali Suit Set with Kota Doria Dupatta – ₹2,399 / $52
 https://bahekurtiz.com/products/mustard-floral-print-cotton-anarkali-suit-set-kota-doria-dupatta/
 • Pankhuri – Rose Pink Hand Block Print Cotton Kurta Pant Set with Kota Doria Dupatta – ₹1,999 / $52
 https://bahekurtiz.com/products/rose-pink-hand-block-print-cotton-kurta-pant-kota-doria-dupatta-set/
@@ -69,7 +69,7 @@ Hi {{ contact.FIRSTNAME | default : "there" }},
 Lohri is on Wednesday, 13 January. Bright Punjabi colours with warm layers for the bonfire night.
 
 Three styles we would pick:
-- Swarna – Mustard Floral Print Cotton Anarkali Suit Set with Kota Doria Dupatta – ₹1,999 / $52: https://bahekurtiz.com/products/mustard-floral-print-cotton-anarkali-suit-set-kota-doria-dupatta/
+- Swarna – Mustard Floral Print Cotton Anarkali Suit Set with Kota Doria Dupatta – ₹2,399 / $52: https://bahekurtiz.com/products/mustard-floral-print-cotton-anarkali-suit-set-kota-doria-dupatta/
 - Pankhuri – Rose Pink Hand Block Print Cotton Kurta Pant Set with Kota Doria Dupatta – ₹1,999 / $52: https://bahekurtiz.com/products/rose-pink-hand-block-print-cotton-kurta-pant-kota-doria-dupatta-set/
 - Kokila – Baby Pink Embroidered Cotton Kurta Pant Set with Bird Motif & Tassels – ₹1,599 / $48: https://bahekurtiz.com/products/baby-pink-bird-embroidered-cotton-kurta-pant-set/
 

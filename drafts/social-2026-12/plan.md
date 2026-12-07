@@ -209,7 +209,7 @@ Sources: Metricool "Instagram trends 2026" (https://metricool.com/instagram-tren
   #kurtiwithjeans #winteroutfit #handmadeinjaipur
 
 ### Reel 8 – Wed 23 Dec – Christmas outfit ideas (uses video you already have)
-- **Product:** Malini – Sage Green Taffeta Silk Gota Work Anarkali Suit Set with Sequin Organza Dupatta – ₹1,999 / $52
+- **Product:** Malini – Sage Green Taffeta Silk Gota Work Anarkali Suit Set with Sequin Organza Dupatta – ₹2,699 / $52
 - **Link:** https://bahekurtiz.com/products/sage-green-taffeta-silk-gota-work-anarkali-suit-set-with-sequin-organza-dupatta/?utm_source=instagram&utm_medium=organic&utm_campaign=social-2026-12
 - **Hook:** Christmas outfit ideas – Indian ethnic wear
 - **Existing video:** static/media/products/WhatsApp Video 2026-10-16 at 15.36.37 (1).mp4 (on the site: https://bahekurtiz.com/media/products/WhatsApp%20Video%202026-10-16%20at%2015.36.37%20(1).mp4)
@@ -283,7 +283,7 @@ Sources: Metricool "Instagram trends 2026" (https://metricool.com/instagram-tren
   #sangeetoutfit #anarkalisuit #indianweddingguest
 
 ### Reel 11 – Wed 30 Dec – Layering for a winter wedding abroad
-- **Product:** Meera – Royal Blue Georgette Anarkali Suit Set with Handwork & Gota Lace Dupatta – ₹1,799 / $52
+- **Product:** Meera – Royal Blue Georgette Anarkali Suit Set with Handwork & Gota Lace Dupatta – ₹2,399 / $52
 - **Link:** https://bahekurtiz.com/products/royal-blue-georgette-anarkali-suit-gota-handwork-dupatta/?utm_source=instagram&utm_medium=organic&utm_campaign=social-2026-12
 - **Hook:** How to layer an Indian outfit in winter
 - **Format:** step-by-step "layer with me".
@@ -304,8 +304,8 @@ Sources: Metricool "Instagram trends 2026" (https://metricool.com/instagram-tren
 
 ### Reel 12 – Fri 1 Jan – Lohri 2027 (India)
 - **Products:**
-  - Swarna – Mustard Floral Print Cotton Anarkali Suit Set with Kota Doria Dupatta – ₹1,999 / $52 – https://bahekurtiz.com/products/mustard-floral-print-cotton-anarkali-suit-set-kota-doria-dupatta/?utm_source=instagram&utm_medium=organic&utm_campaign=social-2026-12
-  - Gulmohar – Rust Red Kalamkari Print Cotton Anarkali Suit Set with Kota Doria Dupatta – ₹1,999 / $52 – https://bahekurtiz.com/products/rust-red-kalamkari-print-cotton-anarkali-suit-set-kota-doria-dupatta/?utm_source=instagram&utm_medium=organic&utm_campaign=social-2026-12
+  - Swarna – Mustard Floral Print Cotton Anarkali Suit Set with Kota Doria Dupatta – ₹2,399 / $52 – https://bahekurtiz.com/products/mustard-floral-print-cotton-anarkali-suit-set-kota-doria-dupatta/?utm_source=instagram&utm_medium=organic&utm_campaign=social-2026-12
+  - Gulmohar – Rust Red Kalamkari Print Cotton Anarkali Suit Set with Kota Doria Dupatta – ₹2,399 / $52 – https://bahekurtiz.com/products/rust-red-kalamkari-print-cotton-anarkali-suit-set-kota-doria-dupatta/?utm_source=instagram&utm_medium=organic&utm_campaign=social-2026-12
 - **Hook:** Lohri outfit ideas 2027 – mustard or rust?
 - **Shot list (15–20 s):**
   - 0–2 s: both side by side, text "Lohri outfit ideas 2027 – mustard or rust?".
