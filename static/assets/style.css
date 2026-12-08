@@ -1721,3 +1721,17 @@ body.is-b2b .card-ship,body.is-b2b .cart-welcome,body.is-b2b .cart-perks{display
 .facts-table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:.93rem}
 .facts-table th,.facts-table td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid #eee3d6}
 .facts-table th{width:32%;font-weight:600;color:#3b332d}
+/* Clarity fix (Dec 2026): quick answer sits at the end of listing/home/landing pages; floating WhatsApp smaller on mobile and never over the bottom nav or the footer's last lines */
+.qa-bottom{margin:28px auto 8px}.qa-bottom .quick-answer{margin:0 auto}
+@media (max-width:900px){.wa-float{width:44px;height:44px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom))}.wa-float svg{width:24px;height:24px}.site-footer{padding-bottom:64px}}
+/* Clarity dead clicks: tappable hero image, real size button, blog "Shop this look" row near the top */
+.hero-hit{position:absolute;inset:0}
+button.sz-lbl{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+.post-cover-link{display:block}
+.shop-look{margin:0 0 22px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface,#fff)}
+.shop-look-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px;font-size:.95rem}
+.shop-look-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.shop-look-item{text-decoration:none;color:var(--ink);font-size:.78rem;line-height:1.3}
+.shop-look-item img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;margin-bottom:4px}
+.shop-look-item span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:600px){.shop-look-row{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:30%;overflow-x:auto;scrollbar-width:none}}
