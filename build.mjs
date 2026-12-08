@@ -3926,6 +3926,9 @@ fs.writeFileSync(path.join(OUT, "brand-facts.json"), JSON.stringify({ updated: t
   sells: ["Retail in India (INR)", ...(intlOn ? ["Retail worldwide (USD)"] : []), "Wholesale", "Private label"], wholesale_moq: String(S.wholesale_moq || "").split(/[.(]/)[0].trim() || undefined, wholesale_prices: "Price on quote (written quote on WhatsApp)",
   address: S.address || undefined, phone: PHONE || undefined, whatsapp: waNumber ? "https://wa.me/" + waNumber : undefined, email: S.email || undefined, google_business_profile: MAPS_URL, ships_to: orgLd.areaServed, currencies: orgLd.currenciesAccepted, payment: "Prepaid only – no cash on delivery",
   profiles: orgLd.sameAs, files: { products: SITE_URL + "/products.json", llms: SITE_URL + "/llms.txt", agents: SITE_URL + "/agents.md" } }, null, 1) + "\n");
+// January guides in llms.txt + agents.md while they are in season (same live list as /bestsellers/)
+if (JAN_GUIDES.length) { const md = "\n## January 2027 outfit guides\n" + JAN_GUIDES.map(([, sl]) => { const b = JSON.parse(fs.readFileSync(path.join(ROOT, "content/blog", sl + ".json"), "utf8")); return `- [${b.title}](${SITE_URL}/blog/${sl}/): ${b.excerpt || ""}`; }).join("\n") + "\n";
+  for (const f of ["llms.txt", "agents.md"]) fs.appendFileSync(path.join(OUT, f), md); }
 for (const f of ["llms.txt", "llms-full.txt", "agents.md"]) { const fp = path.join(OUT, f), t = fs.readFileSync(fp, "utf8"); if (!/^Last updated:/m.test(t)) fs.writeFileSync(fp, t.replace("\n\n", `\n\nLast updated: ${today} · Brand facts (JSON): ${SITE_URL}/brand-facts.json\n\n`)); }
 
 // printable QR tags for the owner (not for Google)
