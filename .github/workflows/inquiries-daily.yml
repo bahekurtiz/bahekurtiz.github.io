@@ -1,0 +1,36 @@
+name: Daily inquiries report
+# Every day ~00:41 IST: counts of WhatsApp taps / quote forms / email taps by country → content/reports/inquiries-daily.md.
+# Mondays it also emails the "last 7 days by country" table to the owner (secrets BREVO_API_KEY, OWNER_EMAIL; skips if missing).
+on:
+  schedule:
+    - cron: "11 19 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: inquiries-daily
+  cancel-in-progress: false
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Write report
+        env:
+          INQ_KEY: ${{ secrets.INQ_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_SENDER: ${{ secrets.BREVO_SENDER }}
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+        run: node scripts/inquiries-daily.mjs
+      - name: Commit report
+        run: |
+          git config user.name "bahe-bot"
+          git config user.email "bot@bahekurtiz.com"
+          git add content/reports/inquiries-daily.md
+          git diff --cached --quiet && { echo "No change"; exit 0; }
+          git commit -m "report: daily inquiries $(date -u +%F)"
+          git pull --rebase
+          git push
