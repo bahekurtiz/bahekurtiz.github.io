@@ -1703,7 +1703,7 @@ body.is-b2b .card-ship,body.is-b2b .cart-welcome,body.is-b2b .cart-perks{display
 .rv-ver{color:#0e5b59;font-weight:600;font-style:normal}
 
 /* product video: the main block at the top of the product page (Google video indexing, 3 Dec 2026) */
-.pdp-video{margin:6px auto 14px}.pdp-video figure{margin:0}
+.pdp-video{margin:16px 0 14px}.pdp-video figure{margin:0}
 .pdp-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:min(60vh,560px);background:#1d1a17;border-radius:12px;object-fit:contain}
 .pdp-video figcaption{font-size:.85rem;line-height:1.5;color:var(--muted,#6b625a);margin:8px 2px 0}
 

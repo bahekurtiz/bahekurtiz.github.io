@@ -237,7 +237,7 @@
     slides?.addEventListener("scroll", () => { const i = Math.round(Math.abs(slides.scrollLeft) / slides.clientWidth); dots.forEach((d, k) => d.classList.toggle("on", k === i)); thumbs.forEach((t, k) => t.classList.toggle("on", k === i)); }, { passive: true });
     // sticky bar when main buttons scroll out of view
     const sticky = $("[data-sticky]"), main = $(".buy-row");
-    if (sticky && main && "IntersectionObserver" in window) new IntersectionObserver(([e]) => { const on = !e.isIntersecting && e.boundingClientRect.top < 0; sticky.classList.toggle("show", on); document.body.classList.toggle("sticky-on", on); }).observe(main);
+    if (sticky && main && "IntersectionObserver" in window) new IntersectionObserver(([e]) => { const on = !e.isIntersecting; /* also while the main buttons are still below the first screen (phones) */ sticky.classList.toggle("show", on); document.body.classList.toggle("sticky-on", on); }).observe(main);
   }
 
   // ---------- listing sort ----------
