@@ -705,10 +705,13 @@
   rm?.addEventListener("close", () => { stage.innerHTML = ""; unlockIfFree(); });
 
   // ---------- wholesale enquiry + contact message: saved to the Sheet first, WhatsApp / email are optional ----------
-  const doneBox = (box, form, saved, txt, subject) => {
+  // also opens a conversation in the Help Center (/api/help): the owner gets an email, replies in the dashboard, the buyer gets the reply by email and can answer on the website
+  const openTalk = (reason, f, txt) => fetch(BK.base + "api/help", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "create", reason, name: f.name, email: f.email, phone: f.phone || "", message: txt, hp: f.website || "" }) }).then((r) => r.json()).catch(() => ({ ok: false }));
+  const talkNote = (r, email) => r && r.ok && r.ticket && !/^H000000/.test(r.ticket) ? `<p class="talk-note">Your request number: <b>${r.ticket}</b>. We sent a link to your email – you can read our reply and write back on our website, no login needed. <a class="link" href="${BK.base}help/?t=${encodeURIComponent(r.ticket)}&e=${encodeURIComponent(email)}">Open the conversation →</a></p>` : "";
+  const doneBox = (box, form, saved, txt, subject, extra = "") => {
     const wa = BK.wa ? `<a class="btn btn-wa" href="https://wa.me/${BK.wa}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">WhatsApp</a>` : "";
     const em = BK.email ? `<a class="btn btn-ghost" href="mailto:${BK.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(txt)}">✉️ Email</a>` : "";
-    box.innerHTML = saved ? `<p><strong>✓ Thank you! We have received your message.</strong></p><p class="muted">We will reply by email, usually within a few hours. You can also message us here:</p><p class="msg-btns">${wa}${em}</p>`
+    box.innerHTML = saved ? `<p><strong>✓ Thank you! We have received your message.</strong></p>${extra}<p class="muted">We will reply by email, usually within a few hours. You can also message us here:</p><p class="msg-btns">${wa}${em}</p>`
       : `<p><strong>Almost done – choose how to send:</strong></p><p class="msg-btns">${em}${wa}</p>`;
     box.hidden = false; if (saved) form.hidden = true; box.scrollIntoView({ block: "center", behavior: "smooth" });
   };
@@ -719,7 +722,8 @@
     const txt = `Wholesale / private label enquiry\n\nName: ${f.name}\nBusiness: ${f.business || "-"}\nEmail: ${f.email || "-"}\nWhatsApp: ${f.phone || "-"}\nCountry: ${f.country}\nType: ${f.type}\nProducts: ${f.products || "-"}\nQuantity: ${f.qty || "-"}\nDetails: ${f.msg || "-"}`;
     track("Lead", { content_name: "wholesale" });
     sendSheet({ type: "wholesale", name: f.name, phone: f.phone || "", email: f.email || "", country: f.country, items: `${f.type} | ${f.business || "-"} | ${f.products || "-"} | qty ${f.qty || "-"} | ${f.msg || ""}`, consent: "no" });
-    doneBox($("[data-b2b-done]"), bf, !!BK.sheet, txt, "Wholesale enquiry");
+    const sb = bf.querySelector("[type=submit]"); if (sb) sb.disabled = true;
+    openTalk("Wholesale enquiry", f, txt).then((r) => { if (sb) sb.disabled = false; doneBox($("[data-b2b-done]"), bf, !!BK.sheet || !!(r && r.ok), txt, "Wholesale enquiry", talkNote(r, f.email)); });
   });
   const mf = $("[data-msg-form]");
   mf?.addEventListener("submit", (e) => {
@@ -728,7 +732,8 @@
     const txt = `Message from website\n\nName: ${f.name}\nEmail: ${f.email}\nPhone: ${f.phone || "-"}\nCountry: ${f.country || "-"}\n\n${f.msg}`;
     track("Lead", { content_name: "message" });
     sendSheet({ type: "message", name: f.name, phone: f.phone || "", email: f.email, country: f.country || "", items: f.msg.slice(0, 1200), consent: "no" });
-    doneBox($("[data-msg-done]"), mf, !!BK.sheet, txt, "Message from website");
+    const sm = mf.querySelector("[type=submit]"); if (sm) sm.disabled = true;
+    openTalk("Website message", f, txt).then((r) => { if (sm) sm.disabled = false; doneBox($("[data-msg-done]"), mf, !!BK.sheet || !!(r && r.ok), txt, "Message from website", talkNote(r, f.email)); });
   });
 
   // ---------- search (instant, from catalog) ----------
