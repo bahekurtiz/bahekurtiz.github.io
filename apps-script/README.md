@@ -9,6 +9,17 @@ Aapka **purana Sheet script waise hi chalta rahega** (orders likhna, dashboard k
 
 Code: is folder ki file `orders-api.gs`.
 
+## Naya version (v9 – review mein 1–5 photos + aap khud customer ka review daal sako) lagana – 3 minute
+
+Wahi steps jo 9 Dec ko kiye the: GitHub se `orders-api.gs` ka poora code copy → Apps Script mein Ctrl+A, Ctrl+V → Ctrl+S → Deploy ▾ → Manage deployments → ✏️ → Version: **New version** → Deploy.
+Line 19 par `VERSION = 9` dikhna chahiye, aur check link mein `"version":9`. (Naya Drive permission nahi maangega – photos pehle wale "Bahe Review photos" folder mein hi jaati hain.)
+
+**v9 kya karta hai:**
+- Customer product page se **1–5 photos** bhej sakta hai (phone camera / gallery, JPG / PNG / HEIC). Browser photo ko pehle hi chhota kar deta hai (~200–400 KB).
+- Photos Drive ke "Bahe Review photos" folder mein; Sheet ke Reviews tab ke **Photo** column mein file IDs comma se (`id1,id2,…`). Approve karte hi sab photos website par dikhti hain.
+- Dashboard → ⭐ Customer reviews → **➕ Customer ka review khud daalo**: WhatsApp / Gmail par aaya review (naam, country, rating, text, photos) – customer ki permission ka tick zaroori. Ye seedha Approved hota hai, Source column mein `owner · WhatsApp` likha jaata hai, aur website par chhota sa "shared with us via WhatsApp" dikhta hai.
+- v9 lagane se pehle bhi website chalti rahegi – tab tak review ki sirf **pehli** photo save hogi, aur "khud daalo" button "v9 lagao" bolega.
+
 ## Naya version (v8 – website par hi reply: review ke neeche jawab + enquiry ke jawab) lagana – 3 minute
 
 v8 mein v7 aur v6 dono shaamil hain – neeche ke v7 steps hi karo, bas paste karne ke baad upar `VERSION = 8` dikhna chahiye aur check mein `"version":8` aana chahiye.

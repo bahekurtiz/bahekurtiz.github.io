@@ -16,7 +16,7 @@
  *
  * No secrets live in this file. Safe to keep in the public repo.
  */
-var VERSION = 8; // 8 = owner replies on the website: 'Reply' under a review + 'Answers' tab (enquiry questions answered publicly, only when the owner ticks Public) + wholesale enquiries / contact messages open a Help conversation · 7 = Delivered comes by itself (17TRACK via the website, every 6 h) + review email once; reviews with a delivered order number get 'Verified Buyer' ·  6 = order not found → a line in the 'Order Status' tab (no duplicates), ref matched without case/space/# differences · 5 = Reviews tab (customer reviews, owner approves) + step time columns (Paid at / Packing at / In Transit at / Delivered at) · 2 = Help Center (Help tab) · 3 = Payments + Abandoned tabs (server-verified payments) · 4 = Track by order number + email, Payments tab too, full courier list + 17TRACK
+var VERSION = 9; // 9 = review photos: 1–5 photos per review (Drive ids in the Photo column, comma separated) + the owner adds a customer's review (WhatsApp / Gmail, with permission) from the dashboard · 8 = owner replies on the website: 'Reply' under a review + 'Answers' tab (enquiry questions answered publicly, only when the owner ticks Public) + wholesale enquiries / contact messages open a Help conversation · 7 = Delivered comes by itself (17TRACK via the website, every 6 h) + review email once; reviews with a delivered order number get 'Verified Buyer' ·  6 = order not found → a line in the 'Order Status' tab (no duplicates), ref matched without case/space/# differences · 5 = Reviews tab (customer reviews, owner approves) + step time columns (Paid at / Packing at / In Transit at / Delivered at) · 2 = Help Center (Help tab) · 3 = Payments + Abandoned tabs (server-verified payments) · 4 = Track by order number + email, Payments tab too, full courier list + 17TRACK
 
 // ---- courier → OFFICIAL tracking link (same list as the website dashboard). {n} = number in the link; without {n} = the courier's official tracking page ----
 var COURIERS = {
@@ -338,8 +338,25 @@ function colByName(f, name) { var j = f.hdr.indexOf(norm(name)); if (j >= 0) ret
 var RV_HEAD = ['ID', 'Created', 'Status', 'Product', 'Name', 'Rating', 'Text', 'Photo', 'Decided', 'Source', 'Order', 'Verified buyer', 'Reply', 'Replied at', 'Place'];
 function rvSheet() { var sh = tab('Reviews', RV_HEAD); if (sh.getLastColumn() < RV_HEAD.length) for (var i = sh.getLastColumn(); i < RV_HEAD.length; i++) sh.getRange(1, i + 1).setValue(RV_HEAD[i]); return sh; } // v7/v8 add columns at the right, old rows untouched
 function rvFolder() { var it = DriveApp.getFoldersByName('Bahe Review photos'); return it.hasNext() ? it.next() : DriveApp.createFolder('Bahe Review photos'); }
-function rvPhotoUrl(id) { return id ? 'https://drive.google.com/thumbnail?id=' + id + '&sz=w800' : ''; }
-function rvObj(r) { return { id: String(r[0]), at: r[1] instanceof Date ? r[1].toISOString() : String(r[1]), date: (r[1] instanceof Date ? r[1].toISOString() : String(r[1])).slice(0, 10), status: String(r[2]).toLowerCase(), product: String(r[3]), name: String(r[4]), rating: Number(r[5]) || 5, text: String(r[6]), photo: rvPhotoUrl(String(r[7] || '')), verified: /^yes$/i.test(String(r[11] || '')), reply: String(r[12] || ''), reply_date: r[13] instanceof Date ? r[13].toISOString().slice(0, 10) : String(r[13] || '').slice(0, 10), place: String(r[14] || '') }; }
+function rvPhotoUrl(id, w) { return id ? 'https://drive.google.com/thumbnail?id=' + id + '&sz=w' + (w || 800) : ''; }
+function rvIds(x) { return String(x || '').split(/[,\s]+/).filter(function (i) { return /^[\w-]{10,}$/.test(i); }).slice(0, 5); } // v9: up to 5 Drive file ids, comma separated
+function rvVia(src) { var m = String(src || '').match(/^owner\s*·\s*(.+)$/i); return m ? m[1].slice(0, 30) : ''; } // owner-added review: "WhatsApp" / "Email" (shown honestly as "via WhatsApp")
+function rvObj(r) { var ids = rvIds(r[7]); return { id: String(r[0]), at: r[1] instanceof Date ? r[1].toISOString() : String(r[1]), date: (r[1] instanceof Date ? r[1].toISOString() : String(r[1])).slice(0, 10), status: String(r[2]).toLowerCase(), product: String(r[3]), name: String(r[4]), rating: Number(r[5]) || 5, text: String(r[6]), photo: rvPhotoUrl(ids[0] || ''), photos: ids.map(function (i) { return rvPhotoUrl(i, 1600); }), verified: /^yes$/i.test(String(r[11] || '')), reply: String(r[12] || ''), reply_date: r[13] instanceof Date ? r[13].toISOString().slice(0, 10) : String(r[13] || '').slice(0, 10), place: String(r[14] || ''), via: rvVia(r[9]) }; }
+// v9: save 1–5 photos (data URLs, already made small by the browser) in the "Bahe Review photos" Drive folder → their ids
+function rvSavePhotos(id, list) {
+  var ids = [], arr = (Array.isArray(list) ? list : [list]).slice(0, 5);
+  for (var i = 0; i < arr.length; i++) { var m = String(arr[i] || '').match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+\/=]+)$/);
+    if (m && m[2].length <= 1600000) { try { ids.push(rvFolder().createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), m[1], id + (i ? '-' + (i + 1) : '') + '.' + m[1].split('/')[1])).getId()); } catch (x) {} } }
+  return ids;
+}
+function rvShare(ids) { rvIds(ids).forEach(function (f) { try { DriveApp.getFileById(f).setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (x) {} }); }
+// Verified Buyer = this order is Delivered and has this product (once per order + product)
+function rvVerified(oref, product) {
+  if (!oref) return ''; var fo = findOrder(oref); if (!fo) return ''; var od = read(fo);
+  if (!/^delivered$/i.test(od.status) || (od.skus && String(od.skus).indexOf(product + '|') < 0)) return '';
+  var pv = rvSheet().getDataRange().getValues(); for (var q = 1; q < pv.length; q++) if (normRef(pv[q][10]) === normRef(oref) && String(pv[q][3]) === product && /^yes$/i.test(String(pv[q][11]))) return '';
+  return 'Yes';
+}
 function reviewsPublic(product) {
   var v = rvSheet().getDataRange().getValues(), out = [];
   for (var r = 1; r < v.length; r++) if (/^approved$/i.test(String(v[r][2])) && (!product || String(v[r][3]) === product)) out.push(rvObj(v[r]));
@@ -357,13 +374,11 @@ function reviews(b) {
     if (text.length < 10) return { ok: false, error: 'text' };
     if (/https?:\/\/|www\.|\.(com|net|ru|xyz|top)\b/i.test(name + ' ' + text)) return { ok: false, error: 'links' };
     if (!rateOk('rv:' + clean(b.ip, 80), 3)) return { ok: false, error: 'too_many' };
-    var id = 'R' + Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyMMdd') + '-' + (1000 + Math.floor(Math.random() * 9000)), fid = '';
-    var m = String(b.photo || '').match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+\/=]+)$/);
-    if (m && m[2].length <= 1600000) { try { fid = rvFolder().createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), m[1], id + '.' + m[1].split('/')[1])).getId(); } catch (x) {} }
-    var oref = clean(b.order, 30), ver = '';
-    if (oref) { var fo = findOrder(oref); if (fo) { var od = read(fo); if (/^delivered$/i.test(od.status) && (!od.skus || String(od.skus).indexOf(product + '|') >= 0)) { ver = 'Yes'; var pv = rvSheet().getDataRange().getValues(); for (var q = 1; q < pv.length; q++) if (normRef(pv[q][10]) === normRef(oref) && String(pv[q][3]) === product && /^yes$/i.test(String(pv[q][11]))) ver = ''; } } } // Verified Buyer = this order is Delivered (once per order + product)
+    var id = 'R' + Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyMMdd') + '-' + (1000 + Math.floor(Math.random() * 9000));
+    var fids = rvSavePhotos(id, Array.isArray(b.photos) && b.photos.length ? b.photos : (b.photo ? [b.photo] : []));
+    var oref = clean(b.order, 30), ver = rvVerified(oref, product);
     var place = clean(b.place, 40); if (/https?:\/\/|www\./i.test(place)) place = '';
-    rvSheet().appendRow([id, new Date(), 'Pending', product, name, rating, text, fid, '', 'website', oref, ver, '', '', place]);
+    rvSheet().appendRow([id, new Date(), 'Pending', product, name, rating, text, fids.join(','), '', 'website', oref, ver, '', '', place]);
     return { ok: true, pending: true };
   }
   if (!keyOk(b.key)) return { ok: false, error: 'key' };
@@ -373,10 +388,23 @@ function reviews(b) {
     var st = { approved: 'Approved', rejected: 'Rejected', pending: 'Pending' }[String(b.status)]; if (!st) return { ok: false, error: 'status' };
     for (var i = 1; i < v.length; i++) if (String(v[i][0]) === String(b.id)) {
       rvSheet().getRange(i + 1, 3).setValue(st); rvSheet().getRange(i + 1, 9).setValue(new Date());
-      if (st === 'Approved' && v[i][7]) { try { DriveApp.getFileById(String(v[i][7])).setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (x) {} }
+      if (st === 'Approved' && v[i][7]) rvShare(v[i][7]);
       v[i][2] = st; return { ok: true, review: rvObj(v[i]) };
     }
     return { ok: false, error: 'not_found' };
+  }
+  if (a === 'review_add') { // v9: the owner posts a real customer's review (sent on WhatsApp / Gmail, with the customer's permission) – approved at once
+    var pr2 = clean(b.product, 120), nm2 = clean(b.name, 40), tx2 = clean(b.text, 1200), rt2 = Math.round(Number(b.rating));
+    if (!/^[a-z0-9-]{3,120}$/.test(pr2)) return { ok: false, error: 'product' };
+    if (nm2.length < 2) return { ok: false, error: 'name' };
+    if (!(rt2 >= 1 && rt2 <= 5)) return { ok: false, error: 'rating' };
+    if (tx2.length < 3) return { ok: false, error: 'text' };
+    if (b.permission !== true) return { ok: false, error: 'permission' };
+    var id2 = 'R' + Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyMMdd') + '-' + (1000 + Math.floor(Math.random() * 9000));
+    var f2 = rvSavePhotos(id2, b.photos || []); rvShare(f2.join(','));
+    var via2 = { whatsapp: 'WhatsApp', email: 'Email', person: 'In person' }[String(b.via)] || 'WhatsApp', or2 = clean(b.order, 30);
+    var row2 = [id2, new Date(), 'Approved', pr2, nm2, rt2, tx2, f2.join(','), new Date(), 'owner · ' + via2, or2, rvVerified(or2, pr2), '', '', clean(b.place, 40)];
+    rvSheet().appendRow(row2); return { ok: true, review: rvObj(row2), photos_saved: f2.length };
   }
   if (a === 'review_reply') { // v8: owner's public reply under a review (empty text = remove the reply)
     var rp = clean(b.reply, 1000);
