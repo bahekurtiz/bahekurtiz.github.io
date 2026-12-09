@@ -1724,3 +1724,23 @@
     d.reviews.forEach((r) => { const f = row.querySelector(`[data-rv-id="${CSS.escape(r.id)}"] blockquote`); if (!f) return; const old = f.querySelector(".rv-reply"); if (old) old.remove(); if (r.reply) f.insertAdjacentHTML("beforeend", `<div class="rv-reply"><b>Reply from Bahe Kurtiz</b>${r.reply_date ? ` <span class="muted small">· ${esc(r.reply_date)}</span>` : ""}<p>${esc(r.reply)}</p></div>`); });
   }).catch(() => {});
 } catch {} })();
+// review photos: tap a thumbnail → full photo in a viewer (swipe / arrows between that review's photos; Esc, ✕ or tap outside closes)
+(function () { try {
+  let box = null, list = [], at = 0, back = null;
+  const show = () => { const a = list[at]; box.querySelector("img").src = a.href; box.querySelector("img").alt = (a.querySelector("img") || {}).alt || "Customer photo"; box.querySelector("[data-n]").textContent = list.length > 1 ? `${at + 1} / ${list.length}` : ""; box.querySelectorAll("[data-go]").forEach((b) => (b.hidden = list.length < 2)); };
+  const close = () => { if (!box || box.hidden) return; box.hidden = true; box.querySelector("img").removeAttribute("src"); document.documentElement.style.overflow = ""; if (back) back.focus(); };
+  const make = () => {
+    box = document.createElement("div"); box.className = "rv-lb"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Customer photo");
+    box.innerHTML = '<button type="button" class="rv-lb-x" aria-label="Close">✕</button><button type="button" class="rv-lb-go" data-go="-1" aria-label="Previous photo">‹</button><img alt=""><button type="button" class="rv-lb-go" data-go="1" aria-label="Next photo">›</button><p data-n></p>';
+    document.body.appendChild(box);
+    box.addEventListener("click", (e) => { const g = e.target.closest("[data-go]"); if (g) { at = (at + Number(g.dataset.go) + list.length) % list.length; show(); return; } if (e.target === box || e.target.closest(".rv-lb-x")) close(); });
+    let x0 = null; box.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", (e) => { if (x0 === null || list.length < 2) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { at = (at + (dx < 0 ? 1 : -1) + list.length) % list.length; show(); } }, { passive: true });
+    document.addEventListener("keydown", (e) => { if (box.hidden) return; if (e.key === "Escape") close(); else if (list.length > 1 && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { at = (at + (e.key === "ArrowRight" ? 1 : -1) + list.length) % list.length; show(); } });
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[data-rv-full]"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); if (!box) make(); back = a; const g = a.closest(".rv-pics"); list = g ? [...g.querySelectorAll("a[data-rv-full]")] : [a]; at = Math.max(0, list.indexOf(a));
+    box.hidden = false; document.documentElement.style.overflow = "hidden"; show(); box.querySelector(".rv-lb-x").focus();
+  });
+} catch {} })();
