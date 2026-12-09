@@ -1111,7 +1111,10 @@ ${AUTO.chips.length ? `<div class="trend-chips">${AUTO.chips.map((c) => `<a clas
   const featured = products.filter((p) => p.featured);
   // "New Arrivals" = the newest live styles (launch date, else highest SKU number), so the homepage changes by itself when products are added
   const skuNo = (p) => +(String(p.sku).match(/\d+/) || [0])[0];
-  const list = products.filter((p) => !p.coming && p.images[0] && homeOk(p)).sort((a, b) => (b.launchDay || "").localeCompare(a.launchDay || "") || skuNo(b) - skuNo(a) || (num(a.sort_order) ?? 999) - (num(b.sort_order) ?? 999)).slice(0, 8);
+  const listAll = products.filter((p) => !p.coming && p.images[0] && homeOk(p)).sort((a, b) => (b.launchDay || "").localeCompare(a.launchDay || "") || skuNo(b) - skuNo(a) || (num(a.sort_order) ?? 999) - (num(b.sort_order) ?? 999));
+  const list = listAll.slice(0, 8);
+  // UX audit 9 Dec 2026: each dress shows once in the homepage rows – Bestsellers keep theirs, season rows and New Arrivals skip what is already shown above
+  const homeBest = products.filter((p) => p.bestseller && homeOk(p)).slice(0, 8), homeShown = new Set(homeBest.length >= 4 ? homeBest.map((p) => p.slug) : []);
   const tiles = categories.filter((c) => c.items.length >= 3).map((c) => `<a class="tile" href="${u(c.url)}"><img decoding="async" src="${esc(u(c.items[0]?.images[1] || c.items[0]?.images[0] || ""))}" alt="${esc(c.plural)} by ${esc(brand)}" width="1200" height="1800" loading="lazy"><span>${esc(c.plural)}<em>Shop now →</em></span></a>`).join("");
   const body = `
 ${storiesData.length ? `<nav class="stories" aria-label="Stories"><div class="stories-row">${storiesData.map((st, i) => `<button class="story" type="button" data-story="${i}"><span class="story-ring"><img decoding="async" src="${esc(u(st.c))}" alt="${esc(st.t)}" width="120" height="120" loading="lazy"></span><em>${esc(st.t)}</em></button>`).join("")}<a class="story" href="${u("feed/")}"><span class="story-ring story-feed">▶</span><em>Feed</em></a></div></nav>` : ""}
@@ -1145,14 +1148,14 @@ ${festNext ? `<div class="fest" data-fest data-in="${esc(festNext.order_by_in)}"
   </div>
   ${intlOn ? `<ul class="wrap trust-strip cur-usd" aria-label="Our promises">${WELCOME_C ? `<li class="ts-offer"><span aria-hidden="true">🎁</span><b>${esc(WELCOME_C.value)}% off your first order</b> · code ${esc(WELCOME_C.code)}</li>` : ""}<li><span aria-hidden="true">💚</span><a href="${u("international-returns/")}">Fit Promise</a></li></ul>` : ""}
 </section>
-${seasonPush("home")}
+${seasonPush("home", homeShown)}
 ${live.on && live.url ? `<section class="wrap section live" id="live"><div class="section-head"><div><p class="eyebrow"><span class="live-dot"></span> Live now</p><h2>${esc(live.title)}</h2></div><a class="link" href="${esc(live.url)}" target="_blank" rel="noopener">Open on YouTube →</a></div>${live.id ? `<div class="live-frame"><button type="button" class="yt-facade" data-yt="${esc(live.id)}" aria-label="Play live: ${esc(live.title)}"><img src="https://i.ytimg.com/vi/${esc(live.id)}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="yt-play">▶</span></button></div>` : ""}<p class="muted">Like something in the live? ${waNumber ? `<a class="link" href="${esc(waLink("Hi " + brand + "! I saw this in your live: "))}" target="_blank" rel="noopener">Order it on WhatsApp</a>` : ""} or search it on the site.</p></section>` : ""}
 <section class="wrap section foryou" data-foryou hidden><div class="section-head"><div><p class="eyebrow">Based on what you viewed</p><h2>Picked for you</h2></div></div><div class="grid scroller" data-foryou-grid></div></section>
 ${reelsHtml()}
-${(() => { const best = products.filter((p) => p.bestseller && homeOk(p)).slice(0, 8); return best.length >= 4 ? `<section class="wrap section best"><div class="section-head"><div><p class="eyebrow">Most loved</p><h2>Bestsellers</h2></div><a class="link" href="${u("bestsellers/")}">View all →</a></div><div class="grid scroller">${best.map((p) => card(p)).join("")}</div></section>` : ""; })()}
+${(() => { const best = homeBest; return best.length >= 4 ? `<section class="wrap section best"><div class="section-head"><div><p class="eyebrow">Most loved</p><h2>Bestsellers</h2></div><a class="link" href="${u("bestsellers/")}">View all →</a></div><div class="grid scroller">${best.map((p) => card(p)).join("")}</div></section>` : ""; })()}
 <section class="wrap section">
   <div class="section-head"><div><p class="eyebrow">Just in</p><h2>New Arrivals</h2></div><a class="link" href="${u("shop/")}">View all →</a></div>
-  <div class="grid scroller" data-rot-order>${list.map((p) => card(p)).join("")}</div><script>window.bkRot&&bkRot()</script>
+  <div class="grid scroller" data-rot-order>${(() => { const nl = listAll.filter((p) => !homeShown.has(p.slug)).slice(0, 8); return (nl.length >= 4 ? nl : list).map((p) => card(p)).join(""); })()}</div><script>window.bkRot&&bkRot()</script>
 </section>
 ${upcoming.length ? `<section class="wrap section drop-sec" data-drop-sec><div class="section-head"><div><p class="eyebrow">Next drop · Made in our Jaipur unit</p><h2>Launching ${esc(dropDate(upcoming[0]))}</h2><p class="drop-cd" data-drop-cd="${esc(upcoming[0].launchDay)}" hidden></p></div></div><div class="grid scroller">${upcoming.slice(0, 8).map((p) => card(p)).join("")}</div></section>` : ""}
 ${HOME_PREMIUM ? "" : (() => { const lim = num(S.budget_price) || 999; const cheap = products.filter((p) => p.price !== null && p.price <= lim).slice(0, 8); return cheap.length >= 3 && cheap.some((p) => !list.includes(p)) ? `<section class="wrap section budget"><div class="section-head"><div><p class="eyebrow">Everyday picks</p><h2>${intlOn ? `<span class="cur-inr">Under ${inr(lim)}</span><span class="cur-usd">Easy cotton favourites</span>` : `Under ${inr(lim)}`}</h2></div><a class="link" href="${u("shop/")}">View all →</a></div><div class="grid scroller">${cheap.map((p) => card(p)).join("")}</div></section>` : ""; })()}
@@ -2795,11 +2798,13 @@ function seasonPostBox(b) { let x; try { x = JSON.parse(fs.readFileSync(path.joi
     + (others.length ? `<p class="small"><b>More season guides:</b> ${others.map((q) => `<a href="${u(q.url)}">${esc(q.title)}</a>`).join(" · ")}</p>` : "")
     + (ps.length ? `<p class="small"><b>Shop the winter look:</b></p><div class="grid">${ps.map((p) => card(p)).join("")}</div>` : "") + `</aside>`; }
 // Season push (owner, 5 Dec 2026): the next season's guides + products at the top of the homepage and /blog/ – content/season-push.json, each block only between its from/to dates (daily build), then hidden by itself
-function seasonPush(where) { let cfg; try { cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "content/season-push.json"), "utf8")); } catch { return ""; }
+function seasonPush(where, shown) { let cfg; try { cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "content/season-push.json"), "utf8")); } catch { return ""; }
   const blogT = (url) => { const sl = (url.match(/^blog\/([^/]+)\/$/) || [])[1]; if (!sl) return null; try { const b = JSON.parse(fs.readFileSync(path.join(ROOT, "content/blog", sl + ".json"), "utf8")); return b.draft === true || String(b.draft) === "True" || String(b.date || today).slice(0, 10) > today ? null : b.title; } catch { return null; } };
   return (cfg.blocks || []).filter((b) => b.from <= today && today <= b.to).map((b) => {
     const gs = (b.guides || []).map((g) => typeof g === "string" ? { url: g, label: blogT(g) } : g).filter((g) => g.url && g.label);
-    const ps = (b.products || []).map((sl) => products.find((p) => p.slug === sl)).filter((p) => p && !p.coming && p.in_stock !== false).slice(0, where === "blog" ? 4 : 8);
+    const ps = (b.products || []).map((sl) => products.find((p) => p.slug === sl)).filter((p) => p && !p.coming && p.in_stock !== false && !(shown && shown.has(p.slug))).slice(0, where === "blog" ? 4 : 8);
+    if (shown && ps.length < 3) ps.length = 0; // on the homepage a row of 1–2 leftover dresses is not worth a row – the guides stay
+    if (shown) ps.forEach((p) => shown.add(p.slug));
     if (!gs.length && !ps.length) return "";
     return `<section class="wrap section season-push" id="season-${esc(b.id)}"><div class="section-head"><div><p class="eyebrow">${esc(b.eyebrow || "")}</p><h2>${esc(b.title)}</h2>${b.text ? `<p class="muted">${esc(b.text)}</p>` : ""}</div></div>`
       + (gs.length ? `<nav class="blog-tags season-guides" aria-label="${esc(b.title)} guides">${gs.map((g) => `<a class="pill" href="${u(g.url)}">${esc(g.label)}</a>`).join("")}</nav>` : "")

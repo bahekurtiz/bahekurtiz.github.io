@@ -1799,4 +1799,11 @@ button.sz-lbl{background:none;border:0;padding:0;font:inherit;color:inherit;text
   /* product page: the small floating reel covered the size buttons – the product video is on the page itself */
   body.pdp .mini-reel{display:none!important}
 }
+.wa-float{transition:transform .25s,opacity .25s}
+.wa-float.wa-away{transform:translateY(130%);opacity:0;pointer-events:none}
+@media (max-width:760px){
+  /* homepage + lists: less empty white between rows (was ~72px+ between every row) */
+  main>.section,.section{padding-block:26px}
+  .shopby{padding-block:26px}
+}
 

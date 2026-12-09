@@ -1027,7 +1027,8 @@
     const fy = $("[data-foryou]"); if (!fy) return; const seen = getR(); if (!seen.length) return;
     const cat = await catalog().catch(() => null); if (!cat) return;
     const likes = { cat: {}, fab: {} }; seen.forEach((k) => { const p = cat.products[k]; if (!p) return; likes.cat[p.cat] = (likes.cat[p.cat] || 0) + 2; if (p.fabric) likes.fab[p.fabric] = (likes.fab[p.fabric] || 0) + 1; });
-    const ranked = Object.entries(cat.products).filter(([k, p]) => !seen.includes(k) && p.price).map(([k, p]) => [k, (likes.cat[p.cat] || 0) + (likes.fab[p.fabric] || 0)]).filter(([, sc]) => sc > 0).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const onPage = new Set($$(".card[data-slug]").map((c) => c.dataset.slug)); /* UX audit 9 Dec: no dress the homepage already shows */
+    const ranked = Object.entries(cat.products).filter(([k, p]) => !seen.includes(k) && !onPage.has(k) && p.price).map(([k, p]) => [k, (likes.cat[p.cat] || 0) + (likes.fab[p.fabric] || 0)]).filter(([, sc]) => sc > 0).sort((a, b) => b[1] - a[1]).slice(0, 8);
     if (ranked.length < 2) return; $("[data-foryou-grid]").innerHTML = ranked.map(([k]) => miniCard(k, cat.products[k])).join(""); fy.hidden = false; paintWish();
   })();
 
@@ -1744,3 +1745,7 @@
     box.hidden = false; document.documentElement.style.overflow = "hidden"; show(); box.querySelector(".rv-lb-x").focus();
   });
 } catch {} })();
+// UX audit 9 Dec 2026: on phones the green WhatsApp circle sat on top of product names and "View all" – it now slides away while you scroll down and comes back when you scroll up
+(() => { const w = document.querySelector(".wa-float"); if (!w || !window.matchMedia) return; const mq = matchMedia("(max-width:900px)"); let y = scrollY;
+  addEventListener("scroll", () => { if (!mq.matches) return; const ny = scrollY; if (ny > y + 4 && ny > 200) w.classList.add("wa-away"); else if (ny < y - 4) w.classList.remove("wa-away"); y = ny; }, { passive: true }); })();
+
