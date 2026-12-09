@@ -1747,3 +1747,5 @@ button.sz-lbl{background:none;border:0;padding:0;font:inherit;color:inherit;text
 .dash-qa-f input:not([type=checkbox]),.dash-qa-f select,.dash-qa-f textarea,.dash-rv-rep textarea{display:block;width:100%;box-sizing:border-box;margin-top:.25rem;padding:.5rem .6rem;font:inherit;border:1px solid rgba(0,0,0,.2);border-radius:8px}
 .dash-qa-f label:has(input[type=checkbox]){display:flex;gap:.5rem;align-items:center}
 .dash-rv-rep{margin-top:.4rem}.dash-rv-rep summary{cursor:pointer;font-weight:600}
+.dash-two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.6rem}.dash-two>div{border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:.6rem .8rem}.dash-two p{margin:.2rem 0}
+@media (max-width:700px){.dash-two{grid-template-columns:1fr}}
