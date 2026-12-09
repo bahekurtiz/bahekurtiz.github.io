@@ -2928,6 +2928,28 @@ const STORY_URLS = [];
 }
 
 // ---------- SEO landing pages (content/landing/*.json) – rank for "manufacturer / wholesale" searches ----------
+// International + B2B pages (owner, 9 Dec 2026 – goal 30–50 international inquiries a day): "Get a quote in 24 hours" form + WhatsApp at the top
+// and bottom, a sticky bar on phones. Form: name, country, email/WhatsApp, quantity, message → /api/quote. No price anywhere in it.
+const QUOTE_RX = /^(indian-clothes-online|private-label-kurti-manufacturer|import-kurtis-from-india|indian-kurti-supplier|hand-block-print-kurti-manufacturer)/;
+const QUOTE_CC = [["US", "USA"], ["GB", "UK"], ["CA", "Canada"], ["AU", "Australia"], ["AE", "UAE"], ["SG", "Singapore"], ["MY", "Malaysia"], ["NZ", "New Zealand"], ["DE", "Germany"], ["FR", "France"], ["NL", "Netherlands"], ["IE", "Ireland"], ["SA", "Saudi Arabia"], ["QA", "Qatar"], ["IN", "India"], ["OT", "Other"]];
+const QUOTE_SLUG_CC = { usa: "US", uk: "GB", canada: "CA", australia: "AU", uae: "AE", singapore: "SG", malaysia: "MY", india: "IN" };
+const quoteCC = (l) => l.country || QUOTE_SLUG_CC[(String(l.slug).match(/-([a-z]+)$/) || [])[1]] || "";
+const quoteSection = (l, waL) => { const cc = quoteCC(l); return `<section class="wrap section quote-sec" id="quote"><div class="quote-box">
+  <div class="quote-head"><p class="eyebrow">Our Jaipur team replies within 24 hours</p><h2>Get a quote in 24 hours</h2><p class="muted">Tell us what you need. We reply on WhatsApp or email within 24 hours.</p></div>
+  <form class="quote-form" data-quote-form novalidate>
+    <label>Name<input name="name" required maxlength="80" autocomplete="name"></label>
+    <label>Country<select name="country" required><option value="">Choose…</option>${QUOTE_CC.map(([c, n]) => `<option value="${n}"${c === cc ? " selected" : ""}>${n}</option>`).join("")}</select></label>
+    <label>Email or WhatsApp number<input name="contact" required maxlength="120" autocomplete="email" placeholder="you@email.com or +1 555 123 4567"></label>
+    <label>Quantity<select name="qty" required><option value="">Choose…</option><option>1–5 pieces</option><option>6–20 pieces</option><option>21–100 pieces</option><option>100+ pieces</option></select></label>
+    <label class="q-wide">Message<textarea name="msg" rows="3" maxlength="1500" placeholder="Styles, sizes, fabric, your own label, when you need it…"></textarea></label>
+    <label class="rv-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="q-err" data-q-err role="alert" hidden></p>
+    <button class="btn btn-block q-wide" type="submit">Get my quote</button>
+    ${waL ? `<p class="q-or q-wide">or <a class="link" href="${esc(waL)}" target="_blank" rel="noopener">${I.wa} WhatsApp us now</a></p>` : ""}
+  </form>
+  <div class="quote-done" data-quote-done hidden role="status"></div>
+</div></section>`; };
+const quoteSticky = (waL) => `<div class="q-sticky" data-q-sticky><a class="btn" href="#quote">Get a quote in 24h</a>${waL ? `<a class="btn btn-wa" href="${esc(waL)}" target="_blank" rel="noopener">${I.wa} WhatsApp</a>` : ""}</div>`;
 for (const l of landings) {
   // time-limited pages (sales): after "ends" (IST date) the hero shows "ended_eyebrow"/"ended_lead" so no passed offer is shown as live
   l.over = !!(l.ends && TODAY_IST > String(l.ends).slice(0, 10));
@@ -2937,14 +2959,15 @@ for (const l of landings) {
   const words = String(l.match || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
   const sizeRe = l.sizes ? new RegExp(`^(${l.sizes})$`, "i") : null;
   const items = (words.length ? products.filter((p) => words.some((w) => [p.title, p.category, p.fabric, p.print_work.join(" ")].join(" ").toLowerCase().includes(w))) : products).filter((p) => !sizeRe || p.sizes.some((z) => sizeRe.test(z))).filter((p) => !p.coming || !l.sizes).slice(0, num(l.max) || (l.type === "shop" ? 24 : 8));
-  const waL = waLink(l.type === "shop" ? `Hi ${brand}! I need help choosing my size (${l.h1}).` : `Hi ${brand}! I saw your page: ${l.h1}. I want details.`);
+  const qp = QUOTE_RX.test(l.slug);
+  const waL = waLink(qp ? `Hi ${brand}! I'd like a quote (${l.h1}).` : l.type === "shop" ? `Hi ${brand}! I need help choosing my size (${l.h1}).` : `Hi ${brand}! I saw your page: ${l.h1}. I want details.`);
   const body = `
 <section class="b2b-hero land-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="${u()}">Home</a> / <span>${esc(l.h1)}</span></nav>
   <p class="eyebrow">${esc((l.over && l.ended_eyebrow) || l.eyebrow || (l.type === "shop" ? "Made in Jaipur · Ships worldwide" : "Manufacturer · Sanganer, Jaipur"))}</p>
   <h1>${esc(l.h1)}</h1>
   ${l.over && l.ended_lead ? `<p class="lead">${esc(l.ended_lead)}</p>` : l.lead ? `<p class="lead">${esc(l.type === "shop" && !/^(indian-clothes-online|custom-stitched)/.test(l.slug) ? (postClean(l.lead) || l.lead) : l.lead)}</p>` : ""}
-  <div class="hero-cta">${waL ? `<a class="btn btn-wa" href="${esc(waL)}" target="_blank" rel="noopener">${I.wa} WhatsApp us</a>` : ""}${l.type === "shop" ? `<a class="btn btn-light" href="#land-shop">Shop the collection</a>` : `<a class="btn btn-light" href="${u("wholesale/")}#enquiry">Get a quotation</a>`}</div>
+  ${qp ? `<div class="hero-cta"><a class="btn btn-light" href="#quote">Get a quote in 24 hours</a>${waL ? `<a class="btn btn-wa" href="${esc(waL)}" target="_blank" rel="noopener">${I.wa} WhatsApp us</a>` : ""}</div>${l.type === "shop" ? `<p class="small hero-sub"><a href="#land-shop">Shop the collection ↓</a></p>` : ""}` : `<div class="hero-cta">${waL ? `<a class="btn btn-wa" href="${esc(waL)}" target="_blank" rel="noopener">${I.wa} WhatsApp us</a>` : ""}${l.type === "shop" ? `<a class="btn btn-light" href="#land-shop">Shop the collection</a>` : `<a class="btn btn-light" href="${u("wholesale/")}#enquiry">Get a quotation</a>`}</div>`}
 </div></section>
 ${pathCards(l)}${items.length ? `<section class="wrap section" id="land-shop"><div class="section-head"><div><p class="eyebrow">From our collection</p><h2>${esc(l.products_title || "Styles we make")}</h2></div><a class="link" href="${u("shop/")}">View all →</a></div><div class="grid">${items.map((p, i) => card(p, i < 4 ? i + 1 : 9, { b2b: !!l.b2b })).join("")}</div></section>` : ""}
 <section class="wrap section prose land-body">${md(l.type === "shop" && !/^(indian-clothes-online|custom-stitched)/.test(l.slug) ? postClean(l.body || "") : (l.body || ""))}</section>
@@ -2952,12 +2975,13 @@ ${l.b2b ? b2bBlock(l) : ""}
 ${buyerQsHtml(l.url)}
 ${l.country ? (() => { const evs = CAL_EVENTS.filter((e) => e.kind === "festival" && e.audience !== "india" && (!e.markets || e.markets.includes(l.country)) && orderBy(e.date, "intl") >= TODAY_IST).slice(0, 5); return evs.length ? `<section class="wrap section prose"><h2>Last order dates for ${esc(l.h1.replace(/^Indian Clothes Online in /, "").replace(/ – .*$/, ""))}</h2><div class="tbl-scroll"><table class="ob-table"><thead><tr><th>Festival</th><th>Date</th><th>Order by (ready size)</th><th>Order by (custom fit)</th></tr></thead><tbody>${evs.map((e) => `<tr><td>${esc(e.name)}</td><td>${dShort(e.date)} ${e.date.slice(0, 4)}</td><td><b>${dShort(orderBy(e.date, "intl"))}</b></td><td>${orderBy(e.date, "intl", 1) >= TODAY_IST ? dShort(orderBy(e.date, "intl", 1)) : "passed"}</td></tr>`).join("")}</tbody></table></div><p class="small muted">Includes dispatch and the slowest delivery time. Islamic and Hindu festival dates can differ by a day.</p></section>` : ""; })() : ""}
 ${l.faq.length ? `<section class="wrap section faq"><div class="section-head"><h2>Frequently asked questions</h2></div>${l.faq.map((x) => `<details><summary>${esc(x.q)}</summary><div>${paras(x.a)}</div></details>`).join("")}</section>` : ""}
+${qp ? quoteSection(l, waL) + quoteSticky(waL) : ""}
 ${/## Quick answer/i.test(l.body || "") ? "" : `<div class="wrap qa-bottom">${quickAnswer(l.b2b ? "b2b" : "brand")}</div>`}`;
   const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" }, { "@type": "ListItem", position: 2, name: l.h1, item: SITE_URL + "/" + l.url }] }];
   if (l.b2b) ld.push({ "@context": "https://schema.org", "@type": "WebPage", "@id": SITE_URL + "/" + l.url + "#page", url: SITE_URL + "/" + l.url, name: l.seo_title || l.h1, author: { "@type": "Person", "@id": SITE_URL + "/founder/#person", name: "Suresh Kumar Choudhary", url: SITE_URL + "/founder/" }, publisher: { "@id": SITE_URL + "/#store" }, ...(/^\d{4}-\d{2}-\d{2}$/.test(String(l.updated || "")) ? { dateModified: String(l.updated) } : {}), ...(UNIT_PHOTOS.length ? { image: UNIT_PHOTOS.map(([f]) => abs(f)) } : {}) });
   for (const sv of Array.isArray(l.services) ? l.services : []) if (sv && sv.name) ld.push({ "@context": "https://schema.org", "@type": "Service", name: sv.name, serviceType: sv.type || sv.name, description: sv.description || "", provider: { "@id": SITE_URL + "/#store" }, areaServed: sv.area || ["IN", "US", "GB", "CA", "AU", "AE", "MY", "SG"], url: SITE_URL + "/" + l.url + (sv.anchor ? "#" + sv.anchor : "") });
   { const allQ = [...l.faq, ...buyerQs(l.url)]; if (allQ.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: allQ.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }); }
-  add(l.url + "index.html", page({ title: l.seo_title || `${l.h1} | ${brand}`, description: clip((l.over && l.ended_seo_description) || l.seo_description || l.lead || l.h1), pathname: l.url, body, ld, image: items[0]?.images[0], bodyClass: "landing-page" }));
+  add(l.url + "index.html", page({ title: l.seo_title || `${l.h1} | ${brand}`, description: clip((l.over && l.ended_seo_description) || l.seo_description || l.lead || l.h1), pathname: l.url, body, ld, image: items[0]?.images[0], bodyClass: qp ? "landing-page quote-page" : "landing-page" }));
 }
 
 // ---------- Hindi pages (content/hi/*.json): same products and prices, Hindi text, hreflang pair with the English twin ----------

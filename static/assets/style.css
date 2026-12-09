@@ -1845,3 +1845,23 @@ details.fit-promise>summary .fp-t{margin:0;font-size:.85rem}
 }
 /* checkout on phones: ratings in one compact row under the pay button */
 @media (max-width:760px){.trust-co ul{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center}.trust-co{margin-top:14px}}
+/* quote form (international + B2B pages) */
+.quote-box{max-width:760px;margin:0 auto;padding:24px 20px;border:1px solid var(--line);border-radius:14px;background:#fbf8f4}
+.quote-head h2{margin:2px 0 6px}.quote-head .muted{margin:0 0 16px}
+.quote-form{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.quote-form label{display:grid;gap:5px;font-size:.88rem;font-weight:600}
+.quote-form input,.quote-form select,.quote-form textarea{min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:16px;font-weight:400}
+.quote-form .q-wide{grid-column:1/-1}.q-or{margin:0;text-align:center;font-size:.92rem}.q-or svg{width:16px;height:16px;vertical-align:-3px}
+.q-err{grid-column:1/-1;margin:0;color:#b3261e;font-size:.88rem}
+@media (max-width:640px){.quote-form{grid-template-columns:1fr}}
+.hero-sub{margin:10px 0 0}.hero-sub a{color:inherit}
+.q-sticky{display:none}
+@media (max-width:760px){
+  .quote-page .wa-float{display:none}
+  .q-sticky{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:34;padding:8px 12px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.08);transition:transform .25s}
+  .q-sticky .btn{flex:1;min-height:46px;padding:10px 8px;font-size:.82rem;white-space:nowrap}
+  .q-sticky .btn svg{width:18px;height:18px}
+  .q-sticky.off{transform:translateY(160%)}
+  .quote-page main{padding-bottom:70px}
+}
+

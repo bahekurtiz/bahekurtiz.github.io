@@ -91,12 +91,21 @@
   const setUser = (x) => { try { x ? localStorage.setItem(UK, JSON.stringify(x)) : localStorage.removeItem(UK); } catch {} paintUser(); };
   // Gmail to the owner for enquiries that start on the website (/api/notify). sendBeacon survives the jump to WhatsApp.
   const bkNotify = (d) => { try { const body = JSON.stringify(d); if (!(navigator.sendBeacon && navigator.sendBeacon(BK.base + "api/notify", new Blob([body], { type: "application/json" })))) fetch(BK.base + "api/notify", { method: "POST", headers: { "content-type": "application/json" }, body, keepalive: true }).catch(() => {}); } catch {} };
+  // inquiry counter (goal: 30–50 international inquiries a day): WhatsApp tap / quote form / email click → /api/inq counts date + type + country (from the server) + page group.
+  // No cookie, no id, no personal data; EU visitors only after they accept cookies (same rule as the ad tags). Also a GA4 "inquiry" event where GA runs.
+  const inqGroup = () => { const p = location.pathname; return /indian-clothes-online|international-|-usa\/|-uk\/|-canada\/|-australia\/|-uae\/|-singapore\/|-malaysia\//.test(p) && !/private-label|manufacturer|wholesale|supplier|import-kurtis/.test(p) ? "intl" : /private-label|manufacturer|wholesale|supplier|import-kurtis|work-with-us|group-orders/.test(p) ? "b2b" : /^\/(products|shop|collections|occasion|bestsellers)\//.test(p) ? "shop" : "other"; };
+  const inq = (t) => { try { if (/^\/admin\//.test(location.pathname)) return; if (window.BKeu && localStorage.getItem("bk_consent") !== "yes") return;
+      const k = "bk_inq_" + t + location.pathname, last = Number(sessionStorage.getItem(k) || 0); if (Date.now() - last < 6e4) return; sessionStorage.setItem(k, String(Date.now()));
+      const g = inqGroup(), body = JSON.stringify({ t, g }); if (!(navigator.sendBeacon && navigator.sendBeacon(BK.base + "api/inq", new Blob([body], { type: "text/plain" })))) fetch(BK.base + "api/inq", { method: "POST", body, keepalive: true }).catch(() => {});
+      if (window.gtag) window.gtag("event", "inquiry", { method: t, page_group: g }); } catch {} };
+  window.bkInq = inq;
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest('a[href^="mailto:"]'); if (a) inq("email"); }, true);
   (() => { if (!BK.wa || /^\/admin\//.test(location.pathname)) return; // a tap on any WhatsApp button to the shop's own number → one email per page per 10 minutes
     const mine = (u) => { try { const x = new URL(String(u), location.href); return ((x.hostname === "wa.me" && x.pathname.replace(/\D/g, "") === BK.wa) || (/whatsapp\.com$/.test(x.hostname) && String(x.searchParams.get("phone") || "").replace(/\D/g, "") === BK.wa)) ? x : null; } catch { return null; } };
     const tell = (x) => { try { const k = "bk_wa_" + location.pathname, t = Number(sessionStorage.getItem(k) || 0); if (Date.now() - t < 6e5) return; sessionStorage.setItem(k, String(Date.now())); } catch {}
       const pe = /\/products\/[^/]+\/?$/.test(location.pathname) ? document.querySelector("[data-product]") : null; bkNotify({ kind: "whatsapp", page: location.pathname, product: (pe && pe.dataset.product) || "", text: (x.searchParams.get("text") || "").slice(0, 600) }); };
-    document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href]"); const x = a && mine(a.href); if (x) tell(x); }, true);
-    const wo = window.open; window.open = function (u, ...r) { const x = mine(u); if (x) tell(x); return wo.call(window, u, ...r); };
+    document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href]"); const x = a && mine(a.href); if (x) { tell(x); inq("whatsapp"); } }, true);
+    const wo = window.open; window.open = function (u, ...r) { const x = mine(u); if (x) { tell(x); inq("whatsapp"); } return wo.call(window, u, ...r); };
   })();
   const sendSheet = (data) => { try { if (data && data.type === "paid") localStorage.setItem("bk_bought", "1"); if (data && /^(signup|google|follow)$/.test(data.type) && data.email) localStorage.setItem("bk_vip", "1"); } catch {} const noSub = !!(data && data._noSub); if (data) delete data._noSub; try { if (!noSub && data && data.email && /^(signup|google|follow|checkout_started|paid)$/.test(data.type)) fetch("/api/subscribe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ type: data.type, email: data.email, name: data.name || "", consent: data.consent || "", source: data.source || undefined, ...(data.type === "checkout_started" ? { cart: bag.slice(0, 20).map((i) => ({ s: i.slug, z: i.size || "", q: i.qty || 1 })), cur: document.documentElement.classList.contains("usd") ? "USD" : "INR" } : {}) }), keepalive: true }).catch(() => {}); } catch {} try { if (data && data.type === "checkout_started" && BK.oapi && !sessionStorage.getItem("bk_ab")) { sessionStorage.setItem("bk_ab", "1"); fetch(BK.oapi, { method: "POST", mode: "no-cors", headers: { "content-type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "abandoned", stage: "checkout started", name: data.name || "", email: data.email || "", phone: data.phone || "", country: data.country || "" }), keepalive: true }).catch(() => {}); } } catch {} if (!BK.sheet) return; try { fetch(BK.sheet, { method: "POST", mode: "no-cors", headers: { "content-type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...data, page: location.pathname, ts: new Date().toISOString(), currency: data.currency || (document.documentElement.classList.contains("usd") ? "USD" : "INR"), device: /Mobi/i.test(navigator.userAgent) ? "mobile" : "desktop" }) }).catch(() => {}); } catch {} };
   function saveCustomer(f, type, extra = {}) {
@@ -729,12 +738,29 @@
     e.preventDefault(); if (!form.reportValidity()) return;
     const f = Object.fromEntries(new FormData(form)); for (const k in f) f[k] = String(f[k]).trim();
     const txt = kind === "wholesale" ? `Wholesale / private label enquiry\n\nName: ${f.name}\nEmail: ${f.email}\nWhatsApp: ${f.phone}\nDetails: ${f.msg || "-"}` : `Message from website\n\nName: ${f.name}\nEmail: ${f.email}\nPhone: ${f.phone}\n\n${f.msg}`;
-    track("Lead", { content_name: kind });
+    track("Lead", { content_name: kind }); if (kind === "wholesale" && !f.website) inq("quote");
     if (!f.website) sendSheet({ type: kind, name: f.name, phone: f.phone, email: f.email, country: "", items: (f.msg || "").slice(0, 1200), consent: f.news === "yes" ? "yes" : "no", _noSub: true });
     const sb = form.querySelector("[type=submit]"), lb = sb ? sb.textContent : ""; if (sb) { sb.disabled = true; sb.textContent = "Sending…"; }
     openTalk(kind === "wholesale" ? "Wholesale enquiry" : "Website message", f, txt).then((r) => { if (sb) { sb.disabled = false; sb.textContent = lb; } leadDone($(doneSel), form, r, f, kind); });
   });
   leadSubmit($("[data-b2b-form]"), "wholesale", "[data-b2b-done]");
+  // ---------- "Get a quote in 24 hours" (international + B2B pages) → /api/quote; sticky bar on phones hides while the form is on screen ----------
+  (() => { const form = $("[data-quote-form]"); if (!form) return;
+    const sticky = $("[data-q-sticky]"), sec = $("#quote");
+    if (sticky && sec && "IntersectionObserver" in window) new IntersectionObserver(([e]) => sticky.classList.toggle("off", e.isIntersecting)).observe(sec);
+    form.addEventListener("submit", (e) => { e.preventDefault(); const err = $("[data-q-err]", form); err.hidden = true;
+      const f = Object.fromEntries(new FormData(form)); for (const k in f) f[k] = String(f[k]).trim();
+      const mail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.contact), dg = f.contact.replace(/\D/g, "");
+      if (!f.name || !f.country || !f.qty || !(mail || (dg.length >= 7 && dg.length <= 15))) { err.textContent = !f.name ? "Please write your name." : !f.country ? "Please choose your country." : !f.qty ? "Please choose a quantity." : "Please write a valid email or WhatsApp number (with country code)."; err.hidden = false; return; }
+      const sb = form.querySelector("[type=submit]"), lb = sb.textContent; sb.disabled = true; sb.textContent = "Sending…";
+      if (!f.website) { inq("quote"); track("Lead", { content_name: "quote" }); }
+      fetch(BK.base + "api/quote", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...f, page: location.pathname }) }).then((r) => r.json()).catch(() => ({ ok: false })).then((r) => {
+        sb.disabled = false; sb.textContent = lb; const box = $("[data-quote-done]"), first = esc((f.name || "").split(/\s+/)[0]);
+        const wa = BK.wa ? `https://wa.me/${BK.wa}?text=${encodeURIComponent(`Hi Bahe Kurtiz! Quote request from ${f.name} (${f.country}, ${f.qty})${f.msg ? ": " + f.msg.slice(0, 300) : ""}`)}` : "";
+        box.innerHTML = r && r.ok ? `<div class="lead-done"><span class="lead-tick" aria-hidden="true">✓</span><h3>Thank you${first ? ", " + first : ""}!</h3><p>We reply within 24 hours on WhatsApp/email.</p>${wa ? `<p class="lead-done-btns"><a class="btn btn-ghost" href="${wa}" target="_blank" rel="noopener">Also message on WhatsApp</a></p>` : ""}</div>`
+          : `<div class="lead-done"><h3>Almost done</h3><p>Our form is not reachable right now – please send it on WhatsApp${BK.email ? " or by email" : ""}. We reply within 24 hours.</p><p class="lead-done-btns">${wa ? `<a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}${BK.email ? `<a class="btn btn-ghost" href="mailto:${BK.email}?subject=${encodeURIComponent("Quote request")}&body=${encodeURIComponent(`${f.name}, ${f.country}, ${f.qty}\n${f.msg || ""}`)}">Email</a>` : ""}</p></div>`;
+        box.hidden = false; if (r && r.ok) form.hidden = true; box.scrollIntoView({ block: "center", behavior: "smooth" }); });
+    }); })();
   leadSubmit($("[data-msg-form]"), "message", "[data-msg-done]");
 
   // ---------- search (instant, from catalog) ----------

@@ -34,6 +34,7 @@ export async function mailOwner(env, request, subject, inner, tag, replyTo) {
   if (!em) { try { const u = new URL("/data/catalog.json", request.url); const r = await (env.ASSETS ? env.ASSETS.fetch(u) : fetch(u)); if (r.ok) em = String(((await r.json()).settings || {}).email || "").trim(); } catch {} }
   return send(env.BREVO_API_KEY, em || FROM.email, subject, inner, tag, replyTo);
 }
+export const sendMail = (env, to, subject, inner, tag, replyTo) => send(env.BREVO_API_KEY, to, subject, inner, tag, replyTo);
 export const mailBits = { esc: (s) => esc(s), btn: (h, l) => btn(h, l), quote: (t) => quote(t), TEAL, SITE };
 const btn = (href, label) => `<p style="margin:0 0 20px;text-align:center"><a href="${esc(href)}" style="background:${TEAL};color:#ffffff;text-decoration:none;padding:13px 26px;border-radius:6px;font-size:14px;letter-spacing:1px;display:inline-block">${label}</a></p>`;
 const quote = (t) => `<div style="margin:0 0 16px;padding:12px 14px;border-left:3px solid ${TEAL};background:#f6f1e9;font-size:14px;line-height:1.6">${para(t)}</div>`;
