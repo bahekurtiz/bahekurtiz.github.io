@@ -2,7 +2,7 @@
 // Needs one Cloudflare secret: BREVO_API_KEY.  Lists are created automatically by name.
 // POST /api/subscribe  {type, email, name, country, consent}
 const B = "https://api.brevo.com/v3";
-const LISTS = { vip: "Bahe VIP", checkout: "Bahe Checkout Started", customers: "Bahe Customers", festival: "Bahe Festival Reminders", restock: "Bahe Restock Alerts" };
+const LISTS = { vip: "Bahe VIP", checkout: "Bahe Checkout Started", customers: "Bahe Customers", festival: "Bahe Festival Reminders", restock: "Bahe Restock Alerts", wholesale: "Bahe Wholesale Enquiries", enquiry: "Bahe Website Enquiries" };
 let cache = null;
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
@@ -37,6 +37,24 @@ async function cartInfo(request, env, cart, cur) {
   return { url: "https://bahekurtiz.com/checkout/?cart=" + items.map((i) => `${i.s}:${encodeURIComponent(i.z)}:${i.q}`).join(","),
     items: items.map((i) => `${String(P[i.s].title).split(" – ")[0]} – ${String(P[i.s].title).split(" – ").slice(1).join(" – ") || P[i.s].title}${i.z ? " (" + i.z + ")" : ""}${i.q > 1 ? " × " + i.q : ""}`).join("; ").slice(0, 900),
     total: usd ? "$" + (Math.round(total * 100) / 100) : "₹" + Math.round(total).toLocaleString("en-IN") };
+}
+
+// every website enquiry (wholesale form, contact message) → Brevo contact in "Bahe Wholesale Enquiries" / "Bahe Website Enquiries"
+// with name, WhatsApp, country and whether they ticked "email me new designs" (OFFERS_OK). Called by functions/api/help.js.
+// The owner can later email these lists from Brevo (Campaigns) – Brevo adds the unsubscribe link itself.
+let leadAttrsOk = false;
+export async function saveLead(env, which, { email, name, phone, country, news }) {
+  const key = env.BREVO_API_KEY; email = String(email || "").trim().toLowerCase();
+  if (!key || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !["wholesale", "enquiry"].includes(which)) return false;
+  try {
+    const ids = await listIds(key);
+    if (!leadAttrsOk) { for (const a of ["WHATSAPP", "COUNTRY", "LEAD_TYPE", "LEAD_AT", "OFFERS_OK"]) { try { await api(key, `/contacts/attributes/normal/${a}`, "POST", { type: "text" }); } catch {} } leadAttrsOk = true; }
+    const nm = String(name || "").trim().slice(0, 60), attributes = { WHATSAPP: String(phone || "").slice(0, 30), COUNTRY: String(country || "").slice(0, 60), LEAD_TYPE: which, LEAD_AT: new Date().toISOString().slice(0, 10), OFFERS_OK: news ? "yes" : "no" };
+    if (nm) { attributes.FIRSTNAME = nm.split(/\s+/)[0]; attributes.LASTNAME = nm.split(/\s+/).slice(1).join(" "); }
+    const lists = [ids[which]]; if (news && ids.vip) lists.push(ids.vip); // ticked "email me new designs" → also the VIP list
+    const r = await api(key, "/contacts", "POST", { email, updateEnabled: true, listIds: lists, attributes });
+    return r.ok || r.status === 204;
+  } catch { return false; }
 }
 
 const FROM = { name: "Bahe Kurtiz", email: "bahekurti@gmail.com" };

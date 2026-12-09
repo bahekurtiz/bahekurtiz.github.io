@@ -8,6 +8,7 @@
 //   notify – owner replied in the dashboard ({ ticket, key })   → email to customer with the reply + link
 // Needs: BREVO_API_KEY (Cloudflare), settings → orders_api_url. Owner email: env OWNER_EMAIL or the shop email.
 import { wrap } from "./order-notify.js";
+import { saveLead } from "./subscribe.js";
 
 const B = "https://api.brevo.com/v3";
 const SITE = "https://bahekurtiz.com";
@@ -74,9 +75,14 @@ export async function onRequestPost({ request, env }) {
     if (a === "create") {
       if (flood(ip, 12)) return J({ ok: false, error: "too_many" });
       const photo = /^data:image\/(jpeg|png|webp);base64,/.test(b.photo || "") && String(b.photo).length < 4.2e6 ? b.photo : "";
-      const r = await gas({ action: "help_create", ref: S(b.ref, 30), email: S(b.email, 120), phone: S(b.phone, 30), name: S(b.name, 80), reason: S(b.reason, 40), message: S(b.message, 3000), photo, hp: S(b.hp, 50) });
+      // website enquiry forms: add the visitor's country (from the connection) so the owner sees where the buyer is
+      let message = S(b.message, 3000); const lead = b.reason === "Wholesale enquiry" ? "wholesale" : b.reason === "Website message" ? "enquiry" : "";
+      const cc = request.headers.get("cf-ipcountry") || "", country = (() => { try { return cc && cc !== "XX" && cc !== "T1" ? new Intl.DisplayNames(["en"], { type: "region" }).of(cc) : ""; } catch { return ""; } })();
+      if (lead && country && !/\nCountry: /.test(message)) message = message.replace(/\nEmail: /, `\nCountry: ${country}\nEmail: `);
+      const r = await gas({ action: "help_create", ref: S(b.ref, 30), email: S(b.email, 120), phone: S(b.phone, 30), name: S(b.name, 80), reason: S(b.reason, 40), message, photo, hp: S(b.hp, 50) });
       if (!r.ok) return J({ ok: false, error: r.error });
       const t = r.data; if (!t) return J({ ok: true, ticket: r.ticket }); // honeypot
+      if (lead) await saveLead(env, lead, { email: t.email, name: t.name, phone: S(b.phone, 30), country, news: b.news === "yes" }).catch(() => false);
       const m1 = ownerNewEmail(t, "new"), m2 = customerAckEmail(t);
       const [o1, o2] = await Promise.all([send(brevo, owner, m1.subject, m1.inner, "help-new", t.email), send(brevo, t.email, m2.subject, m2.inner, "help-ack")]);
       return J({ ok: true, ticket: t.ticket, email: mask(t.email), mailed_owner: o1, mailed_customer: o2 });
