@@ -1830,6 +1830,17 @@ function infoPage(file, pathname, title, h1, html, description) {
   add(file, page({ title, description, pathname, ld: [crumbLd([[h1, pathname]])], body: `<section class="wrap section prose"><nav class="crumbs" aria-label="Breadcrumb"><a href="${u()}">Home</a> / <span>${esc(h1)}</span></nav><h1>${esc(h1)}</h1>${html}</section>` }));
 }
 // short enquiry form (top-brand style): name, email, mobile / WhatsApp, message. Country comes from the visitor's location on the server.
+// Private-label / wholesale enquiries (owner, 9 Dec 2026): only Email + Mobile/WhatsApp number – both required; country comes from Cloudflare.
+const B2B_RX = /(private-label|manufacturer|wholesale|supplier|import-kurtis)/;
+const slimQuoteForm = (waL) => `<form class="quote-form q-slim" data-quote-form data-q-slim novalidate>
+    <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="you@gmail.com"></label>
+    <label>Mobile / WhatsApp number<input name="phone" type="tel" required minlength="7" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="+1 555 123 4567"></label>
+    <label class="rv-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="q-err" data-q-err role="alert" hidden></p>
+    <button class="btn btn-block q-wide" type="submit">Get my quote</button>
+    ${waL ? `<p class="q-or q-wide">or <a class="link" href="${esc(waL)}" target="_blank" rel="noopener">${I.wa} WhatsApp us now</a></p>` : ""}
+  </form>
+  <div class="quote-done" data-quote-done hidden role="status"></div>`;
 const leadFields = (kind) => `<div class="lead-grid">
       <label class="fl"><input name="name" required maxlength="80" autocomplete="name" placeholder=" "><span>Name</span></label>
       <label class="fl"><input name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder=" "><span>Email</span></label>
@@ -2573,13 +2584,9 @@ ${(() => { const b = landings.filter((l) => /(import-kurtis|manufacturer|supplie
 ${b2bBlock({ url: "wholesale/", updated: "2026-12-02" })}
 ${buyerQsHtml("wholesale/")}
 <section class="wrap section enquiry" id="enquiry">
-  <div class="section-head center"><p class="eyebrow">Get a quotation</p><h2>Send your requirement</h2><p><a class="link" href="${u("wholesale/quote/")}">Prefer WhatsApp? Pick category, quantity & country for a quick quote →</a></p><p class="muted">Just four quick details – we get your enquiry at once and reply by email and WhatsApp${S.email ? ` – or email us at <a class="link" href="mailto:${esc(S.email)}">${esc(S.email)}</a>` : ""}.</p></div>
-  <form class="lead-form" data-b2b-form>
-    ${leadFields("wholesale")}
-    <button class="btn btn-lg btn-block lead-send" type="submit">Send enquiry</button>
-    ${leadTrust}
-  </form>
-  <div class="msg-done" data-b2b-done hidden aria-live="polite"></div>
+  <div class="section-head center"><p class="eyebrow">Get a quotation</p><h2>Send your requirement</h2><p><a class="link" href="${u("wholesale/quote/")}">Prefer WhatsApp? Pick category, quantity & country for a quick quote →</a></p><p class="muted">Just your email and mobile number – we reply on WhatsApp or email within 24 hours${S.email ? ` – or email us at <a class="link" href="mailto:${esc(S.email)}">${esc(S.email)}</a>` : ""}.</p></div>
+  <div class="quote-box">${slimQuoteForm(waLink(`Hi ${brand}! I'd like a wholesale / private label quote.`))}</div>
+  ${leadTrust}
   ${answersHtml("wholesale")}
 </section>`;
 
@@ -2934,7 +2941,10 @@ const QUOTE_RX = /^(indian-clothes-online|private-label-kurti-manufacturer|impor
 const QUOTE_CC = [["US", "USA"], ["GB", "UK"], ["CA", "Canada"], ["AU", "Australia"], ["AE", "UAE"], ["SG", "Singapore"], ["MY", "Malaysia"], ["NZ", "New Zealand"], ["DE", "Germany"], ["FR", "France"], ["NL", "Netherlands"], ["IE", "Ireland"], ["SA", "Saudi Arabia"], ["QA", "Qatar"], ["IN", "India"], ["OT", "Other"]];
 const QUOTE_SLUG_CC = { usa: "US", uk: "GB", canada: "CA", australia: "AU", uae: "AE", singapore: "SG", malaysia: "MY", india: "IN" };
 const quoteCC = (l) => l.country || QUOTE_SLUG_CC[(String(l.slug).match(/-([a-z]+)$/) || [])[1]] || "";
-const quoteSection = (l, waL) => { const cc = quoteCC(l); return `<section class="wrap section quote-sec" id="quote"><div class="quote-box">
+const quoteSection = (l, waL) => { const cc = quoteCC(l); return B2B_RX.test(l.slug) ? `<section class="wrap section quote-sec" id="quote"><div class="quote-box">
+  <div class="quote-head"><p class="eyebrow">Our Jaipur team replies within 24 hours</p><h2>Get a quote in 24 hours</h2><p class="muted">Just your email and mobile number – we reply on WhatsApp or email within 24 hours.</p></div>
+  ${slimQuoteForm(waL)}
+</div></section>` : `<section class="wrap section quote-sec" id="quote"><div class="quote-box">
   <div class="quote-head"><p class="eyebrow">Our Jaipur team replies within 24 hours</p><h2>Get a quote in 24 hours</h2><p class="muted">Tell us what you need. We reply on WhatsApp or email within 24 hours.</p></div>
   <form class="quote-form" data-quote-form novalidate>
     <label>Name<input name="name" required maxlength="80" autocomplete="name"></label>
