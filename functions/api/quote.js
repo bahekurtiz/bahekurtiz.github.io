@@ -6,6 +6,7 @@
 // Nothing is published; no price is sent anywhere. Guards: same-site only, honeypot, max 8 per visitor per hour.
 import { mailOwner, mailBits, sendMail } from "./help.js";
 import { saveLead } from "./subscribe.js";
+import { checkEmail, checkPhone, domainTakesMail } from "../_lib/contact.js";
 
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const clean = (s, n) => String(s || "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim().slice(0, n);
@@ -24,10 +25,11 @@ export async function onRequestPost({ request, env }) {
   let name = clean(b.name, 80), country = clean(b.country, 40), qty = clean(b.qty, 30), email = "", phone = "", digits = "";
   const msg = clean(b.msg, 1500), page = clean(b.page, 200).replace(/^https?:\/\/[^/]+/, "");
   if (slim) {
-    const e = clean(b.email, 120).toLowerCase(), p = clean(b.phone, 20); digits = p.replace(/\D/g, "");
-    if (!okMail(e) || digits.length < 7 || digits.length > 15) return J({ ok: false, error: "missing" }, 400);
-    if (cc === "IN" && digits.length === 10 && !/^\s*(\+|00)/.test(p)) digits = "91" + digits;
-    email = e; phone = "+" + digits.replace(/^00/, ""); digits = phone.slice(1); name = e.split("@")[0]; country = seen || "–"; qty = "not asked";
+    const ce = checkEmail(clean(b.email, 120)), cp = checkPhone(clean(b.phone, 20), cc === "IN");
+    if (ce.err || cp.err) return J({ ok: false, error: ce.err ? "email" : "phone", msg: ce.err || cp.err }, 400);
+    if (!(await domainTakesMail(ce.dom))) return J({ ok: false, error: "email", msg: "This email address can't receive mail – please check it." }, 400);
+    const e = ce.email; digits = cp.phone.slice(1);
+    email = e; phone = "+" + digits; name = e.split("@")[0]; country = seen || "–"; qty = "not asked";
   } else {
     const contact = clean(b.contact, 120); email = okMail(contact) ? contact.toLowerCase() : ""; digits = contact.replace(/\D/g, ""); phone = !email && digits.length >= 7 && digits.length <= 15 ? contact : "";
     if (!name || !country || (!email && !phone) || !qty) return J({ ok: false, error: "missing" }, 400);
