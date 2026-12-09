@@ -3860,20 +3860,50 @@ const gid = (s) => { if (s.length <= 50) return s; let h = 0; for (const c of s)
   // variant id: unique, ≤50 chars, stable (slug + short hash of slug + size)
   const vid = (slug, z) => { const suf = "-" + slugify(z), full = slug + suf; if (full.length <= 50) return full; let h = 0; for (const c of slug) h = (h * 31 + c.charCodeAt(0)) >>> 0; const hs = h.toString(36); return slug.slice(0, 50 - suf.length - hs.length - 1).replace(/-+$/, "") + "-" + hs + suf; };
   const gcolor = (p) => (p.color_base || p.color || "").replace(/\s*(&|,| and )\s*/gi, "/").slice(0, 100);
-  const gitems = (p, cur) => {
+  // ---- Google Merchant only (owner 9 Dec 2026, CTR): search-first title, clean main photo, size_system, 5 highlights.
+  // Website titles stay as they are (frozen until 17 Dec); Pinterest / Meta feeds keep their titles too. Real retail price only – no sale_price.
+  const MF = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/merchant-feed.json"), "utf8")); } catch { return {}; } })();
+  const GTYPE = { "Anarkali Suit": "Anarkali Suit Set", "Anarkali Gown": "Anarkali Gown", "Kurta Pant Dupatta Set": "Kurta Set", "Kurta Palazzo Set": "Kurta Palazzo Set", "Kurta Pant Set": "Kurta Pant Set", "Co-ord Set": "Co-ord Set", Tunic: "Short Kurti Tunic Top", Kurti: "Kurti" };
+  const gtype = (p) => { if (p.category === "Dress") { const t = p.base_title; return /anarkali midi/i.test(t) ? "Anarkali Midi Dress" : /maxi/i.test(t) ? "Maxi Dress" : /midi/i.test(t) ? "Midi Dress" : "Dress"; } return GTYPE[p.category] || p.category || "Ethnic Wear"; };
+  const gcolorT = (p) => { const c = String(p.color_base || "").trim(), w = p.base_title.split(/\s+/), last = c.split(/\s+/).pop().toLowerCase(); for (let i = 0; i < Math.min(3, w.length); i++) if (w[i].toLowerCase() === last) return w.slice(0, i + 1).join(" "); return c; };
+  // craft: the words the product's own title uses (searched terms like "Hand Block Print", "Kalamkari Print", "Bandhani"), else the print / work field
+  const CRAFT_RX = [/hand block print/i, /kalamkari print/i, /bandhani print|bandhani/i, /ikat print|ikat/i, /tie-dye/i, /zardozi/i, /gota (?:work|patti)/i, /aari embroidered|aari/i, /sequin embroidered|sequin/i, /mirror work/i, /zigzag print/i, /floral print/i, /screen print/i];
+  const gcraft = (p) => { const head = p.base_title.split(/\swith\s|\s–\s/i)[0]; for (const rx of CRAFT_RX) { const m = head.match(rx); if (m) return m[0]; }
+    const pw = p.print_work.filter((x) => !/^(Solid|Indigo)$/.test(x)); const best = pw.find((x) => /hand block/i.test(x)) || pw.find((x) => !/^(Embroidered|Thread Work|Jaipuri Print|Floral Print)$/.test(x)) || pw[0] || ""; return best.replace("Shibori / Tie-Dye", "Tie-Dye"); };
+  const gtitle = (p) => {
+    const type = (/anarkali/i.test(p.base_title) && !/anarkali/i.test(gtype(p)) ? "Anarkali " : "") + gtype(p), tail = " for Women – " + brand, col = gcolorT(p);
+    let withSeg = ((p.base_title.match(/\swith\s(.+?)(?:\s–\s|$)/i) || [])[1] || "").trim();
+    if (new RegExp(type.split(" ").slice(-2).join(" "), "i").test(withSeg)) withSeg = ""; // "… with Palazzo Co-ord Set" repeats the type
+    if (!withSeg && /dupatta/i.test(p.set_items.join(" ")) && !/dupatta/i.test(type)) withSeg = "Dupatta";
+    let craft = gcraft(p); const cw = craft.split(/\s+/)[0].toLowerCase(), ws = withSeg.toLowerCase(); if (craft && (ws.includes(craft.toLowerCase()) || (cw !== "hand" && ws.includes(cw)) || col.toLowerCase().includes(cw))) craft = ""; // no "Zardozi with Zardozi Hand Work"
+    const parts = [p.fabric || "", col, craft].filter(Boolean).filter((x, i, a) => a.findIndex((y) => y.toLowerCase() === x.toLowerCase()) === i);
+    const make = (w) => `${type} – ${parts.join(", ")}${w ? ` with ${w}` : ""}${tail}`;
+    if (make(withSeg).length > 150) { const chunks = withSeg.split(/(\s(?:&|and)\s|,\s)/); let best = ""; for (let i = 1; i <= chunks.length; i += 2) { const c = chunks.slice(0, i).join(""); if (make(c).length <= 150) best = c; } withSeg = best; } // cut only between whole phrases
+    return make(withSeg).slice(0, 150);
+  };
+  const gimgs = (p) => { const n = Math.max(1, Math.min(p.images.length, Number((MF.main_image || {})[p.slug]) || 1)) - 1, main = p.images[n]; return [main, ...p.images.filter((_, i) => i !== n).slice(0, 5)]; };
+  const ghl = (p) => { const a = [], add = (s) => { s = String(s || "").replace(/\s+/g, " ").trim().slice(0, 150); if (s && !a.includes(s)) a.push(s); };
+    const pw = p.print_work.filter((w) => w !== "Solid"); add(pw.length ? `${pw.slice(0, 2).join(" & ")}${p.fabric ? ` on ${p.fabric.toLowerCase()}` : ""}` : p.fabric ? `${p.fabric} fabric` : "");
+    add("Handmade in Jaipur, India");
+    add(p.set_items.length > 1 ? `Set includes: ${p.set_items.join(", ")}` : [p.neckline && `${p.neckline} neckline`, p.sleeve && (/sleeve/i.test(p.sleeve) ? p.sleeve : `${p.sleeve} sleeves`), p.length_type && p.length_type !== "None" ? p.length_type : ""].filter(Boolean).join(", "));
+    add(`${p.fit ? p.fit + " fit · " : ""}free custom fit – stitched to your measurements`);
+    if (p.occasion.length) add(`Made for ${p.occasion.slice(0, 4).join(", ").toLowerCase()}`);
+    return a.slice(0, 5); };
+  const gitems = (p, cur, gm) => {
     const usdM = cur === "USD", pr = usdM ? p.price_usd : p.price, mrp = usdM ? p.mrp_usd : p.mrp, group = gid(p.slug), [hMin, hMax] = handling(p);
     const priceX = `<g:price>${pr.toFixed(2)} ${cur}</g:price>`; // owner 26 Nov: Google gets the real selling price only – no MRP / compare-at price (sales are a checkout code)
     const ship = usdM
       ? INTL_C.map((c) => `<g:shipping><g:country>${c}</g:country><g:service>${NO_DDP.includes(c) ? "Express" : "Express, duties paid"}</g:service><g:price>${(pr >= (num(S.intl_free_shipping_above_usd) || Infinity) ? 0 : num(S.intl_shipping_charge_usd) || 0).toFixed(2)} USD</g:price><g:min_transit_time>${SHIP.intlMin}</g:min_transit_time><g:max_transit_time>${SHIP.intlMax}</g:max_transit_time></g:shipping>`).join("")
       : `<g:shipping><g:country>IN</g:country><g:price>${(pr >= (num(S.free_shipping_above) || Infinity) ? 0 : num(S.shipping_charge) || 0).toFixed(2)} INR</g:price><g:min_transit_time>${SHIP.inMin}</g:min_transit_time><g:max_transit_time>${SHIP.inMax}</g:max_transit_time></g:shipping>`;
-    const body = `<g:title>${x(p.feed_title)}</g:title><g:description>${x(plain(p))}</g:description><g:link>${SITE_URL}/${p.url}</g:link><g:image_link>${x(abs(p.images[0]))}</g:image_link>${p.images.slice(1, 10).map((im) => `<g:additional_image_link>${x(abs(im))}</g:additional_image_link>`).join("")}<g:condition>new</g:condition>${priceX}${labX(p, cur)}<g:brand>${x(brand)}</g:brand>${p.sku ? `<g:mpn>${x(p.sku)}</g:mpn>` : ""}<g:identifier_exists>no</g:identifier_exists><g:google_product_category>${x(gcat(p.category))}</g:google_product_category><g:product_type>${x(ptype(p))}</g:product_type>${gcolor(p) ? `<g:color>${x(gcolor(p))}</g:color>` : ""}${p.fabric ? `<g:material>${x(p.fabric)}</g:material>` : ""}${pattern(p) ? `<g:pattern>${x(pattern(p))}</g:pattern>` : ""}<g:gender>female</g:gender><g:age_group>adult</g:age_group>${hl(p).map((h) => `<g:product_highlight>${x(h)}</g:product_highlight>`).join("")}${det(p).map(([n, v]) => `<g:product_detail><g:section_name>Details</g:section_name><g:attribute_name>${x(n)}</g:attribute_name><g:attribute_value>${x(v)}</g:attribute_value></g:product_detail>`).join("")}${p.occasion[0] ? `<g:custom_label_0>${x(p.occasion[0])}</g:custom_label_0>` : ""}<g:custom_label_1>${x(p.category)}</g:custom_label_1><g:min_handling_time>${hMin}</g:min_handling_time><g:max_handling_time>${hMax}</g:max_handling_time>${ship}`;
+    const IMG = gm ? gimgs(p) : p.images.slice(0, 10);
+    const body = `<g:title>${x(gm ? gtitle(p) : p.feed_title)}</g:title><g:description>${x(plain(p))}</g:description><g:link>${SITE_URL}/${p.url}</g:link><g:image_link>${x(abs(IMG[0]))}</g:image_link>${IMG.slice(1).map((im) => `<g:additional_image_link>${x(abs(im))}</g:additional_image_link>`).join("")}<g:condition>new</g:condition>${priceX}${labX(p, cur)}<g:brand>${x(brand)}</g:brand>${p.sku ? `<g:mpn>${x(p.sku)}</g:mpn>` : ""}<g:identifier_exists>no</g:identifier_exists><g:google_product_category>${x(gcat(p.category))}</g:google_product_category><g:product_type>${x(ptype(p))}</g:product_type>${gcolor(p) ? `<g:color>${x(gcolor(p))}</g:color>` : ""}${p.fabric ? `<g:material>${x(p.fabric)}</g:material>` : ""}${pattern(p) ? `<g:pattern>${x(pattern(p))}</g:pattern>` : ""}<g:gender>female</g:gender><g:age_group>adult</g:age_group>${(gm ? ghl(p) : hl(p)).map((h) => `<g:product_highlight>${x(h)}</g:product_highlight>`).join("")}${det(p).map(([n, v]) => `<g:product_detail><g:section_name>Details</g:section_name><g:attribute_name>${x(n)}</g:attribute_name><g:attribute_value>${x(v)}</g:attribute_value></g:product_detail>`).join("")}${p.occasion[0] ? `<g:custom_label_0>${x(p.occasion[0])}</g:custom_label_0>` : ""}<g:custom_label_1>${x(p.category)}</g:custom_label_1><g:min_handling_time>${hMin}</g:min_handling_time><g:max_handling_time>${hMax}</g:max_handling_time>${ship}`;
     const sizes = p.sizes.length ? p.sizes : [""];
     return sizes.map((z) => { const out = z && p.sold_out.includes(z), avail = out ? "out_of_stock" : p.in_stock ? "in_stock" : "preorder";
-      return `<item><g:id>${x(z ? vid(p.slug, z) : group)}</g:id>${z ? `<g:item_group_id>${x(group)}</g:item_group_id><g:size>${x(z)}</g:size>${/^[3-9]XL$/i.test(z) ? "<g:size_type>plus</g:size_type>" : ""}` : ""}<g:availability>${avail}</g:availability>${avail === "preorder" ? `<g:availability_date>${new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10)}T00:00:00+05:30</g:availability_date>` : ""}${z ? body.replace(`<g:link>${SITE_URL}/${p.url}</g:link>`, `<g:link>${SITE_URL}/${p.url}#size=${encodeURIComponent(z)}</g:link>`) : body}</item>`; }).join("\n");
+      return `<item><g:id>${x(z ? vid(p.slug, z) : group)}</g:id>${z ? `<g:item_group_id>${x(group)}</g:item_group_id><g:size>${x(z)}</g:size>${/^[3-9]XL$/i.test(z) ? "<g:size_type>plus</g:size_type>" : gm ? "<g:size_type>regular</g:size_type>" : ""}${gm ? `<g:size_system>${cur === "USD" ? "US" : "UK"}</g:size_system>` : ""}` : ""}<g:availability>${avail}</g:availability>${avail === "preorder" ? `<g:availability_date>${new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10)}T00:00:00+05:30</g:availability_date>` : ""}${z ? body.replace(`<g:link>${SITE_URL}/${p.url}</g:link>`, `<g:link>${SITE_URL}/${p.url}#size=${encodeURIComponent(z)}</g:link>`) : body}</item>`; }).join("\n");
   };
-  const gfeed = (items, cur, title) => `<?xml version="1.0" encoding="UTF-8"?>
+  const gfeed = (items, cur, title, gm) => `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>${x(title)}</title><link>${SITE_URL}/</link><description>${x(S.tagline || "")}</description>
-${items.map((p) => gitems(p, cur)).join("\n")}
+${items.map((p) => gitems(p, cur, gm)).join("\n")}
 </channel></rss>`;
   // ChatGPT shopping (OpenAI product feed, JSONL – USD, international items). Field names = OpenAI commerce feed spec (checked 5 Dec 2026):
   // one row per size (item_id = the same variant id as the Google feed, group_id ≠ item_id, listing_has_variations + variant_dict),
@@ -3895,8 +3925,12 @@ ${items.map((p) => gitems(p, cur)).join("\n")}
       const cell = (k, v) => { if (v === undefined || v === null) return ""; if (k === "variant_dict" && v && typeof v === "object") v = JSON.stringify(v); else if (Array.isArray(v)) v = v.join(k === "target_countries" || k === "additional_image_urls" ? "," : ", "); return String(v).replace(/[\t\r\n]+/g, " ").replace(/\s{2,}/g, " ").trim(); };
       fs.writeFileSync(path.join(OUT, "feeds/chatgpt.tsv"), [cols.join("\t"), ...gptRows.map((r) => cols.map((k) => cell(k, r[k])).join("\t"))].join("\n") + "\n");
     } }
-  if (intlItems.length) fs.writeFileSync(path.join(OUT, "feeds/google-merchant-usd.xml"), gfeed(intlItems, "USD", `${brand} – International`));
-  fs.writeFileSync(path.join(OUT, "feeds/google-merchant.xml"), gfeed(feedItems, "INR", brand));
+  if (intlItems.length) fs.writeFileSync(path.join(OUT, "feeds/google-merchant-usd.xml"), gfeed(intlItems, "USD", `${brand} – International`, true));
+  fs.writeFileSync(path.join(OUT, "feeds/google-merchant.xml"), gfeed(feedItems, "INR", brand, true));
+  // before / after titles for the owner's report (Google feed only)
+  { const top = [...feedItems.filter((p) => p.bestseller), ...feedItems.filter((p) => !p.bestseller).sort((a, b) => (num(a.sort_order) || 999) - (num(b.sort_order) || 999))].slice(0, 5);
+    const rep = { _help: "Google Merchant feed titles: before (= website title) → after (feed only). Made by build.mjs; top 5 = Bestsellers, then the first featured.", updated: TODAY_IST, top5: top.map((p) => ({ product: p.slug, before: p.feed_title, after: gtitle(p), after_chars: gtitle(p).length, image_link: abs(gimgs(p)[0]) })), all: feedItems.map((p) => ({ product: p.slug, after: gtitle(p) })) };
+    fs.writeFileSync(path.join(OUT, "feeds/merchant-titles.json"), JSON.stringify(rep, null, 1)); }
   // Pinterest catalog (owner 7 Dec): same items as the Google feed (RSS 2.0 + g: namespace, which Pinterest reads), but the link is the clean product URL
   // (no ?size / #size), availability in Pinterest wording, one row per size grouped by item_group_id. INR feed = India, USD feed = abroad.
   const pfeed = (items, cur, title) => gfeed(items, cur, title)

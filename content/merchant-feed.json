@@ -1,0 +1,10 @@
+{
+  "_help": "Google Merchant feed only (owner 9 Dec 2026). main_image: which photo (1 = first) is the clean full-length front photo of the model, no text / logo – used as image_link; the other photos (up to 5) go to additional_image_link. Products not listed use photo 1. Website titles and photos are not changed by this file.",
+  "main_image": {
+    "coral-pink-ikat-print-cotton-tunic-top": 2,
+    "mustard-yellow-ikat-print-cotton-tunic-top": 2,
+    "navy-blue-floral-embroidered-cotton-tunic-top": 2,
+    "red-aari-embroidered-cotton-suit-set-anarkali-or-straight-kurta-mulmul-dupatta": 3,
+    "white-black-embroidered-cotton-peplum-tunic-top": 3
+  }
+}
