@@ -16,7 +16,7 @@
  *
  * No secrets live in this file. Safe to keep in the public repo.
  */
-var VERSION = 8; // 8 = owner replies on the website: 'Reply' under a review + 'Answers' tab (enquiry questions answered publicly, only when the owner ticks Public) · 7 = Delivered comes by itself (17TRACK via the website, every 6 h) + review email once; reviews with a delivered order number get 'Verified Buyer' ·  6 = order not found → a line in the 'Order Status' tab (no duplicates), ref matched without case/space/# differences · 5 = Reviews tab (customer reviews, owner approves) + step time columns (Paid at / Packing at / In Transit at / Delivered at) · 2 = Help Center (Help tab) · 3 = Payments + Abandoned tabs (server-verified payments) · 4 = Track by order number + email, Payments tab too, full courier list + 17TRACK
+var VERSION = 8; // 8 = owner replies on the website: 'Reply' under a review + 'Answers' tab (enquiry questions answered publicly, only when the owner ticks Public) + wholesale enquiries / contact messages open a Help conversation · 7 = Delivered comes by itself (17TRACK via the website, every 6 h) + review email once; reviews with a delivered order number get 'Verified Buyer' ·  6 = order not found → a line in the 'Order Status' tab (no duplicates), ref matched without case/space/# differences · 5 = Reviews tab (customer reviews, owner approves) + step time columns (Paid at / Packing at / In Transit at / Delivered at) · 2 = Help Center (Help tab) · 3 = Payments + Abandoned tabs (server-verified payments) · 4 = Track by order number + email, Payments tab too, full courier list + 17TRACK
 
 // ---- courier → OFFICIAL tracking link (same list as the website dashboard). {n} = number in the link; without {n} = the courier's official tracking page ----
 var COURIERS = {
@@ -215,7 +215,7 @@ function doGet(e) {
 // questions without an order need name + email. Emails are sent by the website (Brevo).
 // =====================================================================================
 var HELP_HEAD = ['Ticket', 'Created', 'Updated', 'Status', 'Order', 'Name', 'Email', 'Phone', 'Reason', 'Unread', 'Last by', 'Thread'];
-var REASONS = ['Where is my order?', 'Size or fit', 'Change address', 'Wrong or damaged item', 'Return / exchange', 'Payment', 'Other', 'General question'];
+var REASONS = ['Where is my order?', 'Size or fit', 'Change address', 'Wrong or damaged item', 'Return / exchange', 'Payment', 'Other', 'General question', 'Wholesale enquiry', 'Website message'];
 function helpSheet() { var b = book(), sh = b.getSheetByName('Help'); if (!sh) { sh = b.insertSheet('Help'); sh.appendRow(HELP_HEAD); } return sh; }
 function tObj(r, row, forCustomer) {
   var th = []; try { th = JSON.parse(r[11] || '[]'); } catch (x) {}
@@ -264,7 +264,7 @@ function help(b) {
     var reason = REASONS.indexOf(b.reason) >= 0 ? b.reason : 'Other', msg = clean(b.message, 3000), email = clean(b.email, 120), name = clean(b.name, 80), ref = clean(b.ref, 30).toUpperCase(), phone = clean(b.phone, 30), o = null;
     if (msg.length < 3) return { ok: false, error: 'no_message' };
     if (ref) { o = orderFor(ref, email, phone); if (!o) return { ok: false, error: 'order_not_found' }; email = o.email || email; name = name || o.name; phone = o.phone || phone; }
-    else { reason = 'General question'; if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, error: 'name_email_required' }; }
+    else { reason = (b.reason === 'Wholesale enquiry' || b.reason === 'Website message') ? b.reason : 'General question'; if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, error: 'name_email_required' }; }
     if (!rateOk('h:' + String(email || phone).toLowerCase(), 6)) return { ok: false, error: 'too_many' };
     var id = newTicketId(), photo = b.photo ? savePhoto(b.photo, id) : '';
     var th = [{ by: 'customer', at: now.toISOString(), text: msg, photo: photo }];

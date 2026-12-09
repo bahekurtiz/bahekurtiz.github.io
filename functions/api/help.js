@@ -30,8 +30,13 @@ async function send(key, to, subject, inner, tag, replyTo) {
 const btn = (href, label) => `<p style="margin:0 0 20px;text-align:center"><a href="${esc(href)}" style="background:${TEAL};color:#ffffff;text-decoration:none;padding:13px 26px;border-radius:6px;font-size:14px;letter-spacing:1px;display:inline-block">${label}</a></p>`;
 const quote = (t) => `<div style="margin:0 0 16px;padding:12px 14px;border-left:3px solid ${TEAL};background:#f6f1e9;font-size:14px;line-height:1.6">${para(t)}</div>`;
 export function ownerNewEmail(t, kind = "new") {
-  const last = (t.thread || []).slice(-1)[0] || {};
-  return { subject: `${kind === "new" ? "🆘 New help request" : "💬 Customer replied"} ${t.ticket} – ${t.reason}${t.ref ? " · " + t.ref : ""}`, inner: `<h1 style="margin:0 0 10px;font-family:Georgia,serif;font-weight:normal;font-size:22px;color:${TEAL}">${kind === "new" ? "New help request" : "New message from the customer"}</h1>
+  const last = (t.thread || []).slice(-1)[0] || {}, first = String(((t.thread || [])[0] || {}).text || "");
+  // wholesale enquiry / contact message from the website (also works with an older Orders API that saves them as "General question")
+  const ws = t.reason === "Wholesale enquiry" || /^Wholesale \/ private label enquiry/.test(first), wm = !ws && (t.reason === "Website message" || /^Message from website/.test(first));
+  const cn = (first.match(/\nCountry: ([^\n]+)/) || [])[1] || "", who = esc(String(t.name || "").trim()) + (cn && cn !== "-" ? " (" + cn.trim() + ")" : "");
+  const subj = kind === "new" ? (ws ? `🏬 Buyer ne website par wholesale enquiry ki – ${who}` : wm ? `✉️ Website par naya message – ${who}` : `🆘 New help request ${t.ticket} – ${t.reason}${t.ref ? " · " + t.ref : ""}`)
+    : `💬 ${ws ? "Wholesale buyer" : "Customer"} ne reply kiya – ${who} · ${t.ticket}`;
+  return { subject: subj, inner: `<h1 style="margin:0 0 10px;font-family:Georgia,serif;font-weight:normal;font-size:22px;color:${TEAL}">${kind === "new" ? (ws ? "New wholesale enquiry on the website" : wm ? "New message on the website" : "New help request") : "New message from the customer"}</h1>
 <p style="margin:0 0 8px;font-size:14px"><b>${esc(t.ticket)}</b> · ${esc(t.reason)}${t.ref ? ` · Order <b>${esc(t.ref)}</b>` : ""}</p><p style="margin:0 0 12px;font-size:14px">${esc(t.name)} · ${esc(t.email)}${t.phone ? " · " + esc(t.phone) : ""}</p>${quote(last.text || "")}${last.photo ? `<p style="margin:0 0 12px;font-size:14px">📷 <a href="${esc(last.photo)}">Photo</a></p>` : ""}${btn(SITE + "/admin/dashboard/#dash-help", "REPLY IN DASHBOARD")}` };
 }
 export function customerAckEmail(t) {
