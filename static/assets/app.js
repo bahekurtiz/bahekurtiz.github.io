@@ -1695,15 +1695,24 @@
 // Sales switch on/off on the visitor's clock even if the page stays open past midnight IST
 (() => { try { window.bkSale && bkSale(); } catch {} })();
 
-// "Questions from customers – answered by us" (/wholesale/, /contact/): answers the owner marked public after the page was built
-(() => { try { const box = document.querySelector("[data-answers]"); if (!box) return; const kind = box.dataset.answers, base = (window.BK && BK.base) || "/";
+// "Questions … answered by us" (homepage, product pages, /wholesale/, /contact/): answers the owner marked public after the page was built
+(() => { try { const box = document.querySelector("[data-answers]"); if (!box) return; const kind = box.dataset.answers, max = Number(box.dataset.max) || 12, base = (window.BK && BK.base) || "/";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const match = (a) => kind === "all" ? true : kind.indexOf("p:") === 0 ? a.product === kind.slice(2) : (kind === "wholesale") === (a.type === "wholesale");
   fetch(base + "api/answers" + (kind === "wholesale" ? "?type=wholesale" : "")).then((r) => r.json()).then((d) => {
     if (!d || !d.ok || !Array.isArray(d.answers)) return; const list = box.querySelector(".qa-list"); if (!list) return;
     const ids = new Set(d.answers.map((a) => a.id)); box.querySelectorAll("[data-qa-id]").forEach((el) => { if (!ids.has(el.dataset.qaId)) el.remove(); }); // owner made it private again
-    const fresh = d.answers.filter((a) => (kind === "wholesale") === (a.type === "wholesale") && !box.querySelector(`[data-qa-id="${CSS.escape(a.id)}"]`));
-    if (!fresh.length) { box.hidden = !box.querySelector("[data-qa-id]"); return; }
-    list.insertAdjacentHTML("afterbegin", fresh.slice(0, 12).map((a) => `<article class="qa-item" data-qa-id="${esc(a.id)}"><p class="qa-q">${esc(a.question)}</p><p class="qa-by">${a.name ? esc(a.name) : "Customer"}${a.date ? " · " + esc(a.date) : ""}</p><div class="rv-reply"><b>Reply from Bahe Kurtiz</b><p>${esc(a.reply).replace(/\n/g, "<br>")}</p></div></article>`).join(""));
-    box.hidden = false;
+    const fresh = d.answers.filter((a) => match(a) && !box.querySelector(`[data-qa-id="${CSS.escape(a.id)}"]`));
+    if (fresh.length) list.insertAdjacentHTML("afterbegin", fresh.map((a) => `<article class="qa-item" data-qa-id="${esc(a.id)}"><p class="qa-q">${esc(a.question)}</p><p class="qa-by">${a.name ? esc(a.name) : "Customer"}${a.from ? " · " + esc(a.from) : ""}${a.date ? " · " + esc(a.date) : ""}</p><div class="rv-reply"><b>Reply from Bahe Kurtiz</b><p>${esc(a.reply).replace(/\n/g, "<br>")}</p></div></article>`).join(""));
+    [...list.querySelectorAll("[data-qa-id]")].slice(max).forEach((el) => el.remove());
+    box.hidden = !list.querySelector("[data-qa-id]");
+  }).catch(() => {});
+} catch {} })();
+
+// homepage review row: replies the owner wrote after the page was built
+(() => { try { const row = document.querySelector(".rev-row"); if (!row || !row.querySelector("[data-rv-id]")) return; const base = (window.BK && BK.base) || "/";
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  fetch(base + "api/reviews?all=approved").then((r) => r.json()).then((d) => { if (!d || !d.ok || !Array.isArray(d.reviews)) return;
+    d.reviews.forEach((r) => { const f = row.querySelector(`[data-rv-id="${CSS.escape(r.id)}"] blockquote`); if (!f) return; const old = f.querySelector(".rv-reply"); if (old) old.remove(); if (r.reply) f.insertAdjacentHTML("beforeend", `<div class="rv-reply"><b>Reply from Bahe Kurtiz</b>${r.reply_date ? ` <span class="muted small">· ${esc(r.reply_date)}</span>` : ""}<p>${esc(r.reply)}</p></div>`); });
   }).catch(() => {});
 } catch {} })();

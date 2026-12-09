@@ -17,14 +17,14 @@
     if (d && d.ok && wrap) { wrap.hidden = false; if (oq) setTimeout(function () { wrap.scrollIntoView({ block: "start" }); }, 50); } // storage works → the form appears
     if (!d || !d.ok || !d.reviews || !d.reviews.length) return;
     var box = document.querySelector(".pdp-revs > div");
-    if (!box) { var det = document.createElement("details"); det.className = "pdp-revs"; det.id = "reviews"; det.open = true; det.innerHTML = "<summary>Reviews for this style</summary><div></div>"; form.closest("section").before(det); box = det.querySelector("div"); }
+    if (!box) { var det = document.createElement("details"); det.className = "pdp-revs"; det.id = "reviews"; det.open = true; det.innerHTML = "<summary>Reviews for this style</summary><div></div>"; (document.querySelector(".pdp-qa") || form.closest("section")).before(det); box = det.querySelector("div"); }
     // owner replied after the page was built → add / update the reply under that review
     d.reviews.forEach(function (r) { var q = document.querySelector('[data-rv-id="' + r.id + '"]'); if (!q) return; var old = q.querySelector(".rv-reply"); if (old) old.remove(); if (r.reply) q.insertAdjacentHTML("beforeend", replyHtml(r)); });
     var fresh = d.reviews.filter(function (r) { return !document.querySelector('[data-rv-id="' + r.id + '"]'); });
     if (!fresh.length) return;
     var note = box.querySelector(".rev-note"); if (note) note.remove();
     box.insertAdjacentHTML("afterbegin", fresh.map(function (r) {
-      return '<blockquote class="pdp-rev" data-rv-id="' + esc(r.id) + '">' + stars(r.rating) + "<p>" + esc(r.text) + "</p>" + (r.photo ? '<img class="rev-photo" src="' + esc(r.photo) + '" alt="Customer photo from ' + esc(r.name) + '" width="160" height="200" loading="lazy">' : "") + "<cite>" + esc(r.name) + (r.date ? " · " + esc(r.date) : "") + (r.verified ? ' · <span class="rv-ver">✓ Verified Buyer</span>' : "") + "</cite>" + replyHtml(r) + "</blockquote>";
+      return '<blockquote class="pdp-rev" data-rv-id="' + esc(r.id) + '">' + stars(r.rating) + "<p>" + esc(r.text) + "</p>" + (r.photo ? '<img class="rev-photo" src="' + esc(r.photo) + '" alt="Customer photo from ' + esc(r.name) + '" width="160" height="200" loading="lazy">' : "") + "<cite>" + esc(r.name) + (r.place ? " · " + esc(r.place) : "") + (r.date ? " · " + esc(r.date) : "") + (r.verified ? ' · <span class="rv-ver">✓ Verified Buyer</span>' : "") + "</cite>" + replyHtml(r) + "</blockquote>";
     }).join(""));
   }).catch(function () {});
 
@@ -45,7 +45,7 @@
     if (!rating) { msg.textContent = ERR.rating; return; } if (name.length < 2) { msg.textContent = ERR.name; return; } if (text.length < 10) { msg.textContent = ERR.text; return; }
     btn.disabled = true; msg.textContent = "Sending…";
     shrink(f.photo.files && f.photo.files[0]).then(function (photo) {
-      return fetch("/api/reviews", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "submit", product: slug, name: name, rating: Number(rating), text: text, photo: photo, website: f.website.value, order: f.order ? f.order.value.trim() : "", t: Date.now() - opened }) });
+      return fetch("/api/reviews", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "submit", product: slug, name: name, rating: Number(rating), text: text, photo: photo, website: f.website.value, order: f.order ? f.order.value.trim() : "", place: f.place ? f.place.value.trim() : "", t: Date.now() - opened }) });
     }).then(function (r) { return r.json(); }).then(function (d) {
       if (d && d.ok) { f.reset(); msg.textContent = "Thank you! Your review was sent – it will appear here after we check it."; }
       else { msg.textContent = ERR[d && d.error] || "Sorry, the review could not be sent. Please try again."; btn.disabled = false; }
