@@ -45,3 +45,11 @@ for (const pth of ["/products/wine-velvet-anarkali-suit-set-organza-dupatta/?siz
     console.log(`10) ${r.status === 200 && can === SITE + pth.split("?")[0] && leak <= 0 ? "OK " : "BAD"} ${pth} → ${r.status} · canonical ${can} · ?size= in HTML: ${Math.max(0, leak)}`); } catch (e) { console.log(`10) ${pth} → error ${e.message}`); } }
 // 11) season push (5 Dec 2026): the date-gated season sections are live on the homepage and /blog/
 for (const pth of ["/", "/blog/", "/blog/what-to-wear-for-lohri-outfit-ideas/"]) { try { const t = await (await fetch(SITE + pth)).text(); const ids = [...t.matchAll(/id="season-([a-z-]+)"|class="season-box"/g)].map((m) => m[1] || "post-box"); console.log(`11) ${ids.length ? "OK " : "BAD"} ${pth} → ${ids.join(", ") || "no season section"}`); } catch (e) { console.log(`11) ${pth} → error ${e.message}`); } }
+// 12) Pinterest bulk CSV (9 Dec 2026): every Media URL must answer 200 as a real JPEG, and every Link must answer 200
+{ const fs = await import("node:fs"); const f = new URL("../content/pinterest-bulk-dec.csv", import.meta.url);
+  if (fs.existsSync(f)) { const rows = fs.readFileSync(f, "utf8").split(/\r?\n/).slice(1).filter(Boolean); let ok = 0, bad = 0;
+    for (const line of rows) { const media = (line.match(/https:\/\/bahekurtiz\.com\/images\/[^,"]+/) || [])[0], link = (line.match(/https:\/\/bahekurtiz\.com\/(?:products|blog|festival)\/[^,"]+/) || [])[0];
+      try { const r = await fetch(media); const b = Buffer.from(await r.arrayBuffer()); const jpg = b[0] === 0xff && b[1] === 0xd8; const l = link ? await fetch(link, { redirect: "manual" }) : { status: "none" };
+        const good = r.status === 200 && jpg && /image\/jpeg/.test(r.headers.get("content-type") || "") && l.status === 200; good ? ok++ : bad++;
+        if (!good) console.log(`12) BAD ${media} → ${r.status} ${r.headers.get("content-type")} jpeg=${jpg} · link ${link} → ${l.status}`); } catch (e) { bad++; console.log(`12) BAD ${media} → error ${e.message}`); } }
+    console.log(`12) Pinterest CSV: ${ok} of ${rows.length} pins OK (image 200 + JPEG, link 200)${bad ? ` · ${bad} BAD` : ""}`); } }
