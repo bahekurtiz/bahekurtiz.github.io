@@ -714,36 +714,28 @@
   rm?.addEventListener("close", () => { stage.innerHTML = ""; unlockIfFree(); });
 
   // ---------- wholesale enquiry + contact message: saved to the Sheet first, WhatsApp / email are optional ----------
-  // also opens a conversation in the Help Center (/api/help): the owner gets an email, replies in the dashboard, the buyer gets the reply by email and can answer on the website
-  const openTalk = (reason, f, txt) => fetch(BK.base + "api/help", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "create", reason, name: f.name, email: f.email, phone: f.phone || "", message: txt, hp: f.website || "" }) }).then((r) => r.json()).catch(() => ({ ok: false }));
-  const talkNote = (r, email) => r && r.ok && r.ticket && !/^H000000/.test(r.ticket) ? `<p class="talk-note">Your request number: <b>${r.ticket}</b>. We sent a link to your email – you can read our reply and write back on our website, no login needed. <a class="link" href="${BK.base}help/?t=${encodeURIComponent(r.ticket)}&e=${encodeURIComponent(email)}">Open the conversation →</a></p>` : "";
-  const doneBox = (box, form, saved, txt, subject, extra = "") => {
-    const wa = BK.wa ? `<a class="btn btn-wa" href="https://wa.me/${BK.wa}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">WhatsApp</a>` : "";
-    const em = BK.email ? `<a class="btn btn-ghost" href="mailto:${BK.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(txt)}">✉️ Email</a>` : "";
-    box.innerHTML = saved ? `<p><strong>✓ Thank you! We have received your message.</strong></p>${extra}<p class="muted">We will reply by email, usually within a few hours. You can also message us here:</p><p class="msg-btns">${wa}${em}</p>`
-      : `<p><strong>Almost done – choose how to send:</strong></p><p class="msg-btns">${em}${wa}</p>`;
+  // also opens a conversation in the Help Center (/api/help): the owner gets an email, replies in the dashboard, the buyer gets the reply by email and can answer on the website.
+  // The server adds the visitor's country and saves the contact in Brevo (enquiry list; offers only with the tick).
+  const openTalk = (reason, f, txt) => fetch(BK.base + "api/help", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "create", reason, name: f.name, email: f.email, phone: f.phone || "", message: txt, news: f.news === "yes" ? "yes" : "", hp: f.website || "" }) }).then((r) => r.json()).catch(() => ({ ok: false }));
+  const leadDone = (box, form, r, f, kind) => {
+    const first = esc(String(f.name || "").split(/\s+/)[0] || ""), ok = r && r.ok && r.ticket && !/^H000000/.test(r.ticket), saved = ok || !!BK.sheet;
+    const talk = ok ? `${BK.base}help/?t=${encodeURIComponent(r.ticket)}&e=${encodeURIComponent(f.email)}` : "";
+    const wa = BK.wa ? `https://wa.me/${BK.wa}?text=${encodeURIComponent((kind === "wholesale" ? "Hi Bahe Kurtiz! Wholesale enquiry" : "Hi Bahe Kurtiz!") + (ok ? ` (request ${r.ticket})` : "") + (f.msg ? ": " + f.msg.slice(0, 300) : ""))}` : "";
+    box.innerHTML = saved ? `<div class="lead-done"><span class="lead-tick" aria-hidden="true">✓</span><h3>Thank you${first ? ", " + first : ""}</h3><p>${kind === "wholesale" ? "Your enquiry is with our Jaipur team." : "Your message is with our Jaipur team."} ${ok ? `Your request number is <b>${esc(r.ticket)}</b>. We have emailed you a link where you can read our reply and write back – no login needed.` : "We will reply by email."}</p><p class="lead-done-btns">${talk ? `<a class="btn" href="${talk}">View your conversation</a>` : ""}${wa ? `<a class="btn btn-ghost" href="${wa}" target="_blank" rel="noopener">Also message on WhatsApp</a>` : ""}</p></div>`
+      : `<div class="lead-done"><h3>Almost done</h3><p>Our form is not reachable right now – please send it on WhatsApp${BK.email ? " or by email" : ""}.</p><p class="lead-done-btns">${wa ? `<a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}${BK.email ? `<a class="btn btn-ghost" href="mailto:${BK.email}?subject=${encodeURIComponent(kind === "wholesale" ? "Wholesale enquiry" : "Message from website")}&body=${encodeURIComponent(f.msg || "")}">Email</a>` : ""}</p></div>`;
     box.hidden = false; if (saved) form.hidden = true; box.scrollIntoView({ block: "center", behavior: "smooth" });
   };
-  const bf = $("[data-b2b-form]");
-  bf?.addEventListener("submit", (e) => {
-    e.preventDefault(); if (!bf.reportValidity()) return;
-    const f = Object.fromEntries(new FormData(bf)); for (const k in f) f[k] = String(f[k]).trim();
-    const txt = `Wholesale / private label enquiry\n\nName: ${f.name}\nBusiness: ${f.business || "-"}\nEmail: ${f.email || "-"}\nWhatsApp: ${f.phone || "-"}\nCountry: ${f.country}\nType: ${f.type}\nProducts: ${f.products || "-"}\nQuantity: ${f.qty || "-"}\nDetails: ${f.msg || "-"}`;
-    track("Lead", { content_name: "wholesale" });
-    sendSheet({ type: "wholesale", name: f.name, phone: f.phone || "", email: f.email || "", country: f.country, items: `${f.type} | ${f.business || "-"} | ${f.products || "-"} | qty ${f.qty || "-"} | ${f.msg || ""}`, consent: "no" });
-    const sb = bf.querySelector("[type=submit]"); if (sb) sb.disabled = true;
-    openTalk("Wholesale enquiry", f, txt).then((r) => { if (sb) sb.disabled = false; doneBox($("[data-b2b-done]"), bf, !!BK.sheet || !!(r && r.ok), txt, "Wholesale enquiry", talkNote(r, f.email)); });
+  const leadSubmit = (form, kind, doneSel) => form?.addEventListener("submit", (e) => {
+    e.preventDefault(); if (!form.reportValidity()) return;
+    const f = Object.fromEntries(new FormData(form)); for (const k in f) f[k] = String(f[k]).trim();
+    const txt = kind === "wholesale" ? `Wholesale / private label enquiry\n\nName: ${f.name}\nEmail: ${f.email}\nWhatsApp: ${f.phone}\nDetails: ${f.msg || "-"}` : `Message from website\n\nName: ${f.name}\nEmail: ${f.email}\nPhone: ${f.phone}\n\n${f.msg}`;
+    track("Lead", { content_name: kind });
+    if (!f.website) sendSheet({ type: kind, name: f.name, phone: f.phone, email: f.email, country: "", items: (f.msg || "").slice(0, 1200), consent: f.news === "yes" ? "yes" : "no", _noSub: true });
+    const sb = form.querySelector("[type=submit]"), lb = sb ? sb.textContent : ""; if (sb) { sb.disabled = true; sb.textContent = "Sending…"; }
+    openTalk(kind === "wholesale" ? "Wholesale enquiry" : "Website message", f, txt).then((r) => { if (sb) { sb.disabled = false; sb.textContent = lb; } leadDone($(doneSel), form, r, f, kind); });
   });
-  const mf = $("[data-msg-form]");
-  mf?.addEventListener("submit", (e) => {
-    e.preventDefault(); if (!mf.reportValidity()) return;
-    const f = Object.fromEntries(new FormData(mf)); for (const k in f) f[k] = String(f[k]).trim();
-    const txt = `Message from website\n\nName: ${f.name}\nEmail: ${f.email}\nPhone: ${f.phone || "-"}\nCountry: ${f.country || "-"}\n\n${f.msg}`;
-    track("Lead", { content_name: "message" });
-    sendSheet({ type: "message", name: f.name, phone: f.phone || "", email: f.email, country: f.country || "", items: f.msg.slice(0, 1200), consent: "no" });
-    const sm = mf.querySelector("[type=submit]"); if (sm) sm.disabled = true;
-    openTalk("Website message", f, txt).then((r) => { if (sm) sm.disabled = false; doneBox($("[data-msg-done]"), mf, !!BK.sheet || !!(r && r.ok), txt, "Message from website", talkNote(r, f.email)); });
-  });
+  leadSubmit($("[data-b2b-form]"), "wholesale", "[data-b2b-done]");
+  leadSubmit($("[data-msg-form]"), "message", "[data-msg-done]");
 
   // ---------- search (instant, from catalog) ----------
   const srm = $("[data-search-modal]"), sin = $("[data-search-input]"), sres = $("[data-search-results]");
