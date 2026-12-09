@@ -53,3 +53,13 @@ for (const pth of ["/", "/blog/", "/blog/what-to-wear-for-lohri-outfit-ideas/"])
         const good = r.status === 200 && jpg && /image\/jpeg/.test(r.headers.get("content-type") || "") && l.status === 200; good ? ok++ : bad++;
         if (!good) console.log(`12) BAD ${media} → ${r.status} ${r.headers.get("content-type")} jpeg=${jpg} · link ${link} → ${l.status}`); } catch (e) { bad++; console.log(`12) BAD ${media} → error ${e.message}`); } }
     console.log(`12) Pinterest CSV: ${ok} of ${rows.length} pins OK (image 200 + JPEG, link 200)${bad ? ` · ${bad} BAD` : ""}`); } }
+// 13) Google Merchant feeds (9 Dec 2026): live file = new feed titles "<Type> – <Fabric>, <Colour>…", 5 product_highlight + product_detail, size_system, no sale_price
+for (const f of ["/feeds/google-merchant.xml", "/feeds/google-merchant-usd.xml"]) {
+  try { const r = await fetch(SITE + f + "?t=" + Date.now()); const t = await r.text(); const items = t.split("<item>").slice(1);
+    const ttl = (s) => ((s.match(/<g:title>([^<]*)<\/g:title>/) || [])[1] || "").replace(/&amp;/g, "&");
+    const newT = items.filter((s) => / – [A-Z][^,]*, /.test(ttl(s)) && /for Women – Bahe Kurtiz$/.test(ttl(s))).length;
+    const hl = items.filter((s) => (s.match(/<g:product_highlight>/g) || []).length >= 4).length, det = items.filter((s) => /<g:product_detail>/.test(s)).length, ss = items.filter((s) => /<g:size_system>/.test(s)).length;
+    console.log(`13) ${r.status === 200 && items.length && newT === items.length && hl === items.length && det === items.length && !/<g:sale_price>/.test(t) ? "OK " : "BAD"} ${f} → ${r.status} · ${items.length} items · new titles ${newT} · highlights ${hl} · details ${det} · size_system ${ss} · sale_price ${(t.match(/<g:sale_price>/g) || []).length} · cache-control "${r.headers.get("cache-control")}" · age ${r.headers.get("age") || "-"} · last-modified ${r.headers.get("last-modified") || "-"}`);
+    console.log(`13)    first title: ${ttl(items[0] || "")}`);
+  } catch (e) { console.log(`13) ${f} → error ${e.message}`); }
+}
