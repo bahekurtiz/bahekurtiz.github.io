@@ -173,7 +173,7 @@
     shadeBtns.forEach((b) => b.addEventListener("click", () => { shade = b.dataset.shade; shadeBtns.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); const n = $("[data-shade-name]", prod); if (n) n.textContent = shade; }));
     const fullSize = () => (shadeBtns.length && shade && (shade !== shadeBtns[0].dataset.shade || $("[data-always]", prod)) ? `${size} · ${shade}` : size);
     const sizes = $$(".size", prod); let wantCustom = false;
-    const pick = (b) => { size = b ? b.dataset.size : ""; sizes.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); const e = $("[data-size-error]"); if (e && b) e.hidden = true; if (b && !isCustom(size) && /Custom Fit/.test(fitNote?.innerHTML || "")) paintFit(false); document.dispatchEvent(new CustomEvent("bk:size", { detail: size })); };
+    const pick = (b) => { size = b ? b.dataset.size : ""; sizes.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); const e = $("[data-size-error]"); if (e && b) { e.hidden = true; const t = $("[data-toast]"); if (t && t.textContent === "Please select a size") t.classList.remove("show"); } if (b && !isCustom(size) && /Custom Fit/.test(fitNote?.innerHTML || "")) paintFit(false); document.dispatchEvent(new CustomEvent("bk:size", { detail: size })); };
     sizes.forEach((b) => b.addEventListener("click", () => { if (b.dataset.out) { openNotify(slug, b.dataset.size); return; }
       if (isCustom(b.dataset.size) && !(getFit() || {}).bust) { wantCustom = true; openFit(); return; } pick(b); if (isCustom(b.dataset.size)) paintCustom(); }));
     // ---------- Mera Size: remembered fit -> suggested size (on this phone only) ----------
