@@ -27,6 +27,13 @@ async function send(key, to, subject, inner, tag, replyTo) {
   if (!key || !okMail(to)) return false;
   try { const r = await fetch(B + "/smtp/email", { method: "POST", headers: { "api-key": key, accept: "application/json", "content-type": "application/json" }, body: JSON.stringify({ sender: FROM, to: [{ email: to }], replyTo: replyTo && okMail(replyTo) ? { email: replyTo } : FROM, subject, htmlContent: wrap(inner, `Handmade in Jaipur, India · <a href="${SITE}" style="color:#7a6f66">bahekurtiz.com</a>`), tags: [tag] }) }); return r.ok; } catch { return false; }
 }
+// email to the owner (Gmail) from other functions (new review etc.); owner = env OWNER_EMAIL or the shop email in settings
+export async function mailOwner(env, request, subject, inner, tag, replyTo) {
+  let em = String(env.OWNER_EMAIL || "").trim();
+  if (!em) { try { const u = new URL("/data/catalog.json", request.url); const r = await (env.ASSETS ? env.ASSETS.fetch(u) : fetch(u)); if (r.ok) em = String(((await r.json()).settings || {}).email || "").trim(); } catch {} }
+  return send(env.BREVO_API_KEY, em || FROM.email, subject, inner, tag, replyTo);
+}
+export const mailBits = { esc: (s) => esc(s), btn: (h, l) => btn(h, l), quote: (t) => quote(t), TEAL, SITE };
 const btn = (href, label) => `<p style="margin:0 0 20px;text-align:center"><a href="${esc(href)}" style="background:${TEAL};color:#ffffff;text-decoration:none;padding:13px 26px;border-radius:6px;font-size:14px;letter-spacing:1px;display:inline-block">${label}</a></p>`;
 const quote = (t) => `<div style="margin:0 0 16px;padding:12px 14px;border-left:3px solid ${TEAL};background:#f6f1e9;font-size:14px;line-height:1.6">${para(t)}</div>`;
 export function ownerNewEmail(t, kind = "new") {

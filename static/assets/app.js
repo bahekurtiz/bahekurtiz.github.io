@@ -1301,6 +1301,7 @@
   $$("form[data-svc]").forEach((f) => f.addEventListener("submit", (e) => { e.preventDefault(); if (!f.checkValidity()) { f.reportValidity(); return; }
     const d = Object.fromEntries(new FormData(f)); const type = f.dataset.svc;
     sendSheet({ type, name: d.name || "", phone: d.phone || getUser()?.phone || "", city: d.city || "", ref_order: d.ref_order || "", items: [d.want, d.items, d.reason, d.rating ? d.rating + "★" : "", d.msg].filter(Boolean).join(" | "), consent: "no" });
+    if (type === "review") fetch(BK.base + "api/reviews", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "shop", name: d.name || "", city: d.city || "", rating: Number(d.rating) || 0, text: [d.items, d.msg].filter(Boolean).join(" – "), order: d.ref_order || "" }) }).catch(() => {}); // Gmail to the owner; nothing is published
     const out = f.nextElementSibling; f.hidden = true;
     out.innerHTML = `<div class="track-card"><p><b>Thank you! ✓</b> ${type === "review" ? "Your review will appear after we check it." : "We have your request and will reply on WhatsApp within 1–2 working days."}</p>${BK.wa && type !== "review" ? `<a class="btn btn-wa" href="https://wa.me/${BK.wa}?text=${encodeURIComponent(`Return/exchange request ${d.ref_order}: ${d.want} – ${d.items || ""}`)}" target="_blank" rel="noopener">Also send on WhatsApp</a>` : ""}</div>`; }));
 

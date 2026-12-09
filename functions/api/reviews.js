@@ -7,10 +7,25 @@
 //   GET  /api/reviews?photo=<id>       → the photo of an approved review (pending photos only with the owner key: &key=…)
 //   POST /api/reviews { action: "list", key }                     → all reviews, newest first (owner)
 //   POST /api/reviews { action: "set", id, status, key }          → approved | rejected | pending (owner). There is no delete: nothing is ever lost.
+//   POST /api/reviews { action: "shop", name, city, rating, text, order }  → only a Gmail to the owner about a /review/ page review (the browser saves it in the Sheet)
+//   Every new review → Gmail to the owner (Brevo, BREVO_API_KEY) with an "Approve / reply in dashboard" button. Nothing goes live before approval.
 //   POST /api/reviews { action: "reply", id, reply, key }         → the owner's public reply under the review ("Reply from Bahe Kurtiz"); empty = remove (Orders API v8)
 // Storage: the Google Sheet "Reviews" tab through the Orders API (apps-script/orders-api.gs v5) when no Cloudflare KV is bound
 // (the live site has none); KV (REVIEWS / ORDERS / VOTES) is used only if one is bound. Owner key = the dashboard key.
 import { ownerOk } from "./order-steps.js";
+import { mailOwner, mailBits } from "./help.js";
+
+// Gmail to the owner as soon as a review arrives (it stays hidden until the owner approves it in the dashboard)
+async function catTitle(request, env, slug) { try { const u = new URL("/data/catalog.json", request.url); const r = await (env.ASSETS ? env.ASSETS.fetch(u) : fetch(u)); if (r.ok) { const p = ((await r.json()).products || {})[slug]; return p ? p.title : ""; } } catch {} return ""; }
+async function mailNewReview(request, env, rv, where) {
+  const { esc, btn, quote, TEAL, SITE } = mailBits, n = Math.min(5, Math.max(1, Math.round(Number(rv.rating) || 0))), st = "★".repeat(n) + "☆".repeat(5 - n);
+  const title = rv.product ? await catTitle(request, env, rv.product) : "";
+  const subject = `⭐ Naya review aaya – ${n}★ · ${String(rv.name || "").slice(0, 40)}${title ? " · " + title.slice(0, 60) : ""}`;
+  const inner = `<h1 style="margin:0 0 10px;font-family:Georgia,serif;font-weight:normal;font-size:22px;color:${TEAL}">New review on the website</h1>
+<p style="margin:0 0 8px;font-size:18px;color:#a8812f">${st}</p><p style="margin:0 0 12px;font-size:14px"><b>${esc(rv.name)}</b>${rv.place ? " · " + esc(rv.place) : ""}${rv.order ? " · order " + esc(rv.order) : ""}${title ? `<br>on <a href="${SITE}/products/${esc(rv.product)}/">${esc(title)}</a>` : where ? "<br>" + esc(where) : ""}${rv.photo ? "<br>📷 with a photo" : ""}</p>${quote(rv.text || "")}
+<p style="margin:0 0 14px;font-size:14px">It is <b>not on the website yet</b> – it shows only after you approve it.</p>${btn(SITE + "/admin/dashboard/#dash-reviews", "APPROVE / REPLY IN DASHBOARD")}`;
+  return mailOwner(env, request, subject, inner, "review-new");
+}
 
 const J = (o, s = 200, cache = "no-store") => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "cache-control": cache } });
 const kvOf = (env) => env.REVIEWS || env.ORDERS || env.VOTES;
@@ -51,12 +66,24 @@ export async function onRequestGet({ request, env }) {
   return J({ ok: true, reviews: list }, 200, "public, max-age=60");
 }
 
+// the general /review/ page form is saved in the owner's customer Sheet by the browser; this only emails the owner (nothing is published)
+const HITS = new Map();
+async function shopReview(request, env, b) {
+  const ip = request.headers.get("cf-connecting-ip") || "x", now = Date.now(), l = (HITS.get(ip) || []).filter((t) => now - t < 36e5); if (l.length >= 5) return { ok: false, error: "too_many" }; l.push(now); HITS.set(ip, l);
+  const name = clean(b.name, 60), text = clean(b.text, 1200); if (name.length < 2 || text.length < 3) return { ok: false, error: "text" };
+  if (/https?:\/\/|www\./i.test(name + " " + text)) return { ok: false, error: "links" };
+  return { ok: await mailNewReview(request, env, { name, rating: b.rating, text, place: clean(b.city, 60), order: clean(b.order, 30) }, "Shop review (review page)").catch(() => false) };
+}
+
 export async function onRequestPost({ request, env }) {
   const KV = kvOf(env);
   let b = {}; try { b = await request.json(); } catch { return J({ ok: false, error: "bad" }, 400); }
   if (!KV) { // Google Sheet mode
     if (b.action === "submit") { const list = await products(request, env); if (!list || !list.includes(clean(b.product, 120))) return J({ ok: false, error: "product" }, 400);
-      return J(await sheetPost(request, env, { action: "review_submit", product: b.product, name: b.name, rating: b.rating, text: b.text, photo: b.photo, website: b.website, t: b.t, order: clean(b.order, 30), place: clean(b.place, 40), ip: request.headers.get("cf-connecting-ip") || "x" })); }
+      const r = await sheetPost(request, env, { action: "review_submit", product: b.product, name: b.name, rating: b.rating, text: b.text, photo: b.photo, website: b.website, t: b.t, order: clean(b.order, 30), place: clean(b.place, 40), ip: request.headers.get("cf-connecting-ip") || "x" });
+      if (r && r.ok && !b.website) await mailNewReview(request, env, { product: clean(b.product, 120), name: clean(b.name, 40), rating: b.rating, text: clean(b.text, 1200), place: clean(b.place, 40), order: clean(b.order, 30), photo: !!b.photo }).catch(() => {});
+      return J(r); }
+    if (b.action === "shop") return J(await shopReview(request, env, b));
     if (b.action === "list") return J(await sheetPost(request, env, { action: "review_list", key: b.key }));
     if (b.action === "set") return J(await sheetPost(request, env, { action: "review_set", id: b.id, status: b.status, key: b.key }));
     if (b.action === "reply") { const r = await sheetPost(request, env, { action: "review_reply", id: b.id, reply: clean(b.reply, 1000), key: b.key }); return J(r && r.error === "no_storage" ? { ok: false, error: "old_script" } : r); }
@@ -78,8 +105,10 @@ export async function onRequestPost({ request, env }) {
     const rec = { id, product, name, place: clean(b.place, 40), rating, text, photo: okPhoto, at: new Date().toISOString(), status: "pending" };
     if (okPhoto) await KV.put("rvp:" + id, photo);
     await KV.put("rv:" + id, JSON.stringify(rec), { metadata: { s: "pending", p: product } });
+    await mailNewReview(request, env, { ...rec, order: clean(b.order, 30), photo: okPhoto }).catch(() => {});
     return J({ ok: true, pending: true });
   }
+  if (b.action === "shop") return J(await shopReview(request, env, b));
   if (!(await ownerOk(request, env, b.key))) return J({ ok: false, error: "key" }, 403);
   if (b.action === "list") {
     const keys = await all(KV);
