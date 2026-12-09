@@ -327,6 +327,7 @@ collections:
           - { name: text, label: "रिव्यू (ग्राहक के शब्दों में)", widget: text }
           - { name: photo, label: "ग्राहक की फ़ोटो (optional)", widget: image, required: false }
           - { name: date, label: "तारीख (optional)", widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+          - { name: reply, label: "💬 आपका जवाब (optional)", widget: text, required: false, hint: "रिव्यू के नीचे 'Reply from Bahe Kurtiz' के नाम से दिखेगा – जैसे Thank you!" }
       - { name: sku, label: "SKU / Product ID (optional)", widget: string, required: false }
       - { name: old_url, label: "🔗 पुराना लिंक (Shopify वाला, optional)", widget: string, required: false, hint: "Google पर इस product का पुराना link हो तो यहाँ paste करो (जैसे bahekurtiz.com/products/purana-naam)। वो link अब सीधे इस product पर आएगा, ranking नहीं जाएगी।" }
       - { name: set_items, label: "सेट में क्या-क्या है? (जैसे: Kurta, Pant, Dupatta) – optional", widget: list, required: false, field: { name: item, label: "चीज़", widget: string } }
@@ -674,6 +675,7 @@ collections:
               - { name: source, label: "कहाँ मिला रिव्यू?", widget: select, options: ["Etsy", "Google", "WhatsApp", "Instagram", "Website"], default: "Etsy", required: false }
               - { name: product, label: "किस प्रोडक्ट का रिव्यू (optional – प्रोडक्ट पेज पर भी दिखेगा)", widget: relation, collection: products, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false }
               - { name: photo, label: "ग्राहक की फ़ोटो (optional, उनकी इजाज़त से)", widget: image, required: false, media_folder: /static/images/reviews, public_folder: /images/reviews }
+              - { name: reply, label: "💬 आपका जवाब (optional)", widget: text, required: false, hint: "रिव्यू के नीचे 'Reply from Bahe Kurtiz' के नाम से दिखेगा" }
           - name: size_chart
             label: "साइज़ चार्ट (इंच में, body measurement)"
             widget: list

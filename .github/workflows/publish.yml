@@ -20,14 +20,27 @@ jobs:
           import json
           d = json.load(open('/tmp/rv.json'))
           if d.get('ok') is True and isinstance(d.get('reviews'), list):
-              keep = [{k: r.get(k) for k in ('id', 'product', 'name', 'rating', 'text', 'date', 'photo', 'verified')} for r in d['reviews'] if r.get('id') and r.get('product')]
+              keep = [{k: r.get(k) for k in ('id', 'product', 'name', 'rating', 'text', 'date', 'photo', 'verified', 'reply', 'reply_date')} for r in d['reviews'] if r.get('id') and r.get('product')]
               json.dump({'_help': 'Approved customer reviews, copied daily from /api/reviews?all=approved (do not edit by hand).', 'reviews': keep}, open('content/site-reviews.json', 'w'), ensure_ascii=False, indent=1)
               print('approved reviews:', len(keep))
+          PY
+      # customer questions the owner answered AND marked "show on website" (dashboard → Reply on website) → content/site-answers.json
+      - name: Copy public answers
+        continue-on-error: true
+        run: |
+          curl -fsS --max-time 30 "https://bahekurtiz.com/api/answers" -o /tmp/qa.json || exit 0
+          python3 - <<'PY'
+          import json
+          d = json.load(open('/tmp/qa.json'))
+          if d.get('ok') is True and isinstance(d.get('answers'), list):
+              keep = [{k: a.get(k) for k in ('id', 'type', 'name', 'question', 'reply', 'date')} for a in d['answers'] if a.get('id') and a.get('question') and a.get('reply')]
+              json.dump({'_help': 'Customer questions answered by the owner and marked public, copied daily from /api/answers (do not edit by hand).', 'answers': keep}, open('content/site-answers.json', 'w'), ensure_ascii=False, indent=1)
+              print('public answers:', len(keep))
           PY
       - run: |
           date -u +%F > .publish-tick
           git config user.name "bahe-bot"
           git config user.email "bot@bahekurtiz.com"
-          git add .publish-tick content/site-reviews.json
+          git add .publish-tick content/site-reviews.json content/site-answers.json
           git commit -m "Daily publish tick $(date -u +%F)" || exit 0
           git push

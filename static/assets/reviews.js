@@ -9,6 +9,7 @@
   var oq = ""; try { oq = (new URLSearchParams(location.search).get("order") || "").replace(/[^A-Za-z0-9#-]/g, "").slice(0, 30); } catch (x) {}
   if (oq && form.order) { form.order.value = oq; var dt = form.closest("details"); if (dt) dt.open = true; }
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var replyHtml = function (r) { return r.reply ? '<div class="rv-reply"><b>Reply from Bahe Kurtiz</b>' + (r.reply_date ? ' <span class="muted small">· ' + esc(r.reply_date) + "</span>" : "") + "<p>" + esc(r.reply).replace(/\n/g, "<br>") + "</p></div>" : ""; };
   var stars = function (n) { var s = ""; for (var i = 1; i <= 5; i++) s += i <= n ? "★" : "☆"; return '<span class="stars" aria-label="' + n + ' out of 5 stars">' + s + "</span>"; };
 
   // newly approved reviews (not yet in the built page)
@@ -17,11 +18,13 @@
     if (!d || !d.ok || !d.reviews || !d.reviews.length) return;
     var box = document.querySelector(".pdp-revs > div");
     if (!box) { var det = document.createElement("details"); det.className = "pdp-revs"; det.id = "reviews"; det.open = true; det.innerHTML = "<summary>Reviews for this style</summary><div></div>"; form.closest("section").before(det); box = det.querySelector("div"); }
+    // owner replied after the page was built → add / update the reply under that review
+    d.reviews.forEach(function (r) { var q = document.querySelector('[data-rv-id="' + r.id + '"]'); if (!q) return; var old = q.querySelector(".rv-reply"); if (old) old.remove(); if (r.reply) q.insertAdjacentHTML("beforeend", replyHtml(r)); });
     var fresh = d.reviews.filter(function (r) { return !document.querySelector('[data-rv-id="' + r.id + '"]'); });
     if (!fresh.length) return;
     var note = box.querySelector(".rev-note"); if (note) note.remove();
     box.insertAdjacentHTML("afterbegin", fresh.map(function (r) {
-      return '<blockquote class="pdp-rev" data-rv-id="' + esc(r.id) + '">' + stars(r.rating) + "<p>" + esc(r.text) + "</p>" + (r.photo ? '<img class="rev-photo" src="' + esc(r.photo) + '" alt="Customer photo from ' + esc(r.name) + '" width="160" height="200" loading="lazy">' : "") + "<cite>" + esc(r.name) + (r.date ? " · " + esc(r.date) : "") + (r.verified ? ' · <span class="rv-ver">✓ Verified Buyer</span>' : "") + "</cite></blockquote>";
+      return '<blockquote class="pdp-rev" data-rv-id="' + esc(r.id) + '">' + stars(r.rating) + "<p>" + esc(r.text) + "</p>" + (r.photo ? '<img class="rev-photo" src="' + esc(r.photo) + '" alt="Customer photo from ' + esc(r.name) + '" width="160" height="200" loading="lazy">' : "") + "<cite>" + esc(r.name) + (r.date ? " · " + esc(r.date) : "") + (r.verified ? ' · <span class="rv-ver">✓ Verified Buyer</span>' : "") + "</cite>" + replyHtml(r) + "</blockquote>";
     }).join(""));
   }).catch(function () {});
 

@@ -1694,3 +1694,16 @@
 
 // Sales switch on/off on the visitor's clock even if the page stays open past midnight IST
 (() => { try { window.bkSale && bkSale(); } catch {} })();
+
+// "Questions from customers – answered by us" (/wholesale/, /contact/): answers the owner marked public after the page was built
+(() => { try { const box = document.querySelector("[data-answers]"); if (!box) return; const kind = box.dataset.answers, base = (window.BK && BK.base) || "/";
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  fetch(base + "api/answers" + (kind === "wholesale" ? "?type=wholesale" : "")).then((r) => r.json()).then((d) => {
+    if (!d || !d.ok || !Array.isArray(d.answers)) return; const list = box.querySelector(".qa-list"); if (!list) return;
+    const ids = new Set(d.answers.map((a) => a.id)); box.querySelectorAll("[data-qa-id]").forEach((el) => { if (!ids.has(el.dataset.qaId)) el.remove(); }); // owner made it private again
+    const fresh = d.answers.filter((a) => (kind === "wholesale") === (a.type === "wholesale") && !box.querySelector(`[data-qa-id="${CSS.escape(a.id)}"]`));
+    if (!fresh.length) { box.hidden = !box.querySelector("[data-qa-id]"); return; }
+    list.insertAdjacentHTML("afterbegin", fresh.slice(0, 12).map((a) => `<article class="qa-item" data-qa-id="${esc(a.id)}"><p class="qa-q">${esc(a.question)}</p><p class="qa-by">${a.name ? esc(a.name) : "Customer"}${a.date ? " · " + esc(a.date) : ""}</p><div class="rv-reply"><b>Reply from Bahe Kurtiz</b><p>${esc(a.reply).replace(/\n/g, "<br>")}</p></div></article>`).join(""));
+    box.hidden = false;
+  }).catch(() => {});
+} catch {} })();
