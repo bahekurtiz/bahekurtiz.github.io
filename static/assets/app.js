@@ -750,13 +750,18 @@
     if (sticky && sec && "IntersectionObserver" in window) new IntersectionObserver(([e]) => sticky.classList.toggle("off", e.isIntersecting)).observe(sec);
     form.addEventListener("submit", (e) => { e.preventDefault(); const err = $("[data-q-err]", form); err.hidden = true;
       const f = Object.fromEntries(new FormData(form)); for (const k in f) f[k] = String(f[k]).trim();
-      const mail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.contact), dg = f.contact.replace(/\D/g, "");
-      if (!f.name || !f.country || !f.qty || !(mail || (dg.length >= 7 && dg.length <= 15))) { err.textContent = !f.name ? "Please write your name." : !f.country ? "Please choose your country." : !f.qty ? "Please choose a quantity." : "Please write a valid email or WhatsApp number (with country code)."; err.hidden = false; return; }
+      const okM = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v || ""), dgt = (v) => String(v || "").replace(/\D/g, "");
+      if (form.hasAttribute("data-q-slim")) { // private label / wholesale: email + mobile only, both required
+        const d = dgt(f.phone), intlOk = /^\s*(\+|00)/.test(f.phone) || d.length !== 10 || !document.documentElement.classList.contains("usd");
+        const m = !okM(f.email) ? "Please write a valid email address." : d.length < 7 || d.length > 15 ? "Please write a valid mobile / WhatsApp number." : !intlOk ? "Please add your country code to the mobile number (for example +1)." : "";
+        if (m) { err.textContent = m; err.hidden = false; return; }
+      } else { const mail = okM(f.contact), dg = dgt(f.contact);
+        if (!f.name || !f.country || !f.qty || !(mail || (dg.length >= 7 && dg.length <= 15))) { err.textContent = !f.name ? "Please write your name." : !f.country ? "Please choose your country." : !f.qty ? "Please choose a quantity." : "Please write a valid email or WhatsApp number (with country code)."; err.hidden = false; return; } }
       const sb = form.querySelector("[type=submit]"), lb = sb.textContent; sb.disabled = true; sb.textContent = "Sending…";
       if (!f.website) { inq("quote"); track("Lead", { content_name: "quote" }); }
       fetch(BK.base + "api/quote", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...f, page: location.pathname }) }).then((r) => r.json()).catch(() => ({ ok: false })).then((r) => {
         sb.disabled = false; sb.textContent = lb; const box = $("[data-quote-done]"), first = esc((f.name || "").split(/\s+/)[0]);
-        const wa = BK.wa ? `https://wa.me/${BK.wa}?text=${encodeURIComponent(`Hi Bahe Kurtiz! Quote request from ${f.name} (${f.country}, ${f.qty})${f.msg ? ": " + f.msg.slice(0, 300) : ""}`)}` : "";
+        const wa = BK.wa ? `https://wa.me/${BK.wa}?text=${encodeURIComponent(`Hi Bahe Kurtiz! ${f.phone ? "Wholesale / private label quote request" : `Quote request from ${f.name} (${f.country}, ${f.qty})`}${f.msg ? ": " + f.msg.slice(0, 300) : ""}`)}` : "";
         box.innerHTML = r && r.ok ? `<div class="lead-done"><span class="lead-tick" aria-hidden="true">✓</span><h3>Thank you${first ? ", " + first : ""}!</h3><p>We reply within 24 hours on WhatsApp/email.</p>${wa ? `<p class="lead-done-btns"><a class="btn btn-ghost" href="${wa}" target="_blank" rel="noopener">Also message on WhatsApp</a></p>` : ""}</div>`
           : `<div class="lead-done"><h3>Almost done</h3><p>Our form is not reachable right now – please send it on WhatsApp${BK.email ? " or by email" : ""}. We reply within 24 hours.</p><p class="lead-done-btns">${wa ? `<a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}${BK.email ? `<a class="btn btn-ghost" href="mailto:${BK.email}?subject=${encodeURIComponent("Quote request")}&body=${encodeURIComponent(`${f.name}, ${f.country}, ${f.qty}\n${f.msg || ""}`)}">Email</a>` : ""}</p></div>`;
         box.hidden = false; if (r && r.ok) form.hidden = true; box.scrollIntoView({ block: "center", behavior: "smooth" }); });
