@@ -1806,4 +1806,42 @@ button.sz-lbl{background:none;border:0;padding:0;font:inherit;color:inherit;text
   main>.section,.section{padding-block:26px}
   .shopby{padding-block:26px}
 }
+/* cards: style name small on its own line, the 2 title lines say what the dress is */
+.card-nm{margin:0 0 2px;font-size:.78rem;line-height:1.3;min-height:1.3em;color:var(--muted);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+/* list pages (shop, collections, occasions) on phones: products start higher – breadcrumb hidden (bottom bar + back button do that job; breadcrumb schema stays), smaller category circles */
+@media (max-width:760px){
+  .section:has(>.list-head){padding-top:12px}
+  .section:has(>.list-head)>.crumbs{display:none}
+  .section:has(>.list-head) .list-head{margin-bottom:6px}
+  .section:has(>.list-head) .circles{padding:4px 0 0}
+  .section:has(>.list-head) .circle{width:60px;gap:4px;font-size:.74rem}
+  .section:has(>.list-head) .circle-img{width:52px;height:52px}
+}
+/* product page: Bahe Promise folds into one line; long description gets "Read more" on phones */
+details.fit-promise>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-height:44px;align-content:center}
+details.fit-promise>summary::-webkit-details-marker{display:none}
+details.fit-promise>summary::after{content:"+";margin-left:auto;font-size:1.2rem;color:#0e5b59}
+details.fit-promise[open]>summary::after{content:"–"}
+details.fit-promise>summary .fp-t{margin:0;font-size:.85rem}
+[data-desc-clamp].clamp{max-height:14em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.desc-more{display:block;margin:6px 0 4px;min-height:44px;padding:0 4px;background:none;border:0;color:var(--accent,#0e5b59);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* homepage top on phones: one main button; Custom fit + Wholesale as two quiet links (they stay one tap away, the menu has them too) */
+@media (max-width:760px){
+  .brand-intro{padding-block:14px 12px}
+  .brand-intro .bi-cta{gap:4px 14px;flex-wrap:wrap;justify-content:center}
+  .brand-intro .bi-cta .btn:first-child{flex:1 1 100%;max-width:320px}
+  .brand-intro .bi-cta .btn-ghost{background:none;border:0;box-shadow:none;padding:6px 4px;min-height:44px;font-size:.9rem;letter-spacing:.02em;text-transform:none;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+}
+/* menu: normal letters instead of spaced capitals (easier to read), wholesale grouped at the end */
+.mnav>a{text-transform:none;letter-spacing:.01em;font-size:1rem}
+.mnav .mnav-b2b{padding:18px 24px 6px;color:var(--muted)}
+/* phones: nothing smaller than 12px (labels, review sources, tags, footer headings) */
+@media (max-width:760px){
+  .rev-src,.tags .tag,.eyebrow,.mnav-grp,.circle em,.trend-week,.site-footer h3{font-size:max(12px,1em)}
+  small{font-size:max(12px,.85em)}
+  .rev-src,.tags .tag,.eyebrow,.mnav-grp,.circle em,.trend-week,.site-footer h3{font-size:12px}
+}
+/* checkout on phones: ratings in one compact row under the pay button */
+@media (max-width:760px){.trust-co ul{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center}.trust-co{margin-top:14px}}
