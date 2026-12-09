@@ -1,5 +1,6 @@
 // Bahe Kurtiz – Gmail to the owner for every enquiry that starts on the website and has no other email yet:
 //   POST /api/notify { kind: "whatsapp", page, product, text }                 → a visitor tapped a WhatsApp button (to the shop's own number)
+//   POST /api/notify { kind: "wa_callback", phone, name, page, product, text } → came back from WhatsApp without sending, left her number
 //   POST /api/notify { kind: "restock", product, size, phone, name }           → "tell me when it is back" request
 //   POST /api/notify { kind: "return_request", order, name, phone, text }      → return / exchange request form
 // (Wholesale enquiry, contact message and Help Center send their own email through /api/help; reviews through /api/reviews; orders through /api/order-notify.)
@@ -32,6 +33,12 @@ export async function onRequestPost({ request, env }) {
     const text = clean(b.text, 600);
     subject = `🟢 Website se WhatsApp enquiry – ${pt || page || "website"}${place ? " · " + place : ""}`;
     inner = `${h("Someone tapped WhatsApp on your website")}<p style="margin:0 0 10px;font-size:14px">Page: ${plink}${place ? `<br>From: <b>${esc(place)}</b>` : ""}</p>${text ? `<p style="margin:0 0 6px;font-size:13px;color:#7a6f66">Message they started with:</p>${quote(text)}` : ""}<p style="margin:0 0 14px;font-size:14px">Their message comes to your <b>WhatsApp</b> – reply there. (If they did not press send, no message will come.)</p>`;
+  } else if (kind === "wa_callback") {
+    // the visitor came back from WhatsApp without sending and left her number herself ("Message me on WhatsApp")
+    const ph = clean(b.phone, 30), nm = clean(b.name, 60), text = clean(b.text, 600), dg = ph.replace(/\D/g, "");
+    if (dg.length < 10 || dg.length > 15) return J({ ok: false, error: "phone" }, 400);
+    subject = `📲 WhatsApp karein: ${nm || "website visitor"} ${ph} – ${pt || page || "website"}`;
+    inner = `${h("She tapped WhatsApp but the message didn't go – she asks you to message her")}<p style="margin:0 0 10px;font-size:14px">${nm ? esc(nm) + " · " : ""}WhatsApp: <b>${esc(ph)}</b><br>Page: ${plink}${place ? `<br>From: <b>${esc(place)}</b>` : ""}</p>${text ? `<p style="margin:0 0 6px;font-size:13px;color:#7a6f66">Message she started with:</p>${quote(text)}` : ""}${btn("https://wa.me/" + dg + "?text=" + encodeURIComponent(`Hi${nm ? " " + nm : ""}! This is Bahe Kurtiz from Jaipur 🌸 You tapped WhatsApp on our website${pt ? " for " + pt : ""} – how can we help?`), "WHATSAPP HER NOW")}<p style="margin:12px 0 0;font-size:12px;color:#7a6f66">She gave this number herself for this question only – please don't add her to broadcast lists without asking.</p>`;
   } else if (kind === "restock") {
     const ph = clean(b.phone, 30), sz = clean(b.size, 20), nm = clean(b.name, 60);
     if (ph.replace(/\D/g, "").length < 7) return J({ ok: false, error: "phone" }, 400);

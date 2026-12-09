@@ -1845,3 +1845,15 @@ details.fit-promise>summary .fp-t{margin:0;font-size:.85rem}
 }
 /* checkout on phones: ratings in one compact row under the pay button */
 @media (max-width:760px){.trust-co ul{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center}.trust-co{margin-top:14px}}
+/* "Did your WhatsApp message go through?" card (shown once when a visitor comes back from WhatsApp) */
+.wa-back{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;max-width:420px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.22);padding:16px 16px 12px;transform:translateY(130%);opacity:0;transition:transform .3s,opacity .3s}
+.wa-back.show{transform:none;opacity:1}
+@media (min-width:901px){.wa-back{bottom:24px;left:auto;right:24px}}
+.wa-back-x{position:absolute;top:4px;right:6px;width:44px;height:44px;border:0;background:none;font-size:1.5rem;color:var(--muted);cursor:pointer}
+.wa-back-h{margin:0 36px 4px 0;font-weight:600;font-size:1rem}
+.wa-back-t{margin:0 0 10px;font-size:.88rem;color:var(--muted);line-height:1.45}
+.wa-back form{display:grid;gap:8px}
+.wa-back input{min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px}
+.wa-back-ok{min-height:44px;border:0;background:none;color:var(--muted);text-decoration:underline;font:inherit;font-size:.88rem;cursor:pointer}
+.wa-back-err{margin:0;color:#b3261e;font-size:.85rem}
+
