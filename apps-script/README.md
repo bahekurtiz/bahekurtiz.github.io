@@ -16,6 +16,8 @@ v8 mein v7 aur v6 dono shaamil hain – neeche ke v7 steps hi karo, bas paste ka
 **v8 kya karta hai:**
 - Dashboard → ⭐ Customer reviews → har review ke neeche **"Reply on website"** box. Aapka jawab product page par review ke neeche **"Reply from Bahe Kurtiz"** ke naam se dikhega. Sheet ke **Reviews** tab mein 2 naye column: "Reply", "Replied at" (purani lines nahi badlengi). Khaali karke Save = reply hat jayega.
 - Dashboard → 📥 Customer requests → har request par **"Reply on website"**. Jawab Sheet ke naye **Answers** tab mein save hota hai. Sirf jab aap **"Website par dikhao"** tick karo tab wo /wholesale/ (wholesale sawal) ya /contact/ (baaki sawal) par dikhega – sirf chhota naam (jaise "Priya S."), sawal aur aapka jawab. Phone, email, business naam kabhi public nahi hote.
+- Jawab mein **product** chuno to wo us product ke page par **"Questions & answers"** mein bhi dikhega, aur homepage par "Recent questions" mein. "Kahan se" (jaise Germany) bhi naam ke saath dikhta hai.
+- Review form mein naya optional khaana "City / country" – review ke naam ke saath dikhta hai (Reviews tab mein "Place" column).
 - WhatsApp / Email button pehle jaise rahenge – jawab wahan se customer ko bhi bhej sakte ho.
 
 ## v7 steps (Delivered apne aap + review email + Verified Buyer)

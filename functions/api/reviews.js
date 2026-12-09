@@ -15,7 +15,7 @@ import { ownerOk } from "./order-steps.js";
 const J = (o, s = 200, cache = "no-store") => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "cache-control": cache } });
 const kvOf = (env) => env.REVIEWS || env.ORDERS || env.VOTES;
 const clean = (s, n) => String(s || "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, n);
-const pub = (r) => ({ id: r.id, product: r.product, name: r.name, rating: r.rating, text: r.text, date: String(r.at || "").slice(0, 10), photo: r.photo ? `/api/reviews?photo=${r.id}` : "", reply: r.reply || "", reply_date: String(r.reply_at || "").slice(0, 10) });
+const pub = (r) => ({ id: r.id, product: r.product, name: r.name, rating: r.rating, text: r.text, date: String(r.at || "").slice(0, 10), photo: r.photo ? `/api/reviews?photo=${r.id}` : "", reply: r.reply || "", reply_date: String(r.reply_at || "").slice(0, 10), place: r.place || "" });
 
 async function all(KV) {
   const out = []; let cursor;
@@ -36,7 +36,7 @@ export async function onRequestGet({ request, env }) {
   const KV = kvOf(env);
   if (!KV) { const q = new URL(request.url).searchParams; if (q.get("photo")) return new Response("", { status: 404 });
     const r = await sheetGet(request, env, { action: "reviews", product: q.get("all") === "approved" ? "" : clean(q.get("product"), 120) });
-    return J(r.ok ? { ok: true, reviews: (r.reviews || []).map((x) => ({ id: x.id, product: x.product, name: x.name, rating: x.rating, text: x.text, date: x.date, photo: x.photo || "", verified: !!x.verified, reply: x.reply || "", reply_date: x.reply_date || "" })) } : r, 200, r.ok ? "public, max-age=60" : "no-store"); }
+    return J(r.ok ? { ok: true, reviews: (r.reviews || []).map((x) => ({ id: x.id, product: x.product, name: x.name, rating: x.rating, text: x.text, date: x.date, photo: x.photo || "", verified: !!x.verified, reply: x.reply || "", reply_date: x.reply_date || "", place: x.place || "" })) } : r, 200, r.ok ? "public, max-age=60" : "no-store"); }
   const q = new URL(request.url).searchParams;
   if (q.get("photo")) {
     const id = clean(q.get("photo"), 40); const r = JSON.parse((await KV.get("rv:" + id)) || "null"); if (!r || !r.photo) return new Response("", { status: 404 });
@@ -56,7 +56,7 @@ export async function onRequestPost({ request, env }) {
   let b = {}; try { b = await request.json(); } catch { return J({ ok: false, error: "bad" }, 400); }
   if (!KV) { // Google Sheet mode
     if (b.action === "submit") { const list = await products(request, env); if (!list || !list.includes(clean(b.product, 120))) return J({ ok: false, error: "product" }, 400);
-      return J(await sheetPost(request, env, { action: "review_submit", product: b.product, name: b.name, rating: b.rating, text: b.text, photo: b.photo, website: b.website, t: b.t, order: clean(b.order, 30), ip: request.headers.get("cf-connecting-ip") || "x" })); }
+      return J(await sheetPost(request, env, { action: "review_submit", product: b.product, name: b.name, rating: b.rating, text: b.text, photo: b.photo, website: b.website, t: b.t, order: clean(b.order, 30), place: clean(b.place, 40), ip: request.headers.get("cf-connecting-ip") || "x" })); }
     if (b.action === "list") return J(await sheetPost(request, env, { action: "review_list", key: b.key }));
     if (b.action === "set") return J(await sheetPost(request, env, { action: "review_set", id: b.id, status: b.status, key: b.key }));
     if (b.action === "reply") { const r = await sheetPost(request, env, { action: "review_reply", id: b.id, reply: clean(b.reply, 1000), key: b.key }); return J(r && r.error === "no_storage" ? { ok: false, error: "old_script" } : r); }
@@ -75,7 +75,7 @@ export async function onRequestPost({ request, env }) {
     await KV.put(rk, String(n + 1), { expirationTtl: 3600 });
     const photo = String(b.photo || ""); const okPhoto = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(photo) && photo.length <= 1200000;
     const id = "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-    const rec = { id, product, name, rating, text, photo: okPhoto, at: new Date().toISOString(), status: "pending" };
+    const rec = { id, product, name, place: clean(b.place, 40), rating, text, photo: okPhoto, at: new Date().toISOString(), status: "pending" };
     if (okPhoto) await KV.put("rvp:" + id, photo);
     await KV.put("rv:" + id, JSON.stringify(rec), { metadata: { s: "pending", p: product } });
     return J({ ok: true, pending: true });

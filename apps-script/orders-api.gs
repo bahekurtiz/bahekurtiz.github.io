@@ -335,11 +335,11 @@ function colByName(f, name) { var j = f.hdr.indexOf(norm(name)); if (j >= 0) ret
 // REVIEWS (v5) – customer reviews from product pages. Tab "Reviews": every review starts as Pending;
 // only Approved ones are ever shown on the website. Nothing is deleted by the website.
 // =====================================================================================
-var RV_HEAD = ['ID', 'Created', 'Status', 'Product', 'Name', 'Rating', 'Text', 'Photo', 'Decided', 'Source', 'Order', 'Verified buyer', 'Reply', 'Replied at'];
+var RV_HEAD = ['ID', 'Created', 'Status', 'Product', 'Name', 'Rating', 'Text', 'Photo', 'Decided', 'Source', 'Order', 'Verified buyer', 'Reply', 'Replied at', 'Place'];
 function rvSheet() { var sh = tab('Reviews', RV_HEAD); if (sh.getLastColumn() < RV_HEAD.length) for (var i = sh.getLastColumn(); i < RV_HEAD.length; i++) sh.getRange(1, i + 1).setValue(RV_HEAD[i]); return sh; } // v7/v8 add columns at the right, old rows untouched
 function rvFolder() { var it = DriveApp.getFoldersByName('Bahe Review photos'); return it.hasNext() ? it.next() : DriveApp.createFolder('Bahe Review photos'); }
 function rvPhotoUrl(id) { return id ? 'https://drive.google.com/thumbnail?id=' + id + '&sz=w800' : ''; }
-function rvObj(r) { return { id: String(r[0]), at: r[1] instanceof Date ? r[1].toISOString() : String(r[1]), date: (r[1] instanceof Date ? r[1].toISOString() : String(r[1])).slice(0, 10), status: String(r[2]).toLowerCase(), product: String(r[3]), name: String(r[4]), rating: Number(r[5]) || 5, text: String(r[6]), photo: rvPhotoUrl(String(r[7] || '')), verified: /^yes$/i.test(String(r[11] || '')), reply: String(r[12] || ''), reply_date: r[13] instanceof Date ? r[13].toISOString().slice(0, 10) : String(r[13] || '').slice(0, 10) }; }
+function rvObj(r) { return { id: String(r[0]), at: r[1] instanceof Date ? r[1].toISOString() : String(r[1]), date: (r[1] instanceof Date ? r[1].toISOString() : String(r[1])).slice(0, 10), status: String(r[2]).toLowerCase(), product: String(r[3]), name: String(r[4]), rating: Number(r[5]) || 5, text: String(r[6]), photo: rvPhotoUrl(String(r[7] || '')), verified: /^yes$/i.test(String(r[11] || '')), reply: String(r[12] || ''), reply_date: r[13] instanceof Date ? r[13].toISOString().slice(0, 10) : String(r[13] || '').slice(0, 10), place: String(r[14] || '') }; }
 function reviewsPublic(product) {
   var v = rvSheet().getDataRange().getValues(), out = [];
   for (var r = 1; r < v.length; r++) if (/^approved$/i.test(String(v[r][2])) && (!product || String(v[r][3]) === product)) out.push(rvObj(v[r]));
@@ -362,7 +362,8 @@ function reviews(b) {
     if (m && m[2].length <= 1600000) { try { fid = rvFolder().createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), m[1], id + '.' + m[1].split('/')[1])).getId(); } catch (x) {} }
     var oref = clean(b.order, 30), ver = '';
     if (oref) { var fo = findOrder(oref); if (fo) { var od = read(fo); if (/^delivered$/i.test(od.status) && (!od.skus || String(od.skus).indexOf(product + '|') >= 0)) { ver = 'Yes'; var pv = rvSheet().getDataRange().getValues(); for (var q = 1; q < pv.length; q++) if (normRef(pv[q][10]) === normRef(oref) && String(pv[q][3]) === product && /^yes$/i.test(String(pv[q][11]))) ver = ''; } } } // Verified Buyer = this order is Delivered (once per order + product)
-    rvSheet().appendRow([id, new Date(), 'Pending', product, name, rating, text, fid, '', 'website', oref, ver]);
+    var place = clean(b.place, 40); if (/https?:\/\/|www\./i.test(place)) place = '';
+    rvSheet().appendRow([id, new Date(), 'Pending', product, name, rating, text, fid, '', 'website', oref, ver, '', '', place]);
     return { ok: true, pending: true };
   }
   if (!keyOk(b.key)) return { ok: false, error: 'key' };
@@ -390,9 +391,9 @@ function reviews(b) {
 
 // ---- v8: 'Answers' tab – customer questions (wholesale / restock / messages) the owner answered.
 // Shown on the website ONLY when Public = Yes, and only the short display name + question + reply (never phone, email or business details).
-var QA_HEAD = ['ID', 'Created', 'Type', 'Display name', 'Question', 'Reply', 'Replied at', 'Public', 'Contact (private)'];
-function qaSheet() { return tab('Answers', QA_HEAD); }
-function qaObj(r) { var d = r[6] instanceof Date ? r[6] : (r[1] instanceof Date ? r[1] : null); return { id: String(r[0]), type: String(r[2] || 'message'), name: String(r[3] || ''), question: String(r[4] || ''), reply: String(r[5] || ''), date: d ? d.toISOString().slice(0, 10) : '', public: /^yes$/i.test(String(r[7] || '')) }; }
+var QA_HEAD = ['ID', 'Created', 'Type', 'Display name', 'Question', 'Reply', 'Replied at', 'Public', 'Contact (private)', 'Product', 'From'];
+function qaSheet() { var sh = tab('Answers', QA_HEAD); if (sh.getLastColumn() < QA_HEAD.length) for (var i = sh.getLastColumn(); i < QA_HEAD.length; i++) sh.getRange(1, i + 1).setValue(QA_HEAD[i]); return sh; }
+function qaObj(r) { var d = r[6] instanceof Date ? r[6] : (r[1] instanceof Date ? r[1] : null); return { id: String(r[0]), type: String(r[2] || 'message'), name: String(r[3] || ''), question: String(r[4] || ''), reply: String(r[5] || ''), date: d ? d.toISOString().slice(0, 10) : '', public: /^yes$/i.test(String(r[7] || '')), product: String(r[9] || ''), from: String(r[10] || '') }; }
 function answersPublic(type) {
   var v = qaSheet().getDataRange().getValues(), o = [];
   for (var r = 1; r < v.length; r++) { var q = qaObj(v[r]); if (q.id && q.public && q.reply && q.question && (!type || q.type === type)) { delete q.public; o.push(q); } }
@@ -406,9 +407,10 @@ function answers(b) {
     var type = /^(wholesale|restock|price_drop|message|custom)$/.test(String(b.type)) ? String(b.type) : 'message';
     var row = [clean(b.name, 40), clean(b.question, 800), clean(b.reply, 1500), new Date(), b.public === true ? 'Yes' : 'No'];
     if (!row[1] || !row[2]) return { ok: false, error: 'empty' };
-    if (b.id) { for (var i = 1; i < v.length; i++) if (String(v[i][0]) === String(b.id)) { sh.getRange(i + 1, 4, 1, 5).setValues([row]); sh.getRange(i + 1, 3).setValue(type); return { ok: true, id: String(b.id) }; } return { ok: false, error: 'not_found' }; }
+    var extra = [/^[a-z0-9-]{3,120}$/.test(String(b.product || '')) ? String(b.product) : '', clean(b.from, 40)];
+    if (b.id) { for (var i = 1; i < v.length; i++) if (String(v[i][0]) === String(b.id)) { sh.getRange(i + 1, 4, 1, 5).setValues([row]); sh.getRange(i + 1, 3).setValue(type); sh.getRange(i + 1, 10, 1, 2).setValues([extra]); return { ok: true, id: String(b.id) }; } return { ok: false, error: 'not_found' }; }
     var id = 'Q' + Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyMMdd') + '-' + (1000 + Math.floor(Math.random() * 9000));
-    sh.appendRow([id, new Date(), type].concat(row).concat([clean(b.contact, 120)]));
+    sh.appendRow([id, new Date(), type].concat(row).concat([clean(b.contact, 120)]).concat(extra));
     return { ok: true, id: id };
   }
   return { ok: false, error: 'action' };
