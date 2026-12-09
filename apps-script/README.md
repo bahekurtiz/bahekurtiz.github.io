@@ -9,15 +9,24 @@ Aapka **purana Sheet script waise hi chalta rahega** (orders likhna, dashboard k
 
 Code: is folder ki file `orders-api.gs`.
 
-## Naya version (v7 – Delivered apne aap + review email + Verified Buyer) lagana – 3 minute
+## Naya version (v8 – website par hi reply: review ke neeche jawab + enquiry ke jawab) lagana – 3 minute
+
+v8 mein v7 aur v6 dono shaamil hain – neeche ke v7 steps hi karo, bas paste karne ke baad upar `VERSION = 8` dikhna chahiye aur check mein `"version":8` aana chahiye.
+
+**v8 kya karta hai:**
+- Dashboard → ⭐ Customer reviews → har review ke neeche **"Reply on website"** box. Aapka jawab product page par review ke neeche **"Reply from Bahe Kurtiz"** ke naam se dikhega. Sheet ke **Reviews** tab mein 2 naye column: "Reply", "Replied at" (purani lines nahi badlengi). Khaali karke Save = reply hat jayega.
+- Dashboard → 📥 Customer requests → har request par **"Reply on website"**. Jawab Sheet ke naye **Answers** tab mein save hota hai. Sirf jab aap **"Website par dikhao"** tick karo tab wo /wholesale/ (wholesale sawal) ya /contact/ (baaki sawal) par dikhega – sirf chhota naam (jaise "Priya S."), sawal aur aapka jawab. Phone, email, business naam kabhi public nahi hote.
+- WhatsApp / Email button pehle jaise rahenge – jawab wahan se customer ko bhi bhej sakte ho.
+
+## v7 steps (Delivered apne aap + review email + Verified Buyer)
 
 v7 mein v6 ka "order nahi mila" fix bhi shaamil hai (v6 alag se lagane ki zaroorat nahi).
 
 1. https://script.google.com → **Bahe Orders API** project kholo.
-2. Editor ka **sab code select (Ctrl+A) → Delete** → GitHub se `apps-script/orders-api.gs` ka naya code paste karo (upar `VERSION = 7`) → **Save** (💾).
+2. Editor ka **sab code select (Ctrl+A) → Delete** → GitHub se `apps-script/orders-api.gs` ka naya code paste karo (upar `VERSION = 8`) → **Save** (💾).
 3. **Ek baar ka setup (auto Delivered):** editor ke upar function list (▶ Run ke paas) mein **`setupAutoDelivered`** chuno → **▶ Run** → Google permission maange to **Review permissions → apna account → Advanced → Go to Bahe Orders API → Allow** (naya: "external service se connect" – website ki live tracking padhne ke liye, aur "triggers"). Neeche log mein `ok – autoDelivered runs every 6 hours` aayega.
 4. **Deploy → Manage deployments → ✏️ (Edit) → Version: "New version" → Deploy.** Link wahi rahega; Script properties (SHEET_ID, OWNER_KEY) mat badlo.
-5. Check: Orders API link ke aage `?action=ping` → `"version":7`.
+5. Check: Orders API link ke aage `?action=ping` → `"version":8`.
 
 **Kya hoga:** har 6 ghante In Transit (Shipped) orders ki tracking website ki live tracking (17TRACK) se check hogi; courier "Delivered" bole to Sheet mein status **Delivered** + customer ko **ek baar** "delivered – review likhiye" email (product ke review form ka link, order number pehle se bhara). Jis courier ka data na mile wo In Transit rahega → dashboard mein order par **✅ Delivered** dabao → "Mark as delivered" → wahi email ek baar.
 Customer review form par order number daale aur wo order Delivered ho (aur wahi product) → review par **✓ Verified Buyer** tag. Bina order number ke bhi review de sakte hain (tag nahi lagega).
