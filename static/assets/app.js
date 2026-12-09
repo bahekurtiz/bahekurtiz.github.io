@@ -746,21 +746,49 @@
   leadSubmit($("[data-b2b-form]"), "wholesale", "[data-b2b-done]");
   // ---------- "Get a quote in 24 hours" (international + B2B pages) → /api/quote; sticky bar on phones hides while the form is on screen ----------
   (() => { const form = $("[data-quote-form]"); if (!form) return;
+    // real-email / real-mobile checks – same rules as functions/_lib/contact.js (keep both in step)
+    const TEMP_MAIL = /(^|\.)(mailinator|guerrillamail|guerrillamailblock|sharklasers|10minutemail|tempmail|temp-mail|tempmailo|yopmail|trashmail|getnada|dispostable|maildrop|throwawaymail|fakeinbox|mintemail|emailondeck|moakt|mohmal|burnermail|mail\.tm|tempr|discard|spamgourmet|mytemp|fakemail|example|test)\.[a-z.]+$/i;
+    const TYPO = { "gmial.com": "gmail.com", "gmal.com": "gmail.com", "gmai.com": "gmail.com", "gamil.com": "gmail.com", "gnail.com": "gmail.com", "gmaill.com": "gmail.com", "gmail.co": "gmail.com", "gmail.con": "gmail.com", "gmail.cm": "gmail.com", "gmail.om": "gmail.com", "gmail.in": "gmail.com", "gmail.comm": "gmail.com", "gmaik.com": "gmail.com", "yaho.com": "yahoo.com", "yahooo.com": "yahoo.com", "yahoo.con": "yahoo.com", "hotmal.com": "hotmail.com", "hotmail.con": "hotmail.com", "hotmial.com": "hotmail.com", "outlok.com": "outlook.com", "outlook.con": "outlook.com", "iclud.com": "icloud.com", "icloud.con": "icloud.com", "rediffmal.com": "rediffmail.com" };
+    const FAKE_USER = /^(test|testing|abc|abcd|abcde|asdf|asdfg|qwerty|xyz|aaa+|xxx+|none|na|no|fake|sample|demo|example|user|email|mail|name|admin|null|undefined|123+|1234\d*)$/i;
+    function checkEmail(raw) {
+      const e = String(raw || "").trim().toLowerCase(), m = e.match(/^([a-z0-9._%+-]{1,64})@([a-z0-9-]+(?:\.[a-z0-9-]+)+)$/);
+      if (!m) return { err: "Please write a valid email address (for example name@gmail.com)." };
+      const [, user, dom] = m;
+      if (TYPO[dom]) return { err: `Did you mean ${user}@${TYPO[dom]}? Please check the spelling.` };
+      if (TEMP_MAIL.test(dom)) return { err: "Please use your real email – temporary or test emails can't receive our reply." };
+      if (FAKE_USER.test(user.replace(/[._-]/g, ""))) return { err: "Please write your own email address so we can reply." };
+      if (/\.(con|cmo|comm|om)$/.test(dom)) return { err: "Please check the end of your email (.com?)." };
+      return { email: e, dom };
+    }
+    const RULES = { "91": /^[6-9]\d{9}$/, "1": /^[2-9]\d{9}$/, "44": /^7\d{9}$/, "971": /^5\d{8}$/, "61": /^4\d{8}$/, "65": /^[89]\d{7}$/, "60": /^1\d{8,9}$/, "966": /^5\d{8}$/, "974": /^[3567]\d{7}$/, "64": /^2\d{7,9}$/, "977": /^9\d{9}$/, "880": /^1\d{9}$/, "92": /^3\d{9}$/, "94": /^7\d{8}$/ };
+    const fakeDigits = (d) => /^(\d)\1+$/.test(d) || /^(\d\d)\1{3,}$/.test(d) || /0123456789|1234567890|9876543210/.test(d) || /(\d)\1{6,}/.test(d);
+    function checkPhone(raw, inIndia) {
+      const s = String(raw || "").trim(); let d = s.replace(/\D/g, ""); const plus = /^\s*(\+|00)/.test(s);
+      if (/^00/.test(d) && plus) d = d.slice(2);
+      if (!plus) { if (inIndia && /^0?[6-9]\d{9}$/.test(d)) d = "91" + d.replace(/^0/, ""); else if (/^91[6-9]\d{9}$/.test(d)) {} else return { err: inIndia ? "Please write your 10-digit mobile number." : "Please add your country code to the mobile number (for example +1 or +44)." }; }
+      if (d.length < 8 || d.length > 15) return { err: "Please write a valid mobile / WhatsApp number with country code." };
+      const cc = ["971", "966", "974", "977", "880", "91", "44", "61", "65", "60", "64", "92", "94", "1"].find((c) => d.startsWith(c));
+      const rest = cc ? d.slice(cc.length) : d;
+      if (fakeDigits(rest)) return { err: "This mobile number doesn't look real – please check it." };
+      if (cc && !RULES[cc].test(rest)) return { err: `Please check the mobile number – it doesn't look like a valid ${cc === "91" ? "Indian " : ""}mobile number.` };
+      return { phone: "+" + d };
+    }
+
     const sticky = $("[data-q-sticky]"), sec = $("#quote");
     if (sticky && sec && "IntersectionObserver" in window) new IntersectionObserver(([e]) => sticky.classList.toggle("off", e.isIntersecting)).observe(sec);
     form.addEventListener("submit", (e) => { e.preventDefault(); const err = $("[data-q-err]", form); err.hidden = true;
       const f = Object.fromEntries(new FormData(form)); for (const k in f) f[k] = String(f[k]).trim();
       const okM = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v || ""), dgt = (v) => String(v || "").replace(/\D/g, "");
-      if (form.hasAttribute("data-q-slim")) { // private label / wholesale: email + mobile only, both required
-        const d = dgt(f.phone), intlOk = /^\s*(\+|00)/.test(f.phone) || d.length !== 10 || !document.documentElement.classList.contains("usd");
-        const m = !okM(f.email) ? "Please write a valid email address." : d.length < 7 || d.length > 15 ? "Please write a valid mobile / WhatsApp number." : !intlOk ? "Please add your country code to the mobile number (for example +1)." : "";
-        if (m) { err.textContent = m; err.hidden = false; return; }
+      if (form.hasAttribute("data-q-slim")) { // private label / wholesale: email + mobile only, both required and real-looking
+        const ce = checkEmail(f.email), cp = checkPhone(f.phone, !document.documentElement.classList.contains("usd")), m = ce.err || cp.err || "";
+        if (m) { err.textContent = m; err.hidden = false; form.querySelector(ce.err ? "[name=email]" : "[name=phone]").focus(); return; }
+        f.email = ce.email; f.phone = cp.phone;
       } else { const mail = okM(f.contact), dg = dgt(f.contact);
         if (!f.name || !f.country || !f.qty || !(mail || (dg.length >= 7 && dg.length <= 15))) { err.textContent = !f.name ? "Please write your name." : !f.country ? "Please choose your country." : !f.qty ? "Please choose a quantity." : "Please write a valid email or WhatsApp number (with country code)."; err.hidden = false; return; } }
       const sb = form.querySelector("[type=submit]"), lb = sb.textContent; sb.disabled = true; sb.textContent = "Sending…";
       if (!f.website) { inq("quote"); track("Lead", { content_name: "quote" }); }
       fetch(BK.base + "api/quote", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...f, page: location.pathname }) }).then((r) => r.json()).catch(() => ({ ok: false })).then((r) => {
-        sb.disabled = false; sb.textContent = lb; const box = $("[data-quote-done]"), first = esc((f.name || "").split(/\s+/)[0]);
+        sb.disabled = false; sb.textContent = lb; if (r && !r.ok && r.msg) { err.textContent = r.msg; err.hidden = false; return; } const box = $("[data-quote-done]"), first = esc((f.name || "").split(/\s+/)[0]);
         const wa = BK.wa ? `https://wa.me/${BK.wa}?text=${encodeURIComponent(`Hi Bahe Kurtiz! ${f.phone ? "Wholesale / private label quote request" : `Quote request from ${f.name} (${f.country}, ${f.qty})`}${f.msg ? ": " + f.msg.slice(0, 300) : ""}`)}` : "";
         box.innerHTML = r && r.ok ? `<div class="lead-done"><span class="lead-tick" aria-hidden="true">✓</span><h3>Thank you${first ? ", " + first : ""}!</h3><p>We reply within 24 hours on WhatsApp/email.</p>${wa ? `<p class="lead-done-btns"><a class="btn btn-ghost" href="${wa}" target="_blank" rel="noopener">Also message on WhatsApp</a></p>` : ""}</div>`
           : `<div class="lead-done"><h3>Almost done</h3><p>Our form is not reachable right now – please send it on WhatsApp${BK.email ? " or by email" : ""}. We reply within 24 hours.</p><p class="lead-done-btns">${wa ? `<a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}${BK.email ? `<a class="btn btn-ghost" href="mailto:${BK.email}?subject=${encodeURIComponent("Quote request")}&body=${encodeURIComponent(`${f.name}, ${f.country}, ${f.qty}\n${f.msg || ""}`)}">Email</a>` : ""}</p></div>`;
