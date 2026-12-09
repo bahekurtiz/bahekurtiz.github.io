@@ -7,6 +7,7 @@
 //   GET  /api/reviews?photo=<id>       → the photo of an approved review (pending photos only with the owner key: &key=…)
 //   POST /api/reviews { action: "list", key }                     → all reviews, newest first (owner)
 //   POST /api/reviews { action: "set", id, status, key }          → approved | rejected | pending (owner). There is no delete: nothing is ever lost.
+//   POST /api/reviews { action: "reply", id, reply, key }         → the owner's public reply under the review ("Reply from Bahe Kurtiz"); empty = remove (Orders API v8)
 // Storage: the Google Sheet "Reviews" tab through the Orders API (apps-script/orders-api.gs v5) when no Cloudflare KV is bound
 // (the live site has none); KV (REVIEWS / ORDERS / VOTES) is used only if one is bound. Owner key = the dashboard key.
 import { ownerOk } from "./order-steps.js";
@@ -14,7 +15,7 @@ import { ownerOk } from "./order-steps.js";
 const J = (o, s = 200, cache = "no-store") => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "cache-control": cache } });
 const kvOf = (env) => env.REVIEWS || env.ORDERS || env.VOTES;
 const clean = (s, n) => String(s || "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, n);
-const pub = (r) => ({ id: r.id, product: r.product, name: r.name, rating: r.rating, text: r.text, date: String(r.at || "").slice(0, 10), photo: r.photo ? `/api/reviews?photo=${r.id}` : "" });
+const pub = (r) => ({ id: r.id, product: r.product, name: r.name, rating: r.rating, text: r.text, date: String(r.at || "").slice(0, 10), photo: r.photo ? `/api/reviews?photo=${r.id}` : "", reply: r.reply || "", reply_date: String(r.reply_at || "").slice(0, 10) });
 
 async function all(KV) {
   const out = []; let cursor;
@@ -35,7 +36,7 @@ export async function onRequestGet({ request, env }) {
   const KV = kvOf(env);
   if (!KV) { const q = new URL(request.url).searchParams; if (q.get("photo")) return new Response("", { status: 404 });
     const r = await sheetGet(request, env, { action: "reviews", product: q.get("all") === "approved" ? "" : clean(q.get("product"), 120) });
-    return J(r.ok ? { ok: true, reviews: (r.reviews || []).map((x) => ({ id: x.id, product: x.product, name: x.name, rating: x.rating, text: x.text, date: x.date, photo: x.photo || "", verified: !!x.verified })) } : r, 200, r.ok ? "public, max-age=60" : "no-store"); }
+    return J(r.ok ? { ok: true, reviews: (r.reviews || []).map((x) => ({ id: x.id, product: x.product, name: x.name, rating: x.rating, text: x.text, date: x.date, photo: x.photo || "", verified: !!x.verified, reply: x.reply || "", reply_date: x.reply_date || "" })) } : r, 200, r.ok ? "public, max-age=60" : "no-store"); }
   const q = new URL(request.url).searchParams;
   if (q.get("photo")) {
     const id = clean(q.get("photo"), 40); const r = JSON.parse((await KV.get("rv:" + id)) || "null"); if (!r || !r.photo) return new Response("", { status: 404 });
@@ -58,6 +59,7 @@ export async function onRequestPost({ request, env }) {
       return J(await sheetPost(request, env, { action: "review_submit", product: b.product, name: b.name, rating: b.rating, text: b.text, photo: b.photo, website: b.website, t: b.t, order: clean(b.order, 30), ip: request.headers.get("cf-connecting-ip") || "x" })); }
     if (b.action === "list") return J(await sheetPost(request, env, { action: "review_list", key: b.key }));
     if (b.action === "set") return J(await sheetPost(request, env, { action: "review_set", id: b.id, status: b.status, key: b.key }));
+    if (b.action === "reply") { const r = await sheetPost(request, env, { action: "review_reply", id: b.id, reply: clean(b.reply, 1000), key: b.key }); return J(r && r.error === "no_storage" ? { ok: false, error: "old_script" } : r); }
     return J({ ok: false, error: "action" }, 400); }
   if (b.action === "submit") {
     if (b.website) return J({ ok: true, pending: true }); // honeypot – bots get a quiet "ok", nothing is saved
@@ -90,6 +92,12 @@ export async function onRequestPost({ request, env }) {
     r.status = st; r.decided = new Date().toISOString();
     await KV.put("rv:" + id, JSON.stringify(r), { metadata: { s: st, p: r.product } });
     return J({ ok: true, review: { ...pub(r), status: st } });
+  }
+  if (b.action === "reply") {
+    const id = clean(b.id, 40), r = JSON.parse((await KV.get("rv:" + id)) || "null"); if (!r) return J({ ok: false, error: "not_found" }, 404);
+    r.reply = clean(b.reply, 1000); r.reply_at = r.reply ? new Date().toISOString() : "";
+    await KV.put("rv:" + id, JSON.stringify(r), { metadata: { s: r.status, p: r.product } });
+    return J({ ok: true, review: { ...pub(r), status: r.status } });
   }
   return J({ ok: false, error: "action" }, 400);
 }
