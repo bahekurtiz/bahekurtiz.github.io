@@ -1,4 +1,20 @@
 {
  "_help": "Approved customer reviews, copied daily from /api/reviews?all=approved (do not edit by hand).",
- "reviews": []
+ "reviews": [
+  {
+   "id": "R261203-7429",
+   "product": "sage-teal-block-print-cotton-kurta-palazzo-set",
+   "name": "TEST – please reject",
+   "rating": 5,
+   "text": "Automatic test review from the website check – please reject or delete this row.",
+   "date": "2026-12-03",
+   "photo": "",
+   "photos": [],
+   "via": "",
+   "verified": false,
+   "reply": "",
+   "reply_date": "",
+   "place": ""
+  }
+ ]
 }
