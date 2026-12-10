@@ -72,6 +72,13 @@ DEFAULT_CLUSTERS = [
 ]
 NOISE = re.compile(r"^(yes|no|more|more please|dress|photo|pictures?|images?|pic.*|clear .*|colou?r image|how to style this|what do u call this style|can you.*pic.*|can you provide.*|/.*|as a guests?|for ladies|black|dark .*|day wise|colord)$")
 
+# Word-for-word AI-prompt / rank-tracker phrasing (10 Dec audit: ~25% of impressions, e.g. "what to wear to a tamil wedding as a guest"
+# 702 impr from India + Brazil/Ukraine/Vietnam/Indonesia, "which anarkali suit styles suit tall women best?" 374). Kept in the totals,
+# but counted separately so CTR work targets what real people type.
+SYNTH = re.compile(r"(\?$|^is it |\? ?(review|reviews|comparison)$)")
+SYNTH_EXACT = {"what to wear to a tamil wedding as a guest"}
+def is_tool_query(q): return bool(SYNTH.search(q)) or q in SYNTH_EXACT
+
 def norm_page(p):
     p = re.sub(r"^https?://(www\.)?bahekurtiz\.com", "", str(p)).split("#")[0].split("?")[0] or "/"
     return p
@@ -89,7 +96,7 @@ def main():
     old = json.load(open(MAP, encoding="utf8")) if os.path.exists(MAP) else {}
     defs = old.get("clusters") or [{"id": i, "name": n, "pattern": p, "owner": o, "intent": t, "markets": m} for i, n, p, o, t, m in DEFAULT_CLUSTERS]
     comp = [(c, re.compile(c["pattern"], re.I)) for c in defs]
-    agg = {c["id"]: {"imp": 0, "clk": 0, "pw": 0.0, "queries": collections.Counter(), "qpos": collections.defaultdict(lambda: [0, 0.0]), "pages": collections.Counter(), "countries": collections.Counter()} for c in defs}
+    agg = {c["id"]: {"imp": 0, "clk": 0, "pw": 0.0, "queries": collections.Counter(), "qpos": collections.defaultdict(lambda: [0, 0.0]), "pages": collections.Counter(), "countries": collections.Counter(), "tool": 0} for c in defs}
     unassigned = collections.Counter()
     def cluster_of(q):
         for c, rx in comp:
@@ -101,7 +108,7 @@ def main():
         cid = cluster_of(q)
         if not cid: unassigned[q] += r["impressions"]; continue
         a = agg[cid]; i = r["impressions"]; a["imp"] += i; a["clk"] += r.get("clicks", 0); a["pw"] += r["position"] * i
-        a["queries"][q] += i; a["qpos"][q][0] += i; a["qpos"][q][1] += r["position"] * i
+        a["queries"][q] += i; a["tool"] += i if is_tool_query(q) else 0; a["qpos"][q][0] += i; a["qpos"][q][1] += r["position"] * i
         p = norm_page(r["page"])
         if p.startswith("/stories/"):
             sl = p[9:].strip("/")
@@ -120,14 +127,14 @@ def main():
         hist = [h for h in (next((x.get("history", []) for x in old.get("map", []) if x["id"] == c["id"]), []))]
         if date and pos is not None and not any(h["date"] == date for h in hist): hist.append({"date": date, "position": pos, "impressions": imp, "clicks": a["clk"]})
         out.append({**c, "owner_exists": os.path.exists(os.path.join(SITE, owner.strip("/"), "index.html")) if owner != "/" else True,
-                    "impressions": imp, "clicks": a["clk"], "ctr": round(a["clk"] / imp, 3) if imp else None, "position": pos,
+                    "impressions": imp, "tool_impressions": a["tool"], "real_impressions": imp - a["tool"], "clicks": a["clk"], "ctr": round(a["clk"] / imp, 3) if imp else None, "position": pos,
                     "status": "no data yet" if pos is None else "No.1" if pos <= 1.5 else "top 3" if pos <= 3 else "page 1" if pos <= 10 else "page 2" if pos <= 20 else "beyond page 2",
                     "owner_share": round(own_imp / imp, 2) if imp else None, "cannibalisation": rivals, "story_twin": stories_same,
                     "countries": dict(a["countries"].most_common(6)),
-                    "top_queries": [{"q": q, "impressions": n, "position": round(a["qpos"][q][1] / a["qpos"][q][0], 1)} for q, n in a["queries"].most_common(12)],
+                    "top_queries": [{"q": q, "impressions": n, "position": round(a["qpos"][q][1] / a["qpos"][q][0], 1), **({"tool": True} if is_tool_query(q) else {})} for q, n in a["queries"].most_common(12)],
                     "history": hist})
     out.sort(key=lambda x: -x["impressions"])
-    res = {"_help": "One owner page per keyword cluster. Built by scripts/keyword-map.py from Search Console (last 3 months). Edit 'clusters' (pattern / owner) and re-run; the Monday report reads 'map'. position = impression-weighted average; cannibalisation = another URL with >= 20% of the cluster's impressions; story_twin = the cluster's web story taking >= 20% (owner decision 12 Nov keeps 13 stories).",
+    res = {"_help": "One owner page per keyword cluster. Built by scripts/keyword-map.py from Search Console (last 3 months). Edit 'clusters' (pattern / owner) and re-run; the Monday report reads 'map'. position = impression-weighted average; cannibalisation = another URL with >= 20% of the cluster's impressions; story_twin = the cluster's web story taking >= 20% (owner decision 12 Nov keeps 13 stories). tool_impressions = word-for-word AI-prompt / rank-tracker queries (see is_tool_query) – judge CTR on real_impressions.",
            "source": old.get("source") if not date else f"Search Console via Windsor, data pulled {date}", "updated": date or old.get("updated"),
            "clusters": defs, "map": out,
            "unassigned_top": [{"q": q, "impressions": n} for q, n in unassigned.most_common(25)]}
