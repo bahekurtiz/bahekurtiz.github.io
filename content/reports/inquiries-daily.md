@@ -1,6 +1,6 @@
 # Daily inquiries (WhatsApp / quote form / email)
 
-Updated: 2026-12-10 13:45 IST · Goal: 30–50 international inquiries a day.
+Updated: 2026-12-11 15:12 IST · Goal: 30–50 international inquiries a day.
 
 Counts are taps/submits per visitor per page (repeat taps within 60 s are counted once). Country comes from Cloudflare (IP), nothing personal is stored. EU visitors are counted only after they accept cookies.
 
