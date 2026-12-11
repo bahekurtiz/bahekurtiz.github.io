@@ -3798,7 +3798,7 @@ const curText = (html, file = "") => {
     age++;
     if (skip >= 0 || !t.includes("₹")) continue;
     parts[i] = t
-      .replace(/₹[\d,]+\s*[–-]\s*₹[\d,]+ in India;\s*/g, (all) => (curWrapped++, curPair(all, "")))
+      .replace(/(₹[\d,]+\s*[–-]\s*₹[\d,]+ in India;)(\s*)/g, (all, a, sp) => (curWrapped++, curPair(a, "") + sp)) // space stays outside the span (inline-flex drops a trailing space)
       .replace(/₹([\d,]+)(\s*\(US\$(\d+(?:\.\d+)?) for orders abroad\))/g, (all, a, rest, u) => (curWrapped++, curPair(`₹${a}${rest}`, `US$${u}`)))
       .replace(/₹([\d,]+)\s*\/\s*US\$(\d+(?:\.\d+)?)/g, (all, a, u) => (curWrapped++, curPair(all, `US$${u}`)))
       .split(/(<span class="cur-inr">[\s\S]*?<\/span><span class="cur-usd">[\s\S]*?<\/span>)/).map((seg) => seg.startsWith('<span class="cur-inr">') ? seg : seg.replace(/(^|[^>])₹([\d,]+)/g, (all, pre, a) => {
