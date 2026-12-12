@@ -1864,4 +1864,6 @@ details.fit-promise>summary .fp-t{margin:0;font-size:.85rem}
   .q-sticky.off{transform:translateY(160%)}
   .quote-page main{padding-bottom:70px}
 }
-
+/* blog: 2–3 line direct answer under the H1 */
+.post-answer{text-align:left;margin:12px 0 4px;padding:14px 16px;border-left:4px solid var(--accent,#0f5c57);background:#fbf8f4;border-radius:0 10px 10px 0;font-size:1.02rem;line-height:1.55}
+.post-answer p{margin:0}.post-answer p+p{margin-top:8px}

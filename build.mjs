@@ -2744,6 +2744,7 @@ function md(src = "") {
 }
 const DC_CARDS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/dress-codes.json"), "utf8")).cards || []; } catch { return []; } })(); // dress-code cards → linked from their guides
 const blogDir = path.join(ROOT, "content/blog");
+// Optional "answer" (2–3 short lines: what to wear / what not to wear) shows right under the H1 in place of the lead, so Google can lift it as the snippet (owner, 12 Dec).
 const posts = (fs.existsSync(blogDir) ? fs.readdirSync(blogDir) : []).filter((f) => f.endsWith(".json")).map((f) => {
   const b = JSON.parse(fs.readFileSync(path.join(blogDir, f), "utf8"));
   b.slug = slugify(f.replace(/\.json$/, "")).replace(/^-+|-+$/g, "") || "post-" + [...f].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36);
@@ -2858,7 +2859,7 @@ for (const b of posts) {
   const body = `
 <article class="wrap section post">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="${u()}">Home</a> / <a href="${u("blog/")}">Blog</a>${b.tagSlugs[0] && tagPages.some((t) => t.slug === b.tagSlugs[0]) ? ` / <a href="${u("blog/tag/" + b.tagSlugs[0] + "/")}">${esc(tagName.get(b.tagSlugs[0]))}</a>` : ""} / <span>${esc(b.title)}</span></nav>
-  <header class="post-head"><p class="eyebrow">${b.tags.filter(tagOk).map(tagLink).join(", ") || "Style Journal"}</p><h1>${esc(b.title)}</h1>${b.excerpt ? `<p class="lead">${esc(b.excerpt)}</p>` : ""}
+  <header class="post-head"><p class="eyebrow">${b.tags.filter(tagOk).map(tagLink).join(", ") || "Style Journal"}</p><h1>${esc(b.title)}</h1>${Array.isArray(b.answer) && b.answer.length ? `<div class="post-answer">${md(b.answer.join("\n\n"))}</div>` : b.excerpt ? `<p class="lead">${esc(b.excerpt)}</p>` : ""}
   <p class="post-meta">By ${byTeam(b) ? `<a href="${u("about/")}" rel="author">${esc(TEAM)}</a>` : `<a href="${u("founder/")}" rel="author">${esc(FOUNDER)}</a>`} · <time datetime="${b.date}">${esc(niceDate(b.date))}</time>${b.updated > b.date ? ` · Updated <time datetime="${b.updated}">${esc(niceDate(b.updated))}</time>` : ""} · ${b.mins} min read</p></header>
   ${rel.length ? `<aside class="shop-look" aria-label="Shop this look"><p class="shop-look-h"><b>Shop this look</b> <a class="link" href="${u("shop/")}">All styles →</a></p><div class="shop-look-row">${rel.slice(0, 4).map((p) => `<a class="shop-look-item" href="${u(p.url)}"><img src="${esc(u(small(p.images[0])))}" alt="${esc(p.title)}" width="1200" height="1600" loading="lazy" decoding="async"><span>${esc(p.title)}</span></a>`).join("")}</div></aside>` : ""}
   ${b.cover ? (rel[0] ? `<a class="post-cover-link" href="${u(rel[0].url)}">` : "") + `<img decoding="async" class="post-cover" src="${esc(u(b.cover))}" alt="${esc(b.title)}" width="1200" height="800" fetchpriority="high">` + (rel[0] ? "</a>" : "") : ""}
