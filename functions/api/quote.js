@@ -6,6 +6,7 @@
 // Nothing is published; no price is sent anywhere. Guards: same-site only, honeypot, max 8 per visitor per hour.
 import { mailOwner, mailBits, sendMail } from "./help.js";
 import { saveLead } from "./subscribe.js";
+import { inqTag } from "../_lib/inq.js";
 import { checkEmail, checkPhone, domainTakesMail } from "../_lib/contact.js";
 
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -43,7 +44,7 @@ ${slim ? `<p style="margin:0 0 12px;font-size:14px;line-height:1.6">Email: <b>${
 ${btn(waReply, "REPLY ON WHATSAPP")}${btn("mailto:" + email + "?subject=" + encodeURIComponent("Your wholesale enquiry – Bahe Kurtiz"), "REPLY BY EMAIL")}` : `<p style="margin:0 0 12px;font-size:14px;line-height:1.6"><b>${esc(name)}</b> · ${esc(country)}${seen && seen !== country ? ` <span style="color:#7a6f66">(connection from ${esc(seen)})</span>` : ""}<br>${email ? `Email: <b>${esc(email)}</b>` : `WhatsApp: <b>${esc(phone)}</b>`}<br>Quantity: <b>${esc(qty)}</b><br>Page: <a href="${SITE}${esc(page || "/")}">${esc(page || "/")}</a></p>
 ${msg ? quote(msg) : ""}${waReply ? btn(waReply, "REPLY ON WHATSAPP") : btn("mailto:" + email + "?subject=" + encodeURIComponent("Your quote request – Bahe Kurtiz"), "REPLY BY EMAIL")}`}
 <p style="margin:12px 0 0;font-size:12px;color:#7a6f66">The form promised a reply within 24 hours on WhatsApp/email. No price was shown on the form.</p>`;
-  const sent = await mailOwner(env, request, subject, inner, "quote", email || undefined).catch(() => false);
+  const sent = await mailOwner(env, request, subject, inner, [inqTag("quote", cc, page), "quote"], email || undefined).catch(() => false);
   if (email) {
     const ack = `<h1 style="margin:0 0 12px;font-family:Georgia,serif;font-weight:normal;font-size:24px;color:${TEAL}">Thank you${slim ? "" : ", " + esc(name.split(/\s+/)[0])}</h1>
 <p style="margin:0 0 12px;font-size:15px;line-height:1.6">We have your ${slim ? "wholesale / private label enquiry" : `quote request (${esc(qty)})`}. Someone from our Jaipur team will reply within 24 hours on WhatsApp/email.</p>${msg ? quote(msg) : ""}<p style="margin:0;font-size:13px;color:#7a6f66">Bahe Kurtiz · our own unit in Sanganer, Jaipur</p>`;

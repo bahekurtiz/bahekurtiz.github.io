@@ -4,6 +4,7 @@
 //   POST /api/notify { kind: "return_request", order, name, phone, text }      → return / exchange request form
 // (Wholesale enquiry, contact message and Help Center send their own email through /api/help; reviews through /api/reviews; orders through /api/order-notify.)
 // Nothing is stored or published here. Guards: same-site only, max 12 emails per visitor per hour.
+import { inqTag } from "../_lib/inq.js";
 import { mailOwner, mailBits } from "./help.js";
 
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -43,6 +44,6 @@ export async function onRequestPost({ request, env }) {
     subject = `↩️ Return / exchange request – ${ord || nm}`;
     inner = `${h("New return / exchange request")}<p style="margin:0 0 12px;font-size:14px">Order <b>${esc(ord || "-")}</b><br>${esc(nm)}${ph ? " · " + esc(ph) : ""}</p>${text ? quote(text) : ""}${btn(SITE + "/admin/dashboard/#dash-req", "OPEN DASHBOARD")}`;
   } else return J({ ok: false, error: "kind" }, 400);
-  const sent = await mailOwner(env, request, subject, inner, "lead-" + kind).catch(() => false);
+  const sent = await mailOwner(env, request, subject, inner, kind === "whatsapp" ? [inqTag("whatsapp", request.headers.get("cf-ipcountry"), page), "lead-whatsapp"] : "lead-" + kind).catch(() => false);
   return J({ ok: sent });
 }

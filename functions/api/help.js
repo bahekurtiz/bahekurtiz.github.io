@@ -24,9 +24,10 @@ const para = (t) => esc(t).replace(/\n/g, "<br>");
 const HITS = new Map(); // per isolate: ip → timestamps (simple flood guard)
 const flood = (ip, n = 20) => { const now = Date.now(), l = (HITS.get(ip) || []).filter((t) => now - t < 36e5); if (l.length >= n) return true; l.push(now); HITS.set(ip, l); return false; };
 
+import { inqTag } from "../_lib/inq.js";
 async function send(key, to, subject, inner, tag, replyTo) {
   if (!key || !okMail(to)) return false;
-  try { const r = await fetch(B + "/smtp/email", { method: "POST", headers: { "api-key": key, accept: "application/json", "content-type": "application/json" }, body: JSON.stringify({ sender: FROM, to: [{ email: to }], replyTo: replyTo && okMail(replyTo) ? { email: replyTo } : FROM, subject, htmlContent: wrap(inner, `Handmade in Jaipur, India · <a href="${SITE}" style="color:#7a6f66">bahekurtiz.com</a>`), tags: [tag] }) }); return r.ok; } catch { return false; }
+  try { const r = await fetch(B + "/smtp/email", { method: "POST", headers: { "api-key": key, accept: "application/json", "content-type": "application/json" }, body: JSON.stringify({ sender: FROM, to: [{ email: to }], replyTo: replyTo && okMail(replyTo) ? { email: replyTo } : FROM, subject, htmlContent: wrap(inner, `Handmade in Jaipur, India · <a href="${SITE}" style="color:#7a6f66">bahekurtiz.com</a>`), tags: [].concat(tag).filter(Boolean) }) }); return r.ok; } catch { return false; }
 }
 // email to the owner (Gmail) from other functions (new review etc.); owner = env OWNER_EMAIL or the shop email in settings
 export async function mailOwner(env, request, subject, inner, tag, replyTo) {
@@ -85,7 +86,7 @@ export async function onRequestPost({ request, env }) {
       const t = r.data; if (!t) return J({ ok: true, ticket: r.ticket }); // honeypot
       if (lead) await saveLead(env, lead, { email: t.email, name: t.name, phone: S(b.phone, 30), country, news: b.news === "yes" }).catch(() => false);
       const m1 = ownerNewEmail(t, "new"), m2 = customerAckEmail(t);
-      const [o1, o2] = await Promise.all([send(brevo, owner, m1.subject, m1.inner, "help-new", t.email), send(brevo, t.email, m2.subject, m2.inner, "help-ack")]);
+      const [o1, o2] = await Promise.all([send(brevo, owner, m1.subject, m1.inner, lead ? [inqTag("form", cc, (() => { try { return new URL(request.headers.get("referer") || "/", "https://x").pathname; } catch { return "/"; } })()), "help-new"] : "help-new", t.email), send(brevo, t.email, m2.subject, m2.inner, "help-ack")]);
       return J({ ok: true, ticket: t.ticket, email: mask(t.email), mailed_owner: o1, mailed_customer: o2 });
     }
     if (a === "view" || a === "reply") {
