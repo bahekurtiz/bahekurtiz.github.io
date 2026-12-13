@@ -63,3 +63,9 @@ for (const f of ["/feeds/google-merchant.xml", "/feeds/google-merchant-usd.xml"]
     console.log(`13)    first title: ${ttl(items[0] || "")}`);
   } catch (e) { console.log(`13) ${f} → error ${e.message}`); }
 }
+// 14) Pinterest product pins + AI files (daily SEO round 13 Dec): pin feed answers 200 with items; llms.txt, agents.md and brand-facts.json carry today's IST date
+try { const r = await fetch(SITE + "/feeds/pinterest-products.xml?t=" + Date.now()), t = await r.text(), n = (t.match(/<item>/g) || []).length;
+  console.log(`14) ${r.status === 200 && n > 0 ? "OK " : "BAD"} /feeds/pinterest-products.xml → ${r.status} · ${n} pins`); } catch (e) { console.log(`14) pinterest feed → error ${e.message}`); }
+{ const day = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10);
+  for (const f of ["/llms.txt", "/agents.md", "/brand-facts.json"]) { try { const r = await fetch(SITE + f + "?t=" + Date.now()), t = await r.text();
+    console.log(`14) ${r.status === 200 && t.includes(day) ? "OK " : "OLD"} ${f} → ${r.status} · dated ${(t.match(/(?:Last updated: |"updated": ?")(\d{4}-\d\d-\d\d)/) || [])[1] || "?"}`); } catch (e) { console.log(`14) ${f} → error ${e.message}`); } } }
