@@ -2,6 +2,7 @@
 /products/bahe-kurtiz-halter-neck-minimally-embroidered-a-line-kurti-set-with-palazzo-for-women /shop/ 301
 /products/bahe-kurtiz-purple-halter-neck-minimally-embroidered-a-line-kurti-set-with-palazzo-for-women /shop/ 301
 /collections/anarkali-suit-sets/ /collections/anarkali-suits/ 301
+/collections/anarkali-suit-sets /collections/anarkali-suits/ 301
 /occasion/karwa-chauth/ /diwali-outfits-for-women/ 301
 /blog/kota-doria-fabric-guide/ /blog/what-is-kota-doria-fabric-styling-and-care/ 301
 
@@ -406,3 +407,5 @@
 /stories/what-to-wear-to-a-tamil-wedding-as-a-guest /blog/what-to-wear-to-a-tamil-wedding-as-a-guest/ 301
 /cotton-co-ord-sets-for-women-floral-top-palazzo-styles/ /collections/co-ord-sets/ 301
 /cotton-co-ord-sets-for-women-floral-top-palazzo-styles /collections/co-ord-sets/ 301
+/blog/feed/ /blog/feed.xml 301
+/blog/feed /blog/feed.xml 301
