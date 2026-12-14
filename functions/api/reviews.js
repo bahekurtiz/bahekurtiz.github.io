@@ -52,11 +52,13 @@ async function api(request, env) { try { const u = new URL("/data/catalog.json",
 async function sheetGet(request, env, q) { const a = await api(request, env); if (!a) return { ok: false, error: "no_storage" }; try { const r = await (await fetch(a + "?" + new URLSearchParams({ ...q, t: Date.now() }), { redirect: "follow" })).json(); return r && r.ok ? r : { ok: false, error: r && r.error === "action" ? "no_storage" : (r && r.error) || "sheet" }; } catch { return { ok: false, error: "no_storage" }; } }
 async function sheetPost(request, env, b) { const a = await api(request, env); if (!a) return { ok: false, error: "no_storage" }; try { const r = await (await fetch(a, { method: "POST", headers: { "content-type": "text/plain;charset=utf-8" }, body: JSON.stringify(b), redirect: "follow" })).json(); return r && r.error === "action" ? { ok: false, error: "no_storage" } : r; } catch { return { ok: false, error: "no_storage" }; } }
 
+// automatic website-check test reviews ("TEST – please reject") are never public, even if approved by mistake
+const isTestReview = (x) => /^\s*TEST\b|please reject|automatic test review/i.test(String((x && x.name) || "") + " " + String((x && x.text) || ""));
 export async function onRequestGet({ request, env }) {
   const KV = kvOf(env);
   if (!KV) { const q = new URL(request.url).searchParams; if (q.get("photo")) return new Response("", { status: 404 });
     const r = await sheetGet(request, env, { action: "reviews", product: q.get("all") === "approved" ? "" : clean(q.get("product"), 120) });
-    return J(r.ok ? { ok: true, reviews: (r.reviews || []).map((x) => ({ id: x.id, product: x.product, name: x.name, rating: x.rating, text: x.text, date: x.date, photo: x.photo || "", photos: (Array.isArray(x.photos) ? x.photos : x.photo ? [String(x.photo).replace(/sz=w\d+$/, "sz=w1600")] : []).filter((u) => DRIVE.test(u)).slice(0, 5), via: String(x.via || "").slice(0, 30), verified: !!x.verified, reply: x.reply || "", reply_date: x.reply_date || "", place: x.place || "" })) } : r, 200, r.ok ? "public, max-age=60" : "no-store"); }
+    return J(r.ok ? { ok: true, reviews: (r.reviews || []).filter((x) => !isTestReview(x)).map((x) => ({ id: x.id, product: x.product, name: x.name, rating: x.rating, text: x.text, date: x.date, photo: x.photo || "", photos: (Array.isArray(x.photos) ? x.photos : x.photo ? [String(x.photo).replace(/sz=w\d+$/, "sz=w1600")] : []).filter((u) => DRIVE.test(u)).slice(0, 5), via: String(x.via || "").slice(0, 30), verified: !!x.verified, reply: x.reply || "", reply_date: x.reply_date || "", place: x.place || "" })) } : r, 200, r.ok ? "public, max-age=60" : "no-store"); }
   const q = new URL(request.url).searchParams;
   if (q.get("photo")) {
     const id = clean(q.get("photo"), 40); const r = JSON.parse((await KV.get("rv:" + id)) || "null"); if (!r || !r.photo) return new Response("", { status: 404 });
@@ -67,7 +69,7 @@ export async function onRequestGet({ request, env }) {
   }
   const want = q.get("all") === "approved" ? "" : clean(q.get("product"), 120); if (!want && q.get("all") !== "approved") return J({ ok: false, error: "product" }, 400);
   const keys = (await all(KV)).filter((k) => k.metadata && k.metadata.s === "approved" && (!want || k.metadata.p === want));
-  const list = (await Promise.all(keys.map(async (k) => { try { return JSON.parse(await KV.get(k.name)); } catch { return null; } }))).filter(Boolean).sort((a, b) => String(b.at).localeCompare(String(a.at))).map(pub);
+  const list = (await Promise.all(keys.map(async (k) => { try { return JSON.parse(await KV.get(k.name)); } catch { return null; } }))).filter((x) => x && !isTestReview(x)).sort((a, b) => String(b.at).localeCompare(String(a.at))).map(pub);
   return J({ ok: true, reviews: list }, 200, "public, max-age=60");
 }
 
