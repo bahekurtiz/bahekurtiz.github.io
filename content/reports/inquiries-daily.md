@@ -1,16 +1,17 @@
 # Daily inquiries (WhatsApp / quote form / enquiry form)
 
-Updated: 2026-12-15 20:09 IST · Goal: 30–50 international inquiries a day.
+Updated: 2026-12-16 14:25 IST · Goal: 30–50 international inquiries a day.
 
 What counts: a tap on a WhatsApp button to our number, a sent quote form, a sent enquiry form. Country comes from the visitor's connection (Cloudflare). Nothing personal is stored in this report.
 
-Source: Brevo email log (96 emails in 14 days → 15 tagged inquiries + 29 older WhatsApp alerts read from the subject)
+Source: Brevo email log (104 emails in 14 days → 25 tagged inquiries + 29 older WhatsApp alerts read from the subject)
 
 ## Day by day
 
 | Day (IST) | WhatsApp | Quote form | Enquiry form | Email tap | Total | International (not India) | Top countries |
 |---|---:|---:|---:|---:|---:|---:|---|
-| 2026-12-15 (today so far) | 4 | 1 | 0 | 0 | 5 | **1** | IN 4, MY 1 |
+| 2026-12-16 (today so far) | 6 | 2 | 0 | 0 | 8 | **6** | AU 4, IN 2, MY 1, US 1 |
+| 2026-12-15 | 6 | 1 | 0 | 0 | 7 | **2** | IN 5, SG 1, MY 1 |
 | 2026-12-14 | 9 | 0 | 0 | 0 | 9 | **4** | IN 5, SA 2, NL 1, MY 1 |
 | 2026-12-13 | 7 | 0 | 0 | 0 | 7 | **1** | IN 6, BR 1 |
 | 2026-12-12 | 5 | 0 | 0 | 0 | 5 | **2** | IN 3, MU 1, AE 1 |
@@ -23,36 +24,36 @@ Source: Brevo email log (96 emails in 14 days → 15 tagged inquiries + 29 older
 | 2026-12-05 | 0 | 0 | 0 | 0 | 0 | **0** | – |
 | 2026-12-04 | 0 | 0 | 0 | 0 | 0 | **0** | – |
 | 2026-12-03 | 0 | 0 | 0 | 0 | 0 | **0** | – |
-| 2026-12-02 | 0 | 0 | 0 | 0 | 0 | **0** | – |
 
-## Last 7 full days by country (2026-12-08 → 2026-12-14)
+## Last 7 full days by country (2026-12-09 → 2026-12-15)
 
-All: **39** · International: **13** (≈ 1.9 a day; goal 30–50 a day)
+All: **46** · International: **15** (≈ 2.1 a day; goal 30–50 a day)
 
 | Country | WhatsApp | Quote form | Enquiry form | Email tap | Total |
 |---|---:|---:|---:|---:|---:|
-| India (IN) | 26 | 0 | 0 | 0 | 26 |
+| India (IN) | 30 | 1 | 0 | 0 | 31 |
 | United Arab Emirates (AE) | 4 | 0 | 0 | 0 | 4 |
+| Malaysia (MY) | 2 | 0 | 0 | 0 | 2 |
 | Saudi Arabia (SA) | 2 | 0 | 0 | 0 | 2 |
+| Singapore (SG) | 1 | 0 | 0 | 0 | 1 |
 | Netherlands (NL) | 1 | 0 | 0 | 0 | 1 |
-| Malaysia (MY) | 1 | 0 | 0 | 0 | 1 |
 | Brazil (BR) | 1 | 0 | 0 | 0 | 1 |
 | Mauritius (MU) | 1 | 0 | 0 | 0 | 1 |
 | Australia (AU) | 1 | 0 | 0 | 0 | 1 |
 | Canada (CA) | 1 | 0 | 0 | 0 | 1 |
 | Japan (JP) | 1 | 0 | 0 | 0 | 1 |
 
-By page type (7 days): B2B / private-label pages 22 · Other pages 14 · Shop & product pages 2 · International pages 1
+By page type (7 days): B2B / private-label pages 26 · Other pages 16 · Shop & product pages 3 · International pages 1
 
 ### Top pages (7 days)
 
-- [/wholesale/](https://bahekurtiz.com/wholesale/) – 17
-- [/work-with-us/](https://bahekurtiz.com/work-with-us/) – 7
+- [/wholesale/](https://bahekurtiz.com/wholesale/) – 20
+- [/work-with-us/](https://bahekurtiz.com/work-with-us/) – 8
 - [/track/](https://bahekurtiz.com/track/) – 4
 - [/wholesale/quote/](https://bahekurtiz.com/wholesale/quote/) – 2
 - [/private-label-kurti-manufacturer-india/](https://bahekurtiz.com/private-label-kurti-manufacturer-india/) – 2
+- [/private-label-kurti-manufacturer-singapore/](https://bahekurtiz.com/private-label-kurti-manufacturer-singapore/) – 1
+- [/return-request/](https://bahekurtiz.com/return-request/) – 1
+- [/collections/anarkali-suits/](https://bahekurtiz.com/collections/anarkali-suits/) – 1
 - [/](https://bahekurtiz.com/) – 1
 - [/bestsellers/](https://bahekurtiz.com/bestsellers/) – 1
-- [/wholesale/line-sheet/](https://bahekurtiz.com/wholesale/line-sheet/) – 1
-- [/help/](https://bahekurtiz.com/help/) – 1
-- (product) Yamini – Black Velvet Anarkali Kurta with Gold Brocade Palazzo & Potli – 1
