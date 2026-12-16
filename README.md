@@ -125,6 +125,45 @@
 
 **हमेशा:** prices 7 Nov वाले (कभी नहीं बदलते), tracking, sale system, feeds, schema, blogs, FR/JP/RU pages नहीं टूटते; हर step पर build check (0 broken links, price mismatch 0), छोटे commits, push।
 
+### बड़ा प्लान – हर हफ़्ते एक बड़ा काम का page (owner, 16 Dec 2026) – **22 Dec के बाद शुरू, तब तक कुछ live नहीं**
+
+शुरू: 22 Dec के बाद वाला पहला सोमवार (28 Dec 2026) = हफ़्ता 1; फिर 4 Jan, 11 Jan, 18 Jan। **एक हफ़्ते में एक ही बड़ा page।** हर page असली काम का हो – कोई copy या पतला (thin) page नहीं। Google spam update शांत न हुआ हो तो अगला हफ़्ता रोक दो।
+
+**पहले से site पर क्या है (16 Dec को देखा) – नया दूसरा page नहीं बनाना, यही page बेहतर करना:**
+- Size converter पहले से है: `/tools/indian-size-converter/` (US/UK/AU/EU, bust, waist, hip, length, inch, FAQ schema, "Shop by your size")।
+- Wedding outfit finder पहले से है: `/tools/indian-wedding-outfit-finder/` (quiz + FAQ schema)। Saath में `/tools/indian-wedding-outfit-planner/` और `/tools/indian-wedding-colour-guide/` भी हैं।
+- Craft hub पहले से है: `/craft/` (Prints & handwork, Fabrics) + `/craft/bandhani/`, `/craft/hand-block-print/`, `/craft/gota-patti/`, `/craft/mirror-work/` आदि। Kaudi का craft page नहीं है, सिर्फ़ guide है (`/blog/what-is-kaudi-cowrie-shell-work-how-to-style-it/`)।
+- Muhurat calendar नहीं है।
+- एक ही काम के दो URL = cannibalisation (दोनों कमज़ोर)। इसलिए नया छोटा URL चाहिए तो वो **301** से पुराने page पर जाएगा, पुराना URL नहीं बदलेगा।
+
+**हफ़्ता 1 – Size Converter (मौजूदा `/tools/indian-size-converter/` को upgrade):**
+- India ↔ US / UK / EU / AU women's size: bust, waist, hip और kurta length।
+- cm/inch toggle पूरी table के लिए (अभी cm सिर्फ़ bust input और bust column में है), mobile पर आसान, तेज़ (कोई भारी library नहीं)।
+- हर size के नीचे "Shop this size" links (उस size में stock वाले असली products, sold-out size हटाकर)।
+- FAQ + FAQ schema।
+- Data सिर्फ़ site के असली size chart से (settings / build.mjs वाला chart) – कोई अंदाज़े वाला नंबर नहीं।
+- `/size-converter/` → `/tools/indian-size-converter/` **301** (owner वाला छोटा URL)।
+
+**हफ़्ता 2 – Wedding Guest Outfit Finder (मौजूदा `/tools/indian-wedding-outfit-finder/` को upgrade):**
+- 3 सवाल (जैसे function / समुदाय / मौसम या बजट) → जवाब में सिर्फ़ असली, stock वाले products + सही guide।
+- Planner और colour guide से आपस में link; दो अलग quiz नहीं।
+
+**हफ़्ता 3 – Craft Encyclopedia (मौजूदा `/craft/` hub को upgrade):**
+- Bandhani, block print, gota, mirror, kaudi – हर craft पर असली जानकारी: कहाँ से, कैसे बनता है, पहचान कैसे करें, care, और उसके products।
+- मौजूदा craft pages गहरे करो।
+- Kaudi के लिए `/craft/kaudi/` तभी, जब उसमें guide से अलग असली जानकारी + products हों। नहीं तो hub का section + guide link।
+
+**हफ़्ता 4 – Shaadi Muhurat Calendar 2027 + हर function का outfit (नया page, जैसे `/tools/shaadi-muhurat-2027/`):**
+- Dates सिर्फ़ भरोसेमंद source से (जैसे Drik Panchang या कोई छपा हुआ पंचांग), page पर source का नाम और link लिखो।
+- जो date पक्की न हो, वो नहीं डालनी।
+- हर महीने की dates + हर function (haldi, mehendi, sangeet, shaadi, reception) के लिए outfit और असली products / guides।
+
+**हर हफ़्ते साथ में:**
+- Image SEO: image sitemap, alt text, सिर्फ़ अपनी असली photos।
+- Internal links: products, guides और collections से उस page तक।
+- Build check (0 broken links, price mismatch 0), फिर push और IndexNow।
+- Monday report में उस हफ़्ते का page और नतीजा।
+
 ## फ़ोल्डर में क्या है
 - `content/products/` – प्रोडक्ट (एडमिन से बदलो)
 - `content/blog/` – ब्लॉग पोस्ट (एडमिन से लिखो)
