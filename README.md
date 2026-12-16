@@ -203,6 +203,35 @@
 - Build check (0 broken links, price mismatch 0), फिर push और IndexNow।
 - Monday report में उस हफ़्ते का page और नतीजा।
 
+### MISSION – 31 March 2027 तक organic reach top level (owner, 16 Dec 2026) – रोज़ का पक्का काम
+
+Google + AI (ChatGPT / Gemini / Perplexity / Copilot) + backlinks। सब white-hat: कोई spam, fake review, fake link या copy content नहीं।
+
+**पड़ाव – Google impressions/दिन:**
+
+| महीना | लक्ष्य |
+|---|---|
+| Dec 2026 | ~1K/दिन |
+| Jan 2027 | ~3K/दिन |
+| Feb 2027 | ~6K/दिन |
+| Mar 2027 | 10K/दिन |
+
+Search Console data नहीं मिला तो report में "data <date>" लिखो, नंबर कभी नहीं बनाना।
+
+1. **Google (रोज़):**
+   - Live check, sitemap, IndexNow, और जो data है वो देखना।
+   - जो page दिख रहा है पर click नहीं ले रहा, उसका meta/snippet सुधारना। 3 हफ़्ते वाला नियम लागू।
+   - हर हफ़्ते 1 बड़ा काम ऊपर वाली queue से, 22 Dec के बाद (28 Dec से)।
+2. **AI search (रोज़):**
+   - llms.txt, agents.md, brand-facts.json, products.json हर build में ताज़ा। Check: आज की तारीख और वही facts हर जगह।
+   - हर नए product या page पर सीधा Q&A, जिसे AI quote कर सके: product पर `faq` field, guide पर `answer` field।
+   - FAQ schema, और facts हर जगह एक जैसे।
+3. **Backlinks (हर सोमवार):**
+   - 5 असली, free, relevant जगहें: fashion/wedding blogs, craft sites, export directories, journalist requests।
+   - हर एक का ready-to-paste pitch/profile `content/outreach/YYYY-MM-wN.md` में, और tracker `content/outreach/README.md` में।
+   - जहाँ owner का sign-in या mailbox चाहिए, वो Monday report में सिर्फ़ एक line में। बाकी सब Claude करेगा।
+4. **Monday report:** impressions trend बनाम पड़ाव, क्या किया, अगले हफ़्ते क्या।
+
 ## फ़ोल्डर में क्या है
 - `content/products/` – प्रोडक्ट (एडमिन से बदलो)
 - `content/blog/` – ब्लॉग पोस्ट (एडमिन से लिखो)
