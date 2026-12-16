@@ -87,6 +87,7 @@
 /blog/what-is-chanderi-fabric-how-to-style-a-chanderi-kurta-set/
 /blog/what-is-chinon-fabric-and-how-to-style-a-chinon-anarkali/
 /blog/what-is-jam-silk-fabric-and-how-to-style-a-jam-silk-anarkali/
+/blog/what-is-kaudi-cowrie-shell-work-how-to-style-it/
 /blog/what-is-kota-doria-fabric-styling-and-care/
 /blog/what-is-zardozi-work-and-how-to-style-a-zardozi-anarkali/
 /blog/what-to-wear-as-a-wedding-guest-royal-blue-anarkali/
@@ -131,7 +132,9 @@
 /contact/
 /cotton-tunic-tops-short-kurtis-for-jeans/
 /craft/
+/craft/bandhani/
 /craft/gota-patti/
+/craft/mirror-work/
 /custom-stitched-indian-suits-made-to-measure/
 /de/
 /de/anarkali-kleid-indisch/
@@ -252,6 +255,7 @@
 /products/plum-purple-embroidered-cotton-3-piece-suit/
 /products/powder-blue-floral-hand-block-print-cotton-kurta-set-kota-dupatta/
 /products/purple-bandhani-chiffon-anarkali-suit-set/
+/products/rani-pink-bandhani-print-chiffon-long-jacket-kurta-pant-co-ord-set-cowrie-shell-mirror-lace/
 /products/rani-pink-embroidered-kurti/
 /products/red-aari-embroidered-cotton-suit-set-anarkali-or-straight-kurta-mulmul-dupatta/
 /products/rose-pink-hand-block-print-cotton-kurta-pant-kota-doria-dupatta-set/
