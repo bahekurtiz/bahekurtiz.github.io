@@ -66,10 +66,12 @@ const rows = Object.entries(wk).map(([cc, o]) => [cc, o, T.reduce((a, t) => a + 
 L.push(``, `## Last 7 full days by country (${last7.at(-1)} → ${last7[0]})`, ``, `All: **${r7.length}** · International: **${wkIntl}** (≈ ${(wkIntl / 7).toFixed(1)} a day; goal 30–50 a day)`, ``,
   `| Country | WhatsApp | Quote form | Enquiry form | Email tap | Total |`, `|---|---:|---:|---:|---:|---:|`, ...(rows.length ? rows.map(([cc, o, n]) => `| ${nm(cc)} | ${o.whatsapp} | ${o.quote} | ${o.form} | ${o.email} | ${n} |`) : [`| – | 0 | 0 | 0 | 0 | 0 |`]));
 const pages = {}; for (const r of r7) pages[r.page] = (pages[r.page] || 0) + 1;
+// owner 16 Dec (Mission 2): source page + country for every inquiry – countries per top page
+const ccOf = (pg) => { const c = {}; for (const r of r7) if (r.page === pg) c[r.cc] = (c[r.cc] || 0) + 1; return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(", "); };
 const gs = {}; for (const r of r7) { const g = group(r.page); gs[g] = (gs[g] || 0) + 1; }
 const GL = { intl: "International pages", b2b: "B2B / private-label pages", shop: "Shop & product pages", other: "Other pages" };
 L.push(``, `By page type (7 days): ${Object.entries(gs).sort((a, b) => b[1] - a[1]).map(([g, n]) => `${GL[g]} ${n}`).join(" · ") || "–"}`, ``, `### Top pages (7 days)`, ``,
-  ...(Object.keys(pages).length ? Object.entries(pages).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([p, n]) => `- ${p.startsWith("/") ? `[${p}](${SITE}${p})` : p} – ${n}`) : ["- –"]));
+  ...(Object.keys(pages).length ? Object.entries(pages).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([p, n]) => `- ${p.startsWith("/") ? `[${p}](${SITE}${p})` : p} – ${n} (${ccOf(p)})`) : ["- –"]));
 if (monday && KEY && process.env.OWNER_EMAIL) {
   const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#222"><h2 style="margin:0 0 8px">🌍 Weekly inquiries by country</h2><p>Last 7 days (${esc(last7.at(-1))} → ${esc(last7[0])}): all <b>${r7.length}</b>, international <b>${wkIntl}</b> (≈ ${(wkIntl / 7).toFixed(1)}/day, goal 30–50/day).</p><table cellpadding="6" style="border-collapse:collapse;border:1px solid #ddd"><tr style="background:#f5f0ea"><th align="left">Country</th><th>WhatsApp</th><th>Quote</th><th>Form</th><th>Total</th></tr>${rows.slice(0, 25).map(([cc, o, n]) => `<tr><td>${esc(nm(cc))}</td><td align="center">${o.whatsapp}</td><td align="center">${o.quote}</td><td align="center">${o.form}</td><td align="center"><b>${n}</b></td></tr>`).join("")}</table><p style="color:#777;font-size:13px">Full report: content/reports/inquiries-daily.md in the website repo.</p></div>`;
