@@ -425,6 +425,16 @@ const QA_TXT = {
   b2b: `${brand} (${S.legal_name || brand}) is a manufacturer of kurtis, kurta sets, Anarkali suits and dresses with its own stitching unit in Sanganer, Jaipur, founded by ${FOUNDER_NAME}. It supplies boutiques, online sellers and brands in India and abroad: wholesale and private label from ${MOQ_SHORT}, samples in 7–8 days, prices on quote only.`,
 };
 const quickAnswer = (kind = "brand", extra = "", cls = "") => `<aside class="quick-answer${cls ? " " + cls : ""}"${kind === "hi" ? ' lang="hi"' : ""} aria-label="Quick answer"><p><b>${kind === "hi" ? "सीधा जवाब:" : "Quick answer:"}</b> ${QA_TXT[kind] || QA_TXT.brand}${extra ? " " + extra : ""}</p></aside>`;
+// slim B2B form (email + mobile only, owner 13 Dec) – defined early: product pages use it too (owner 16 Dec, "Want this for your brand?")
+const slimQuoteForm = (waL) => `<form class="quote-form q-slim" data-quote-form data-q-slim novalidate>
+    <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="you@gmail.com"></label>
+    <label>Mobile / WhatsApp number<input name="phone" type="tel" required minlength="7" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="+1 555 123 4567"></label>
+    <label class="rv-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="q-err" data-q-err role="alert" hidden></p>
+    <button class="btn btn-block q-wide" type="submit">Get my quote</button>
+    ${waL ? `<p class="q-or q-wide">or <a class="link" href="${esc(waL)}" target="_blank" rel="noopener">${I.wa} WhatsApp us now</a></p>` : ""}
+  </form>
+  <div class="quote-done" data-quote-done hidden role="status"></div>`;
 const trustStrip = (cls = "") => !TRUST.length ? "" : `<div class="trust-strip${cls ? " " + cls : ""}"><p class="trust-h"><span aria-hidden="true">★</span> Loved by customers on ${esc(TRUST.map((t) => t.name).join(" & "))}</p><ul>${TRUST.map((t) => `<li>${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">` : ""}<b>${esc(t.name)}</b> ${num(t.rating).toFixed(1)}★ <span class="muted">· ${esc(t.count)}</span>${t.url ? "</a>" : ""}</li>`).join("")}</ul><p class="trust-note small muted">Ratings on our ${esc(TRUST.map((t) => `${t.name} shop “${t.shop || brand}”`).join(" and "))}${S.trust_ratings_checked ? `, checked ${esc(S.trust_ratings_checked)}` : ""}. Same team, same Jaipur unit.</p></div>`;
 // local business (Google Business Profile: Clothing Shop + Wholesaler) – address, hours and Maps link from settings
 const HOURS = S.store_hours && Array.isArray(S.store_hours.days) ? S.store_hours : null;
@@ -1743,6 +1753,13 @@ ${related.length ? `<section class="wrap section"><div class="section-head"><h2>
     (() => { const bp = p.print_work.some((w) => /block/i.test(w)); return [`Can boutiques buy this in wholesale?`, `Yes. ${brand} makes every piece in its own unit in Sanganer, Jaipur. Boutiques, online sellers and importers can order in bulk or under their own label – send an enquiry on our wholesale page.${bp ? " For hand block print styles see our hand block print kurti manufacturer page." : ""}`,
       `Yes. ${esc(brand)} makes every piece in its own unit in Sanganer, Jaipur. Boutiques, online sellers and importers can order in bulk or <a href="${u("private-label-kurti-manufacturer-india/")}">under their own label</a> – send an enquiry on our <a href="${u("wholesale/")}">wholesale page</a>.${bp ? ` For hand block print styles see our <a href="${u("hand-block-print-kurti-manufacturer-jaipur/")}">hand block print kurti manufacturer in Jaipur</a> page.` : ""}`]; })(),
   ].filter(Boolean);
+  // "Want this for your brand?" (owner, 16 Dec 2026 – Mission 2): bulk / private label for THIS design. Facts only from the B2B pages, no price, nothing in the Product schema.
+  // The WhatsApp tap and the form both log the product page as the inquiry source (inq:<type>:<country>:/products/<slug>/).
+  const b2bHtml = p.coming ? "" : `<section class="wrap section pdp-b2b" id="for-your-brand"><div class="section-head"><h2>Want this for your brand?</h2></div>
+<p>Boutiques, online sellers and brands can order this design in bulk or under their own label. It is made in our own unit in Sanganer, Jaipur.</p>
+<ul class="pdp-b2b-list"><li><b>MOQ:</b> ${MOQ_SHORT}; sizes can be mixed (XS–3XL)</li><li><b>Sample:</b> 7–8 days</li><li><b>Bulk production:</b> 15–20 days after sample approval</li><li><b>Private label:</b> your neck label, hang tag and packaging</li><li><b>Price:</b> on quote only</li></ul>
+<p>${waNumber ? `<a class="btn btn-wa" href="${esc(waLink(`Hi ${brand}! I'd like a bulk / private label quote for ${p.base_title}${p.sku ? ` (${p.sku})` : ""}.`))}" target="_blank" rel="noopener">${I.wa} Get bulk quote on WhatsApp</a> ` : ""}<a class="link" href="${u("private-label-kurti-manufacturer-india/")}">How private label works →</a></p>
+<details class="pdp-b2b-form"><summary>Or leave your email + mobile – we reply within 24 hours</summary>${slimQuoteForm("")}</details></section>`;
   const faqHtml = `<section class="wrap section pfaq"><div class="section-head"><h2>Questions about this piece</h2></div>${pfaq.map(([q, a2, h2]) => `<details><summary>${esc(q)}</summary><p>${h2 || esc(a2)}</p></details>`).join("")}</section>`;
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: pfaq.map(([q, a2]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a2 } })) };
   const C5 = ["US", "GB", "CA", "AU", "AE", "SG", "MY", "NZ", "FR", "JP"]; // target markets (owner 7 Dec): free express shipping to each; duties are a page/feed fact (NO_DDP), not a schema field
@@ -1778,7 +1795,7 @@ ${related.length ? `<section class="wrap section"><div class="section-head"><h2>
   const myReel = reels.find((r) => r.product === p.slug && r.video);
   const pmini = myReel || p.video ? { video: u(myReel ? myReel.video : p.video), cover: myReel?.cover ? u(myReel.cover) : u(p.images[0] ? (rsHasW(p.images[0], 720) ? rsPath(p.images[0], 720) : p.images[0]) : ""), caption: myReel?.caption || "See it on", product: { title: p.title, url: u(p.url), image: u(p.images[0] || ""), price: priceHtml(p) } } : defaultMini();
   const ogP = p.price !== null ? `${intlOn && p.intl && p.price_usd ? `<meta property="product:price:amount" content="${p.price_usd}"><meta property="product:price:currency" content="USD">` : `<meta property="product:price:amount" content="${p.price}"><meta property="product:price:currency" content="INR">`}<meta property="product:availability" content="${p.in_stock ? "in stock" : "preorder"}"><meta property="og:availability" content="${p.in_stock ? "instock" : "preorder"}"><meta property="product:brand" content="${esc(brand)}">` : "";
-  add(p.url + "index.html", page({ og: p.coming ? "" : ogP, noindex: p.coming, mini: pmini, title: p.seo_title || `${p.title} | ${brand}`, description: desc, pathname: p.url, image: p.images[0], body: body.replace('<section class="wrap section recent"', faqHtml + '<section class="wrap section recent"'), ld: [...(p.price !== null && !p.coming ? [ld, crumbs, faqLd] : [crumbs, faqLd]), ...(videoLd(p) ? [videoLd(p)] : [])], type: "product", bodyClass: "pdp" }));
+  add(p.url + "index.html", page({ og: p.coming ? "" : ogP, noindex: p.coming, mini: pmini, title: p.seo_title || `${p.title} | ${brand}`, description: desc, pathname: p.url, image: p.images[0], body: body.replace('<section class="wrap section recent"', faqHtml + b2bHtml + '<section class="wrap section recent"'), ld: [...(p.price !== null && !p.coming ? [ld, crumbs, faqLd] : [crumbs, faqLd]), ...(videoLd(p) ? [videoLd(p)] : [])], type: "product", bodyClass: "pdp" }));
 }
 
 // ---------- checkout ----------
@@ -1837,15 +1854,6 @@ function infoPage(file, pathname, title, h1, html, description) {
 // short enquiry form (top-brand style): name, email, mobile / WhatsApp, message. Country comes from the visitor's location on the server.
 // Private-label / wholesale enquiries (owner, 9 Dec 2026): only Email + Mobile/WhatsApp number – both required; country comes from Cloudflare.
 const B2B_RX = /(private-label|manufacturer|wholesale|supplier|import-kurtis)/;
-const slimQuoteForm = (waL) => `<form class="quote-form q-slim" data-quote-form data-q-slim novalidate>
-    <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="you@gmail.com"></label>
-    <label>Mobile / WhatsApp number<input name="phone" type="tel" required minlength="7" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="+1 555 123 4567"></label>
-    <label class="rv-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-    <p class="q-err" data-q-err role="alert" hidden></p>
-    <button class="btn btn-block q-wide" type="submit">Get my quote</button>
-    ${waL ? `<p class="q-or q-wide">or <a class="link" href="${esc(waL)}" target="_blank" rel="noopener">${I.wa} WhatsApp us now</a></p>` : ""}
-  </form>
-  <div class="quote-done" data-quote-done hidden role="status"></div>`;
 const leadFields = (kind) => `<div class="lead-grid">
       <label class="fl"><input name="name" required maxlength="80" autocomplete="name" placeholder=" "><span>Name</span></label>
       <label class="fl"><input name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder=" "><span>Email</span></label>

@@ -1867,3 +1867,6 @@ details.fit-promise>summary .fp-t{margin:0;font-size:.85rem}
 /* blog: 2–3 line direct answer under the H1 */
 .post-answer{text-align:left;margin:12px 0 4px;padding:14px 16px;border-left:4px solid var(--accent,#0f5c57);background:#fbf8f4;border-radius:0 10px 10px 0;font-size:1.02rem;line-height:1.55}
 .post-answer p{margin:0}.post-answer p+p{margin-top:8px}
+/* product page: "Want this for your brand?" (bulk / private label) */
+.pdp-b2b{max-width:760px}.pdp-b2b-list{margin:8px 0 14px;padding-left:1.1em;line-height:1.7}.pdp-b2b .btn-wa svg{width:18px;height:18px;vertical-align:-3px}
+.pdp-b2b-form{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px}.pdp-b2b-form summary{cursor:pointer;font-weight:600}.pdp-b2b-form .quote-form{margin-top:12px}
