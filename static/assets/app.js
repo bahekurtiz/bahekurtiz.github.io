@@ -179,7 +179,7 @@
   if (prod) {
     const slug = prod.dataset.product; let size = "";
     const shadeBtns = $$(".shade", prod); let shade = shadeBtns[0]?.dataset.shade || "";
-    shadeBtns.forEach((b) => b.addEventListener("click", () => { shade = b.dataset.shade; shadeBtns.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); const n = $("[data-shade-name]", prod); if (n) n.textContent = shade; }));
+    shadeBtns.forEach((b) => b.addEventListener("click", () => { shade = b.dataset.shade; shadeBtns.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); const n = $("[data-shade-name]", prod); if (n) n.textContent = shade; if (b.dataset.go) { const t = $(`.thumb[data-go="${b.dataset.go}"]`) || $$("[data-dots] button")[+b.dataset.go]; if (t) t.click(); } }));
     const fullSize = () => (shadeBtns.length && shade && (shade !== shadeBtns[0].dataset.shade || $("[data-always]", prod)) ? `${size} · ${shade}` : size);
     const sizes = $$(".size", prod); let wantCustom = false;
     const pick = (b) => { size = b ? b.dataset.size : ""; sizes.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); const e = $("[data-size-error]"); if (e && b) { e.hidden = true; const t = $("[data-toast]"); if (t && t.textContent === "Please select a size") t.classList.remove("show"); } if (b && !isCustom(size) && /Custom Fit/.test(fitNote?.innerHTML || "")) paintFit(false); document.dispatchEvent(new CustomEvent("bk:size", { detail: size })); };
