@@ -125,15 +125,28 @@
 
 **हमेशा:** prices 7 Nov वाले (कभी नहीं बदलते), tracking, sale system, feeds, schema, blogs, FR/JP/RU pages नहीं टूटते; हर step पर build check (0 broken links, price mismatch 0), छोटे commits, push।
 
-### बड़ा प्लान – हर हफ़्ते एक बड़ा काम का page (owner, 16 Dec 2026) – **22 Dec के बाद शुरू, तब तक कुछ live नहीं**
+### बड़ा प्लान – हर हफ़्ते एक बड़ा काम का page (owner, 16 Dec 2026: "King of Kings" + "KOI NAHI SOCHTA") – **22 Dec के बाद शुरू, तब तक कुछ live नहीं**
 
-शुरू: 22 Dec के बाद वाला पहला सोमवार (28 Dec 2026) = हफ़्ता 1; फिर 4 Jan, 11 Jan, 18 Jan। **एक हफ़्ते में एक ही बड़ा page।** हर page असली काम का हो – कोई copy या पतला (thin) page नहीं। Google spam update शांत न हुआ हो तो अगला हफ़्ता रोक दो।
+**Queue (owner, 16 Dec – "King of Kings" + "KOI NAHI SOCHTA" plan), इसी क्रम में, हर सोमवार से एक:**
+
+| हफ़्ता | शुरू | काम | नया या upgrade |
+|---|---|---|---|
+| 1 | 28 Dec 2026 | Size Converter | upgrade `/tools/indian-size-converter/` |
+| 2 | 4 Jan 2027 | Arabic version `/ar/` | नया (RTL) |
+| 3 | 11 Jan | Wedding Guest Outfit Finder | upgrade `/tools/indian-wedding-outfit-finder/` |
+| 4 | 18 Jan | Design Your Own Kurti builder | upgrade `/tools/design-your-own-block-print-kurta/` |
+| 5 | 25 Jan | Craft Encyclopedia | upgrade `/craft/` |
+| 6 | 1 Feb | Shaadi Muhurat Calendar 2027 | नया |
+| 7 | 8 Feb | Bahe Size Report 2027 | नया (data कम हो तो सिर्फ़ ढाँचा, noindex) |
+| 8 | 15 Feb | Order progress tracker | upgrade `/track/` (noindex रहेगा) |
+
+**एक हफ़्ते में एक ही बड़ा page।** हर page असली काम का हो – कोई copy या पतला (thin) page नहीं। Google spam update शांत न हुआ हो तो अगला हफ़्ता रोक दो।
 
 **पहले से site पर क्या है (16 Dec को देखा) – नया दूसरा page नहीं बनाना, यही page बेहतर करना:**
 - Size converter पहले से है: `/tools/indian-size-converter/` (US/UK/AU/EU, bust, waist, hip, length, inch, FAQ schema, "Shop by your size")।
 - Wedding outfit finder पहले से है: `/tools/indian-wedding-outfit-finder/` (quiz + FAQ schema)। Saath में `/tools/indian-wedding-outfit-planner/` और `/tools/indian-wedding-colour-guide/` भी हैं।
 - Craft hub पहले से है: `/craft/` (Prints & handwork, Fabrics) + `/craft/bandhani/`, `/craft/hand-block-print/`, `/craft/gota-patti/`, `/craft/mirror-work/` आदि। Kaudi का craft page नहीं है, सिर्फ़ guide है (`/blog/what-is-kaudi-cowrie-shell-work-how-to-style-it/`)।
-- Muhurat calendar नहीं है।
+- Muhurat calendar, Arabic (`/ar/`) और Size Report नहीं हैं। Design builder पहले से है: `/tools/design-your-own-block-print-kurta/` (neck, sleeve, length, fabric, quote)। Order tracking पहले से है: `/track/` (noindex)।
 - एक ही काम के दो URL = cannibalisation (दोनों कमज़ोर)। इसलिए नया छोटा URL चाहिए तो वो **301** से पुराने page पर जाएगा, पुराना URL नहीं बदलेगा।
 
 **हफ़्ता 1 – Size Converter (मौजूदा `/tools/indian-size-converter/` को upgrade):**
@@ -144,19 +157,45 @@
 - Data सिर्फ़ site के असली size chart से (settings / build.mjs वाला chart) – कोई अंदाज़े वाला नंबर नहीं।
 - `/size-converter/` → `/tools/indian-size-converter/` **301** (owner वाला छोटा URL)।
 
-**हफ़्ता 2 – Wedding Guest Outfit Finder (मौजूदा `/tools/indian-wedding-outfit-finder/` को upgrade):**
+**हफ़्ता 3 – Wedding Guest Outfit Finder (मौजूदा `/tools/indian-wedding-outfit-finder/` को upgrade):**
 - 3 सवाल (जैसे function / समुदाय / मौसम या बजट) → जवाब में सिर्फ़ असली, stock वाले products + सही guide।
 - Planner और colour guide से आपस में link; दो अलग quiz नहीं।
 
-**हफ़्ता 3 – Craft Encyclopedia (मौजूदा `/craft/` hub को upgrade):**
+**हफ़्ता 5 – Craft Encyclopedia (मौजूदा `/craft/` hub को upgrade):**
 - Bandhani, block print, gota, mirror, kaudi – हर craft पर असली जानकारी: कहाँ से, कैसे बनता है, पहचान कैसे करें, care, और उसके products।
 - मौजूदा craft pages गहरे करो।
 - Kaudi के लिए `/craft/kaudi/` तभी, जब उसमें guide से अलग असली जानकारी + products हों। नहीं तो hub का section + guide link।
 
-**हफ़्ता 4 – Shaadi Muhurat Calendar 2027 + हर function का outfit (नया page, जैसे `/tools/shaadi-muhurat-2027/`):**
+**हफ़्ता 6 – Shaadi Muhurat Calendar 2027 + हर function का outfit (नया page, जैसे `/tools/shaadi-muhurat-2027/`):**
 - Dates सिर्फ़ भरोसेमंद source से (जैसे Drik Panchang या कोई छपा हुआ पंचांग), page पर source का नाम और link लिखो।
 - जो date पक्की न हो, वो नहीं डालनी।
 - हर महीने की dates + हर function (haldi, mehendi, sangeet, shaadi, reception) के लिए outfit और असली products / guides।
+
+**हफ़्ता 2 – Arabic version `/ar/` (RTL, नया):**
+- `<html lang="ar" dir="rtl">`, Arabic में मूल लिखा हुआ (मशीन वाला copy नहीं)।
+- तीन page: homepage, wholesale/private-label, और made-to-order maxi dress / jalabiya page।
+- hreflang: `ar` ↔ English twin, दोनों तरफ़, साथ में x-default।
+- Facts सिर्फ़ वही जो site पर पहले से हैं: UAE / Saudi / Qatar में DDP – `brand-facts.json` की list से; ₹ नहीं, US$।
+- Jalabiya / maxi: 52"+ length, no slit, non-sheer cotton/viscose – ये नए claims हैं। Live से पहले owner से पक्का करना कि ये बनते हैं (length, fabric, कितने दिन)। उसके बाद ही लिखना।
+- Products सिर्फ़ असली, जैसे मौजूदा maxi dresses। Wholesale rate नहीं, "Price on quote"।
+
+**हफ़्ता 4 – Design Your Own Kurti builder (मौजूदा `/tools/design-your-own-block-print-kurta/` को बड़ा करना):**
+- Fabric, print, neck, sleeve, length चुनो → preview → "Get quote"।
+- Options सिर्फ़ वो जो unit सच में बनाती है – मौजूदा products / craft data से।
+- Price कहीं नहीं।
+- Quote दो रास्तों पर: retail custom और private label lead। मौजूदा quote form और `inq:` tag इस्तेमाल हों, email + mobile वाली असली-contact checks के साथ।
+- Kurti के लिए अलग URL चाहिए तो 301 से इसी page पर, दो builder नहीं।
+
+**हफ़्ता 7 – "Bahe Size Report 2027" (नया):**
+- Custom-fit माप से सिर्फ़ जोड़ा हुआ (aggregated), गुमनाम data: कोई नाम, phone, email, order no. या शहर नहीं।
+- हर group में कम से कम 20 लोग, नहीं तो वो group नहीं दिखेगा। एक page + chart, chart में हल्का SVG।
+- Data कम है तो अभी सिर्फ़ ढाँचा, noindex, कोई नंबर नहीं। Fake या अंदाज़े वाला नंबर बिल्कुल नहीं।
+
+**हफ़्ता 8 – Order progress tracker (मौजूदा `/track/` को बढ़ाना, noindex रहेगा):**
+- Stages: cutting → printing → stitching → QC → shipped।
+- Customer अपना order no. + phone/email डालकर सिर्फ़ अपना order देखे। Public list नहीं, address/phone कभी नहीं दिखेगा।
+- Owner के लिए photo upload का आसान तरीका: dashboard में order पर "photo" button, photo private storage में।
+- Customer को link सिर्फ़ अपने order का। Orders API और paid-only नियम नहीं टूटने चाहिए।
 
 **हर हफ़्ते साथ में:**
 - Image SEO: image sitemap, alt text, सिर्फ़ अपनी असली photos।
