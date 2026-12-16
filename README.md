@@ -261,7 +261,7 @@ Search Console data नहीं मिला तो report में "data <dat
 
 **हो गया (16 Dec, सिर्फ़ safe सुधार):**
 - हर product page पर "Want this for your brand?" block।
-  - दिखता है: MOQ 15–20 (sizes mixed), sample 7–8 दिन, bulk 15–20 दिन, label/hang tag।
+  - दिखता है: MOQ 15–20 (sizes mixed), sample 7–8 दिन, bulk 10 दिन, label/hang tag।
   - Bulk quote: WhatsApp + email/mobile form।
   - Price नहीं, schema में wholesale price नहीं।
 - 12 B2B pages पर trust line: GST registered · MSME (Udyam) registered · IEC holder। Numbers public नहीं, "buyers को माँगने पर"।
