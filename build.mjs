@@ -1649,6 +1649,9 @@ for (const p of [...products, ...upcoming]) {
   const waOrder = waLink(`Hi ${brand}! I want to order: ${p.title}\nSize: \n${SITE_URL}/${p.url}`);
   const disc = num(S.prepaid_discount_percent);
   const gal = p.images.map((img) => ({ img }));
+  // photo alt = product name + colour (+ fabric is in the name): for multi-colour styles the colour comes from shade_img (a photo without its own colour keeps the colour before it, e.g. a back view)
+  const shadeOf = (() => { const at = {}; for (const [c, i] of Object.entries(p.shade_img || {})) if (Number.isInteger(i)) at[i] = c; let cur = ""; return p.images.map((_, i) => (cur = at[i] || cur)); })();
+  const altOf = (img, i) => { const k = p.images.indexOf(img), c = shadeOf[k]; return `${p.title}${c ? ` in ${c}` : ""} – photo ${i + 1}`; };
   const pvid = !p.coming ? videoInfo(p) : null; // product video → its own block with controls right under Add to Bag (photos, name, price and size come first on phones – UX audit 9 Dec 2026)
   if (p.video && !pvid) gal.splice(Math.min(1, gal.length), 0, { video: p.video });
   const body = `
@@ -1658,7 +1661,7 @@ for (const p of [...products, ...upcoming]) {
     <div class="slides" data-slides>
       ${gal.map((m, i) => m.video
         ? `<figure class="slide slide-video"><video src="${esc(u(m.video))}"${p.images[0] ? ` poster="${esc(u(rsHasW(p.images[0], 960) ? rsPath(p.images[0], 960) : p.images[0]))}"` : ""} muted loop playsinline preload="none" data-pvideo aria-label="${esc(p.title)} – video"></video><span class="vid-badge" aria-hidden="true">▶ Reel</span></figure>`
-        : (i === 0 ? `<figure class="slide"${phStyle(m.img)}><img data-rs="big" data-pg src="${esc(u(m.img))}" alt="${esc(p.title)} – photo ${i + 1}" width="1200" height="1600" fetchpriority="high" decoding="async"></figure>` : i === 1 ? `<figure class="slide"${phStyle(m.img)}><img data-rs="big" data-pg src="${esc(u(m.img))}" alt="${esc(p.title)} – photo ${i + 1}" width="1200" height="1600" loading="lazy" decoding="async"></figure>` : `<figure class="slide"${phStyle(m.img)}><img data-rs="big" data-pg data-gal data-src="${esc(u(m.img))}" alt="${esc(p.title)} – photo ${i + 1}" width="1200" height="1600" decoding="async"><noscript><img src="${esc(u(m.img))}" alt="" width="1200" height="1600"></noscript></figure>`)).join("")}
+        : (i === 0 ? `<figure class="slide"${phStyle(m.img)}><img data-rs="big" data-pg src="${esc(u(m.img))}" alt="${esc(altOf(m.img, i))}" width="1200" height="1600" fetchpriority="high" decoding="async"></figure>` : i === 1 ? `<figure class="slide"${phStyle(m.img)}><img data-rs="big" data-pg src="${esc(u(m.img))}" alt="${esc(altOf(m.img, i))}" width="1200" height="1600" loading="lazy" decoding="async"></figure>` : `<figure class="slide"${phStyle(m.img)}><img data-rs="big" data-pg data-gal data-src="${esc(u(m.img))}" alt="${esc(altOf(m.img, i))}" width="1200" height="1600" decoding="async"><noscript><img src="${esc(u(m.img))}" alt="" width="1200" height="1600"></noscript></figure>`)).join("")}
     </div>
     ${gal.length > 1 ? `<div class="dots" data-dots>${gal.map((_, i) => `<button aria-label="Slide ${i + 1}"${i === 0 ? ' class="on"' : ""}></button>`).join("")}</div>
     <div class="thumbs">${gal.map((m, i) => `<button class="thumb${i === 0 ? " on" : ""}${m.video ? " thumb-video" : ""}" data-go="${i}" aria-label="${m.video ? "Video" : "Photo " + (i + 1)}"><img decoding="async" src="${esc(u(m.video ? (p.images[0] || "") : m.img))}" alt="" width="120" height="180" loading="lazy"></button>`).join("")}</div>` : ""}
@@ -1728,8 +1731,10 @@ ${related.length ? `<section class="wrap section"><div class="section-head"><h2>
 <section class="wrap section recent" data-recent hidden><div class="section-head"><h2>Recently viewed</h2></div><div class="grid" data-recent-grid></div></section>`;
   // auto FAQ for every product (visible + FAQPage schema) – helps Google and AI answers; built from the product data
   const care = p.care || craftInfo("fabric", p.fabric)?.[2] || (p.print_work.map((n) => craftInfo("print", n)?.[2]).find(Boolean)) || "";
+  const ownFaq = (Array.isArray(p.faq) ? p.faq : []).filter((x) => x && x.q && x.a).map((x) => [String(x.q).trim(), String(x.a).trim()]); // written for this piece (owner 16 Dec: new products get real Q&A)
   const pfaq = [
-    p.fabric ? [`What fabric is the ${p.base_title}?`, `It is made of ${p.fabric.toLowerCase()}${p.print_work.length ? ` with ${p.print_work.join(", ").toLowerCase()}` : ""}. ${craftInfo("fabric", p.fabric)?.[1] || ""}`.trim()] : null,
+    ...ownFaq,
+    ownFaq.length ? null : p.fabric ? [`What fabric is the ${p.base_title}?`, `It is made of ${p.fabric.toLowerCase()}${p.print_work.length ? ` with ${p.print_work.join(", ").toLowerCase()}` : ""}. ${craftInfo("fabric", p.fabric)?.[1] || ""}`.trim()] : null,
     p.sizes.length ? [`Which sizes are available?`, `Sizes ${p.sizes.join(", ")}${p.sold_out.length ? ` (${p.sold_out.join(", ")} sold out right now – tap "notify me")` : ""}. ${p.fit ? `The fit is ${p.fit.toLowerCase()}. ` : ""}See the size chart on this page or WhatsApp us your bust and height and we will suggest a size.`] : null,
     care ? [`How do I wash and care for it?`, care] : null,
     [`How long does delivery take?`, `${SHIP_T.ready} ${SHIP_T.custom} ${SHIP_T.india}${intlOn && p.intl ? " " + SHIP_T.intl : ""}`],
