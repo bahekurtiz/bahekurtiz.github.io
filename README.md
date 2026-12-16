@@ -232,6 +232,52 @@ Search Console data नहीं मिला तो report में "data <dat
    - जहाँ owner का sign-in या mailbox चाहिए, वो Monday report में सिर्फ़ एक line में। बाकी सब Claude करेगा।
 4. **Monday report:** impressions trend बनाम पड़ाव, क्या किया, अगले हफ़्ते क्या।
 
+### SEO नक्शा – सीढ़ी (ladder) strategy (owner, 16 Dec 2026) – हर हफ़्ते का काम इसी से चुनो
+
+छोटे इलाके (long-tail) पहले जीतो, फिर उनकी ताक़त internal links से बड़े page तक पहुँचाओ।
+
+| महीना | इलाका (search words) | किस page को मज़बूत करना |
+|---|---|---|
+| Dec | long-tail: wedding guest by culture, mehendi, sangeet | culture wedding-guest guides, `/blog/what-to-wear-to-a-mehndi-as-a-guest/`, `/blog/sangeet-outfit-ideas-for-guests/` |
+| Jan | mid-tail: "indian wedding guest outfit", "mehendi outfit", "indian clothes online USA/UK" | `/indian-wedding-guest-outfits/`, `/indian-clothes-online-usa/`, `/indian-clothes-online-uk/` |
+| Feb | head (US/UK): "anarkali suit", "kurta set for women", "co-ord set" | `/collections/anarkali-suits/`, `/collections/kurta-pant-dupatta-sets/` + `/collections/kurta-pant-sets/`, `/collections/co-ord-sets/` |
+| Mar | सबसे बड़े: "kurti", "private label clothing manufacturer India" | `/collections/kurtis/`, `/private-label-kurti-manufacturer-india/` |
+
+**नियम:**
+- **सीढ़ी के links:** जो छोटा page जीत रहा है (GSC में top 10 या clicks), उससे अगले बड़े page तक 1 साफ़, काम का internal link।
+  - उदाहरण: mehndi/sangeet guide → `/indian-wedding-guest-outfits/` → `/collections/anarkali-suits/`।
+  - उदाहरण: B2B country page → `/private-label-kurti-manufacturer-india/`।
+  - Anchor text असली वाक्य में हो। Exact-match ठूँसना नहीं, page पर link की भीड़ नहीं।
+- **Content:** category page मज़बूत करने का मतलब है असली content।
+  - ऊपर छोटा intro, नीचे buying guide + FAQ।
+  - Title/meta बदलने पर 3 हफ़्ते वाला नियम।
+  - 17 Dec तक वाले titles और त्योहार pages नहीं छूने।
+- **"जीता" किसे मानें:** सिर्फ़ Search Console data से।
+  - जीता = average position ≤10 या लगातार clicks।
+  - Data नहीं तो "data नहीं" लिखो, अंदाज़ा नहीं।
+- **Monday report:** एक line – "इलाका जीता: … / अगला: …", plus कौन से सीढ़ी-links जोड़े।
+
+### MISSION 2 – B2B + private label inquiry बिना ads (owner, 16 Dec 2026)
+
+**हो गया (16 Dec, सिर्फ़ safe सुधार):**
+- हर product page पर "Want this for your brand?" block।
+  - दिखता है: MOQ 15–20 (sizes mixed), sample 7–8 दिन, bulk 15–20 दिन, label/hang tag।
+  - Bulk quote: WhatsApp + email/mobile form।
+  - Price नहीं, schema में wholesale price नहीं।
+- 12 B2B pages पर trust line: GST registered · MSME (Udyam) registered · IEC holder। Numbers public नहीं, "buyers को माँगने पर"।
+- llms.txt + agents.md में 20 B2B Q&A। वही facts, कोई price नहीं।
+
+**22 Dec के बाद (बड़े काम, एक-एक करके, ऊपर वाली queue के साथ):**
+1. **Pillar:** मौजूदा `/private-label-kurti-manufacturer-india/` को सबसे मज़बूत बनाना।
+   - process, timeline, MOQ, sample, payment, देश, unit photos/video, FAQ 15+, सारे country pages linked।
+   - `/private-label-kurti-manufacturer/` उसी पर 301 (नया thin page नहीं)।
+2. **Lead magnet "Private Label Starter Kit"** (tech pack template + size chart + order checklist), email/WhatsApp के बदले।
+   - Form वही `/api/quote`, page source के साथ।
+3. **B2B words मौजूदा pages में मज़बूत करना:** jaipur manufacturer, boutiques, block print supplier, wholesale USA/UK/UAE/AU/CA, made to order।
+   - Thin page नहीं, 3 हफ़्ते नियम।
+   - Arabic jalabiya/maxi manufacturer: Arabic वाले हफ़्ते में, सिर्फ़ owner से पक्के claims।
+4. **Inquiry source:** हर inquiry का page + देश (WhatsApp click: app.js bkNotify; form: `inqTag`)। Monday report में top pages × देश।
+
 ## फ़ोल्डर में क्या है
 - `content/products/` – प्रोडक्ट (एडमिन से बदलो)
 - `content/blog/` – ब्लॉग पोस्ट (एडमिन से लिखो)
