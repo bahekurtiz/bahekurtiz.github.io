@@ -1,0 +1,34 @@
+# Social search kit (owner, 17 Dec 2026 – MISSION 3). Nothing is posted: drafts only, the owner posts.
+# - A product is added or changed → YouTube Shorts + Instagram drafts for products that have none,
+#   and 3 Pinterest pins (JPEG + CSV rows) for every product added since NEW_SINCE that has no pin yet.
+# - 24th of every month → next month's Pinterest bulk CSV (2 pins a day) in content/social/pinterest/.
+name: Social kit (Pinterest, YouTube, Instagram drafts)
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/products/**"
+  schedule:
+    - cron: "40 3 24-28 * *" # 09:10 IST on the 24th–28th (re-tries if a run was missed; does nothing once the CSV exists)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: social-kit
+  cancel-in-progress: false
+jobs:
+  kit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: python3 scripts/social-kit.py --auto
+      - name: Commit drafts
+        run: |
+          git config user.name "bahe-bot"
+          git config user.email "bot@bahekurtiz.com"
+          git add content/social static/images/pins
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Social kit: new drafts / pins"
+          for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep $((i * 5)); done
+          exit 1
