@@ -232,6 +232,34 @@ Search Console data नहीं मिला तो report में "data <dat
    - जहाँ owner का sign-in या mailbox चाहिए, वो Monday report में सिर्फ़ एक line में। बाकी सब Claude करेगा।
 4. **Monday report:** impressions trend बनाम पड़ाव, क्या किया, अगले हफ़्ते क्या।
 
+### CTR log – title बदलाव (3 हफ़्ते बाद नापो; एक दिन में max 10 pages)
+
+**Baseline:** Search Console data 20 Nov 2026 (`content/keyword-map.json`)। Site CTR उस वक़्त owner के हिसाब से 1.8% था।
+**नापने की तारीख़:** 7 Jan 2027 – हर page के clicks, impressions और CTR देखो, फिर baseline से मिलाओ।
+**नियम:** इन 10 pages का title और description 7 Jan से पहले दोबारा नहीं बदलना।
+
+**17 Dec 2026 – batch 2 (10 guides):**
+
+सबको नया title + meta मिला, जिसमें सीधा जवाब, 2027 या number है (number body की table या list से गिना हुआ)। ✱ वाले 3 pages पर ऊपर 2–3 line का answer box नया जुड़ा; बाकी 7 पर पहले से था।
+
+| Page | Baseline (impr / clicks / pos) | नया title |
+|---|---|---|
+| /blog/what-to-wear-to-a-tamil-wedding-as-a-guest/ | 736 / 0 / 5.7 | What to Wear to a Tamil Wedding as a Guest: 5 Looks 2027 |
+| /blog/what-to-wear-to-a-bengali-wedding-as-a-guest/ | 644 / 6 / 6.9 | What to Wear to a Bengali Wedding as a Female Guest (2027) |
+| /blog/georgette-vs-chiffon-vs-organza/ ✱ | 518 / 6 / 15.5 | Cotton vs Chiffon vs Georgette: Best Summer Suit Fabric 2027 |
+| /blog/indian-wedding-guest-outfits-for-tall-women/ | 384 / 0 / 4.1 | Anarkali for Tall Women: 3 Styles That Flatter 5'7"+ (2027) |
+| /blog/velvet-anarkali-for-winter-weddings-how-to-choose-style-and-care/ | 188 / 0 / 5.3 | Best Anarkali Fabric for Winter Weddings: Velvet + 3 More |
+| /blog/what-to-wear-to-a-bangladeshi-wedding-as-a-guest/ | 134 / 0 / 9.4 | What to Wear to a Bangladeshi Wedding as a Guest: 5 Events |
+| /blog/jewellery-to-wear-with-an-anarkali/ | 132 / 0 / 9.7 | Jewellery for Anarkali Dress: Match It to 6 Necklines (2027) |
+| /blog/linen-vs-cotton-dresses-which-is-better-for-hot-weather/ | 106 / 0 / 5.0 | Linen vs Cotton Dress for Hot Weather: Linen Is Cooler 2027 |
+| /blog/what-to-wear-to-a-punjabi-wedding-as-a-guest/ ✱ | 106 / 0 / 18.2 | What to Wear to a Punjabi Wedding as a Guest: 5 Events 2027 |
+| /blog/what-to-wear-to-a-mehndi-as-a-guest/ ✱ | 68 / 0 / 16.6 | What to Wear to a Mehndi as a Guest: 5 Outfit Ideas 2027 |
+
+**जानबूझकर नहीं छुए:**
+- Product titles जो पहले से clicks ला रहे हैं: Kaudi / rani pink co-ord, Magenta Anarkali।
+- Dhanteras guide – Diwali वाला page है।
+- Bengali page का title 12 Dec को भी बदला था। Owner के कहने पर 17 Dec को फिर बदला, इसलिए उसकी 3 हफ़्ते की गिनती 17 Dec से है।
+
 ### SEO नक्शा – सीढ़ी (ladder) strategy (owner, 16 Dec 2026) – हर हफ़्ते का काम इसी से चुनो
 
 छोटे इलाके (long-tail) पहले जीतो, फिर उनकी ताक़त internal links से बड़े page तक पहुँचाओ।
