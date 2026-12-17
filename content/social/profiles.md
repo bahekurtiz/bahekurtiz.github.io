@@ -11,11 +11,27 @@
 - Wholesale & private label: MOQ 15–20 pieces per design (sizes can be mixed), sample in 7–8 days, bulk about 10 days after sample approval, price on quote. GST, MSME (Udyam) and IEC registered (numbers only to buyers on request).
 - Website: https://bahekurtiz.com · WhatsApp +91 7073350886
 
-## YouTube channel description
+## Profile bios – copy from content/brand-kit.md (section 3), the one source for every platform
 
-Bahe Kurtiz makes women's Indian ethnic wear in our own unit in Sanganer, Jaipur: Anarkali suits for wedding guests, hand block print kurta sets, co-ord sets, kurtis and cotton dresses. Short videos show each outfit up close – fabric, print, fit and how to style it for a wedding, mehndi, office or summer day. Sizes XS–3XL with free custom fit, shipped across India and worldwide. Boutiques and brands: wholesale and private label from 15–20 pieces per design. Shop: https://bahekurtiz.com
+### Instagram bio
+
+Kurtis, kurta sets & Anarkalis from our own unit in Sanganer, Jaipur 🇮🇳 Ships worldwide · Wholesale & private label · WA +91 7073350886
+
+### YouTube channel description
+
+Bahe Kurtiz is a women's ethnic wear brand from Jaipur, India. Founder Suresh Kumar Choudhary has worked with clothing since 2018 and started Bahe Kurtiz during the 2020 lockdown with one promise: real craft and the best designs at a fair price. We design and stitch hand block print kurta sets, kurtis, Anarkali suits, co-ords and dresses in our own unit in Sanganer, Jaipur. We sell direct at bahekurtiz.com in India (INR) and worldwide (USD), with free express shipping and duties paid to the USA, UK, Canada, UAE, Australia and more. Boutiques and brands can order wholesale or private label from 15–20 pieces per design. Sizes XS–3XL plus free custom fit. Prepaid only.
+
+Shop: https://bahekurtiz.com
+Wholesale & private label: https://bahekurtiz.com/wholesale/
+WhatsApp: +91 7073350886
 
 **Channel keywords:** anarkali suit, wedding guest outfit, indian wedding guest outfit, block print kurta set, kurta set for women, jaipur kurti, private label kurti manufacturer
+
+### Pinterest profile
+
+- **Name:** Bahe Kurtiz
+- **About:** Bahe Kurtiz makes hand block print kurta sets, kurtis, Anarkali suits and dresses in its own unit in Sanganer, Jaipur, India. Founded by Suresh Kumar Choudhary (in clothing since 2018, brand started in 2020). Shop at bahekurtiz.com – free express shipping with duties paid to the USA, UK, Canada, UAE, Australia and more. Sizes XS–3XL plus free custom fit. Wholesale and private label for boutiques.
+- **Website:** https://bahekurtiz.com (claimed – rich pins come from the product and article tags on every page)
 
 ## YouTube playlists
 
@@ -24,16 +40,6 @@ Bahe Kurtiz makes women's Indian ethnic wear in our own unit in Sanganer, Jaipur
 - **Kurtis & Tunic Tops for Jeans** – Short kurtis and cotton tunic tops – easy everyday Indian wear.
 - **Co-ord Sets & Dresses** – Indian co-ord sets and cotton dresses for summer, brunch and travel.
 - **Private Label Kurti Manufacturer – Behind the Scenes** – How we make clothes for boutiques and brands: MOQ 15–20 pieces per design (sizes can be mixed), sample in 7–8 days, bulk about 10 days after sample approval, price on quote.
-
-## Instagram bio (≤ 150 characters)
-
-Anarkalis, block print kurta sets & co-ords · made in our Jaipur unit · XS–3XL + free custom fit · ships worldwide ↓ bahekurtiz.com
-
-## Pinterest profile
-
-- **Name:** Bahe Kurtiz | Indian Wedding Guest Outfits & Block Print Kurta Sets
-- **About:** Women's Indian ethnic wear made in our own unit in Sanganer, Jaipur – Anarkali suits, hand block print kurta sets, co-ords and kurtis. Sizes XS–3XL, free custom fit, ships worldwide. Wholesale & private label.
-- **Website:** https://bahekurtiz.com (claimed – rich pins come from the product and article tags on every page)
 
 ## Pinterest boards (name + description) – create the new ones once with exactly these names
 

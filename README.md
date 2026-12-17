@@ -337,3 +337,11 @@ Owner खुद post करता है; Claude सिर्फ़ ready-to-pas
 ## Private notes
 
 Strategy notes, Search Console exports, audits and the weekly routine are kept in the private claude.ai Project "Bahe – Website Build" (folder agent-notes/), not in this public repo. Never commit raw GA4/Search Console data or secrets here.
+
+## BRAND SERP MISSION – "Bahe Kurtiz" ka poora pehla page hamara (17 Dec 2026)
+
+- Organization schema `sameAs` = har pakka profile URL (Instagram, Facebook, Pinterest, YouTube, X, LinkedIn, Telegram, Reddit, Snapchat, Etsy, Google Business Profile). Source: `settings.json → social_links`. **Andaaze ka URL kabhi nahi.**
+- /about/ par saare profiles; footer me 7 (Instagram, Facebook, Pinterest, YouTube, X, Telegram, LinkedIn).
+- Bio text sirf `content/brand-kit.md` section 3 me; copy-paste checklist section 5 me. `content/social/profiles.md` bhi wahi bio padhta hai (`scripts/social-kit.py`).
+- Linktree / Justdial / TradeIndia / IndiaMART: owner exact URL de tabhi `social_links` me jodna.
+- Monday report: Google "bahe kurtiz" page 1 par kitne result hamare (web search se; jo dikha wahi likho).

@@ -493,6 +493,19 @@ def new_product_pins():
 
 
 # ---------- profiles + status ----------
+def kit(heading):
+    """Text under a '### <heading>' line in content/brand-kit.md (bios live there, nowhere else)."""
+    txt = open(os.path.join(ROOT, "content", "brand-kit.md"), encoding="utf-8").read()
+    m = re.search(r"^### " + re.escape(heading) + r"[^\n]*\n(.*?)(?=^#|\Z)", txt, re.S | re.M)
+    if not m:
+        return "(see content/brand-kit.md)"
+    out = m.group(1).strip()
+    long_story = re.search(r"\*\*Long[^\n]*\n(.+)", txt)
+    if long_story:
+        out = re.sub(r"Use \*\*Story – Long\*\* \(section 2\)[,.]?( then add:)?", lambda _: long_story.group(1).strip() + "\n", out)
+    return out
+
+
 def profiles_md():
     boards = "\n".join(f"### {k}\n\n{v}\n" for k, v in BOARDS.items())
     pls = "\n".join(f"- **{n}** – {d}" for n, d in PLAYLISTS)
@@ -509,25 +522,27 @@ def profiles_md():
 - Wholesale & private label: {B2B_FACTS}. GST, MSME (Udyam) and IEC registered (numbers only to buyers on request).
 - Website: https://bahekurtiz.com · WhatsApp +91 7073350886
 
-## YouTube channel description
+## Profile bios – copy from content/brand-kit.md (section 3), the one source for every platform
 
-{BRAND} makes women's Indian ethnic wear in our own unit in Sanganer, Jaipur: Anarkali suits for wedding guests, hand block print kurta sets, co-ord sets, kurtis and cotton dresses. Short videos show each outfit up close – fabric, print, fit and how to style it for a wedding, mehndi, office or summer day. Sizes XS–3XL with free custom fit, shipped across India and worldwide. Boutiques and brands: wholesale and private label from {MOQ}. Shop: https://bahekurtiz.com
+### Instagram bio
+
+{kit('Instagram bio')}
+
+### YouTube channel description
+
+{kit('YouTube – channel description')}
 
 **Channel keywords:** anarkali suit, wedding guest outfit, indian wedding guest outfit, block print kurta set, kurta set for women, jaipur kurti, private label kurti manufacturer
+
+### Pinterest profile
+
+- **Name:** {BRAND}
+- **About:** {kit('Pinterest – About')}
+- **Website:** https://bahekurtiz.com (claimed – rich pins come from the product and article tags on every page)
 
 ## YouTube playlists
 
 {pls}
-
-## Instagram bio (≤ 150 characters)
-
-Anarkalis, block print kurta sets & co-ords · made in our Jaipur unit · XS–3XL + free custom fit · ships worldwide ↓ bahekurtiz.com
-
-## Pinterest profile
-
-- **Name:** {BRAND} | Indian Wedding Guest Outfits & Block Print Kurta Sets
-- **About:** Women's Indian ethnic wear made in our own unit in Sanganer, Jaipur – Anarkali suits, hand block print kurta sets, co-ords and kurtis. Sizes XS–3XL, free custom fit, ships worldwide. Wholesale & private label.
-- **Website:** https://bahekurtiz.com (claimed – rich pins come from the product and article tags on every page)
 
 ## Pinterest boards (name + description) – create the new ones once with exactly these names
 

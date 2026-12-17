@@ -4,7 +4,7 @@ Copy-paste text for every platform. **Use exactly the same name, address, phone,
 Source of truth: `content/settings.json` + /about/. If a fact changes there, change it here too.
 No wholesale prices, no invented reviews or awards, no claim that is not on the website.
 
-Last checked: 7 December 2026.
+Last checked: 17 December 2026.
 
 ---
 
@@ -31,7 +31,7 @@ Last checked: 7 December 2026.
 | International delivery | 5–10 business days after dispatch, free express shipping with tracking |
 | Duties paid (DDP) to | USA, UK, Canada, UAE, Australia, New Zealand, Saudi Arabia, Qatar, Singapore, Malaysia, Ireland, Germany, Netherlands, Italy, Spain, South Africa |
 | Also ships to | France and Japan (import duties/VAT may apply on delivery, as per local rules) |
-| Wholesale | 15–20 pieces per design · samples in 7–8 days · private label available · prices on quote only |
+| Wholesale | 15–20 pieces per design · samples in 7–8 days · bulk about 10 days after sample approval · private label available · prices on quote only |
 | Sizes | XS–3XL (4XL in linen & velvet styles) + free custom fit |
 | Ratings (checked Nov 2026) | Etsy shop "BaheKurtiz" 4.3★ (257 reviews) · Myntra "Bahe Kurtiz" 4.3★ (1.5K+ ratings) |
 
@@ -104,7 +104,7 @@ Kurta sets, kurtis & Anarkalis made in Jaipur
 Use **Story – Long** (section 2). Do not add a website link on Etsy (Etsy rules); say "made in our own unit in Sanganer, Jaipur".
 
 ### Telegram (wholesale channel) – description
-Bahe Kurtiz wholesale: kurtis, kurta sets and Anarkali suits direct from our own unit in Sanganer, Jaipur. 15–20 pieces per design, samples in 7–8 days, private label available. Prices on quote only – WhatsApp +91 7073350886 · bahekurtiz.com/wholesale/
+Bahe Kurtiz wholesale: kurtis, kurta sets and Anarkali suits direct from our own unit in Sanganer, Jaipur. 15–20 pieces per design, samples in 7–8 days, bulk about 10 days after sample approval, private label available. Prices on quote only – WhatsApp +91 7073350886 · bahekurtiz.com/wholesale/
 
 ### B2B directories (IndiaMART, TradeIndia, JustDial, Exporters India etc.)
 - Company name: Anushka Creation (brand: Bahe Kurtiz)
@@ -112,6 +112,7 @@ Bahe Kurtiz wholesale: kurtis, kurta sets and Anarkali suits direct from our own
 - Year of establishment: 2020 (owner in clothing since 2018)
 - Products: hand block print kurta sets, cotton kurtis, Anarkali suits, kurta pant dupatta sets, co-ord sets, cotton/linen dresses
 - Minimum order: 15–20 pieces per design
+- Lead time: samples in 7–8 days, bulk about 10 days after sample approval
 - Description: use **Story – Short** (section 2)
 - Price: "on request" (never publish wholesale rates)
 
@@ -131,3 +132,30 @@ Suresh Kumar Choudhary is the founder of Bahe Kurtiz, a women's ethnic wear bran
 4. No wholesale prices anywhere public.
 5. Do not promise duties paid for France or Japan.
 6. Change a fact here only after it is changed in `content/settings.json` / on the website.
+
+---
+
+## 5. Brand search checklist – "Bahe Kurtiz" page 1 (owner copy-paste list)
+
+Goal: when someone searches **Bahe Kurtiz**, the first Google page shows only our own pages and profiles.
+Each profile below is already in the website's Organization schema (`sameAs`), on /about/ and (main ones) in the footer.
+On every profile: name **Bahe Kurtiz**, link **https://bahekurtiz.com**, and the bio from section 3 – nothing else.
+
+| Profile | URL (confirmed) | Bio to paste (section 3) |
+|---|---|---|
+| Google Business Profile | https://g.page/r/CZRg9KONAiAfEBM | Google Business Profile – description |
+| Instagram | https://www.instagram.com/bahekurtiz/ | Instagram bio |
+| Facebook | https://www.facebook.com/bahekurtizzz | Facebook intro + About (long) |
+| Pinterest | https://www.pinterest.com/bahekurtiz/ | Pinterest – About (profile name: Bahe Kurtiz) |
+| YouTube | https://www.youtube.com/@bahekurtiz | YouTube – channel description |
+| X | https://x.com/BaheKurtiz | X (Twitter) bio |
+| LinkedIn | https://www.linkedin.com/in/bahe-kurtiz-49030b293 | LinkedIn headline + About |
+| Telegram | https://t.me/bahekurtiz_wholesale | Telegram description |
+| Etsy | https://www.etsy.com/shop/BaheKurtiz | Etsy shop title + About (no website link) |
+| Reddit | https://www.reddit.com/user/Bahekurtiz/ | X (Twitter) bio |
+| Snapchat | https://www.snapchat.com/add/bahekurtiz | Instagram bio |
+
+**Not added yet – URL needed from the owner (we never guess a profile URL):**
+Linktree, Justdial, TradeIndia, IndiaMART. When a listing exists, send its exact URL – it goes into `settings.json → social_links` and then appears in `sameAs` and on /about/ automatically. For these directories use the "B2B directories" text in section 3.
+
+Weekly check (Monday report): search "bahe kurtiz" and count how many of the 10 page-1 results are ours (website + profiles above).
