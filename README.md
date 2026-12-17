@@ -232,6 +232,25 @@ Search Console data नहीं मिला तो report में "data <dat
    - जहाँ owner का sign-in या mailbox चाहिए, वो Monday report में सिर्फ़ एक line में। बाकी सब Claude करेगा।
 4. **Monday report:** impressions trend बनाम पड़ाव, क्या किया, अगले हफ़्ते क्या।
 
+### MISSION 3 – social search engines (Pinterest, YouTube, Instagram) (owner, 17 Dec 2026)
+
+Pinterest, YouTube और Instagram भी search engine हैं – वहाँ भी वही नाम (Bahe Kurtiz), वही facts और link bahekurtiz.com।
+Owner खुद post करता है; Claude सिर्फ़ ready-to-paste drafts बनाता है। कोई spam, fake follower या fake review नहीं।
+
+- **Kit:** `content/social/` (README वहीं है), script `scripts/social-kit.py`, bot `.github/workflows/social-kit.yml`।
+- **Pinterest:**
+  - हर महीने एक bulk CSV, रोज़ 2 pins (`content/social/pinterest/YYYY-MM.csv`; 24 तारीख़ को अगले महीने का बनता है)।
+  - हर नए product के 3 pins अपने आप (`new-products.csv`)।
+  - Boards के नाम keyword वाले हैं: Indian Wedding Guest Outfits, Block Print Kurta Sets, Anarkali Suits, Private Label Kurtis – Jaipur Manufacturer, और पुराने boards।
+  - हर pin का link product या guide page पर, UTM के साथ।
+  - Rich pins के tags हर page पर हैं, और Pinterest feed हर build में ताज़ा बनता है।
+- **YouTube:**
+  - हर product के लिए Shorts का title, description और tags (`content/social/youtube/`)।
+  - Search words: anarkali suit, wedding guest outfit, block print kurta set…
+  - Channel description और playlists `profiles.md` में।
+- **Instagram:** हर product का caption (पहली line में search word), alt text, 5–8 hashtags और location Jaipur (`content/social/instagram/`)।
+- **Monday report:** `python3 scripts/social-kit.py --count-since <पिछला सोमवार>` चलाओ और बताओ कि इस हफ़्ते कितने pins और captions तैयार हुए।
+
 ### CTR log – title बदलाव (3 हफ़्ते बाद नापो; एक दिन में max 10 pages)
 
 **Baseline:** Search Console data 20 Nov 2026 (`content/keyword-map.json`)। Site CTR उस वक़्त owner के हिसाब से 1.8% था।
