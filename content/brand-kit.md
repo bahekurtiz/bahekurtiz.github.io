@@ -49,6 +49,7 @@ Last checked: 17 December 2026.
 - Telegram (wholesale): https://t.me/bahekurtiz_wholesale
 - Reddit: https://www.reddit.com/user/Bahekurtiz/
 - Snapchat: https://www.snapchat.com/add/bahekurtiz
+- Linktree: https://linktr.ee/bahekurtiz
 
 ---
 
@@ -106,7 +107,7 @@ Use **Story – Long** (section 2). Do not add a website link on Etsy (Etsy rule
 ### Telegram (wholesale channel) – description
 Bahe Kurtiz wholesale: kurtis, kurta sets and Anarkali suits direct from our own unit in Sanganer, Jaipur. 15–20 pieces per design, samples in 7–8 days, bulk about 10 days after sample approval, private label available. Prices on quote only – WhatsApp +91 7073350886 · bahekurtiz.com/wholesale/
 
-### B2B directories (IndiaMART, TradeIndia, JustDial, Exporters India etc.)
+### B2B directories (TradeIndia, Justdial, Exporters India etc.)
 - Company name: Anushka Creation (brand: Bahe Kurtiz)
 - Nature of business: Manufacturer, wholesaler, retailer, exporter
 - Year of establishment: 2020 (owner in clothing since 2018)
@@ -154,8 +155,11 @@ On every profile: name **Bahe Kurtiz**, link **https://bahekurtiz.com**, and the
 | Etsy | https://www.etsy.com/shop/BaheKurtiz | Etsy shop title + About (no website link) |
 | Reddit | https://www.reddit.com/user/Bahekurtiz/ | X (Twitter) bio |
 | Snapchat | https://www.snapchat.com/add/bahekurtiz | Instagram bio |
+| Linktree | https://linktr.ee/bahekurtiz | Instagram bio (title: Bahe Kurtiz; first link https://bahekurtiz.com) |
 
 **Not added yet – URL needed from the owner (we never guess a profile URL):**
-Linktree, Justdial, TradeIndia, IndiaMART. When a listing exists, send its exact URL – it goes into `settings.json → social_links` and then appears in `sameAs` and on /about/ automatically. For these directories use the "B2B directories" text in section 3.
+Justdial, TradeIndia (owner will send). When a listing URL comes, use it exactly – it goes into `settings.json → social_links` and then appears in `sameAs` and on /about/ automatically. For these directories use the "B2B directories" text in section 3.
 
-Weekly check (Monday report): search "bahe kurtiz" and count how many of the 10 page-1 results are ours (website + profiles above).
+**IndiaMART: do not add** – that listing has a different company name/address, which would confuse the brand facts (owner, 17 Dec 2026).
+
+Weekly check (Monday report): count only from **Google** page 1 for "bahe kurtiz" (owner's Monday screenshot) – how many of the 10 results are ours (website + profiles above). Any other search tool's count is written as "reference" only.
