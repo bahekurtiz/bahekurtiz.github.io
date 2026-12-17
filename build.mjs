@@ -409,6 +409,7 @@ const socialIcon = (n) => {
     : k.includes("linked") ? '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7"/>'
     : k.includes("google") ? '<path d="M20 12.2c0-.6-.1-1.2-.2-1.7H12v3.3h4.5a4 4 0 0 1-1.7 2.6v2.1h2.7c1.6-1.5 2.5-3.6 2.5-6.3z"/><path d="M12 20.5c2.3 0 4.2-.8 5.5-2l-2.7-2.1a5 5 0 0 1-7.5-2.7H4.5v2.2A8.5 8.5 0 0 0 12 20.5z"/><path d="M7.3 13.7a5 5 0 0 1 0-3.4V8.1H4.5a8.5 8.5 0 0 0 0 7.8z"/><path d="M12 6.9c1.3 0 2.4.4 3.3 1.3l2.4-2.4A8.5 8.5 0 0 0 4.5 8.1l2.8 2.2A5 5 0 0 1 12 6.9z"/>'
     : k.includes("you") ? '<rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>'
+    : k.includes("telegram") ? '<path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 9-6-7 8"/>'
     : k.includes("pin") ? '<circle cx="12" cy="12" r="9"/><path d="M11 8.5c2.5-1 5 .5 4.5 3s-3 3-4 1.5M11.5 11l-2 8"/>'
     : '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>';
   return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -732,7 +733,7 @@ ${bodyClass === "checkout-page" ? `<footer class="co-foot wrap">${intlOn && S.in
     <div class="foot-brand">
       <a class="logo${logoImg ? " has-img" : ""}" href="${u()}" aria-label="${esc(brand)} home">${logoMark()}</a>
       <p>${esc(S.tagline || "")}</p>
-      ${socials.length ? `<p class="social">${socials.filter((x) => /instagram|facebook|pinterest|youtube|twitter|^x\b/i.test(x.name)).slice(0, 5).map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener me">${socialIcon(x.name)}${esc(x.name)}</a>`).join("")}</p>` : ""}
+      ${socials.length ? `<p class="social">${socials.filter((x) => /instagram|facebook|pinterest|youtube|twitter|^x\b|linkedin|telegram/i.test(x.name)).slice(0, 7).map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener me">${socialIcon(x.name)}${esc(x.name)}</a>`).join("")}</p>` : ""}
     </div>
     <details class="fcol" open><summary><h3>Shop</h3></summary><a href="${u("shop/")}">Shop All</a>${categories.length ? `<a href="${u("collections/")}">All Collections</a>` : ""}${categories.filter((c) => c.items.length >= 3).map((c) => `<a href="${u(c.url)}">${esc(c.plural)}</a>`).join("")}</details>
     <details class="fcol" open><summary><h3>Help</h3></summary><a href="${u("help/")}">Help Center</a><a href="${u("contact/")}">Contact Us</a><a href="${u("shipping/")}">Shipping Policy (India)</a><a href="${u("returns/")}">Returns & Refunds (India)</a>${S.intl_shipping_policy ? `<a href="${u("international-shipping/")}">International Shipping</a>` : ""}${S.intl_return_policy ? `<a href="${u("international-returns/")}">International Returns</a>` : ""}<a href="${u("custom-stitched-indian-suits-made-to-measure/")}">Custom & Restyle</a><a href="${u("privacy/")}">Privacy Policy</a><a href="#cookie-settings" data-cookie-settings hidden>Cookie settings</a><a href="${u("terms/")}">Terms & Conditions</a><a href="${u("accessibility/")}">Accessibility</a>${S.review_policy ? `<a href="${u("review-policy/")}">Review Policy</a>` : ""}</details>
