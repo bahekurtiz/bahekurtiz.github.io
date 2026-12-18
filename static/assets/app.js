@@ -37,7 +37,7 @@
   try { if (saleNow()) { salePaint(); if ("MutationObserver" in window) { let st; new MutationObserver(() => { clearTimeout(st); st = setTimeout(() => salePaint(), 80); }).observe(document.body, { childList: true, subtree: true }); } } } catch {}
   const url = (p) => (/^https?:/.test(p) ? p : BK.base + String(p || "").replace(/^\//, ""));
   // ---------- delivery estimate: ONE function for product page, bag and checkout (numbers = BK.ship from settings) ----------
-  // today + dispatch (ready 2–4 / custom fit 10–15 working days) + transit (India 3–5 working / international 5–10 business days); Sundays skipped
+  // today + dispatch (ready 7–10 / custom fit 10–15 working days) + transit (India 3–5 working / international 5–10 business days); Sundays skipped
   const SH = Object.assign({ dMin: 7, dMax: 10, cMin: 10, cMax: 15, inMin: 3, inMax: 5, intlMin: 5, intlMax: 10 }, BK.ship || {});
   const CUSTOM = "Custom Fit", isCustom = (sz) => /^custom fit/i.test(String(sz || "").trim());
   const etaCC = () => { if (!isUSD()) return "IN"; let c = ""; try { c = (JSON.parse(localStorage.getItem("bk_country") || "null") || {}).c || ""; } catch {} if (!c || c === "IN") c = guessCC(); return !c || c === "IN" ? "US" : c; };
@@ -961,7 +961,7 @@
     const custom = !!$(".size.on", prodE) && isCustom($(".size.on", prodE).dataset.size);
     const e = bkEta(custom, proc); let where = e.name;
     if (!e.intl) { try { const v = localStorage.getItem("bk_pin"); if (v && /^[1-9]\d{5}$/.test(v)) where = v; } catch {} }
-    etaEl.hidden = false; etaEl.innerHTML = `🚚 Delivery to ${esc(where)}: <b>est. ${e.range}</b>${custom ? " <small>(custom fit)</small>" : ""}`;
+    etaEl.hidden = false; etaEl.innerHTML = `🚚 Delivery to ${esc(where)}: <b>est. ${e.range}</b> <small>(about ${e.d[0] + e.t[0]}–${e.d[1] + e.t[1]} working days${custom ? ", custom fit" : ""})</small>`; const sub = $("[data-deliv-sub]"); if (sub) sub.hidden = true; // one delivery line: the dated one replaces the general one
   }
   if (pf) pf.addEventListener("submit", (e) => { e.preventDefault(); const v = (pin.value || "").replace(/\D/g, ""); if (!/^[1-9]\d{5}$/.test(v)) { pout.textContent = "Enter a valid 6-digit pincode."; return; } pout.textContent = ""; try { localStorage.setItem("bk_pin", v); } catch {} paintPdpEta(); });
   try { const sv = localStorage.getItem("bk_pin"); if (sv && pin) pin.value = sv; } catch {}
