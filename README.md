@@ -274,6 +274,23 @@ Owner खुद post करता है; Claude सिर्फ़ ready-to-pas
 | /blog/what-to-wear-to-a-punjabi-wedding-as-a-guest/ ✱ | 106 / 0 / 18.2 | What to Wear to a Punjabi Wedding as a Guest: 5 Events 2027 |
 | /blog/what-to-wear-to-a-mehndi-as-a-guest/ ✱ | 68 / 0 / 16.6 | What to Wear to a Mehndi as a Guest: 5 Outfit Ideas 2027 |
 
+**18 Dec 2026 – batch 3 (FULL POWER MODE, 10 pages – `python3 scripts/refresh-pick.py --ctr` से चुने):**
+
+हर title में असली Search Console query (20 Nov data) + साल/number/फ़ायदा; description में सिर्फ़ वो बातें जो page पर पहले से लिखी हैं। **नापना: 8 Jan 2027**, इनका title 8 Jan से पहले फिर नहीं बदलना।
+
+| Page | Baseline (impr / clicks / pos) | नया title | किस query के लिए |
+|---|---|---|---|
+| /indian-wedding-guest-outfits/ | 108 / 0 / 28.9 | Indian Wedding Guest Outfits 2027: What to Wear (UK & USA) | clothes for indian wedding (UK) |
+| /hi/shadi-ke-liye-suit/ | 76 / 0 / 4.3 | शादी के लिए सूट और अनारकली 2027 – लहंगे के बिना सेलेब लुक | लहंगे का बजट नहीं… सेलेब वाला लुक |
+| /collections/kurtis/ | 49 / 0 / 11.7 | Tie Up Kurti for Women: Embroidered Kurtis from Jaipur | tie up kurti |
+| /collections/anarkali-suits/ | 42 / 0 / 19.5 | Anarkali Suits Online: Velvet, Georgette & Gota Work (XS–3XL) | gota patti anarkali, anarkali suit |
+| /blog/what-to-wear-to-a-south-indian-wedding-as-a-guest/ | 30 / 0 / 14.3 | What to Wear to a South Indian Wedding as a Guest (Female) | … as a guest female |
+| /collections/kurta-pant-dupatta-sets/ | 30 / 0 / 30.3 | Kurta Pant Dupatta Sets for Women Online – USA, UK & India | indian kurta sets online usa |
+| /blog/how-to-drape-a-dupatta-7-ways/ | 28 / 0 / 10.0 | How to Drape a Dupatta: 7 Easy Ways for Suits & Anarkalis | how to drape dupatta |
+| /indian-clothes-online-uk-canada-australia-uae/ | 28 / 0 / 45.2 | Indian Clothes Online: Free Shipping to UK, USA, Canada & UAE | buy indian clothes online with shipping |
+| /blog/how-to-choose-an-anarkali-for-a-wedding/ | 26 / 0 / 3.1 | Are Luxury Anarkalis Worth It? How to Choose One for a Wedding | are luxury anarkali suits worth buying (FAQ already answers it) |
+| /blog/sanganeri-bagru-and-dabu-print-a-simple-guide-to-jaipur-block-prints/ | 22 / 0 / 8.4 | Sanganeri vs Bagru vs Dabu Print: Differences at a Glance | difference between dabu and bagru print |
+
 **जानबूझकर नहीं छुए:**
 - Product titles जो पहले से clicks ला रहे हैं: Kaudi / rani pink co-ord, Magenta Anarkali।
 - Dhanteras guide – Diwali वाला page है।
