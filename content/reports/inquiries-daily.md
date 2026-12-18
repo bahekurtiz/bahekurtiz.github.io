@@ -1,16 +1,16 @@
 # Daily inquiries (WhatsApp / quote form / enquiry form)
 
-Updated: 2026-12-18 04:15 IST · Goal: 30–50 international inquiries a day.
+Updated: 2026-12-18 19:33 IST · Goal: 30–50 international inquiries a day.
 
 What counts: a tap on a WhatsApp button to our number, a sent quote form, a sent enquiry form. Country comes from the visitor's connection (Cloudflare). Nothing personal is stored in this report.
 
-Source: Brevo email log (122 emails in 14 days → 40 tagged inquiries + 29 older WhatsApp alerts read from the subject)
+Source: Brevo email log (124 emails in 14 days → 45 tagged inquiries + 29 older WhatsApp alerts read from the subject)
 
 ## Day by day
 
 | Day (IST) | WhatsApp | Quote form | Enquiry form | Email tap | Total | International (not India) | Top countries |
 |---|---:|---:|---:|---:|---:|---:|---|
-| 2026-12-18 (today so far) | 0 | 0 | 0 | 0 | 0 | **0** | – |
+| 2026-12-18 (today so far) | 5 | 0 | 0 | 0 | 5 | **2** | IN 3, NO 1, AE 1 |
 | 2026-12-17 | 9 | 1 | 0 | 0 | 10 | **3** | IN 7, NP 1, DE 1, ZA 1 |
 | 2026-12-16 | 11 | 2 | 0 | 0 | 13 | **8** | IN 5, AU 4, MY 3, US 1 |
 | 2026-12-15 | 6 | 1 | 0 | 0 | 7 | **2** | IN 5, SG 1, MY 1 |
@@ -59,3 +59,7 @@ By page type (7 days): B2B / private-label pages 30 · Other pages 19 · Shop & 
 - [/wholesale/quote/](https://bahekurtiz.com/wholesale/quote/) – 2 (SA 1, IN 1)
 - [/custom-stitched-indian-suits-made-to-measure/](https://bahekurtiz.com/custom-stitched-indian-suits-made-to-measure/) – 1 (IN 1)
 - [/indian-clothes-online-malaysia/](https://bahekurtiz.com/indian-clothes-online-malaysia/) – 1 (MY 1)
+
+## Test inquiries (not counted above)
+
+- 2026-12-18: test quote form → owner alert email accepted by Brevo (19:33 UTC)
