@@ -1,0 +1,24 @@
+# BUYER KI NAZAR (owner, 18 Dec 2026): read the LIVE site like a buyer – 5 pages every day, every product page on Monday.
+# Finds two different numbers (delivery, MOQ, sample time), duplicate lines, old dates, empty buttons. Read-only; the
+# daily SEO round reads the result (gh run view) and fixes what it finds.
+name: Buyer ki nazar
+on:
+  schedule:
+    - cron: "20 4 * * *"   # 09:50 IST, after the morning deploys
+  workflow_dispatch:
+    inputs:
+      all_products:
+        description: "Check every product page"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 5 pages (daily) or all product pages (Monday / on request)
+        run: |
+          DOW=$(TZ=Asia/Kolkata date +%u)
+          if [ "${{ inputs.all_products }}" = "true" ] || [ "$DOW" = "1" ]; then python3 scripts/buyer-eye.py --live --all-products; else python3 scripts/buyer-eye.py --live; fi

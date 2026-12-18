@@ -129,9 +129,23 @@ def check(path, src):
     return uniq
 
 
-def pick(args):
+def sitemap_pages():
+    req = urllib.request.Request(LIVE + "/sitemap.xml", headers={"user-agent": "bahe-buyer-eye"})
+    xml = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+    return sorted({re.sub(r"^https?://[^/]+", "", u) for u in re.findall(r"<loc>([^<]+)</loc>", xml)})
+
+
+def pick(args, live=False):
     if "--pages" in args:
         return args[args.index("--pages") + 1:]
+    if live:  # live site: page list from the live sitemap
+        allp = sitemap_pages()
+        prods = [x for x in allp if re.match(r"^/products/[^/]+/$", x)]
+        if "--all-products" in args:
+            return prods
+        guides = [x for x in allp if re.match(r"^/blog/[^/]+/$", x)]
+        rnd = random.Random()
+        return ["/", "/wholesale/"] + rnd.sample(prods, min(2, len(prods))) + rnd.sample(guides, min(1, len(guides)))
     prods = sorted("/" + os.path.relpath(os.path.dirname(f), SITE).replace(os.sep, "/") + "/" for f in glob.glob(os.path.join(SITE, "products", "*", "index.html")))
     if "--all-products" in args:
         return prods
@@ -152,7 +166,7 @@ def main():
     args = sys.argv[1:]
     live = "--live" in args
     args = [a for a in args if a != "--live"]
-    pages = pick(args)
+    pages = pick(args, live)
     bad = []
     for p in pages:
         try:

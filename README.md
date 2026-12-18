@@ -345,3 +345,11 @@ Strategy notes, Search Console exports, audits and the weekly routine are kept i
 - Bio text sirf `content/brand-kit.md` section 3 me; copy-paste checklist section 5 me. `content/social/profiles.md` bhi wahi bio padhta hai (`scripts/social-kit.py`).
 - Linktree jud gaya (https://linktr.ee/bahekurtiz, 17 Dec). Justdial / TradeIndia: owner exact URL bheje tabhi `social_links` me jodna. **IndiaMART nahi jodna** (wahan company naam/address alag hai).
 - Monday report: ginti sirf **Google** page 1 ki maani jayegi (owner ka Monday screenshot). Doosre search tool ki ginti "reference" likhni hai. Search Console bhi owner ke Monday screenshot se (Windsor wala kaam band).
+
+## BUYER KI NAZAR – roz ka check (owner, 18 Dec 2026)
+
+- Roz 5 pages (homepage, /wholesale/, 2 random product, 1 random guide) buyer ki tarah padhe jaate hain – ₹ buyer aur $ buyer dono ki nazar se: do alag number (delivery, MOQ, sample time), duplicate line, galat/purani baat (15–20 din bulk, purana saal), khaali button. Price = `scripts/price-check.py`.
+- Script: `python3 scripts/buyer-eye.py` (built `_site`) · `--live` (asli website) · `--all-products` (Monday: saare product pages).
+- Bot: `.github/workflows/buyer-eye.yml` – roz 09:50 IST live, Monday ko saare product pages. Jo mile, daily round usi din theek kare aur report me likhe.
+- Product page par delivery time ek hi jagah (price ke paas), settings se: India ≈ 10–15 working days (custom fit 13–20), abroad ≈ 12–20 (custom fit 15–25), order se. FAQ me buyer ko sirf uska apna time dikhta hai.
+- Inquiry test: `.github/workflows/inquiry-test.yml` – website form se ek "TEST – please ignore" quote → owner email → Brevo log check. Test kabhi ginti me nahi aata (report me alag "Test inquiries" line).
