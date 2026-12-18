@@ -1,0 +1,31 @@
+# DEMAND ENGINE (owner, 18 Dec 2026): every Monday 08:40 IST, before the Monday SEO routine (10:17 IST).
+# Fetches Google autocomplete (US/GB/CA/AU/AE/IN), Google Trends and Reddit titles on the GitHub runner (open internet),
+# writes content/research/demand-YYYY-MM-DD.md (draft top 20) + raw JSON. Nothing is published on the site.
+name: Demand research
+on:
+  schedule:
+    - cron: "10 3 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: demand-research
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pytrends (Trends is optional – the script carries on without it)
+        run: pip install --quiet pytrends || true
+      - name: Research
+        run: python3 scripts/demand-research.py
+      - name: Commit
+        run: |
+          git config user.name "bahe-bot"
+          git config user.email "bot@bahekurtiz.com"
+          git add content/research
+          git diff --cached --quiet && { echo "No change"; exit 0; }
+          git commit -m "research: weekly demand data $(date -u +%F)"
+          git pull --rebase
+          git push

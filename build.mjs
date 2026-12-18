@@ -4191,6 +4191,10 @@ fs.writeFileSync(path.join(OUT, "brand-facts.json"), JSON.stringify({ updated: t
 // January guides in llms.txt + agents.md while they are in season (same live list as /bestsellers/)
 if (JAN_GUIDES.length) { const md = "\n## January 2027 outfit guides\n" + JAN_GUIDES.map(([, sl]) => { const b = JSON.parse(fs.readFileSync(path.join(ROOT, "content/blog", sl + ".json"), "utf8")); return `- [${b.title}](${SITE_URL}/blog/${sl}/): ${b.excerpt || ""}`; }).join("\n") + "\n";
   for (const f of ["llms.txt", "agents.md"]) fs.appendFileSync(path.join(OUT, f), md); }
+// DEMAND ENGINE (owner 18 Dec): short Q&A for each demand page → llms.txt + agents.md (content/demand-qa.json; only live pages)
+{ const DQ = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/demand-qa.json"), "utf8")).filter((x) => x && x.q && x.a && x.url && fs.existsSync(path.join(OUT, String(x.url).replace(/^\//, ""), "index.html"))); } catch { return []; } })();
+  if (DQ.length) { const md = "\n## Questions buyers search (short answers)\n" + DQ.map((x) => `- **${x.q}** ${x.a} – ${SITE_URL}/${String(x.url).replace(/^\//, "")}`).join("\n") + "\n";
+    for (const f of ["llms.txt", "agents.md"]) fs.appendFileSync(path.join(OUT, f), md); } }
 for (const f of ["llms.txt", "llms-full.txt", "agents.md"]) { const fp = path.join(OUT, f), t = fs.readFileSync(fp, "utf8"); if (!/^Last updated:/m.test(t)) fs.writeFileSync(fp, t.replace("\n\n", `\n\nLast updated: ${today} · Brand facts (JSON): ${SITE_URL}/brand-facts.json\n\n`)); }
 
 // printable QR tags for the owner (not for Google)

@@ -353,3 +353,10 @@ Strategy notes, Search Console exports, audits and the weekly routine are kept i
 - Bot: `.github/workflows/buyer-eye.yml` – roz 09:50 IST live, Monday ko saare product pages. Jo mile, daily round usi din theek kare aur report me likhe.
 - Product page par delivery time ek hi jagah (price ke paas), settings se: India ≈ 10–15 working days (custom fit 13–20), abroad ≈ 12–20 (custom fit 15–25), order se. FAQ me buyer ko sirf uska apna time dikhta hai.
 - Inquiry test: `.github/workflows/inquiry-test.yml` – website form se ek "TEST – please ignore" quote → owner email → Brevo log check. Test kabhi ginti me nahi aata (report me alag "Test inquiries" line).
+
+## DEMAND ENGINE – asli search maang se pages (owner, 18 Dec 2026; 22 Dec se har hafte)
+- **Research (har Monday):** bot `demand-research.yml` (08:40 IST) Google autocomplete (US/UK/CA/AU/AE/IN) + Trends + Reddit nikaalta hai → `content/research/demand-YYYY-MM-DD.md`. Monday routine usme "People also ask", AI-type sawaal aur owner ka Search Console screenshot jodkar top 20 pakka karta hai.
+- **Banao:** hafte me 2–3 page, zyada nahi. Pehle se page hai to wahi behtar karo (naya duplicate nahi). Har page: seedha jawab upar, asli products, FAQ schema, internal links, apni photos.
+- **AI engines:** har page ka 3–5 line Q&A `content/demand-qa.json` me → llms.txt + agents.md.
+- **Naap:** 3 hafte baad impressions/clicks → `content/research/README.md` ka log + Monday report.
+- **Niyam:** koi bulk/thin AI page nahi, koi copy nahi, koi fake review nahi. Spam update me Google me bada utaar-chadhaav dikhe to naye page rok do. BIG PLAN QUEUE (28 Dec se, hafte me 1 tool page) isi ginti me nahi aata, par ek hafte me kul 4 se zyada naye page nahi.
