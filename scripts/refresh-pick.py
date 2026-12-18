@@ -6,7 +6,7 @@ Data: content/keyword-map.json (Search Console, refreshed only from real rows) �
 screenshot numbers in content/reports/search-console-weekly.md are added by the routine when they show per-page rows.
 
 Skips:
-  - pages refreshed in the last 6 weeks (README "Content refresh log")
+  - pages refreshed in the last 6 weeks (README "Content refresh log") or with "updated" in the last 14 days
   - pages whose title/meta changed in the last 21 days (3-week rule) → listed as "body only" instead of skipped
   - CTR-log pages locked until 7 Jan 2027 → "body only"
   - do-not-touch pages (Gurpurab / Diwali / Dhanteras / Bhai Dooj / Thanksgiving), homepage, FR/JA/RU roots
@@ -49,6 +49,8 @@ def source_file(url):
     if m: return f"content/blog/{m.group(1)}.json"
     m = re.match(r"^/([^/]+)/$", url)
     if m and os.path.exists(os.path.join(ROOT, f"content/landing/{m.group(1)}.json")): return f"content/landing/{m.group(1)}.json"
+    m = re.match(r"^/hi/([^/]+)/$", url)
+    if m and os.path.exists(os.path.join(ROOT, f"content/hi/{m.group(1)}.json")): return f"content/hi/{m.group(1)}.json"
     m = re.match(r"^/collections/([^/]+)/$", url)
     if m and os.path.exists(os.path.join(ROOT, f"content/page-guides/collections--{m.group(1)}.json")): return f"content/page-guides/collections--{m.group(1)}.json"
     m = re.match(r"^/occasion/([^/]+)/$", url)
@@ -56,7 +58,7 @@ def source_file(url):
     return None
 
 
-def meta_changed_21d(f):
+def meta_changed_21d(f, days=21):
     """True if seo_title / seo_description / title differ from the version 21 days ago (3-week rule)."""
     if not f: return False
     def fields(rev):
@@ -66,7 +68,7 @@ def meta_changed_21d(f):
         except Exception:  # noqa: BLE001
             return None
         return tuple(str(d.get(k, "")) for k in ("seo_title", "seo_description", "title", "h1"))
-    old = subprocess.run(["git", "rev-list", "-1", "--before=21 days ago", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    old = subprocess.run(["git", "rev-list", "-1", f"--before={days} days ago", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     if not old: return True  # no history → be careful
     a, b = fields(old), fields("HEAD")
     return a is not None and a != b and a != ("",) * 4
@@ -83,6 +85,12 @@ def main():
         low_click = imp >= 30 and clk / imp < 0.02
         if not (striking or low_click): continue
         f = source_file(url)
+        try: upd = json.load(open(os.path.join(ROOT, f))).get("updated", "") if f else ""
+        except Exception: upd = ""  # noqa: E722
+        if re.match(r"\d{4}-\d{2}-\d{2}$", str(upd)) and (TODAY - dt.date.fromisoformat(upd)).days < 14 and "--ctr" not in sys.argv:
+            continue  # body was updated in the last 14 days – not again so soon
+        if "--ctr" not in sys.argv and meta_changed_21d(f, 7):
+            continue  # title/meta changed this week – keep the body as is so the CTR test stays clean
         title_ok = url not in lock and not meta_changed_21d(f)
         score = imp * (1.5 if striking else 1.0)
         rows.append((score, url, imp, clk, pos, "position 8–20" if striking else "few clicks", "title+meta OK" if title_ok else "body only (3-week/CTR-log lock)", f or "(generated page – edit in build.mjs)"))
