@@ -39,7 +39,7 @@ def locked_ctr():
 
 def refreshed_recently():
     out = {}
-    for d, url in re.findall(r"^\| (\d{4}-\d{2}-\d{2}) \| (/[^ |]+/) ", section("## CONTENT REFRESH MISSION"), re.M):
+    for d, url in re.findall(r"^\| (\d{4}-\d{2}-\d{2}) \| (/[^ |]+/) ", section("### Content refresh log"), re.M):
         out[url] = max(out.get(url, ""), d)
     return {u for u, d in out.items() if (TODAY - dt.date.fromisoformat(d)).days < 42}
 
