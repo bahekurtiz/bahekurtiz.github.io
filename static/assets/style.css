@@ -1877,3 +1877,17 @@ details.fit-promise>summary .fp-t{margin:0;font-size:.85rem}
   .season-guides{margin-bottom:2px}
   .section .grid.scroller{padding-bottom:2px}
 }
+/* buyer-friendly (owner, 18 Dec): price under every "Picked for this week" product */
+.trend-price{display:block;margin-top:3px;font-size:.84rem;font-weight:600;color:var(--ink)}
+.trend-price del,.trend-price s{font-weight:400;color:var(--muted);margin-left:4px;font-size:.78rem}
+/* phones: "★ Bestseller" badge no longer runs under the heart button */
+@media (max-width:760px){
+  .card .tags{max-width:calc(100% - 64px)}
+  .card .tag{font-size:.6rem;letter-spacing:.04em;padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+}
+/* phones (owner, 18 Dec, buyer-friendly): review cards only as tall as their review (no big empty box under short reviews); shorter "Our story" photo so the page moves on faster */
+@media (max-width:760px){
+  .rev-row{align-items:start}
+  .story-grid{padding-block:28px;gap:18px}
+  .story-grid img{aspect-ratio:4/3;object-position:50% 20%}
+}

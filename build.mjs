@@ -1094,11 +1094,11 @@ try{localStorage.setItem(HK,JSON.stringify(seen));}catch(e){}}catch(e){}};`;
 const trendStrip = () => `<script>${ROT_JS}</script>` + (AUD_SPLIT ? `<div class="aud-in">${trendOne(AUTO, "")}</div><div class="aud-intl">${trendOne(AUTO_INTL, "-x")}</div>` : trendOne(AUTO || AUTO_INTL, "")) + `<script>bkRot()</script>`;
 const trendOne = (AUTO, sfx) => {
   if (!AUTO || (!AUTO.chips.length && !AUTO.prods.length && !AUTO.guides.length)) return "";
-  const item = (href, img, alt, tag, title, cls = "") => `<a class="trend-item${cls}" href="${u(href)}"><span class="trend-img"${phStyle(img)}>${img ? `<img src="${esc(u(img))}" alt="${esc(alt)}" width="160" height="240" loading="lazy" decoding="async">` : ""}${tag ? `<em class="trend-tag">${esc(tag)}</em>` : ""}</span><b>${esc(title)}</b></a>`;
+  const item = (href, img, alt, tag, title, cls = "", price = "") => `<a class="trend-item${cls}" href="${u(href)}"><span class="trend-img"${phStyle(img)}>${img ? `<img src="${esc(u(img))}" alt="${esc(alt)}" width="160" height="240" loading="lazy" decoding="async">` : ""}${tag ? `<em class="trend-tag">${esc(tag)}</em>` : ""}</span><b>${esc(title)}</b>${price ? `<span class="trend-price">${price}</span>` : ""}</a>`;
   return `<section class="trend-strip" aria-labelledby="trend-h${sfx}"><div class="wrap">
 <div class="trend-head"><h2 id="trend-h${sfx}">Picked for this week</h2><span class="trend-week">${esc(/\bedit$/i.test(AUTO.name) ? AUTO.name : `The ${AUTO.name.replace(/\s+(week|season)$/i, "")} Edit`)}</span></div>
 ${AUTO.chips.length ? `<div class="trend-chips">${AUTO.chips.map((c) => `<a class="trend-chip" href="${u(c.href)}">${esc(c.text.replace(/(^|[\s&\/-])([a-z])/g, (m, a, b) => a + b.toUpperCase()))}</a>`).join("")}</div>` : ""}
-<div class="trend-row"${(AUTO.rot || []).length > 4 ? ` data-rot="4"` : ""}>${((AUTO.rot || []).length > 4 ? AUTO.rot : AUTO.prods).map((p, i) => item(p.url, p.images[0], p.title, p.isNew ? "New this week" : p.justIn ? "Just in" : "", p.title, (AUTO.rot || []).length > 4 ? (i < 4 ? " rot-item" : " rot-item rot-off") : "")).join("")}${AUTO.guides.map((g) => item(g.url, g.cover, "", g.radar ? "Trend Radar" : "Guide", g.title, " trend-guide")).join("")}</div>
+<div class="trend-row"${(AUTO.rot || []).length > 4 ? ` data-rot="4"` : ""}>${((AUTO.rot || []).length > 4 ? AUTO.rot : AUTO.prods).map((p, i) => item(p.url, p.images[0], p.title, p.isNew ? "New this week" : p.justIn ? "Just in" : "", p.title, (AUTO.rot || []).length > 4 ? (i < 4 ? " rot-item" : " rot-item rot-off") : "", p.price != null ? priceHtml(p) : "")).join("")}${AUTO.guides.map((g) => item(g.url, g.cover, "", g.radar ? "Trend Radar" : "Guide", g.title, " trend-guide")).join("")}</div>
 </div></section>`;
 };
 
