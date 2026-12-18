@@ -21,31 +21,31 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 
 # topic → seeds (what buyers type) + words that match our products
 TOPICS = {
-    "anarkali suit": {"seeds": ["anarkali suit", "anarkali dress", "anarkali for wedding"], "match": ["anarkali"]},
-    "kurta set for women": {"seeds": ["kurta set for women", "kurta set", "kurta pant dupatta set"], "match": ["kurta set", "kurta pant"]},
-    "co-ord set": {"seeds": ["co ord set indian", "cotton co ord set women"], "match": ["co-ord", "co ord", "palazzo"]},
-    "wedding guest outfit": {"seeds": ["indian wedding guest outfit", "what to wear to an indian wedding", "indian wedding guest dress"], "match": ["anarkali", "kurta set", "velvet"]},
-    "mehendi outfit": {"seeds": ["mehendi outfit", "mehndi outfit for guest"], "match": ["mehendi", "mehndi", "green", "yellow"]},
-    "haldi outfit": {"seeds": ["haldi outfit", "haldi outfit for guest"], "match": ["haldi", "yellow", "mustard"]},
-    "sangeet outfit": {"seeds": ["sangeet outfit"], "match": ["anarkali", "sangeet"]},
-    "private label kurti": {"seeds": ["private label kurti", "private label clothing manufacturer india", "kurti manufacturer"], "match": ["*b2b"]},
-    "kurti wholesale": {"seeds": ["kurti wholesale", "wholesale indian clothing", "jaipur kurti wholesale"], "match": ["*b2b"]},
-    "indian clothes usa": {"seeds": ["indian clothes online usa", "indian clothing store usa"], "match": ["*all"]},
-    "indian clothes uk": {"seeds": ["indian clothes online uk", "indian clothes shop uk"], "match": ["*all"]},
-    "indian clothes uae": {"seeds": ["indian clothes dubai", "kurti online dubai"], "match": ["*all"]},
-    "indian clothes canada": {"seeds": ["indian clothes online canada", "punjabi suit online canada"], "match": ["*all"]},
-    "indian clothes australia": {"seeds": ["indian clothes online australia"], "match": ["*all"]},
-    "block print kurta": {"seeds": ["block print kurta", "hand block print kurta set", "jaipuri kurti"], "match": ["block print", "sanganeri"]},
-    "indian size chart": {"seeds": ["indian size chart", "indian clothing size", "kurta size chart"], "match": ["*all"]},
-    "linen dress": {"seeds": ["linen midi dress", "white linen dress"], "match": ["linen"]},
-    "velvet anarkali": {"seeds": ["velvet anarkali", "velvet suit for winter wedding"], "match": ["velvet"]},
-    "short kurti with jeans": {"seeds": ["short kurti for jeans", "cotton tunic tops"], "match": ["tunic", "short kurti"]},
-    "plus size indian outfit": {"seeds": ["plus size indian outfits", "plus size anarkali"], "match": ["*all"]},
-    "lohri outfit": {"seeds": ["lohri outfit", "lohri suit"], "match": ["kurta pant dupatta", "kurta set"]},
-    "eid outfit": {"seeds": ["eid outfit", "eid dress for women"], "match": ["anarkali", "kurta set"]},
-    "holi outfit": {"seeds": ["holi outfit", "holi dress for women"], "match": ["white", "kurta set"]},
-    "office kurta": {"seeds": ["office wear kurta set", "kurta for office"], "match": ["kurta set"]},
-    "custom stitched suit": {"seeds": ["custom stitched salwar kameez", "made to measure indian suit"], "match": ["*all"]},
+    "anarkali suit": {"seeds": ["anarkali suit", "anarkali dress", "anarkali for wedding"], "match": ["anarkali"], "page": "/collections/anarkali-suits/"},
+    "kurta set for women": {"seeds": ["kurta set for women", "kurta set", "kurta pant dupatta set"], "match": ["kurta set", "kurta pant"], "page": "/collections/kurta-pant-dupatta-sets/"},
+    "co-ord set": {"seeds": ["co ord set indian", "cotton co ord set women"], "match": ["co-ord", "co ord", "palazzo"], "page": "/collections/co-ord-sets/"},
+    "wedding guest outfit": {"seeds": ["indian wedding guest outfit", "what to wear to an indian wedding", "indian wedding guest dress"], "match": ["anarkali", "kurta set", "velvet"], "page": "/indian-wedding-guest-outfits/"},
+    "mehendi outfit": {"seeds": ["mehendi outfit", "mehndi outfit for guest"], "match": ["mehendi", "mehndi", "green", "yellow"], "page": "/occasion/mehndi/"},
+    "haldi outfit": {"seeds": ["haldi outfit", "haldi outfit for guest"], "match": ["haldi", "yellow", "mustard"], "page": "/occasion/haldi/"},
+    "sangeet outfit": {"seeds": ["sangeet outfit"], "match": ["anarkali", "sangeet"], "page": "/blog/sangeet-outfit-ideas-for-guests/"},
+    "private label kurti": {"seeds": ["private label kurti", "private label clothing manufacturer india", "kurti manufacturer"], "match": ["*b2b"], "page": "/private-label-kurti-manufacturer-india/"},
+    "kurti wholesale": {"seeds": ["kurti wholesale", "wholesale indian clothing", "jaipur kurti wholesale"], "match": ["*b2b"], "page": "/wholesale/"},
+    "indian clothes usa": {"seeds": ["indian clothes online usa", "indian clothing store usa"], "match": ["*all"], "page": "/indian-clothes-online-usa/"},
+    "indian clothes uk": {"seeds": ["indian clothes online uk", "indian clothes shop uk"], "match": ["*all"], "page": "/indian-clothes-online-uk/"},
+    "indian clothes uae": {"seeds": ["indian clothes dubai", "kurti online dubai"], "match": ["*all"], "page": "/indian-clothes-online-uae/"},
+    "indian clothes canada": {"seeds": ["indian clothes online canada", "punjabi suit online canada"], "match": ["*all"], "page": "/indian-clothes-online-canada/"},
+    "indian clothes australia": {"seeds": ["indian clothes online australia"], "match": ["*all"], "page": "/indian-clothes-online-australia/"},
+    "block print kurta": {"seeds": ["block print kurta", "hand block print kurta set", "jaipuri kurti"], "match": ["block print", "sanganeri"], "page": "/hand-block-print-kurta-sets/"},
+    "indian size chart": {"seeds": ["indian size chart", "indian clothing size", "kurta size chart"], "match": ["*all"], "page": "/tools/indian-size-converter/"},
+    "linen dress": {"seeds": ["linen midi dress", "white linen dress"], "match": ["linen"], "page": "/collections/dresses/"},
+    "velvet anarkali": {"seeds": ["velvet anarkali", "velvet suit for winter wedding"], "match": ["velvet"], "page": "/blog/velvet-anarkali-for-winter-weddings-how-to-choose-style-and-care/"},
+    "short kurti with jeans": {"seeds": ["short kurti for jeans", "cotton tunic tops"], "match": ["tunic", "short kurti"], "page": "/cotton-tunic-tops-short-kurtis-for-jeans/"},
+    "plus size indian outfit": {"seeds": ["plus size indian outfits", "plus size anarkali"], "match": ["*all"], "page": "/plus-size-indian-outfits/"},
+    "lohri outfit": {"seeds": ["lohri outfit", "lohri suit"], "match": ["kurta pant dupatta", "kurta set"], "page": "/festival/lohri/"},
+    "eid outfit": {"seeds": ["eid outfit", "eid dress for women"], "match": ["anarkali", "kurta set"], "page": "/blog/eid-outfit-ideas-anarkali-and-kurta-sets-abroad/"},
+    "holi outfit": {"seeds": ["holi outfit", "holi dress for women"], "match": ["white", "kurta set"], "page": "/blog/holi-outfit-ideas-for-women/"},
+    "office kurta": {"seeds": ["office wear kurta set", "kurta for office"], "match": ["kurta set"], "page": "/occasion/office/"},
+    "custom stitched suit": {"seeds": ["custom stitched salwar kameez", "made to measure indian suit"], "match": ["*all"], "page": "/custom-stitched-indian-suits-made-to-measure/"},
 }
 REDDIT_Q = ["indian wedding guest outfit", "where to buy indian clothes online", "anarkali", "kurta set",
             "indian clothes sizing", "kurti wholesale", "private label clothing india"]
@@ -70,7 +70,7 @@ def autocomplete():
                     if errors == 1: print("autocomplete error:", e, file=sys.stderr)
                 for s in sug:
                     s = s.strip().lower()
-                    if s and s != seed:
+                    if s and s != seed and not OFF.search(s):
                         out.setdefault(topic, {}).setdefault(s, set()).add(gl)
                 time.sleep(0.4)
     return {k: {s: sorted(g) for s, g in v.items()} for k, v in out.items()}, errors
@@ -83,7 +83,7 @@ def trends():
         return {}, "pytrends not installed"
     res, note = {}, ""
     terms = [TOPICS[k]["seeds"][0] for k in TOPICS]
-    py = TrendReq(hl="en-US", tz=330, timeout=(10, 25), retries=1, backoff_factor=1)
+    py = TrendReq(hl="en-US", tz=330, timeout=(10, 25), retries=0, backoff_factor=0)
     for geo in GEOS:
         for i in range(0, len(terms), 5):
             batch = terms[i:i + 5]
@@ -135,6 +135,9 @@ def site_index():
     return prods, pages
 
 
+# suggestions that are not our buyer (men/kids/shoes/other cities' wholesale markets) are dropped
+OFF = re.compile(r"\b(men|mens|man|boy|boys|kids|kid|child|baby|girl|girls|shoe|shoes|meesho|myntra|amazon|flipkart|ajio|surat|kolkata|delhi|mumbai|ahmedabad|chennai|hyderabad|bangalore|near me|drawing|png|cartoon|images?|pic|pics|photo|photos)\b")
+
 STOP = set("a an the for of to in on and or with what how is are do does i my your best online indian women womens buy".split())
 
 
@@ -152,6 +155,8 @@ def main():
     for topic, t in TOPICS.items():
         sugs = ac.get(topic, {})
         countries = sorted({g for gs in sugs.values() for g in gs})
+        only = {g: sum(1 for gs in sugs.values() if gs == [g]) for g in GEOS}
+        local = ", ".join(f"{g}+{n}" for g, n in sorted(only.items(), key=lambda x: -x[1]) if n)
         trend = tr.get(t["seeds"][0], {})
         ups = [g for g, v in trend.items() if v.get("change") is not None and v["change"] >= 0.15]
         if "*all" in t["match"]: n_prod = len(prods)
@@ -159,10 +164,10 @@ def main():
         else: n_prod = sum(1 for p in prods if any(m in p for m in t["match"]))
         tw = words(topic + " " + " ".join(t["seeds"]))
         best = sorted(((len(tw & words(title + " " + url.replace("-", " "))), url) for url, title in pages), reverse=True)[:2]
-        existing = [u for n, u in best if n >= 2]
+        existing = [t["page"]] + [u for n, u in best if n >= 2 and u != t["page"]][:1]
         reddit_hits = sum(1 for titles in rd.values() for x in titles if any(w in x.lower() for w in words(topic)))
         score = len(sugs) + 3 * len(countries) + 4 * len(ups) + min(reddit_hits, 10)
-        rows.append({"topic": topic, "score": score, "suggestions": len(sugs), "countries": countries, "trend_up": ups,
+        rows.append({"topic": topic, "score": score, "suggestions": len(sugs), "countries": countries, "country_only": local, "trend_up": ups,
                      "reddit_titles": reddit_hits, "our_products": n_prod, "existing_pages": existing,
                      "top_suggestions": sorted(sugs, key=lambda s: -len(sugs[s]))[:6]})
     rows.sort(key=lambda r: -r["score"])
@@ -176,12 +181,14 @@ def main():
           "The Monday routine still adds: People also ask (by hand), AI-style questions, the owner's Search Console screenshot,",
           "then marks the 2–3 pages for this week. Method and page log: content/research/README.md", "",
           f"Sources: autocomplete {'OK' if ac else 'FAILED'}{f' ({ac_err} errors)' if ac_err else ''} · trends {'OK' if tr else 'none'}{(' – ' + tr_note) if tr_note else ''} · reddit {'OK' if rd else 'none'}{(' – ' + rd_note) if rd_note and not rd else ''}", "",
-          "| # | Topic | Search demand (autocomplete ideas · countries) | Trend up (≥15%) | Reddit titles | Our products | Existing page (upgrade, don't duplicate) | Top searches |",
+          "| # | Topic | Search demand (autocomplete ideas · seen only in) | Trend up (≥15%) | Reddit titles | Our products | Our page to upgrade (main · related) | Top searches |",
           "|---|---|---|---|---:|---:|---|---|"]
     for i, r in enumerate(rows[:20], 1):
         prod = "B2B (wholesale/private label)" if r["our_products"] == -1 else str(r["our_products"])
-        md.append(f"| {i} | {r['topic']} | {r['suggestions']} · {','.join(r['countries']) or '–'} | {','.join(r['trend_up']) or '–'} | {r['reddit_titles']} | {prod} | {' '.join(r['existing_pages']) or 'none – new page possible'} | {'; '.join(r['top_suggestions'][:4])} |")
+        md.append(f"| {i} | {r['topic']} | {r['suggestions']} · {r['country_only'] or 'same everywhere'} | {','.join(r['trend_up']) or '–'} | {r['reddit_titles']} | {prod} | {' · '.join(r['existing_pages'])} | {'; '.join(r['top_suggestions'][:4])} |")
     md += ["", "## Reddit – what people ask (titles only, last month)"]
+    if not rd:
+        md.append("- Reddit blocks the GitHub bot. The Monday routine checks Reddit/Quora questions with WebSearch (`site:reddit.com …`) and writes them as \"reference\".")
     for q, titles in rd.items():
         md.append(f"- **{q}**: " + " · ".join(t.replace("|", "/")[:90] for t in titles[:5]))
     open(os.path.join(ROOT, f"content/research/demand-{today}.md"), "w").write("\n".join(md) + "\n")
