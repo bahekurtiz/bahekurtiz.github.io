@@ -62,4 +62,4 @@ By page type (7 days): B2B / private-label pages 30 · Other pages 19 · Shop & 
 
 ## Test inquiries (not counted above)
 
-- 2026-12-18: test quote form → owner alert email accepted by Brevo (19:33 UTC)
+- 2026-12-18: test quote form → owner alert email accepted by Brevo (19:33 IST)

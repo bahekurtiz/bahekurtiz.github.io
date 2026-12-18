@@ -80,6 +80,6 @@ if (monday && KEY && process.env.OWNER_EMAIL) {
     body: JSON.stringify({ sender: { name: "Bahe Kurtiz reports", email: String(process.env.BREVO_SENDER || "").trim() || "bahekurti@gmail.com" }, to: [{ email: process.env.OWNER_EMAIL }], subject: `🌍 Weekly inquiries: ${wkIntl} international, ${r7.length} all (${last7.at(-1)} → ${last7[0]})`, htmlContent: html, tags: ["report-inq-weekly"] }) }).catch((e) => ({ status: String(e) }));
   console.log("weekly email:", r.status);
 }
-L.push(``, `## Test inquiries (not counted above)`, ``, tests.length ? tests.slice(0, 5).map((x) => `- ${x.day}: test quote form → owner alert email accepted by Brevo (${String(x.at).slice(11, 16)} UTC)`).join("\n") : `- none in ${DAYS} days (run the "Inquiry test" workflow to check the form → email path)`);
+L.push(``, `## Test inquiries (not counted above)`, ``, tests.length ? tests.slice(0, 5).map((x) => `- ${x.day}: test quote form → owner alert email accepted by Brevo (${istDay(x.at) === x.day ? new Date(new Date(x.at).getTime() + 5.5 * 36e5).toISOString().slice(11, 16) : ""} IST)`).join("\n") : `- none in ${DAYS} days (run the "Inquiry test" workflow to check the form → email path)`);
 fs.mkdirSync("content/reports", { recursive: true }); fs.writeFileSync(OUT, L.join("\n") + "\n");
 console.log(`inquiries-daily: ${recs.length} inquiries in ${DAYS} days → ${OUT}`);
