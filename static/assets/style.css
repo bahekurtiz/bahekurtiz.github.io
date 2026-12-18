@@ -1870,3 +1870,10 @@ details.fit-promise>summary .fp-t{margin:0;font-size:.85rem}
 /* product page: "Want this for your brand?" (bulk / private label) */
 .pdp-b2b{max-width:760px}.pdp-b2b-list{margin:8px 0 14px;padding-left:1.1em;line-height:1.7}.pdp-b2b .btn-wa svg{width:18px;height:18px;vertical-align:-3px}
 .pdp-b2b-form{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px}.pdp-b2b-form summary{cursor:pointer;font-weight:600}.pdp-b2b-form .quote-form{margin-top:12px}
+/* phones (owner, 18 Dec): less empty white between homepage rows – sections 26→16px top/bottom, heading gap 24→14px, guide chips no extra bottom gap */
+@media (max-width:760px){
+  main>.section,.section,.shopby{padding-block:16px}
+  .section-head{margin-bottom:14px}
+  .season-guides{margin-bottom:2px}
+  .section .grid.scroller{padding-bottom:2px}
+}
