@@ -1,0 +1,33 @@
+# Inquiry test (owner audit, 18 Dec 2026): sends ONE test quote through the live form on the website
+# (POST /api/quote, page /test-inquiry/, name "TEST – please ignore", no email → no buyer email, no Brevo list entry)
+# and then checks the Brevo log that the owner alert email was accepted. The daily report never counts /test-inquiry/.
+name: Inquiry test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send test quote through the live form
+        run: |
+          set -e
+          R=$(curl -s -w ' HTTP%{http_code}' -X POST https://bahekurtiz.com/api/quote \
+            -H 'content-type: application/json' -H 'origin: https://bahekurtiz.com' -H 'user-agent: bahe-inquiry-test' \
+            --data '{"name":"TEST – please ignore","country":"Test","contact":"+91 70000 00000","qty":"test","msg":"Automatic test of the quote form. Please ignore.","page":"/test-inquiry/"}')
+          echo "form answer: $R"
+          echo "$R" | grep -q '"ok":true' || { echo "::error::form did not confirm the owner email"; exit 1; }
+      - name: Check the Brevo log for the owner alert
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+        run: |
+          [ -n "$BREVO_API_KEY" ] || { echo "no BREVO_API_KEY – skipped"; exit 0; }
+          for i in 1 2 3 4 5 6; do
+            sleep 20
+            N=$(curl -s "https://api.brevo.com/v3/smtp/statistics/events?days=1&limit=200&sort=desc" -H "api-key: $BREVO_API_KEY" -H 'accept: application/json' \
+              | python3 -c "import sys,json; ev=json.load(sys.stdin).get('events',[]); hits=[e for e in ev if '/test-inquiry/' in json.dumps([e.get('tag'),e.get('tags')])]; print(len(hits)); [print(e.get('event'), e.get('date')) for e in hits[:6]]")
+            echo "$N"
+            [ "$(echo "$N" | head -1)" -gt 0 ] && { echo "OK – owner alert is in the Brevo log"; exit 0; }
+          done
+          echo "::error::owner alert not found in the Brevo log after 2 minutes"; exit 1

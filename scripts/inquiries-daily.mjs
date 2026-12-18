@@ -21,7 +21,7 @@ const add = (day, t, cc, page) => { if (!days[day]) return; days[day][t][cc] = (
 const sources = [];
 
 // ---- Brevo email log ----
-let brevoErr = "";
+let brevoErr = ""; const tests = [];
 if (KEY) {
   try {
     let n = 0, tagged = 0, legacy = 0;
@@ -31,6 +31,7 @@ if (KEY) {
       const ev = (await r.json()).events || []; n += ev.length;
       for (const e of ev) {
         const raw = JSON.stringify([e.tag, e.tags]), m = raw.match(/inq:(whatsapp|quote|form):([A-Z]{2}):([^"\\,\]]*)/), day = istDay(e.date);
+        if (m && /^\/test-inquiry\//.test(m[3] || "")) { tests.push({ day, at: e.date, subject: e.subject || "" }); continue; } // our own test (inquiry-test.yml) – never counted
         if (m) { tagged++; add(day, m[1], m[2], m[3] || "/"); continue; }
         if (/lead-whatsapp/.test(raw) || /^🟢 Website se WhatsApp enquiry/.test(e.subject || "")) { // before the tag (subject: "… – <page or product> · City, Country")
           const s = String(e.subject || "").replace(/^🟢 Website se WhatsApp enquiry – /, ""), parts = s.split(" · "), place = parts.length > 1 ? parts.pop() : "", what = parts.join(" · ");
@@ -79,5 +80,6 @@ if (monday && KEY && process.env.OWNER_EMAIL) {
     body: JSON.stringify({ sender: { name: "Bahe Kurtiz reports", email: String(process.env.BREVO_SENDER || "").trim() || "bahekurti@gmail.com" }, to: [{ email: process.env.OWNER_EMAIL }], subject: `🌍 Weekly inquiries: ${wkIntl} international, ${r7.length} all (${last7.at(-1)} → ${last7[0]})`, htmlContent: html, tags: ["report-inq-weekly"] }) }).catch((e) => ({ status: String(e) }));
   console.log("weekly email:", r.status);
 }
+L.push(``, `## Test inquiries (not counted above)`, ``, tests.length ? tests.slice(0, 5).map((x) => `- ${x.day}: test quote form → owner alert email accepted by Brevo (${String(x.at).slice(11, 16)} UTC)`).join("\n") : `- none in ${DAYS} days (run the "Inquiry test" workflow to check the form → email path)`);
 fs.mkdirSync("content/reports", { recursive: true }); fs.writeFileSync(OUT, L.join("\n") + "\n");
 console.log(`inquiries-daily: ${recs.length} inquiries in ${DAYS} days → ${OUT}`);
