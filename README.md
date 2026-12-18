@@ -131,8 +131,8 @@
 
 | हफ़्ता | शुरू | काम | नया या upgrade |
 |---|---|---|---|
-| 1 | 28 Dec 2026 | Size Converter | upgrade `/tools/indian-size-converter/` |
-| 2 | 4 Jan 2027 | Arabic version `/ar/` | नया (RTL) |
+| 1 | 28 Dec 2026 | Arabic version `/ar/` (owner 18 Dec: 22 Dec के बाद पहला बड़ा काम) | नया (RTL) |
+| 2 | 4 Jan 2027 | Size Converter | upgrade `/tools/indian-size-converter/` |
 | 3 | 11 Jan | Wedding Guest Outfit Finder | upgrade `/tools/indian-wedding-outfit-finder/` |
 | 4 | 18 Jan | Design Your Own Kurti builder | upgrade `/tools/design-your-own-block-print-kurta/` |
 | 5 | 25 Jan | Craft Encyclopedia | upgrade `/craft/` |
@@ -377,3 +377,33 @@ Strategy notes, Search Console exports, audits and the weekly routine are kept i
 - **AI engines:** har page ka 3–5 line Q&A `content/demand-qa.json` me → llms.txt + agents.md.
 - **Naap:** 3 hafte baad impressions/clicks → `content/research/README.md` ka log + Monday report.
 - **Niyam:** koi bulk/thin AI page nahi, koi copy nahi, koi fake review nahi. Spam update me Google me bada utaar-chadhaav dikhe to naye page rok do. BIG PLAN QUEUE (28 Dec se, hafte me 1 tool page) isi ginti me nahi aata, par ek hafte me kul 4 se zyada naye page nahi.
+
+## CONTENT REFRESH + FULL POWER MODE + WORLDWIDE (owner, 18 Dec 2026)
+
+**लक्ष्य:** Google पर जल्दी रोज़ 3,000–4,000 impressions, फिर रोज़ 10,000 impressions और ~250+ clicks। ये रोज़ का #1 काम है – सब काम साथ-साथ।
+
+**रोज़ (daily round):**
+1. **CTR – रोज़ max 10 title/meta:** `python3 scripts/refresh-pick.py --ctr` (ज़्यादा impressions, कम clicks वाले पहले; 3-हफ़्ते का नियम और CTR-log lock अपने आप जाँचता है)। हर batch README "CTR log" में baseline के साथ। आज पहले से जितने title बदले (`git log --since=midnight`), उतने 10 में से घटाओ।
+2. **REFRESH – रोज़ 2 पुराने pages** (owner पहले: हफ़्ते में 10; FULL POWER MODE: रोज़ 2): `python3 scripts/refresh-pick.py` (impressions हैं पर position 8–20 या clicks कम; 14 दिन में update हुआ या इस हफ़्ते title बदला page छोड़ देता है)। हर page पर:
+   - ऊपर 2–3 line का सीधा जवाब (blog में `answer` field, landing में "## Quick answer")।
+   - नई, सही जानकारी: 2027 की तारीख़ें (सिर्फ़ `content/calendar.json` से), नए/असली products, अपनी photos, People-also-ask जैसे FAQ।
+   - Title/meta तभी, जब 3-हफ़्ते का नियम allow करे (नहीं तो सिर्फ़ body)।
+   - Related pages से internal links।
+   - `updated` = आज की तारीख़ (blog और retail landing दोनों पर "Last updated" + dateModified दिखता है)।
+   - **WORLDWIDE:** USA, UK, Canada, Australia, UAE, Singapore, Malaysia के buyer के लिए भी – US$ price (product file से; ₹/US$ के अलावा कोई currency नहीं), size (XS–3XL bust से + size converter / free custom fit), shipping (free express, duties included, ready sizes ≈ 12–20 working days order से), और उस देश के असली search words (keyword-map / demand file से)।
+3. **DEMAND:** DEMAND ENGINE section (ऊपर) – हफ़्ते में 2–3 नए माँग वाले pages, 22 Dec से।
+4. **PRODUCTS:** owner की हर नई listing पर उसी दिन पूरा SEO (title, description, FAQ, alt text, guide links) + feed + 3 Pinterest pins (`python3 scripts/social-kit.py`)।
+5. **AI:** हर बदले/नए page का 3–5 line Q&A `content/demand-qa.json` में → llms.txt + agents.md।
+6. **CHECK:** buyer-eye bot, 0 broken links, price mismatch 0, IndexNow।
+7. **REPORT:** रोज़ 1 line ("आज: X title, Y refresh, Z demand page · impressions/din vs lakshya (data <date>)"), Monday पूरी report।
+
+**नियम:** spam/thin/copy नहीं; एक दिन में हद से ज़्यादा बदलाव नहीं (title max 10/दिन, refresh 2/दिन, एक page पर एक हफ़्ते में title और body दोनों नहीं); owner से कुछ नहीं माँगना जब तक ज़रूरी न हो।
+**Arabic `/ar/`:** 22 Dec के बाद पहला बड़ा काम – BIG PLAN QUEUE में हफ़्ता 1 (28 Dec) पर आ गया, Size Converter 4 Jan पर।
+
+**नापना:** हर refresh page 3 हफ़्ते बाद (owner के Monday screenshot से) – नीचे log में भरो।
+
+### Content refresh log
+| Date | Page | Before (impr / clicks / pos, data 20 Nov) | क्या बदला | Measure on | After |
+|---|---|---|---|---|---|
+| 2026-12-18 | /hand-block-print-kurta-sets/ | 96 / 0 / 26.1 | price range ठीक (₹1,899–₹2,199), 2027 season table, buying-abroad facts, 2 photos, 4 FAQ, self-link ठीक, Last updated | 2027-01-08 | |
+| 2026-12-18 | /blog/what-is-chanderi-fabric-how-to-style-a-chanderi-kurta-set/ | 46 / 0 / 17.3 (Malaysia 24 impr) | answer box, 2027 occasions (Eid/Hari Raya), buying abroad MY/SG/UAE/US/UK/CA/AU, 4 FAQ | 2027-01-08 | |
