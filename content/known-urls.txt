@@ -88,6 +88,7 @@
 /blog/what-is-bandhani-how-to-style-a-bandhani-anarkali/
 /blog/what-is-chanderi-fabric-how-to-style-a-chanderi-kurta-set/
 /blog/what-is-chinon-fabric-and-how-to-style-a-chinon-anarkali/
+/blog/what-is-cutwork-embroidery-how-to-style-an-ivory-cutwork-kurta-set/
 /blog/what-is-discharge-print-indigo-block-printing-explained/
 /blog/what-is-jam-silk-fabric-and-how-to-style-a-jam-silk-anarkali/
 /blog/what-is-kaudi-cowrie-shell-work-how-to-style-it/
@@ -241,6 +242,7 @@
 /products/indigo-blue-zigzag-print-cotton-tunic-top/
 /products/indigo-hand-block-discharge-print-crop-shirt-top-white-khadi-cotton-skirt-co-ord-set/
 /products/indigo-hand-block-print-kota-doria-kurta-pant-dupatta-set/
+/products/ivory-cutwork-embroidered-cotton-sleeveless-kurta-palazzo-co-ord-set/
 /products/ivory-floral-print-cotton-sleeveless-v-neck-tiered-maxi-dress/
 /products/lavender-georgette-anarkali-suit-zardozi-handwork-gota-lace-dupatta/
 /products/lavender-taffeta-silk-gota-work-anarkali-suit-set-with-organza-dupatta/
