@@ -5,3 +5,20 @@ The Monday routine adds one dated block below and never edits old blocks. Only n
 Until the first screenshot: last saved data = content/keyword-map.json (20 Nov 2026).
 
 <!-- new weekly blocks go below, newest first -->
+
+## 19 Dec 2026 – last 3 months (owner's message)
+| Clicks | Impressions | CTR | Avg position |
+|---:|---:|---:|---:|
+| 505 | 28.2K | 1.8% | 8.1 |
+
+≈ 310 impressions/day and ≈ 5.5 clicks/day on average over the 3 months (28,200 ÷ 91 and 505 ÷ 91 – averages, not today's rate).
+
+Queries/pages the owner named:
+| Query / page | Impressions | Clicks | Note |
+|---|---:|---:|---|
+| what to wear to a tamil wedding as a guest | 699 | 1 | title changed 17 Dec (CTR batch 2, locked to 7 Jan) → intro + FAQ only on 19 Dec |
+| best fabrics cotton chiffon georgette suits summer | 189 | 3 | /blog/georgette-vs-chiffon-vs-organza/ – 6-fabric table + FAQ on 19 Dec |
+| Bengali wedding guest guide | – | 4 | winning → internal links added 19 Dec |
+| Teenage girl wedding guest guide | – | 3 | winning → internal links added 19 Dec |
+| rani pink kurti | – | – | now ranking → Kaudi page + 2 links on 19 Dec |
+
