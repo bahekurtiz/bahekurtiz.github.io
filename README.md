@@ -398,6 +398,8 @@ Strategy notes, Search Console exports, audits and the weekly routine are kept i
 7. **REPORT:** रोज़ 1 line ("आज: X title, Y refresh, Z demand page · impressions/din vs lakshya (data <date>)"), Monday पूरी report।
 
 **नियम:** spam/thin/copy नहीं; एक दिन में हद से ज़्यादा बदलाव नहीं (title max 10/दिन, refresh 2/दिन, एक page पर एक हफ़्ते में title और body दोनों नहीं); owner से कुछ नहीं माँगना जब तक ज़रूरी न हो।
+**Regional wedding guest queue (owner 19 Dec, 22 Dec से, हफ़्ते में 2, bulk नहीं):** ये सब guides पहले से हैं → नया page नहीं, **upgrade** (answer box, function table + असली pieces ₹/$, worldwide buying block, नए FAQ, Tamil/Bengali/teen से links): 1) Punjabi + Gujarati (22–27 Dec) · 2) Marathi + Telugu (28 Dec–3 Jan) · 3) Kerala/Malayali + Rajasthani/Marwari (4–10 Jan). Title/meta सिर्फ़ तब जब पिछले 21 दिन में न बदला हो।
+
 **Arabic `/ar/`:** 22 Dec के बाद पहला बड़ा काम – BIG PLAN QUEUE में हफ़्ता 1 (28 Dec) पर आ गया, Size Converter 4 Jan पर।
 
 **नापना:** हर refresh page 3 हफ़्ते बाद (owner के Monday screenshot से) – नीचे log में भरो।
@@ -407,3 +409,6 @@ Strategy notes, Search Console exports, audits and the weekly routine are kept i
 |---|---|---|---|---|---|
 | 2026-12-18 | /hand-block-print-kurta-sets/ | 96 / 0 / 26.1 | price range ठीक (₹1,899–₹2,199), 2027 season table, buying-abroad facts, 2 photos, 4 FAQ, self-link ठीक, Last updated | 2027-01-08 | |
 | 2026-12-18 | /blog/what-is-chanderi-fabric-how-to-style-a-chanderi-kurta-set/ | 46 / 0 / 17.3 (Malaysia 24 impr) | answer box, 2027 occasions (Eid/Hari Raya), buying abroad MY/SG/UAE/US/UK/CA/AU, 4 FAQ | 2027-01-08 | |
+| 2026-12-19 | /blog/what-to-wear-to-a-tamil-wedding-as-a-guest/ | GSC 3 mo: 699 / 1 | title 17 Dec (CTR batch 2) बदला था → सिर्फ़ intro (1-line answer) + "5 looks at a glance" table (असली pieces ₹/$) + 3 FAQ | 2027-01-09 | |
+| 2026-12-19 | /blog/georgette-vs-chiffon-vs-organza/ | GSC 3 mo: 189 / 3 ("best fabrics cotton chiffon georgette suits summer") | पूरी 6-fabric table coolest first (cotton→organza, ₹/$ examples), climate note worldwide, 2 FAQ; title locked | 2027-01-09 | |
+| 2026-12-19 | links only | — | teen + Bengali guide → Tamil guide + products; mehndi guide: "mehndi (mehendi)" H2 + 2 FAQ + Kaudi link; Kaudi product: H1 subline/alt "Rani Pink Kurti with Kaudi Lace" (`also_called` field, `<title>` नहीं बदला) | 2027-01-09 | |
