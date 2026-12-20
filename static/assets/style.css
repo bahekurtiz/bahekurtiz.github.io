@@ -1892,3 +1892,4 @@ details.fit-promise>summary .fp-t{margin:0;font-size:.85rem}
   .story-grid img{aspect-ratio:4/3;object-position:50% 20%}
 }
 .h1-aka{display:block;font-size:.55em;font-weight:500;color:var(--muted,#6b6b6b);margin-top:.25em}
+.thumb img{object-fit:cover}
