@@ -3,7 +3,7 @@
 > Prepared automatically on 2026-11-12 by the festival engine. **Nothing here is posted** – copy, check and post yourself.
 > Date: **Friday 15 January** (source: drik – Sun enters Makara 14 Jan 2027, 9:14 pm IST, so India observes 15 Jan (some calendars and overseas temples list 14 Jan). Bhogi 14 Jan, Mattu Pongal 16 Jan, Kaanum Pongal 17 Jan. Also Uttarayan (Gujarat) and Magh Bihu (Assam) on 15 Jan.)
 > Shop link: https://bahekurtiz.com/occasion/festive/
-> Last order dates: India: order by 25 Dec · USA, UK, Canada, UAE & Australia: order by 18 Dec (free shipping, duties paid)
+> Last order dates: India: order by 25 Dec
 > No discount is mentioned anywhere. If you want a sale for Makar Sankranti & Pongal, tell Claude first – prices are never changed automatically.
 
 ## Products to feature
@@ -13,7 +13,7 @@
 ## Google Business Profile post (type: Update · button: Shop / Learn more → shop link)
 Makar Sankranti & Pongal are on Friday, 15 January! Sunny yellows, greens and festive cottons for the Pongal pot, kite flying and family lunches. Colours we love for it: yellow, mustard, green, orange, white with gold.
 Every piece is designed and stitched in our own unit in Sanganer, Jaipur – with free custom fit to your measurements.
-India: order by 25 Dec · USA, UK, Canada, UAE & Australia: order by 18 Dec (free shipping, duties paid)
+India: order by 25 Dec
 Shop: https://bahekurtiz.com/occasion/festive/
 
 ## Instagram caption (use 3–5 product photos or a Reel)
@@ -21,7 +21,7 @@ Makar Sankranti & Pongal are on Friday, 15 January ✨
 Sunny yellows, greens and festive cottons for the Pongal pot, kite flying and family lunches – handmade in Jaipur, stitched to your size.
 
 🎨 Colours: yellow · mustard · green · orange · white with gold
-📦 India: order by 25 Dec · USA, UK, Canada, UAE & Australia: order by 18 Dec (free shipping, duties paid)
+📦 India: order by 25 Dec
 🔗 Link in bio · DM or WhatsApp us for sizes
 
 #Pongal #MakarSankranti #BaheKurtiz
@@ -31,7 +31,7 @@ Makar Sankranti & Pongal are on Friday, 15 January! Looking for something to wea
 Our picks:
 - Swarna – Mustard Floral Print Cotton Anarkali Suit Set with Kota Doria Dupatta – ₹2,399 / $52: https://bahekurtiz.com/products/mustard-floral-print-cotton-anarkali-suit-set-kota-doria-dupatta/
 - Malini – Sage Green Taffeta Silk Gota Work Anarkali Suit Set with Sequin Organza Dupatta – ₹2,699 / $52: https://bahekurtiz.com/products/sage-green-taffeta-silk-gota-work-anarkali-suit-set-with-sequin-organza-dupatta/
-India: order by 25 Dec · USA, UK, Canada, UAE & Australia: order by 18 Dec (free shipping, duties paid)
+India: order by 25 Dec
 Free custom fit – send your bust, waist and hip and we stitch to your measurements.
 👉 https://bahekurtiz.com/occasion/festive/
 
@@ -51,7 +51,7 @@ Sunny yellows, greens and festive cottons for the Pongal pot, kite flying and fa
 https://bahekurtiz.com/products/mustard-floral-print-cotton-anarkali-suit-set-kota-doria-dupatta/
 • Malini – Sage Green Taffeta Silk Gota Work Anarkali Suit Set with Sequin Organza Dupatta – ₹2,699 / $52
 https://bahekurtiz.com/products/sage-green-taffeta-silk-gota-work-anarkali-suit-set-with-sequin-organza-dupatta/
-India: order by 25 Dec · USA, UK, Canada, UAE & Australia: order by 18 Dec (free shipping, duties paid)
+India: order by 25 Dec
 Reply with your size or measurements and we will help you choose.
 https://wa.me/917073350886
 
@@ -67,7 +67,7 @@ Three styles we would pick:
 - Swarna – Mustard Floral Print Cotton Anarkali Suit Set with Kota Doria Dupatta – ₹2,399 / $52: https://bahekurtiz.com/products/mustard-floral-print-cotton-anarkali-suit-set-kota-doria-dupatta/
 - Malini – Sage Green Taffeta Silk Gota Work Anarkali Suit Set with Sequin Organza Dupatta – ₹2,699 / $52: https://bahekurtiz.com/products/sage-green-taffeta-silk-gota-work-anarkali-suit-set-with-sequin-organza-dupatta/
 
-**When to order:** India: order by 25 Dec · USA, UK, Canada, UAE & Australia: order by 18 Dec (free shipping, duties paid)
+**When to order:** India: order by 25 Dec
 
 Every piece is made in our own Jaipur unit, with free custom fit.
 
