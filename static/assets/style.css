@@ -1547,7 +1547,7 @@ body.checkout-page [data-checkout]{min-height:100vh}
 @media (max-width:760px){body.pdp.sticky-on .wa-float{transform:translateY(-66px)}}
 .checkout .line strong,.cart-drawer .line strong{white-space:nowrap}
 /* below-the-fold blocks render only when scrolled near (faster first paint on phones) */
-.site-footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
+/* footer content-visibility removed (audit 20 Dec): accessibility checkers could not see the dark footer background, real-browser speed unchanged */
 .guide-links{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
 .guide-links a{display:block;padding:.8rem 1rem;border:1px solid var(--line,#e6dfd3);border-radius:10px;text-decoration:none;color:inherit;min-height:44px}
 .guide-links a:hover{border-color:var(--gold,#8c6a22)}
