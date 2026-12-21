@@ -15,6 +15,7 @@
 > **Every day, no exception:** content refresh + demand content + AI Q&A (content/demand-qa.json) + IndexNow + buyer-eye check.
 > **Title freeze until 28 Dec 2026** (safe; `refresh-pick.py --ctr` prints the freeze). Body refresh, new products and internal links continue every day. Titles start again 29 Dec (max 10/day, 3-week rule).
 > **From 29 Dec: 3 new demand pages per week** (6 in DOUBLE MODE) – January weddings, Valentine's, Holi, Eid, summer cotton, private label B2B by country. Upgrade an existing page when one already covers the search; new page only when nothing does and we have real products.
+> **Order tools (21 Dec, never remove):** product page "🎉 Need it for a wedding or event? Check your date" (✅ last safe order day / ⚠️ tight / ❌ too late → WhatsApp) and the same planner on wedding/festival guides above the shop-the-look photos – all from the same delivery numbers (bkEta in static/assets/app.js); the date goes into the order note; GA4 event `event_date_check`.
 > Status 21 Dec: ~600/day (last 7–9 days, data 19 Dec) vs padaav 408 → **AHEAD**. DOUBLE MODE is still kept this week (21–27 Dec) on the owner's order (safe – no title changes until 28 Dec).
 
 अपनी वेबसाइट: अपना डोमेन, फ़्री होस्टिंग (Cloudflare), एडमिन पैनल, कार्ट, ऑनलाइन पेमेंट (Razorpay), ब्लॉग और सारे सोशल लिंक। COD नहीं है।
