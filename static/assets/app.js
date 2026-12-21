@@ -50,6 +50,15 @@
     return { intl, cc, d, t, range: `${fmtEta(addWorkD(t[0], addWorkD(d[0]), intl))} – ${fmtEta(addWorkD(t[1], addWorkD(d[1]), intl))}`, name: cc === "IN" ? "India" : (BK.countries || []).find((r) => r[0] === cc)?.[1] || cc };
   }
   const etaHtml = (custom) => { const e = bkEta(custom); return `🚚 Order today → est. delivery <b>${e.range}</b>${custom ? " <small>(custom fit)</small>" : ""}`; };
+  // event date → { cls: ok|tight|no, last: last safe order day (ok only), best, worst } – keeps 2 days spare (used by product page + guides)
+  function evPlan(e, evDate) {
+    const dl = (k, from) => addWorkD(e.t[k], addWorkD(e.d[k], from), e.intl);
+    const safeBy = new Date(evDate); safeBy.setDate(safeBy.getDate() - 2);
+    const best = dl(0), worst = dl(1);
+    if (worst <= safeBy) { let last = new Date(); for (let i = 0; i < 180; i++) { const n = new Date(last); n.setDate(n.getDate() + 1); if (dl(1, n) > safeBy) break; last = n; } return { cls: "ok", last, best, worst }; }
+    return { cls: best <= safeBy ? "tight" : "no", best, worst };
+  }
+  const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   function paintBagEta() { const custom = bag.some((i) => isCustom(i.size)); $$("[data-cart-eta],[data-co-eta]").forEach((el) => { el.hidden = !bag.length; if (bag.length) el.innerHTML = etaHtml(custom); }); }
 
   // ---------- Meta Pixel events (only if pixel is on) ----------
@@ -985,19 +994,10 @@
       const ev = new Date(v + "T12:00:00"); if (isNaN(ev)) return;
       const proc = ((prodE.dataset.proc || "").match(/(\d+)\D*(\d+)?/) || []).slice(1).filter(Boolean).map(Number);
       const sel = $(".size.on", prodE), custom = !!sel && isCustom(sel.dataset.size);
-      const e = bkEta(custom, proc), dl = (k) => addWorkD(e.t[k], addWorkD(e.d[k]), e.intl);
-      const best = dl(0), worst = dl(1), days = Math.round((ev - new Date()) / 864e5);
-      const safeBy = new Date(ev); safeBy.setDate(safeBy.getDate() - BUF);
-      let cls, msg;
-      if (worst <= safeBy) {
-        // last order day that still lands (worst case) 2 days before the event
-        let last = new Date(); for (let i = 0; i < 120; i++) { const n = new Date(last); n.setDate(n.getDate() + 1); const w = addWorkD(e.t[1], addWorkD(e.d[1], n), e.intl); if (w > safeBy) break; last = n; }
-        cls = "ok"; msg = `✅ <b>Yes – arrives in time.</b> Est. delivery ${e.range}, before your event on ${fmtEta(ev)}. Order by <b>${fmtEta(last)}</b> to be safe${custom ? " (custom fit)" : ""}.`;
-      } else if (best <= safeBy) {
-        cls = "tight"; msg = `⚠️ <b>Tight.</b> Est. delivery ${e.range} – your event is ${fmtEta(ev)}.${custom ? " A ready size is faster than custom fit." : ""} Message us your date before you order – we tell you honestly if we can make it.`;
-      } else {
-        cls = "no"; msg = `❌ <b>Too close for this piece</b> (est. delivery ${e.range}, event ${fmtEta(ev)}).${custom ? " Try a ready size, or" : ""} Message us – we tell you honestly if anything can still reach you in time.`;
-      }
+      const e = bkEta(custom, proc), pl = evPlan(e, ev), days = Math.round((ev - new Date()) / 864e5), cls = pl.cls;
+      const msg = cls === "ok" ? `✅ <b>Yes – arrives in time.</b> Est. delivery ${e.range}, before your event on ${fmtEta(ev)}. Order by <b>${fmtEta(pl.last)}</b> to be safe${custom ? " (custom fit)" : ""}.`
+        : cls === "tight" ? `⚠️ <b>Tight.</b> Est. delivery ${e.range} – your event is ${fmtEta(ev)}.${custom ? " A ready size is faster than custom fit." : ""} Message us your date before you order – we tell you honestly if we can make it.`
+        : `❌ <b>Too close for this piece</b> (est. delivery ${e.range}, event ${fmtEta(ev)}).${custom ? " Try a ready size, or" : ""} Message us – we tell you honestly if anything can still reach you in time.`;
       const waTxt = `Hi Bahe Kurtiz! I need "${title}" for an event on ${fmtEta(ev)} (${e.name}). Can you make it? ${location.href}`;
       out.className = `ev-out ev-${cls}`; out.hidden = false;
       out.innerHTML = msg + (cls !== "ok" && BK.wa ? ` <a class="link" href="https://wa.me/${String(BK.wa).replace(/\D/g, "")}?text=${encodeURIComponent(waTxt)}" target="_blank" rel="noopener">WhatsApp us →</a>` : "");
@@ -1006,6 +1006,29 @@
     inp.addEventListener("change", () => paint(true));
     document.addEventListener("bk:size", () => { try { paint(false); } catch {} });
     paint(false);
+  })();
+  // ---------- EVENT PLANNER on wedding / festival guides (21 Dec 2026): reader types the event date → "order by <date>" for their country (ready sizes, same bkEta numbers) ----------
+  (function guideEvent() {
+    const look = $(".shop-look"), body = $(".post-body");
+    if (!look || !body || !/wedding|mehndi|mehendi|sangeet|haldi|reception|engagement|shaadi|anand-karaj|nikah|eid|diwali|navratri|garba|karwa|lohri|pongal|sankranti|holi|teej|festival|party|christmas|new-year/i.test(location.pathname)) return;
+    const box = document.createElement("div"); box.className = "ev-check ev-guide"; box.setAttribute("data-ev-guide", "");
+    box.innerHTML = `<label class="ev-q" for="evg-date">🎉 When is your event? <span>We tell you the last day to order.</span></label><input id="evg-date" type="date" min="${isoDay(new Date())}"><p class="ev-out" aria-live="polite" hidden></p>`;
+    look.parentNode.insertBefore(box, look);
+    const inp = $("input", box), out = $(".ev-out", box);
+    try { const s = localStorage.getItem("bk_event"); if (s && s >= isoDay(new Date())) inp.value = s; } catch {}
+    const paint = (user) => {
+      if (!inp.value) { out.hidden = true; return; }
+      const ev = new Date(inp.value + "T12:00:00"); if (isNaN(ev)) return;
+      const e = bkEta(false), pl = evPlan(e, ev), to = e.name;
+      const shop = look.querySelector("a[href]") ? " Pick from the looks below." : "";
+      const wa = BK.wa ? ` <a class="link" href="https://wa.me/${String(BK.wa).replace(/\D/g, "")}?text=${encodeURIComponent(`Hi Bahe Kurtiz! My event is on ${fmtEta(ev)} (${to}). What can still reach me in time? ${location.href}`)}" target="_blank" rel="noopener">WhatsApp us →</a>` : "";
+      out.className = `ev-out ev-${pl.cls}`; out.hidden = false;
+      out.innerHTML = pl.cls === "ok" ? `✅ <b>Order by ${fmtEta(pl.last)}</b> for delivery to ${esc(to)} before ${fmtEta(ev)} (ready sizes; custom fit needs a few days more).${shop}`
+        : pl.cls === "tight" ? `⚠️ <b>Tight for ${esc(to)}</b> – if you order today, est. delivery ${e.range}. Message us your date first – we tell you honestly what can make it.${wa}`
+        : `❌ <b>Very close</b> – standard delivery to ${esc(to)} is ${e.range}. Message us – we tell you honestly if anything can still reach you.${wa}`;
+      if (user) { try { localStorage.setItem("bk_event", inp.value); } catch {} try { window.gtag && window.gtag("event", "event_date_check", { result: pl.cls, place: "guide", country: e.cc }); } catch {} }
+    };
+    inp.addEventListener("change", () => paint(true)); paint(false);
   })();
   // ---------- checkout: type the pincode → city + state fill themselves (India) ----------
   if (co) { const f3 = $("[data-co-form]");
