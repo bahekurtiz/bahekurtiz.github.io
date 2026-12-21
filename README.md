@@ -1,5 +1,22 @@
 # Bahe Kurtiz – वेबसाइट (bahekurtiz.com)
 
+> ## 🎯 TARGET (owner, 21 Dec 2026 – non-negotiable): 10,000 impressions/day by 31 March 2027
+>
+> | Milestone | Impressions/day |
+> |---|---:|
+> | 31 Dec 2026 | ~900 |
+> | 31 Jan 2027 | ~3,000 |
+> | 28 Feb 2027 | ~6,000 |
+> | 31 Mar 2027 | **10,000** |
+>
+> Start point: ~310/day (Search Console screenshot 19 Dec, 3-month average). Path = straight line between the milestones.
+> **Check:** `python3 scripts/milestone.py` → "impressions/din: X vs padaav Y → AHEAD / BEHIND" (latest screenshot number vs where we should be today). Every Monday report shows this line.
+> **If BEHIND in any week → DOUBLE MODE that week:** 2x refresh (4 pages/day instead of 2), 2x new demand pages, 2x internal links. Quality rules stay (no thin/copied/fake content). **Never skip a day.**
+> **Every day, no exception:** content refresh + demand content + AI Q&A (content/demand-qa.json) + IndexNow + buyer-eye check.
+> **Title freeze until 28 Dec 2026** (safe; `refresh-pick.py --ctr` prints the freeze). Body refresh, new products and internal links continue every day. Titles start again 29 Dec (max 10/day, 3-week rule).
+> **From 29 Dec: 3 new demand pages per week** (6 in DOUBLE MODE) – January weddings, Valentine's, Holi, Eid, summer cotton, private label B2B by country. Upgrade an existing page when one already covers the search; new page only when nothing does and we have real products.
+> Status 21 Dec: 310 (data 19 Dec) vs padaav 408 → **BEHIND → DOUBLE MODE this week** (21–27 Dec).
+
 अपनी वेबसाइट: अपना डोमेन, फ़्री होस्टिंग (Cloudflare), एडमिन पैनल, कार्ट, ऑनलाइन पेमेंट (Razorpay), ब्लॉग और सारे सोशल लिंक। COD नहीं है।
 
 **खर्चा:** होस्टिंग ₹0। डोमेन का रिन्यूअल GoDaddy पर पहले जैसा चलता रहेगा। Razorpay की कोई महीने की फ़ीस नहीं है, सिर्फ़ हर ऑनलाइन पेमेंट पर छोटा कट (करीब 2%) लगता है।

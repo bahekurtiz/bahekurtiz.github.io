@@ -96,6 +96,9 @@ def main():
         rows.append((score, url, imp, clk, pos, "position 8–20" if striking else "few clicks", "title+meta OK" if title_ok else "body only (3-week/CTR-log lock)", f or "(generated page – edit in build.mjs)"))
         seen.add(url)
     rows.sort(reverse=True)
+    if "--ctr" in sys.argv and TODAY <= dt.date(2026, 12, 28):  # owner 21 Dec: TITLE FREEZE until 28 Dec (safe) – body refresh, products, links go on
+        print("TITLE FREEZE until 28 Dec 2026 (owner, 21 Dec) – no title/meta changes today. Do body refresh, new products and internal links instead.")
+        return
     if "--ctr" in sys.argv:  # FULL POWER MODE: up to 10 title/meta changes a day, most impressions + fewest clicks first
         c = [r for r in rows if r[6] == "title+meta OK"]
         c += [(r["impressions"], r["owner"], r["impressions"], r["clicks"], r["position"], "low CTR", "title+meta OK", source_file(r["owner"]) or "(generated page – edit in build.mjs)")
