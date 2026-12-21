@@ -316,6 +316,14 @@
       "of": 20,
       "checked": 20,
       "note": "All 20 checked: 0 found. Brand query 'Bahe Kurtiz' still returns only Tuncel Kurtiz (brand not in this index yet). Shown instead: Aza Fashions (Jaipur kurta, Tamil, winter Anarkali, linen vs cotton, Punjabi), House of Indya (velvet UK, plus size, Australia), Lashkaraa (tall women, Punjabi, winter), Kalki + Anita Dongre (block print USA), Fabricoz/Kaash/Walmart (Anarkali free US shipping), Hatkay + Hansh Couture (tall women, winter fabric), Tanishq/Tyaani (Anarkali jewellery), Daily Star + asianews (Bangladeshi), IndiaMART/TextileInfomedia/Alibaba (Jaipur manufacturer, private label MOQ), Utsav/Cbazaar (made to measure). Crawlers 200, IndexNow Bing/api/Yandex 200."
+    },
+    {
+      "date": "2026-12-21",
+      "tool": "web search (US index) used by AI assistants",
+      "found": 0,
+      "of": 20,
+      "checked": 5,
+      "note": "5 of 20 re-checked (brand, Tamil guest, Jaipur block print kurta online, hand block print kurti manufacturer Jaipur, private label kurti small MOQ): 0 found. 'Bahe Kurtiz' still returns only Tuncel Kurtiz. Shown instead: Aza Fashions (Tamil), iTokri/Zari Jaipur/Gulbhahar/Ishalife/Nykaa (block print kurta), IndiaMART/TextileInfomedia/ExportersIndia (manufacturer), Alibaba guide/Fibre2Fashion/GlobalLinker (private label MOQ). Other 15 unchanged since 14 Dec (not re-run to keep it to real changes)."
     }
   ]
 }
