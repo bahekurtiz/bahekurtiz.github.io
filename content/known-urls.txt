@@ -96,6 +96,7 @@
 /blog/what-is-jam-silk-fabric-and-how-to-style-a-jam-silk-anarkali/
 /blog/what-is-kaudi-cowrie-shell-work-how-to-style-it/
 /blog/what-is-kota-doria-fabric-styling-and-care/
+/blog/what-is-shibori-tie-dye-kurta-sets-explained-how-to-style/
 /blog/what-is-zardozi-work-and-how-to-style-a-zardozi-anarkali/
 /blog/what-to-wear-as-a-wedding-guest-royal-blue-anarkali/
 /blog/what-to-wear-for-holi-white-kurta-outfits/
@@ -153,6 +154,7 @@
 /festival/eid/
 /festival/holi/
 /festival/lohri/
+/festival/pongal-makar-sankranti/
 /festival/valentines-day/
 /founder/
 /fr/
@@ -260,6 +262,7 @@
 /products/navy-blue-kota-doria-embroidered-kurta-pant-dupatta-set/
 /products/navy-floral-hand-block-print-cotton-maxi-dress/
 /products/navy-floral-print-cotton-sleeveless-kurta-palazzo-co-ord-set/
+/products/navy-mustard-shibori-tie-dye-cotton-kurta-pant-dupatta-set/
 /products/off-white-embroidered-cotton-flex-kurta-pant-organza-dupatta-set/
 /products/olive-green-white-embroidered-cotton-tunic-top/
 /products/peach-embroidered-kurti/
