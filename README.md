@@ -274,6 +274,16 @@ Owner खुद post करता है; Claude सिर्फ़ ready-to-pas
 | /blog/what-to-wear-to-a-punjabi-wedding-as-a-guest/ ✱ | 106 / 0 / 18.2 | What to Wear to a Punjabi Wedding as a Guest: 5 Events 2027 |
 | /blog/what-to-wear-to-a-mehndi-as-a-guest/ ✱ | 68 / 0 / 16.6 | What to Wear to a Mehndi as a Guest: 5 Outfit Ideas 2027 |
 
+**21 Dec 2026 – batch 4 (Monday, 5 pages – refresh-pick --ctr; hand-block + chanderi छोड़े क्योंकि 18 Dec को body बदली थी, Lohri generated page है). नापो 11 Jan 2027, तब तक lock:**
+
+| Page | Before (impr / clicks / pos, 20 Nov) | Old title | New title |
+|---|---|---|---|
+| /blog/christmas-outfit-ideas-indian-ethnic-wear-for-women/ | 42 / 0 / 8.2 | Indian Christmas Outfits for Women: 8 Ethnic Wear Ideas | Indian Christmas Outfit Ideas 2026: 8 Ethnic Looks for Women |
+| /blog/5-ways-to-style-a-sheer-embroidered-kurti/ | 26 / 0 / 11.7 | Sheer Embroidered Kurti: 5 Ways to Style + What to Wear Under | Sheer Kurti for Women: 5 Ways to Style + What Blouse to Wear |
+| /blog/destination-wedding-outfits-goa-udaipur-jaipur/ | 20 / 0 / 15.3 | Indian Destination Wedding Outfits: Goa, Udaipur, Jaipur | Destination Wedding Outfits for Guests: Goa, Udaipur, Jaipur |
+| /cotton-tunic-tops-short-kurtis-for-jeans/ | 18 / 0 / 24.8 | Cotton Tunic Tops & Short Kurtis for Jeans \| Bahe Kurtiz | Short Kurtis for Jeans: Cotton Tunic Tops from ₹499 / $27 |
+| /plus-size-indian-outfits/ | 16 / 0 / 43.2 | Plus Size Indian Outfits & Anarkali Suits (3XL, 4XL) | Plus Size Indian Clothing: Wedding Guest Outfits up to 3XL/4XL |
+
 **18 Dec 2026 – batch 3 (FULL POWER MODE, 10 pages – `python3 scripts/refresh-pick.py --ctr` से चुने):**
 
 हर title में असली Search Console query (20 Nov data) + साल/number/फ़ायदा; description में सिर्फ़ वो बातें जो page पर पहले से लिखी हैं। **नापना: 8 Jan 2027**, इनका title 8 Jan से पहले फिर नहीं बदलना।
