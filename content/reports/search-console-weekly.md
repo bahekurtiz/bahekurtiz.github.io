@@ -6,6 +6,15 @@ Until the first screenshot: last saved data = content/keyword-map.json (20 Nov 2
 
 <!-- new weekly blocks go below, newest first -->
 
+## 21 Dec 2026 – last 7–9 days (owner's screenshots)
+| Period | Clicks | Impressions | CTR | Avg position |
+|---|---:|---:|---:|---:|
+| 11–19 Dec 2026 (9 days) | 111 | 5.39K | 2.1% | 6.8 |
+| 20 Dec 2026 (1 day) | ~16 | ~800 | – | – |
+
+≈ 600 impressions/day (last 7 days rate, data until 2026-12-19: 5,390 ÷ 9 = ~599) and ≈ 12 clicks/day (111 ÷ 9). On 20 Dec alone: ~800 impressions, ~16 clicks.
+Owner, 21 Dec: use this last-7-days rate for the milestones, not the 3-month average of the block below.
+
 ## 19 Dec 2026 – last 3 months (owner's message)
 | Clicks | Impressions | CTR | Avg position |
 |---:|---:|---:|---:|
