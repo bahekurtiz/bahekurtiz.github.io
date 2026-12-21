@@ -19,5 +19,10 @@ Every week the Monday routine adds **5 real, free, relevant places** where the n
 | 2026-12 w1 | India Currents (US) | Guest article pitch | ready – owner sends | |
 | 2026-12 w1 | Craft Revival Trust | Craft directory listing | ready – owner sends email | |
 | 2026-12 w1 | Qwoted | Expert source profile (journalist requests) | ready – owner signs up | |
+| 2026-12 w2 | Brown Girl Magazine (US) | Guest piece pitch | ready – owner sends | |
+| 2026-12 w2 | Source of Sources (SOS) | Journalist requests (free) | ready – owner signs up | |
+| 2026-12 w2 | SourceBottle | Free expert profile + call-outs | ready – owner signs up | |
+| 2026-12 w2 | Gaatha | Craft story mention | ready – owner sends if contact listed | |
+| 2026-12 w2 | WedMeGood | Free vendor profile | ready – owner registers (free only) | |
 
 Older list with more ideas (listings, craft, diaspora blogs, journalists): `drafts/backlinks-outreach.md`.
