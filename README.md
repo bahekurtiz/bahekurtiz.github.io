@@ -10,7 +10,7 @@
 > | 31 Mar 2027 | **10,000** |
 >
 > Start point of the path: 310/day on 19 Dec (3-month average). **Current rate is ALWAYS the last-7-days figure** (owner, 21 Dec): 11–19 Dec = 5.39K impressions in 9 days ≈ 600/day, 111 clicks, CTR 2.1%, position 6.8; 20 Dec ≈ 800 impressions, ~16 clicks. `milestone.py` reads only blocks marked "last 7 days" – never a 3-month average.
-> **Check:** `python3 scripts/milestone.py` → "impressions/din: X vs padaav Y → AHEAD / BEHIND" (latest screenshot number vs where we should be today). Every Monday report shows this line.
+> **Check:** `python3 scripts/milestone.py` → "impressions/din: X vs padaav Y → AHEAD / BEHIND" (latest LAST-7-DAYS number vs where we should be today; the Monday block in content/reports/search-console-weekly.md must carry `≈ N impressions/day (last 7 days, data until YYYY-MM-DD)`). Every Monday report and every daily round shows this line, and follows its DOUBLE MODE line whenever it prints one.
 > **If BEHIND in any week → DOUBLE MODE that week:** 2x refresh (4 pages/day instead of 2), 2x new demand pages, 2x internal links. Quality rules stay (no thin/copied/fake content). **Never skip a day.**
 > **Every day, no exception:** content refresh + demand content + AI Q&A (content/demand-qa.json) + IndexNow + buyer-eye check.
 > **Title freeze until 28 Dec 2026** (safe; `refresh-pick.py --ctr` prints the freeze). Body refresh, new products and internal links continue every day. Titles start again 29 Dec (max 10/day, 3-week rule).

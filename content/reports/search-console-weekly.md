@@ -2,6 +2,7 @@
 
 Source: the screenshot the owner sends every Monday (owner, 17 Dec 2026 – no Windsor).
 The Monday routine adds one dated block below and never edits old blocks. Only numbers the screenshot shows; nothing estimated.
+**Every new block MUST have the line `≈ N impressions/day (last 7 days, data until YYYY-MM-DD …)`** – the rate from the screenshot's last-7-days view (owner, 21 Dec 2026). `scripts/milestone.py` reads only that line; a 3-month average is never used for the milestones.
 Until the first screenshot: last saved data = content/keyword-map.json (20 Nov 2026).
 
 <!-- new weekly blocks go below, newest first -->
