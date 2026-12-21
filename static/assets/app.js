@@ -118,6 +118,7 @@
 
   const giftText = (f) => (f.gift_to || f.gift_msg ? `\n\n🎁 GIFT${f.gift_to ? "\nFor: " + f.gift_to : ""}${f.gift_msg ? "\nCard message: " + f.gift_msg : ""}${f.gift_hide === "yes" ? "\nDo NOT put price/invoice in the parcel" : ""}` : "");
   const gcText = () => { try { const g = localStorage.getItem("bk_gc"); return g ? `\nGift card: ${g}` : ""; } catch { return ""; } };
+  const evText = () => { try { const v = localStorage.getItem("bk_event"), td = new Date(); const tday = `${td.getFullYear()}-${String(td.getMonth() + 1).padStart(2, "0")}-${String(td.getDate()).padStart(2, "0")}`; return v && /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= tday ? `\nEvent date (buyer): ${v} – please confirm` : ""; } catch { return ""; } }; // from the product-page event check
   const heardText = () => { const v = document.querySelector("[data-co-form] [name=heard]")?.value; return v ? `\nHeard about us: ${v}` : ""; };
   const refText = () => { try { const r = JSON.parse(localStorage.getItem("bk_ref") || "null"); return r && Date.now() - r.t < 30 * 864e5 ? `\nReferred by: ${r.code}` : ""; } catch { return ""; } };
   try { const src = (new URLSearchParams(location.search).get("utm_source") || "") + " " + (document.referrer || ""); const m = src.match(/chatgpt|openai|perplexity|gemini|copilot|claude|bard/i); if (m) localStorage.setItem("bk_ai", JSON.stringify({ src: m[0].toLowerCase(), t: Date.now() })); } catch {}
@@ -383,7 +384,7 @@
     const body = { ref, currency: cur, total: pay.total, sub: t.sub, shipping: t.shipping || 0, discount: (t.discount || 0) + (t.couponOff || 0), coupon: t.coupon || "",
       method: pay.method, payment_id: pay.id || "", paypal_order: pay.paypal_order || "", razorpay_order_id: pay.rzp_order || "", razorpay_signature: pay.rzp_sig || "",
       name: f.name, email: f.email || "", phone: pay.phone || f.phone || "", address: String(f.address || "").slice(0, 300), city: f.city || "", state: f.state || "", pincode: f.pincode || "", country: f.country || (cur === "INR" ? "India" : ""),
-      gift_to: f.gift_to || "", gift_msg: f.gift_msg || "", gift_hide: f.gift_hide || "", note: [refText(), aiText(), gcText(), heardText()].join("").replace(/^\n+/, "").replace(/\n/g, " · "), fit,
+      gift_to: f.gift_to || "", gift_msg: f.gift_msg || "", gift_hide: f.gift_hide || "", note: [refText(), aiText(), gcText(), heardText(), evText()].join("").replace(/^\n+/, "").replace(/\n/g, " · "), fit,
       items: its.map((i) => { const p = cat.products[i.slug]; return { slug: i.slug, title: p?.title || i.slug, size: i.size || "", qty: i.qty, price: unitP(p), image: p?.thumb || p?.image || "" }; }) };
     fetch(url("api/order-notify"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), keepalive: true }).catch(() => {});
   } catch {} };
@@ -966,6 +967,46 @@
   if (pf) pf.addEventListener("submit", (e) => { e.preventDefault(); const v = (pin.value || "").replace(/\D/g, ""); if (!/^[1-9]\d{5}$/.test(v)) { pout.textContent = "Enter a valid 6-digit pincode."; return; } pout.textContent = ""; try { localStorage.setItem("bk_pin", v); } catch {} paintPdpEta(); });
   try { const sv = localStorage.getItem("bk_pin"); if (sv && pin) pin.value = sv; } catch {}
   document.addEventListener("bk:size", () => { try { paintPdpEta(); } catch {} });
+  // ---------- EVENT DATE CHECK (21 Dec 2026): "Will it arrive before my wedding / event?" – instant, honest answer from the SAME bkEta() numbers ----------
+  // ✅ arrives in time (+ last safe order date) · ⚠️ tight (WhatsApp us first, we confirm honestly) · ❌ too late for this piece. Nothing new is promised.
+  (function eventCheck() {
+    const box = etaEl && etaEl.closest("[data-deliv]");
+    if (!box || !prodE || $("[data-ev]", box)) return;
+    const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const BUF = 2; // keep 2 days spare before the event
+    const wrap = document.createElement("div"); wrap.className = "ev-check"; wrap.setAttribute("data-ev", "");
+    wrap.innerHTML = `<label class="ev-q" for="ev-date">🎉 Need it for a wedding or event? <span>Check your date:</span></label><input id="ev-date" type="date" data-ev-date min="${iso(new Date())}"><p class="ev-out" data-ev-out aria-live="polite" hidden></p>`;
+    box.appendChild(wrap);
+    const inp = $("[data-ev-date]", wrap), out = $("[data-ev-out]", wrap);
+    try { const s = localStorage.getItem("bk_event"); if (s && s >= iso(new Date())) inp.value = s; } catch {}
+    const title = (($("h1", document) || {}).textContent || document.title).replace(/\s+/g, " ").trim();
+    function paint(user) {
+      const v = inp.value; if (!v) { out.hidden = true; return; }
+      const ev = new Date(v + "T12:00:00"); if (isNaN(ev)) return;
+      const proc = ((prodE.dataset.proc || "").match(/(\d+)\D*(\d+)?/) || []).slice(1).filter(Boolean).map(Number);
+      const sel = $(".size.on", prodE), custom = !!sel && isCustom(sel.dataset.size);
+      const e = bkEta(custom, proc), dl = (k) => addWorkD(e.t[k], addWorkD(e.d[k]), e.intl);
+      const best = dl(0), worst = dl(1), days = Math.round((ev - new Date()) / 864e5);
+      const safeBy = new Date(ev); safeBy.setDate(safeBy.getDate() - BUF);
+      let cls, msg;
+      if (worst <= safeBy) {
+        // last order day that still lands (worst case) 2 days before the event
+        let last = new Date(); for (let i = 0; i < 120; i++) { const n = new Date(last); n.setDate(n.getDate() + 1); const w = addWorkD(e.t[1], addWorkD(e.d[1], n), e.intl); if (w > safeBy) break; last = n; }
+        cls = "ok"; msg = `✅ <b>Yes – arrives in time.</b> Est. delivery ${e.range}, before your event on ${fmtEta(ev)}. Order by <b>${fmtEta(last)}</b> to be safe${custom ? " (custom fit)" : ""}.`;
+      } else if (best <= safeBy) {
+        cls = "tight"; msg = `⚠️ <b>Tight.</b> Est. delivery ${e.range} – your event is ${fmtEta(ev)}.${custom ? " A ready size is faster than custom fit." : ""} Message us your date before you order – we tell you honestly if we can make it.`;
+      } else {
+        cls = "no"; msg = `❌ <b>Too close for this piece</b> (est. delivery ${e.range}, event ${fmtEta(ev)}).${custom ? " Try a ready size, or" : ""} Message us – we tell you honestly if anything can still reach you in time.`;
+      }
+      const waTxt = `Hi Bahe Kurtiz! I need "${title}" for an event on ${fmtEta(ev)} (${e.name}). Can you make it? ${location.href}`;
+      out.className = `ev-out ev-${cls}`; out.hidden = false;
+      out.innerHTML = msg + (cls !== "ok" && BK.wa ? ` <a class="link" href="https://wa.me/${String(BK.wa).replace(/\D/g, "")}?text=${encodeURIComponent(waTxt)}" target="_blank" rel="noopener">WhatsApp us →</a>` : "");
+      if (user) { try { localStorage.setItem("bk_event", v); } catch {} try { window.gtag && window.gtag("event", "event_date_check", { result: cls, days_to_event: days, country: e.cc }); } catch {} }
+    }
+    inp.addEventListener("change", () => paint(true));
+    document.addEventListener("bk:size", () => { try { paint(false); } catch {} });
+    paint(false);
+  })();
   // ---------- checkout: type the pincode → city + state fill themselves (India) ----------
   if (co) { const f3 = $("[data-co-form]");
     if (f3?.pincode) {

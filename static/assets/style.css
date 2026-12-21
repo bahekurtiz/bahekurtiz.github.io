@@ -1380,6 +1380,12 @@ html:not(.usd) .cart-perks,html:not(.usd) .potli-note{display:none!important}
 .deliv-box .pin-check{display:block;margin-top:6px}
 .deliv-box .pin-row input{min-height:44px}
 .deliv-box .pin-row .btn{min-height:44px}
+.ev-check{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.ev-q{display:block;font-size:.92rem;font-weight:500;margin:0 0 6px}
+.ev-q span{font-weight:400;color:var(--muted)}
+.ev-check input[type=date]{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;max-width:100%}
+.ev-out{margin:8px 0 0;font-size:.9rem;line-height:1.45;padding:8px 10px;border-radius:8px}
+.ev-ok{background:#eef8f0;color:#1d5a2c}.ev-tight{background:#fff6e5;color:#6b4a00}.ev-no{background:#fdeeee;color:#7a1f1f}
 .size.size-custom{min-width:auto;font-size:.85rem;border-style:dashed;border-color:var(--accent);color:var(--accent-2)}
 .size.size-custom.on{background:var(--accent);border-color:var(--accent);border-style:solid;color:#fff}
 .size-custom-note{margin:10px 0 6px;font-size:.9rem;font-weight:500;color:var(--accent-2)}
