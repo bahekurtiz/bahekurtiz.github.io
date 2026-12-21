@@ -2,11 +2,8 @@
  "date": "2026-12-21",
  "autocomplete": {
   "anarkali suit": {
-   "anarkali suit for women": [
-    "AE",
-    "AU",
-    "GB",
-    "IN",
+   "anarkali suits for women": [
+    "CA",
     "US"
    ],
    "anarkali suit for wedding": [
@@ -46,6 +43,12 @@
     "IN",
     "US"
    ],
+   "anarkali suit for women": [
+    "AE",
+    "AU",
+    "GB",
+    "IN"
+   ],
    "anarkali suit for women party wear": [
     "AE",
     "CA",
@@ -54,19 +57,16 @@
    ],
    "anarkali suit with dupatta": [
     "AE",
-    "GB",
-    "IN"
+    "GB"
    ],
    "anarkali suit for women for wedding": [
     "AE",
-    "GB"
+    "GB",
+    "IN"
    ],
    "anarkali suit for diwali": [
     "GB",
     "IN"
-   ],
-   "anarkali suits for women": [
-    "CA"
    ],
    "anarkali suit india": [
     "AE",
@@ -88,10 +88,14 @@
    "anarkali suit india website": [
     "AU"
    ],
-   "anarkali suit for women under 1000": [
+   "anarkali suits": [
+    "AE"
+   ],
+   "anarkali suit set for women": [
     "IN"
    ],
    "anarkali dresses for women": [
+    "AE",
     "US"
    ],
    "anarkali dress for wedding": [
@@ -125,7 +129,6 @@
     "US"
    ],
    "anarkali dress for women": [
-    "AE",
     "AU",
     "CA",
     "GB",
@@ -134,20 +137,16 @@
    "anarkali dress models": [
     "AU",
     "CA",
-    "GB",
-    "IN"
+    "GB"
    ],
    "anarkali dress with dupatta": [
-    "GB",
-    "IN"
+    "GB"
    ],
    "anarkali dress for women cotton": [
-    "GB",
-    "IN"
+    "GB"
    ],
    "anarkali dress for women under 1000": [
-    "GB",
-    "IN"
+    "GB"
    ],
    "anarkali dress canada": [
     "CA"
@@ -163,14 +162,25 @@
    "anarkali dress wedding": [
     "AU"
    ],
-   "anarkali dress dubai": [
+   "anarkali dress price in india": [
     "AE"
    ],
    "anarkali dress uae": [
     "AE"
    ],
-   "anarkali dress price in india": [
+   "anarkali dress dubai": [
     "AE"
+   ],
+   "anarkali dresses": [
+    "AE"
+   ],
+   "anarkali dress for wedding function": [
+    "AE",
+    "AU",
+    "CA",
+    "GB",
+    "IN",
+    "US"
    ],
    "anarkali for wedding guest": [
     "AE",
@@ -183,6 +193,7 @@
    "anarkali for wedding function": [
     "AE",
     "AU",
+    "CA",
     "GB",
     "IN",
     "US"
@@ -218,21 +229,11 @@
     "GB",
     "IN",
     "US"
-   ],
-   "anarkali dress for wedding function": [
-    "AE",
-    "AU",
-    "CA",
-    "GB",
-    "IN",
-    "US"
-   ],
-   "suits for wedding in india": [
-    "CA"
    ]
   },
   "kurta set for women": {
    "kurta set for women in india": [
+    "AE",
     "US"
    ],
    "kurta set for women in usa": [
@@ -275,8 +276,7 @@
     "IN"
    ],
    "kurta set for women for diwali": [
-    "GB",
-    "IN"
+    "GB"
    ],
    "kurta set for women under 1000": [
     "GB",
@@ -286,7 +286,6 @@
     "CA"
    ],
    "kurta set for women india": [
-    "AE",
     "AU",
     "CA"
    ],
@@ -297,11 +296,14 @@
    "kurta set for women australia": [
     "AU"
    ],
+   "kurta set for women melbourne": [
+    "AU"
+   ],
    "kurta set for women sydney": [
     "AU"
    ],
-   "kurta set for women melbourne": [
-    "AU"
+   "kurta set for women kerala": [
+    "AE"
    ],
    "kurta set for women dubai": [
     "AE"
@@ -309,11 +311,10 @@
    "kurta set for women uae": [
     "AE"
    ],
-   "kurta set for women kerala": [
-    "AE"
+   "kurta set for women diwali": [
+    "IN"
    ],
    "kurta set for women": [
-    "AE",
     "AU",
     "CA",
     "GB",
@@ -321,6 +322,7 @@
     "US"
    ],
    "kurta sets for women india": [
+    "AE",
     "US"
    ],
    "kurta sets india": [
@@ -337,17 +339,26 @@
     "IN"
    ],
    "kurta set under 500": [
-    "GB",
-    "IN"
+    "GB"
    ],
    "kurta set australia": [
     "AU"
    ],
    "kurta set india": [
+    "AE",
     "AU"
    ],
    "kurta set in dubai": [
     "AE"
+   ],
+   "kurta set women": [
+    "AE"
+   ],
+   "kurta sets online": [
+    "AE"
+   ],
+   "kurta set with dupatta under 500": [
+    "IN"
    ],
    "kurta pant dupatta set for women": [
     "AE",
@@ -381,13 +392,15 @@
     "IN",
     "US"
    ],
+   "kurta pant dupatta set under 400": [
+    "US"
+   ],
    "kurta pant dupatta set for women cotton": [
     "AE",
     "AU",
     "CA",
     "GB",
-    "IN",
-    "US"
+    "IN"
    ]
   },
   "co-ord set": {
@@ -411,6 +424,7 @@
     "AE",
     "AU",
     "CA",
+    "GB",
     "IN",
     "US"
    ],
@@ -519,15 +533,15 @@
     "GB",
     "US"
    ],
-   "indian wedding guest outfits for women": [
-    "US"
-   ],
    "indian wedding guest outfits 2026": [
     "AE",
     "AU",
     "CA",
     "GB",
     "IN",
+    "US"
+   ],
+   "indian wedding guest outfits for women": [
     "US"
    ],
    "indian wedding guest outfits rental": [
@@ -594,15 +608,7 @@
    "indian wedding guest outfits 2023": [
     "IN"
    ],
-   "what to wear to an indian wedding as a white woman": [
-    "AE",
-    "AU",
-    "CA",
-    "GB",
-    "IN",
-    "US"
-   ],
-   "what to wear to an indian wedding as a guest female": [
+   "what to wear to an indian wedding as a male guest": [
     "AE",
     "AU",
     "CA",
@@ -618,7 +624,10 @@
     "IN",
     "US"
    ],
-   "what to wear to an indian wedding as a male guest": [
+   "what to wear to an indian wedding as a female guest": [
+    "US"
+   ],
+   "what to wear to an indian wedding as a white woman": [
     "AE",
     "AU",
     "CA",
@@ -629,7 +638,6 @@
    "what to wear to an indian wedding as a guest": [
     "AE",
     "AU",
-    "CA",
     "GB",
     "US"
    ],
@@ -658,8 +666,15 @@
     "US"
    ],
    "what to wear to an indian wedding reception as a guest": [
+    "CA",
     "IN",
     "US"
+   ],
+   "what to wear to an indian wedding as a guest female": [
+    "AE",
+    "AU",
+    "GB",
+    "IN"
    ],
    "what to wear to an indian wedding as a western guest": [
     "AE",
@@ -668,6 +683,7 @@
     "GB"
    ],
    "what to wear to an indian wedding reception as a male guest": [
+    "CA",
     "IN"
    ],
    "indian wedding guest dresses": [
@@ -742,23 +758,6 @@
   },
   "mehendi outfit": {
    "mehendi outfits": [
-    "AE",
-    "AU",
-    "CA",
-    "GB",
-    "IN",
-    "US"
-   ],
-   "mehendi outfits for bride": [
-    "AE",
-    "AU",
-    "CA",
-    "GB",
-    "IN",
-    "US"
-   ],
-   "mehendi outfits for guests": [
-    "AE",
     "AU",
     "CA",
     "GB",
@@ -766,6 +765,17 @@
     "US"
    ],
    "mehendi outfits for women": [
+    "AE",
+    "AU",
+    "CA",
+    "GB",
+    "IN",
+    "US"
+   ],
+   "mehendi outfit for bride": [
+    "US"
+   ],
+   "mehendi outfits for guests": [
     "AE",
     "AU",
     "CA",
@@ -783,7 +793,6 @@
    ],
    "mehendi outfit ideas": [
     "AU",
-    "IN",
     "US"
    ],
    "mehendi outfit for groom": [
@@ -805,6 +814,13 @@
    "mehendi outfit colors": [
     "US"
    ],
+   "mehendi outfits for bride": [
+    "AE",
+    "AU",
+    "CA",
+    "GB",
+    "IN"
+   ],
    "mehendi outfits for bride sister": [
     "AE",
     "CA",
@@ -823,76 +839,72 @@
     "AU",
     "CA",
     "GB",
-    "IN"
+    "IN",
+    "US"
    ],
    "mehndi outfits for guests pakistani": [
     "AE",
     "AU",
     "CA",
     "GB",
-    "IN"
+    "IN",
+    "US"
    ],
    "mehndi outfits for guests uk": [
     "AE",
     "AU",
     "CA",
     "GB",
-    "IN"
+    "IN",
+    "US"
    ],
    "mehndi dress for guest": [
-    "AE",
     "AU",
     "CA",
     "GB",
-    "IN"
+    "IN",
+    "US"
    ],
    "mehendi outfit for guest": [
     "AE",
     "AU",
     "CA",
     "GB",
-    "IN"
+    "IN",
+    "US"
    ],
    "mehndi clothes for guests": [
     "AE",
     "AU",
     "CA",
     "GB",
-    "IN"
+    "IN",
+    "US"
    ],
    "mehndi outfit ideas for guests": [
     "AE",
     "AU",
     "CA",
     "GB",
-    "IN"
+    "IN",
+    "US"
    ],
    "mehndi outfit for wedding guest": [
-    "AE",
     "AU",
     "CA",
     "GB",
-    "IN"
+    "IN",
+    "US"
+   ],
+   "mehndi outfits for guests female": [
+    "AE"
+   ],
+   "mehndi attire for guests": [
+    "AE"
    ]
   },
   "haldi outfit": {
    "haldi outfits": [
-    "AE",
-    "CA",
-    "GB",
-    "IN",
-    "US"
-   ],
-   "haldi outfits for women": [
-    "AU",
-    "CA",
-    "GB",
-    "IN",
-    "US"
-   ],
-   "haldi outfits for bride": [
-    "AU",
-    "CA",
     "GB",
     "IN",
     "US"
@@ -901,6 +913,11 @@
     "AE",
     "AU",
     "CA",
+    "GB",
+    "US"
+   ],
+   "haldi outfit bride": [
+    "GB",
     "US"
    ],
    "haldi outfits for groom": [
@@ -919,12 +936,13 @@
     "US"
    ],
    "haldi outfits for bride and groom": [
-    "AE",
     "GB",
-    "IN",
     "US"
    ],
    "haldi outfits for women guests": [
+    "US"
+   ],
+   "haldi outfits for women india": [
     "US"
    ],
    "haldi outfit for groom": [
@@ -938,13 +956,28 @@
     "GB",
     "IN"
    ],
-   "haldi outfit ideas for bride": [
-    "CA",
+   "haldi outfits for bride sister": [
     "GB",
     "IN"
    ],
+   "haldi outfits for bride": [
+    "AU",
+    "CA",
+    "IN"
+   ],
+   "haldi outfit women": [
+    "CA"
+   ],
    "haldi outfits india": [
     "CA"
+   ],
+   "haldi outfit ideas for bride": [
+    "CA",
+    "IN"
+   ],
+   "haldi outfits for women": [
+    "AU",
+    "IN"
    ],
    "haldi outfits for bridesmaids": [
     "AE",
@@ -953,11 +986,22 @@
    "haldi outfit inspo": [
     "AU"
    ],
+   "haldi outfit for bride": [
+    "AE"
+   ],
+   "haldi outfit for women": [
+    "AE"
+   ],
    "haldi outfit ideas for women": [
     "AE"
    ],
-   "haldi outfits for bride sister": [
-    "AE"
+   "haldi outfit for guest women": [
+    "AE",
+    "AU",
+    "CA",
+    "GB",
+    "IN",
+    "US"
    ],
    "haldi outfits for guests female": [
     "AE",
@@ -968,6 +1012,14 @@
     "US"
    ],
    "haldi outfits for guests male": [
+    "AE",
+    "AU",
+    "CA",
+    "GB",
+    "IN",
+    "US"
+   ],
+   "haldi outfits for guests pinterest": [
     "AE",
     "AU",
     "CA",
@@ -999,6 +1051,14 @@
     "IN",
     "US"
    ],
+   "haldi dress for guest": [
+    "AE",
+    "AU",
+    "CA",
+    "GB",
+    "IN",
+    "US"
+   ],
    "haldi dress for guest women": [
     "AE",
     "AU",
@@ -1006,38 +1066,10 @@
     "GB",
     "IN",
     "US"
-   ],
-   "haldi attire for guests": [
-    "US"
-   ],
-   "haldi outfit for wedding guest": [
-    "US"
-   ],
-   "haldi outfit for guest women": [
-    "AE",
-    "AU",
-    "CA",
-    "GB",
-    "IN"
-   ],
-   "haldi outfits for guests pinterest": [
-    "AE",
-    "AU",
-    "CA",
-    "GB",
-    "IN"
-   ],
-   "haldi dress for guest": [
-    "AE",
-    "AU",
-    "CA",
-    "GB",
-    "IN"
    ]
   },
   "sangeet outfit": {
    "sangeet outfits": [
-    "AE",
     "AU",
     "CA",
     "GB",
@@ -1045,7 +1077,6 @@
     "US"
    ],
    "sangeet outfits for women": [
-    "AE",
     "AU",
     "CA",
     "GB",
@@ -1105,11 +1136,16 @@
     "AE",
     "AU",
     "CA",
-    "GB",
-    "IN"
+    "GB"
    ],
    "sangeet outfit for bride": [
     "CA"
+   ],
+   "sangeet outfit for women": [
+    "AE"
+   ],
+   "sangeet outfit ideas for women": [
+    "IN"
    ]
   },
   "private label kurti": {
@@ -1193,6 +1229,9 @@
     "IN",
     "US"
    ],
+   "best private label clothing manufacturers india": [
+    "AU"
+   ],
    "kurti manufacturer in jaipur": [
     "AE",
     "AU",
@@ -1221,7 +1260,6 @@
   "kurti wholesale": {
    "kurti wholesale market": [
     "AE",
-    "AU",
     "CA",
     "GB",
     "IN",
@@ -1232,8 +1270,16 @@
     "AU",
     "CA",
     "GB",
-    "IN",
     "US"
+   ],
+   "kurti wholesale price": [
+    "IN"
+   ],
+   "kurti wholesale jaipur": [
+    "IN"
+   ],
+   "kurti wholesale online": [
+    "IN"
    ],
    "wholesale indian clothing suppliers in usa": [
     "AE",
@@ -1324,6 +1370,7 @@
     "US"
    ],
    "jaipur kurti wholesale online": [
+    "AE",
     "AU",
     "CA",
     "GB",
@@ -1331,6 +1378,7 @@
     "US"
    ],
    "jaipur kurti wholesale online shopping": [
+    "AE",
     "AU",
     "CA",
     "GB",
@@ -1368,12 +1416,6 @@
     "GB",
     "IN",
     "US"
-   ],
-   "jaipur kurti wholesale price": [
-    "AE"
-   ],
-   "jaipuri kurti wholesale market": [
-    "AE"
    ]
   },
   "indian clothes usa": {
@@ -1452,6 +1494,7 @@
    "indian clothing store online usa": [
     "AE",
     "AU",
+    "CA",
     "GB",
     "IN",
     "US"
@@ -1491,6 +1534,7 @@
    "best online indian clothing stores usa": [
     "AE",
     "AU",
+    "CA",
     "GB",
     "IN",
     "US"
@@ -1510,15 +1554,6 @@
     "GB",
     "IN",
     "US"
-   ],
-   "indian clothing shop in usa": [
-    "CA"
-   ],
-   "indian clothing store us": [
-    "CA"
-   ],
-   "indian clothing stores in usa online": [
-    "CA"
    ]
   },
   "indian clothes uk": {
@@ -1573,6 +1608,7 @@
    "indian dress online uk": [
     "AE",
     "AU",
+    "CA",
     "GB",
     "IN",
     "US"
@@ -1580,6 +1616,7 @@
    "indian wear online uk": [
     "AE",
     "AU",
+    "CA",
     "GB",
     "IN",
     "US"
@@ -1587,25 +1624,15 @@
    "indian clothes uk online shopping": [
     "AE",
     "AU",
+    "CA",
     "GB",
     "IN",
     "US"
-   ],
-   "indian clothes website uk": [
-    "AE",
-    "CA"
-   ],
-   "indian suits online uk next day delivery": [
-    "CA"
-   ],
-   "indian fashion online uk": [
-    "CA"
    ],
    "indian dress shop uk": [
     "AE",
     "AU",
     "CA",
-    "GB",
     "IN",
     "US"
    ],
@@ -1629,7 +1656,6 @@
     "AE",
     "AU",
     "CA",
-    "GB",
     "IN",
     "US"
    ],
@@ -1672,6 +1698,12 @@
     "GB",
     "IN",
     "US"
+   ],
+   "indian clothes shops in birmingham uk": [
+    "GB"
+   ],
+   "indian clothes shops in manchester uk": [
+    "GB"
    ]
   },
   "indian clothes uae": {
@@ -1688,51 +1720,58 @@
     "AU",
     "CA",
     "GB",
-    "IN"
+    "IN",
+    "US"
    ],
    "indian clothes dubai hills mall": [
     "AE",
     "AU",
     "CA",
     "GB",
-    "IN"
+    "IN",
+    "US"
    ],
    "indian wear dubai": [
     "AE",
     "AU",
     "CA",
     "GB",
-    "IN"
+    "IN",
+    "US"
    ],
    "indian outfits dubai": [
     "AE",
     "AU",
     "CA",
-    "GB"
+    "IN",
+    "US"
    ],
    "indian store dubai": [
     "AE",
     "AU",
     "CA",
     "GB",
-    "IN"
+    "IN",
+    "US"
    ],
    "indian dresses dubai": [
     "AE",
     "AU",
     "CA",
     "GB",
-    "IN"
+    "IN",
+    "US"
    ],
    "indian suits dubai": [
     "AE",
     "AU",
     "CA",
     "GB",
-    "IN"
+    "IN",
+    "US"
    ],
    "indian fashion dubai": [
-    "IN"
+    "GB"
    ]
   },
   "indian clothes canada": {
@@ -1755,6 +1794,7 @@
    "indian wear online canada": [
     "AE",
     "AU",
+    "CA",
     "GB",
     "IN",
     "US"
@@ -1762,6 +1802,7 @@
    "indian dresses online canada": [
     "AE",
     "AU",
+    "CA",
     "GB",
     "IN",
     "US"
@@ -1769,6 +1810,7 @@
    "indian outfits online canada": [
     "AE",
     "AU",
+    "CA",
     "GB",
     "IN",
     "US"
@@ -1784,6 +1826,7 @@
    "buy indian clothes online canada": [
     "AE",
     "AU",
+    "CA",
     "GB",
     "IN",
     "US"
@@ -1803,18 +1846,6 @@
     "GB",
     "IN",
     "US"
-   ],
-   "indian clothes online shopping canada": [
-    "CA"
-   ],
-   "order indian clothes online canada": [
-    "CA"
-   ],
-   "buy indian suits online canada": [
-    "CA"
-   ],
-   "buy indian wear online canada": [
-    "CA"
    ],
    "punjabi suits online canada with price": [
     "AE",
@@ -1871,6 +1902,12 @@
     "GB",
     "IN",
     "US"
+   ],
+   "punjabi suits online shopping canada": [
+    "IN"
+   ],
+   "buy punjabi suits online canada": [
+    "IN"
    ]
   },
   "indian clothes australia": {
@@ -1990,6 +2027,7 @@
    ],
    "block print examples": [
     "AE",
+    "AU",
     "CA",
     "GB",
     "IN",
@@ -1997,6 +2035,7 @@
    ],
    "block print names": [
     "AE",
+    "AU",
     "CA",
     "GB",
     "IN",
@@ -2004,6 +2043,7 @@
    ],
    "block print means": [
     "AE",
+    "AU",
     "CA",
     "GB",
     "IN",
@@ -2082,6 +2122,7 @@
     "US"
    ],
    "jaipuri kurti for women": [
+    "AE",
     "AU",
     "CA",
     "GB",
@@ -2097,6 +2138,7 @@
     "US"
    ],
    "jaipuri kurti set for women": [
+    "AE",
     "AU",
     "CA",
     "GB",
@@ -2112,6 +2154,7 @@
     "US"
    ],
    "jaipuri kurti store": [
+    "AE",
     "AU",
     "CA",
     "GB",
@@ -2123,10 +2166,10 @@
     "AU",
     "CA",
     "GB",
-    "IN",
     "US"
    ],
    "jaipuri kurti online": [
+    "AE",
     "AU",
     "CA",
     "GB",
@@ -2134,6 +2177,7 @@
     "US"
    ],
    "jaipuri kurti set with dupatta": [
+    "AE",
     "AU",
     "CA",
     "GB",
@@ -2141,13 +2185,7 @@
     "US"
    ],
    "jaipuri kurti short": [
-    "AE"
-   ],
-   "jaipuri kurti wale": [
-    "AE"
-   ],
-   "jaipuri kurti wholesale": [
-    "AE"
+    "IN"
    ]
   },
   "indian size chart": {
@@ -2192,7 +2230,6 @@
     "US"
    ],
    "indian clothing sizes": [
-    "AE",
     "AU",
     "CA",
     "GB",
@@ -2232,12 +2269,17 @@
     "US"
    ],
    "indian clothing size chart to uk": [
-    "AE",
     "AU",
     "CA",
     "GB",
     "IN",
     "US"
+   ],
+   "indian women clothing size": [
+    "AE"
+   ],
+   "indian clothing size guide": [
+    "AE"
    ],
    "kurta size chart women": [
     "AE",
@@ -2439,10 +2481,10 @@
    "white linen dress midi": [
     "AU"
    ],
-   "white linen dress kmart": [
+   "white linen dress target": [
     "AU"
    ],
-   "white linen dress target": [
+   "white linen dress kmart": [
     "AU"
    ],
    "white linen dress for women": [
@@ -2482,6 +2524,22 @@
     "IN",
     "US"
    ],
+   "velvet anarkali suit with dupatta": [
+    "AE",
+    "AU",
+    "CA",
+    "GB",
+    "IN",
+    "US"
+   ],
+   "velvet anarkali kurta set": [
+    "AE",
+    "AU",
+    "CA",
+    "GB",
+    "IN",
+    "US"
+   ],
    "velvet anarkali frock": [
     "AE",
     "AU",
@@ -2494,27 +2552,12 @@
     "AU",
     "CA",
     "GB",
-    "IN",
     "US"
    ],
-   "velvet anarkali gown": [
-    "US"
-   ],
-   "velvet anarkali suit for wedding": [
-    "US"
-   ],
-   "velvet anarkali suit with dupatta": [
-    "AE",
-    "AU",
-    "CA",
-    "GB",
+   "velvet anarkali for women": [
     "IN"
    ],
-   "velvet anarkali kurta set": [
-    "AE",
-    "AU",
-    "CA",
-    "GB",
+   "velvet anarkali suit for wedding": [
     "IN"
    ],
    "velvet anarkali design": [
@@ -2551,24 +2594,21 @@
     "AU",
     "CA",
     "GB",
-    "IN",
-    "US"
+    "IN"
    ],
    "short kurti for jeans under 200": [
     "AE",
     "AU",
     "CA",
     "GB",
-    "IN",
-    "US"
+    "IN"
    ],
    "short kurti for jeans pinterest": [
     "AE",
     "AU",
     "CA",
     "GB",
-    "IN",
-    "US"
+    "IN"
    ],
    "cotton tunic tops for women": [
     "AE",
@@ -2662,6 +2702,7 @@
    ],
    "plus size indian outfits uk": [
     "AE",
+    "AU",
     "CA",
     "GB",
     "IN",
@@ -2669,6 +2710,7 @@
    ],
    "plus size indian outfits canada": [
     "AE",
+    "AU",
     "CA",
     "GB",
     "IN",
@@ -2676,6 +2718,7 @@
    ],
    "plus size indian outfit ideas": [
     "AE",
+    "AU",
     "CA",
     "GB",
     "IN",
@@ -2683,6 +2726,7 @@
    ],
    "plus size outfits india": [
     "AE",
+    "AU",
     "CA",
     "GB",
     "IN",
@@ -2690,6 +2734,7 @@
    ],
    "plus size indian clothing": [
     "AE",
+    "AU",
     "CA",
     "GB",
     "IN",
@@ -2697,6 +2742,7 @@
    ],
    "plus size indian wear": [
     "AE",
+    "AU",
     "CA",
     "GB",
     "IN",
@@ -2924,6 +2970,7 @@
    "eid dress for women 2026": [
     "AE",
     "AU",
+    "CA",
     "GB",
     "IN",
     "US"
@@ -2931,6 +2978,7 @@
    "eid dress for women under 1000": [
     "AE",
     "AU",
+    "CA",
     "GB",
     "IN",
     "US"
@@ -2950,12 +2998,6 @@
     "GB",
     "IN",
     "US"
-   ],
-   "eid dress for women pinterest": [
-    "CA"
-   ],
-   "eid dress for women simple": [
-    "CA"
    ]
   },
   "holi outfit": {
@@ -3231,15 +3273,466 @@
   }
  },
  "autocomplete_errors": 0,
- "trends": {},
- "trends_note": "trends stopped at US: The request failed: Google returned a response with code 429",
+ "trends": {
+  "anarkali suit": {
+   "US": {
+    "last4": 122,
+    "prev4": 198,
+    "change": -0.38
+   },
+   "GB": {
+    "last4": 167,
+    "prev4": 238,
+    "change": -0.3
+   },
+   "CA": {
+    "last4": 72,
+    "prev4": 79,
+    "change": -0.09
+   },
+   "AE": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "IN": {
+    "last4": 142,
+    "prev4": 150,
+    "change": -0.05
+   }
+  },
+  "kurta set for women": {
+   "US": {
+    "last4": 220,
+    "prev4": 190,
+    "change": 0.16
+   },
+   "GB": {
+    "last4": 64,
+    "prev4": 58,
+    "change": 0.1
+   },
+   "CA": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "AE": {
+    "last4": 100,
+    "prev4": 0,
+    "change": null
+   },
+   "IN": {
+    "last4": 197,
+    "prev4": 206,
+    "change": -0.04
+   }
+  },
+  "co ord set indian": {
+   "US": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "GB": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "CA": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "AE": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "IN": {
+    "last4": 0,
+    "prev4": 1,
+    "change": -1.0
+   }
+  },
+  "indian wedding guest outfit": {
+   "US": {
+    "last4": 50,
+    "prev4": 0,
+    "change": null
+   },
+   "GB": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "CA": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "AE": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "IN": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   }
+  },
+  "mehendi outfit": {
+   "US": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "GB": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "CA": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "AE": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "IN": {
+    "last4": 8,
+    "prev4": 8,
+    "change": 0.0
+   }
+  },
+  "haldi outfit": {
+   "US": {
+    "last4": 120,
+    "prev4": 275,
+    "change": -0.56
+   },
+   "GB": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "IN": {
+    "last4": 184,
+    "prev4": 199,
+    "change": -0.08
+   }
+  },
+  "sangeet outfit": {
+   "US": {
+    "last4": 0,
+    "prev4": 228,
+    "change": -1.0
+   },
+   "GB": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "IN": {
+    "last4": 82,
+    "prev4": 70,
+    "change": 0.17
+   }
+  },
+  "private label kurti": {
+   "US": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "GB": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "IN": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   }
+  },
+  "kurti wholesale": {
+   "US": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "GB": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "IN": {
+    "last4": 31,
+    "prev4": 31,
+    "change": 0.0
+   }
+  },
+  "indian clothes online usa": {
+   "US": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "GB": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "IN": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   }
+  },
+  "indian size chart": {
+   "US": {
+    "last4": 0,
+    "prev4": 2,
+    "change": -1.0
+   },
+   "GB": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "AU": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "IN": {
+    "last4": 65,
+    "prev4": 71,
+    "change": -0.08
+   }
+  },
+  "linen midi dress": {
+   "US": {
+    "last4": 33,
+    "prev4": 28,
+    "change": 0.18
+   },
+   "GB": {
+    "last4": 22,
+    "prev4": 23,
+    "change": -0.04
+   },
+   "AU": {
+    "last4": 176,
+    "prev4": 178,
+    "change": -0.01
+   },
+   "IN": {
+    "last4": 5,
+    "prev4": 0,
+    "change": null
+   }
+  },
+  "velvet anarkali": {
+   "US": {
+    "last4": 2,
+    "prev4": 0,
+    "change": null
+   },
+   "GB": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "AU": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "IN": {
+    "last4": 94,
+    "prev4": 114,
+    "change": -0.18
+   }
+  },
+  "short kurti for jeans": {
+   "US": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "GB": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "AU": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "IN": {
+    "last4": 71,
+    "prev4": 69,
+    "change": 0.03
+   }
+  },
+  "plus size indian outfits": {
+   "US": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "GB": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "AU": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "IN": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   }
+  },
+  "lohri outfit": {
+   "US": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "GB": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "IN": {
+    "last4": 25,
+    "prev4": 44,
+    "change": -0.43
+   }
+  },
+  "eid outfit": {
+   "US": {
+    "last4": 0,
+    "prev4": 100,
+    "change": -1.0
+   },
+   "GB": {
+    "last4": 100,
+    "prev4": 168,
+    "change": -0.4
+   },
+   "IN": {
+    "last4": 14,
+    "prev4": 22,
+    "change": -0.36
+   }
+  },
+  "holi outfit": {
+   "US": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "GB": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "IN": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   }
+  },
+  "office wear kurta set": {
+   "US": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "GB": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "IN": {
+    "last4": 76,
+    "prev4": 81,
+    "change": -0.06
+   }
+  },
+  "custom stitched salwar kameez": {
+   "US": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "GB": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   },
+   "IN": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   }
+  },
+  "indian clothes online uk": {
+   "IN": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   }
+  },
+  "indian clothes dubai": {
+   "IN": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   }
+  },
+  "indian clothes online canada": {
+   "IN": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   }
+  },
+  "indian clothes online australia": {
+   "IN": {
+    "last4": 0,
+    "prev4": 0,
+    "change": null
+   }
+  },
+  "block print kurta": {
+   "IN": {
+    "last4": 149,
+    "prev4": 49,
+    "change": 2.04
+   }
+  }
+ },
+ "trends_note": "",
  "reddit_titles": {},
  "reddit_note": "reddit: HTTP Error 403: Blocked",
  "ranking": [
   {
    "topic": "anarkali suit",
-   "score": 65,
-   "suggestions": 47,
+   "score": 66,
+   "suggestions": 48,
    "countries": [
     "AE",
     "AU",
@@ -3248,7 +3741,7 @@
     "IN",
     "US"
    ],
-   "country_only": "US+6, AU+6, CA+4, AE+3, IN+1",
+   "country_only": "AU+6, US+5, AE+5, GB+3, CA+2, IN+1",
    "trend_up": [],
    "reddit_titles": 0,
    "our_products": 16,
@@ -3258,17 +3751,17 @@
    ],
    "top_suggestions": [
     "anarkali dress design",
+    "anarkali dress for wedding function",
     "anarkali for wedding guest",
+    "anarkali for wedding function",
     "anarkali for wedding party",
-    "anarkali for wedding reception",
-    "anarkali for wedding under 1000",
-    "anarkali for wedding pinterest"
+    "anarkali for wedding reception"
    ]
   },
   {
-   "topic": "wedding guest outfit",
-   "score": 55,
-   "suggestions": 37,
+   "topic": "kurta set for women",
+   "score": 61,
+   "suggestions": 39,
    "countries": [
     "AE",
     "AU",
@@ -3277,7 +3770,38 @@
     "IN",
     "US"
    ],
-   "country_only": "US+4, IN+4, CA+1",
+   "country_only": "AE+6, AU+4, US+3, GB+2, IN+2, CA+1",
+   "trend_up": [
+    "US"
+   ],
+   "reddit_titles": 0,
+   "our_products": 16,
+   "existing_pages": [
+    "/collections/kurta-pant-dupatta-sets/",
+    "/blog/what-is-cutwork-embroidery-how-to-style-an-ivory-cutwork-kurta-set/"
+   ],
+   "top_suggestions": [
+    "kurta set for women under 500",
+    "kurta pant dupatta set for women",
+    "kurta pant dupatta set for women under 500",
+    "kurta pant dupatta set under 500",
+    "kurta pant dupatta set for women party wear",
+    "kurta set for women party wear"
+   ]
+  },
+  {
+   "topic": "wedding guest outfit",
+   "score": 56,
+   "suggestions": 38,
+   "countries": [
+    "AE",
+    "AU",
+    "CA",
+    "GB",
+    "IN",
+    "US"
+   ],
+   "country_only": "US+5, IN+3, CA+1",
    "trend_up": [],
    "reddit_titles": 0,
    "our_products": 23,
@@ -3288,45 +3812,16 @@
    "top_suggestions": [
     "indian wedding guest outfits 2026",
     "indian wedding guest outfits uk",
-    "what to wear to an indian wedding as a white woman",
-    "what to wear to an indian wedding as a guest female",
+    "what to wear to an indian wedding as a male guest",
     "what to wear to an indian wedding as a white person",
-    "what to wear to an indian wedding as a male guest"
-   ]
-  },
-  {
-   "topic": "kurta set for women",
-   "score": 52,
-   "suggestions": 34,
-   "countries": [
-    "AE",
-    "AU",
-    "CA",
-    "GB",
-    "IN",
-    "US"
-   ],
-   "country_only": "AU+5, US+4, AE+4, CA+1",
-   "trend_up": [],
-   "reddit_titles": 0,
-   "our_products": 16,
-   "existing_pages": [
-    "/collections/kurta-pant-dupatta-sets/",
-    "/blog/what-is-cutwork-embroidery-how-to-style-an-ivory-cutwork-kurta-set/"
-   ],
-   "top_suggestions": [
-    "kurta set for women under 500",
-    "kurta set for women",
-    "kurta pant dupatta set for women",
-    "kurta pant dupatta set for women under 500",
-    "kurta pant dupatta set under 500",
-    "kurta pant dupatta set for women party wear"
+    "what to wear to an indian wedding as a white woman",
+    "what to wear to an indian wedding if you're not indian"
    ]
   },
   {
    "topic": "haldi outfit",
-   "score": 46,
-   "suggestions": 28,
+   "score": 49,
+   "suggestions": 31,
    "countries": [
     "AE",
     "AU",
@@ -3335,7 +3830,7 @@
     "IN",
     "US"
    ],
-   "country_only": "US+4, AE+2, CA+1, AU+1",
+   "country_only": "US+3, AE+3, CA+2, AU+1",
    "trend_up": [],
    "reddit_titles": 0,
    "our_products": 7,
@@ -3345,45 +3840,16 @@
    ],
    "top_suggestions": [
     "haldi outfit ideas",
+    "haldi outfit for guest women",
     "haldi outfits for guests female",
     "haldi outfits for guests male",
-    "haldi outfits for guests under 500",
-    "haldi outfits for guests india",
-    "haldi outfits for guests reddit"
-   ]
-  },
-  {
-   "topic": "block print kurta",
-   "score": 46,
-   "suggestions": 28,
-   "countries": [
-    "AE",
-    "AU",
-    "CA",
-    "GB",
-    "IN",
-    "US"
-   ],
-   "country_only": "AE+3",
-   "trend_up": [],
-   "reddit_titles": 0,
-   "our_products": 16,
-   "existing_pages": [
-    "/hand-block-print-kurta-sets/",
-    "/hand-block-print-kurti-manufacturer-jaipur/"
-   ],
-   "top_suggestions": [
-    "block print kurta set",
-    "block print kurta for women",
-    "block print kurta set for women",
-    "block print kurta set with dupatta",
-    "block print kurta design",
-    "hand block print kurta set with dupatta"
+    "haldi outfits for guests pinterest",
+    "haldi outfits for guests under 500"
    ]
   },
   {
    "topic": "linen dress",
-   "score": 45,
+   "score": 49,
    "suggestions": 27,
    "countries": [
     "AE",
@@ -3394,7 +3860,9 @@
     "US"
    ],
    "country_only": "AU+6, US+1, CA+1, IN+1",
-   "trend_up": [],
+   "trend_up": [
+    "US"
+   ],
    "reddit_titles": 0,
    "our_products": 4,
    "existing_pages": [
@@ -3411,9 +3879,9 @@
    ]
   },
   {
-   "topic": "kurti wholesale",
-   "score": 39,
-   "suggestions": 21,
+   "topic": "block print kurta",
+   "score": 48,
+   "suggestions": 26,
    "countries": [
     "AE",
     "AU",
@@ -3422,7 +3890,67 @@
     "IN",
     "US"
    ],
-   "country_only": "AE+2",
+   "country_only": "IN+1",
+   "trend_up": [
+    "IN"
+   ],
+   "reddit_titles": 0,
+   "our_products": 16,
+   "existing_pages": [
+    "/hand-block-print-kurta-sets/",
+    "/hand-block-print-kurti-manufacturer-jaipur/"
+   ],
+   "top_suggestions": [
+    "block print kurta set",
+    "block print kurta for women",
+    "block print kurta set for women",
+    "block print kurta set with dupatta",
+    "block print kurta design",
+    "block print examples"
+   ]
+  },
+  {
+   "topic": "mehendi outfit",
+   "score": 41,
+   "suggestions": 23,
+   "countries": [
+    "AE",
+    "AU",
+    "CA",
+    "GB",
+    "IN",
+    "US"
+   ],
+   "country_only": "US+2, AE+2, AU+1",
+   "trend_up": [],
+   "reddit_titles": 0,
+   "our_products": 17,
+   "existing_pages": [
+    "/occasion/mehndi/",
+    "/blog/what-to-wear-to-a-mehndi-as-a-guest/"
+   ],
+   "top_suggestions": [
+    "mehendi outfits for women",
+    "mehendi outfits for guests",
+    "mehendi outfits for guests female",
+    "mehendi outfit for groom",
+    "mehendi outfits for bridesmaids",
+    "mehndi outfit for guest women"
+   ]
+  },
+  {
+   "topic": "kurti wholesale",
+   "score": 40,
+   "suggestions": 22,
+   "countries": [
+    "AE",
+    "AU",
+    "CA",
+    "GB",
+    "IN",
+    "US"
+   ],
+   "country_only": "IN+3",
    "trend_up": [],
    "reddit_titles": 0,
    "our_products": -1,
@@ -3431,16 +3959,16 @@
     "/blog/jaipur-vs-surat-kurti-wholesale/"
    ],
    "top_suggestions": [
-    "kurti wholesale market",
-    "kurti wholesaler in jaipur",
     "wholesale indian clothing suppliers in usa",
     "wholesale indian clothing suppliers in india",
     "wholesale indian clothing suppliers",
-    "wholesale indian clothing suppliers uk"
+    "wholesale indian clothing suppliers uk",
+    "wholesale indian clothing suppliers in malaysia",
+    "wholesale indian clothing in new jersey"
    ]
   },
   {
-   "topic": "indian clothes uk",
+   "topic": "indian size chart",
    "score": 39,
    "suggestions": 21,
    "countries": [
@@ -3451,7 +3979,36 @@
     "IN",
     "US"
    ],
-   "country_only": "CA+2",
+   "country_only": "AE+2, CA+1, AU+1",
+   "trend_up": [],
+   "reddit_titles": 0,
+   "our_products": 65,
+   "existing_pages": [
+    "/tools/indian-size-converter/",
+    "/blog/kurta-set-as-a-diwali-gift-guide/"
+   ],
+   "top_suggestions": [
+    "indian size chart for women",
+    "indian size chart shirt",
+    "indian size chart for t shirt",
+    "indian size 38 measurements",
+    "indian clothing size chart",
+    "indian clothing size chart women's"
+   ]
+  },
+  {
+   "topic": "indian clothes uk",
+   "score": 38,
+   "suggestions": 20,
+   "countries": [
+    "AE",
+    "AU",
+    "CA",
+    "GB",
+    "IN",
+    "US"
+   ],
+   "country_only": "GB+2",
    "trend_up": [],
    "reddit_titles": 0,
    "our_products": 65,
@@ -3468,9 +4025,9 @@
    ]
   },
   {
-   "topic": "mehendi outfit",
-   "score": 38,
-   "suggestions": 20,
+   "topic": "sangeet outfit",
+   "score": 37,
+   "suggestions": 15,
    "countries": [
     "AE",
     "AU",
@@ -3479,56 +4036,29 @@
     "IN",
     "US"
    ],
-   "country_only": "US+1, AU+1",
-   "trend_up": [],
+   "country_only": "US+4, CA+1, AE+1, IN+1",
+   "trend_up": [
+    "IN"
+   ],
    "reddit_titles": 0,
    "our_products": 17,
    "existing_pages": [
-    "/occasion/mehndi/",
-    "/blog/what-to-wear-to-a-mehndi-as-a-guest/"
+    "/blog/sangeet-outfit-ideas-for-guests/",
+    "/blog/what-to-wear-if-you-are-performing-at-a-sangeet/"
    ],
    "top_suggestions": [
-    "mehendi outfits",
-    "mehendi outfits for bride",
-    "mehendi outfits for guests",
-    "mehendi outfits for women",
-    "mehendi outfits for guests female",
-    "mehendi outfit for groom"
-   ]
-  },
-  {
-   "topic": "indian clothes usa",
-   "score": 38,
-   "suggestions": 20,
-   "countries": [
-    "AE",
-    "AU",
-    "CA",
-    "GB",
-    "IN",
-    "US"
-   ],
-   "country_only": "CA+3",
-   "trend_up": [],
-   "reddit_titles": 0,
-   "our_products": 65,
-   "existing_pages": [
-    "/indian-clothes-online-usa/",
-    "/indian-clothes-online-uk-canada-australia-uae/"
-   ],
-   "top_suggestions": [
-    "indian clothes online usa free shipping",
-    "indian clothes online usa reddit",
-    "indian clothes online usa cheap",
-    "indian clothes online usa sale",
-    "indian dresses online usa",
-    "indian outfits online usa"
+    "sangeet outfits for guests female",
+    "sangeet outfit ideas",
+    "sangeet outfits",
+    "sangeet outfits for women",
+    "sangeet outfits for bride",
+    "sangeet outfit for groom"
    ]
   },
   {
    "topic": "indian clothes canada",
-   "score": 38,
-   "suggestions": 20,
+   "score": 36,
+   "suggestions": 18,
    "countries": [
     "AE",
     "AU",
@@ -3537,7 +4067,7 @@
     "IN",
     "US"
    ],
-   "country_only": "CA+4",
+   "country_only": "IN+2",
    "trend_up": [],
    "reddit_titles": 0,
    "our_products": 65,
@@ -3548,39 +4078,10 @@
    "top_suggestions": [
     "indian clothes online canada reddit",
     "indian suits online canada",
-    "indian clothing website canada",
-    "indian suits website canada",
-    "women's indian clothes online canada",
-    "punjabi suits online canada with price"
-   ]
-  },
-  {
-   "topic": "indian size chart",
-   "score": 37,
-   "suggestions": 19,
-   "countries": [
-    "AE",
-    "AU",
-    "CA",
-    "GB",
-    "IN",
-    "US"
-   ],
-   "country_only": "CA+1, AU+1",
-   "trend_up": [],
-   "reddit_titles": 0,
-   "our_products": 65,
-   "existing_pages": [
-    "/tools/indian-size-converter/",
-    "/blog/kurta-set-as-a-diwali-gift-guide/"
-   ],
-   "top_suggestions": [
-    "indian size chart for women",
-    "indian size chart shirt",
-    "indian size chart for t shirt",
-    "indian size 38 measurements",
-    "indian clothing size chart",
-    "indian clothing sizes"
+    "indian wear online canada",
+    "indian dresses online canada",
+    "indian outfits online canada",
+    "indian clothing website canada"
    ]
   },
   {
@@ -3606,14 +4107,14 @@
    "top_suggestions": [
     "plus size indian outfits for women",
     "plus size indian outfits south africa",
-    "plus size anarkali suit",
-    "plus size anarkali suit for women",
-    "plus size anarkali kurta set",
-    "plus size anarkali party wear"
+    "plus size indian outfits uk",
+    "plus size indian outfits canada",
+    "plus size indian outfit ideas",
+    "plus size outfits india"
    ]
   },
   {
-   "topic": "eid outfit",
+   "topic": "indian clothes usa",
    "score": 35,
    "suggestions": 17,
    "countries": [
@@ -3624,20 +4125,21 @@
     "IN",
     "US"
    ],
-   "country_only": "CA+2, IN+2, US+1",
+   "country_only": "",
    "trend_up": [],
    "reddit_titles": 0,
-   "our_products": 23,
+   "our_products": 65,
    "existing_pages": [
-    "/blog/eid-outfit-ideas-anarkali-and-kurta-sets-abroad/"
+    "/indian-clothes-online-usa/",
+    "/indian-clothes-online-uk-canada-australia-uae/"
    ],
    "top_suggestions": [
-    "eid outfit inspo",
-    "eid outfit ideas",
-    "eid outfit ideas for women",
-    "eid dress for women 2027",
-    "eid dress for women pakistani",
-    "eid dress for women under 500"
+    "indian clothes online usa free shipping",
+    "indian clothes online usa reddit",
+    "indian clothes online usa cheap",
+    "indian clothes online usa sale",
+    "indian dresses online usa",
+    "indian outfits online usa"
    ]
   },
   {
@@ -3663,16 +4165,16 @@
    "top_suggestions": [
     "co ord set indian wear",
     "co ord set indian style",
+    "co ord set indian women",
     "co ord set indian wedding",
     "co ord set indian brand",
-    "co ord set indian party wear",
-    "co ord set indian cotton"
+    "co ord set indian party wear"
    ]
   },
   {
-   "topic": "sangeet outfit",
-   "score": 31,
-   "suggestions": 13,
+   "topic": "eid outfit",
+   "score": 33,
+   "suggestions": 15,
    "countries": [
     "AE",
     "AU",
@@ -3681,27 +4183,26 @@
     "IN",
     "US"
    ],
-   "country_only": "US+4, CA+1",
+   "country_only": "IN+2, US+1",
    "trend_up": [],
    "reddit_titles": 0,
-   "our_products": 17,
+   "our_products": 23,
    "existing_pages": [
-    "/blog/sangeet-outfit-ideas-for-guests/",
-    "/blog/what-to-wear-if-you-are-performing-at-a-sangeet/"
+    "/blog/eid-outfit-ideas-anarkali-and-kurta-sets-abroad/"
    ],
    "top_suggestions": [
-    "sangeet outfits",
-    "sangeet outfits for women",
-    "sangeet outfits for guests female",
-    "sangeet outfit ideas",
-    "sangeet outfits for bride",
-    "sangeet outfit for groom"
+    "eid outfit inspo",
+    "eid outfit ideas",
+    "eid outfit ideas for women",
+    "eid dress for women 2027",
+    "eid dress for women 2026",
+    "eid dress for women under 1000"
    ]
   },
   {
    "topic": "private label kurti",
-   "score": 31,
-   "suggestions": 13,
+   "score": 32,
+   "suggestions": 14,
    "countries": [
     "AE",
     "AU",
@@ -3710,7 +4211,7 @@
     "IN",
     "US"
    ],
-   "country_only": "",
+   "country_only": "AU+1",
    "trend_up": [],
    "reddit_titles": 0,
    "our_products": -1,
@@ -3739,7 +4240,7 @@
     "IN",
     "US"
    ],
-   "country_only": "US+2, IN+1",
+   "country_only": "IN+3",
    "trend_up": [],
    "reddit_titles": 0,
    "our_products": 2,
@@ -3752,8 +4253,8 @@
     "velvet anarkali suit for women",
     "velvet anarkali dress",
     "velvet anarkali suit design",
-    "velvet anarkali suit party wear",
-    "winter velvet suit for women wedding"
+    "velvet anarkali suit with dupatta",
+    "velvet anarkali kurta set"
    ]
   },
   {
@@ -3778,11 +4279,11 @@
    ],
    "top_suggestions": [
     "short kurti for jeans for women",
-    "short kurti for jeans sleeveless",
-    "short kurti for jeans under 200",
-    "short kurti for jeans pinterest",
     "cotton tunic tops for women",
-    "cotton shirt tops for women"
+    "cotton shirt tops for women",
+    "cotton tunic shirts for women",
+    "cotton traders tunic tops",
+    "100 cotton tunic tops for women"
    ]
   },
   {
@@ -3884,7 +4385,7 @@
     "IN",
     "US"
    ],
-   "country_only": "IN+1",
+   "country_only": "GB+1",
    "trend_up": [],
    "reddit_titles": 0,
    "our_products": 65,
