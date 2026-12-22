@@ -1013,7 +1013,7 @@
     if (!look || !body || !/wedding|mehndi|mehendi|sangeet|haldi|reception|engagement|shaadi|anand-karaj|nikah|eid|diwali|navratri|garba|karwa|lohri|pongal|sankranti|holi|teej|festival|party|christmas|new-year/i.test(location.pathname)) return;
     const box = document.createElement("div"); box.className = "ev-check ev-guide"; box.setAttribute("data-ev-guide", "");
     box.innerHTML = `<label class="ev-q" for="evg-date">🎉 When is your event? <span>We tell you the last day to order.</span></label><input id="evg-date" type="date" min="${isoDay(new Date())}"><p class="ev-out" aria-live="polite" hidden></p>`;
-    look.parentNode.insertBefore(box, look);
+    look.parentNode.insertBefore(box, look.nextSibling); // after the photos – photos stay on the first screen (22 Dec)
     const inp = $("input", box), out = $(".ev-out", box);
     try { const s = localStorage.getItem("bk_event"); if (s && s >= isoDay(new Date())) inp.value = s; } catch {}
     const paint = (user) => {
@@ -1030,6 +1030,11 @@
     };
     inp.addEventListener("change", () => paint(true)); paint(false);
   })();
+  // ---------- Clarity dead clicks (22 Dec 2026): the top announcement strip was tapped but did nothing → it now opens the shop (retail) or the wholesale enquiry (B2B / Russia notes) ----------
+  $$(".announce-track").forEach((tr) => { const b2b = /wholesale|private label|bulk/i.test(tr.textContent || ""), to = b2b ? (/^\/wholesale\/?$/.test(location.pathname) ? "#enquiry" : url("wholesale/") + "#enquiry") : url("shop/");
+    tr.style.cursor = "pointer"; tr.setAttribute("role", "link"); tr.setAttribute("tabindex", "0"); tr.setAttribute("aria-label", b2b ? "Wholesale enquiry" : "Shop the collection");
+    const go = (e) => { if (e.target.closest("a,button")) return; if (to.startsWith("#")) { const el = $(to); if (el) el.scrollIntoView({ behavior: "smooth" }); } else location.href = to; };
+    tr.addEventListener("click", go); tr.addEventListener("keydown", (e) => { if (e.key === "Enter") go(e); }); });
   // ---------- checkout: type the pincode → city + state fill themselves (India) ----------
   if (co) { const f3 = $("[data-co-form]");
     if (f3?.pincode) {
@@ -1433,7 +1438,7 @@
 
   // ---------- image zoom (tap a product photo) ----------
   // product photos + photos inside guides (Clarity dead clicks, 26 Nov)
-  $$(".gallery img, .post-body figure:not(.post-pic) img, img.post-cover").forEach((im) => im.addEventListener("click", () => { let d = $("[data-zoom]"); if (!d) { d = document.createElement("dialog"); d.className = "zoom-dlg"; d.dataset.zoom = ""; d.innerHTML = `<button type="button" class="icon-btn zoom-x" aria-label="Close">✕</button><div class="zoom-wrap"><img alt=""></div>`; document.body.appendChild(d); d.addEventListener("click", (e) => { if (e.target.closest(".zoom-x") || e.target === d) d.close(); }); $(".zoom-wrap img", d).addEventListener("click", (e) => e.currentTarget.classList.toggle("big")); }
+  $$(".gallery img, .post-body figure:not(.post-pic) img, img.post-cover, .unit-photos img").forEach((im) => im.addEventListener("click", () => { let d = $("[data-zoom]"); if (!d) { d = document.createElement("dialog"); d.className = "zoom-dlg"; d.dataset.zoom = ""; d.innerHTML = `<button type="button" class="icon-btn zoom-x" aria-label="Close">✕</button><div class="zoom-wrap"><img alt=""></div>`; document.body.appendChild(d); d.addEventListener("click", (e) => { if (e.target.closest(".zoom-x") || e.target === d) d.close(); }); $(".zoom-wrap img", d).addEventListener("click", (e) => e.currentTarget.classList.toggle("big")); }
     const z = $(".zoom-wrap img", d); z.classList.remove("big"); z.src = (im.srcset ? im.srcset.split(",").pop().trim().split(" ")[0] : "") || im.currentSrc || im.src; z.alt = im.alt; d.showModal(); }));
 
   // ---------- speed: Instagram reels load only on tap; hover photo only on mouse devices ----------

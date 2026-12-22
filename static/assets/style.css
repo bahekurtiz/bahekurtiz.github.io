@@ -1900,3 +1900,29 @@ details.fit-promise>summary .fp-t{margin:0;font-size:.85rem}
 }
 .h1-aka{display:block;font-size:.55em;font-weight:500;color:var(--muted,#6b6b6b);margin-top:.25em}
 .thumb img{object-fit:cover}
+/* Clarity quick backs (22 Dec 2026): guide first screen on phones = one-line crumbs + H1 + answer + product photos (WhatsApp float stays) */
+.post>.post-meta{text-align:center;margin:-8px 0 20px}
+@media (max-width:600px){
+  .post>.crumbs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-block:2px}
+  .post>.crumbs a{padding:10px 0}
+  .post-head{margin:2px auto 12px}
+  .post-head .eyebrow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.4em}
+  .post-head h1{font-size:1.75rem;line-height:1.15;margin-bottom:.35em}
+  .post-head .lead{font-size:1rem;margin-bottom:0}
+  .post-answer{font-size:.95rem;line-height:1.5;padding:10px 12px;margin-top:8px}
+  .shop-look{padding:10px 12px;margin-bottom:16px}
+  .shop-look-h{margin-bottom:8px}
+  .shop-look-row{grid-auto-columns:23%;gap:8px}
+  .shop-look-item span{-webkit-line-clamp:1}
+  .post>.post-meta{font-size:.8rem}
+}
+/* /wholesale/ first screen: real product photos next to the WhatsApp button (22 Dec 2026) */
+.b2b-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px;max-width:520px}
+.b2b-strip a{display:block}.b2b-strip img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block}
+.b2b-strip-c{grid-column:1/-1;margin:2px 0 0;font-size:.82rem;color:#cfe0dc}
+@media (max-width:600px){.b2b-hero .hero-cta{display:flex;gap:8px;flex-wrap:nowrap}.b2b-hero .hero-cta .btn{flex:1 1 0;padding-inline:8px;font-size:.78rem;letter-spacing:.06em;min-height:48px;justify-content:center;text-align:center}}
+.story-pic{display:block}
+/* product page: WhatsApp inside the sticky Add-to-Bag bar on phones (the floating circle is hidden there so it never covers the button) – 22 Dec 2026 */
+.sticky-buy .sb-wa{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;margin-left:auto}
+.sticky-buy .sb-wa svg{width:24px;height:24px}
+.sticky-buy>div{flex:1 1 auto}
