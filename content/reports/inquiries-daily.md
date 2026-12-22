@@ -1,6 +1,6 @@
 # Daily inquiries (WhatsApp / quote form / enquiry form)
 
-Updated: 2026-12-22 06:50 IST · Goal: 30–50 international inquiries a day.
+Updated: 2026-12-23 05:18 IST · Goal: 30–50 international inquiries a day.
 
 What counts: a tap on a WhatsApp button to our number, a sent quote form, a sent enquiry form. Country comes from the visitor's connection (Cloudflare). Nothing personal is stored in this report.
 
@@ -10,7 +10,8 @@ Source: Brevo email log (140 emails in 14 days → 61 tagged inquiries + 29 olde
 
 | Day (IST) | WhatsApp | Quote form | Enquiry form | Email tap | Total | International (not India) | Top countries |
 |---|---:|---:|---:|---:|---:|---:|---|
-| 2026-12-22 (today so far) | 0 | 0 | 0 | 0 | 0 | **0** | – |
+| 2026-12-23 (today so far) | 0 | 0 | 0 | 0 | 0 | **0** | – |
+| 2026-12-22 | 0 | 0 | 0 | 0 | 0 | **0** | – |
 | 2026-12-21 | 5 | 0 | 0 | 0 | 5 | **2** | IN 3, SG 2 |
 | 2026-12-20 | 3 | 1 | 0 | 0 | 4 | **3** | IN 1, AU 1, NG 1, AE 1 |
 | 2026-12-19 | 5 | 0 | 0 | 0 | 5 | **1** | IN 4, US 1 |
@@ -23,19 +24,18 @@ Source: Brevo email log (140 emails in 14 days → 61 tagged inquiries + 29 olde
 | 2026-12-12 | 5 | 0 | 0 | 0 | 5 | **2** | IN 3, MU 1, AE 1 |
 | 2026-12-11 | 7 | 0 | 0 | 0 | 7 | **2** | IN 5, AE 2 |
 | 2026-12-10 | 3 | 0 | 0 | 0 | 3 | **2** | IN 1, AU 1, CA 1 |
-| 2026-12-09 | 8 | 0 | 0 | 0 | 8 | **2** | IN 6, AE 1, JP 1 |
 
-## Last 7 full days by country (2026-12-15 → 2026-12-21)
+## Last 7 full days by country (2026-12-16 → 2026-12-22)
 
-All: **51** · International: **22** (≈ 3.1 a day; goal 30–50 a day)
+All: **44** · International: **20** (≈ 2.9 a day; goal 30–50 a day)
 
 | Country | WhatsApp | Quote form | Enquiry form | Email tap | Total |
 |---|---:|---:|---:|---:|---:|
-| India (IN) | 27 | 2 | 0 | 0 | 29 |
+| India (IN) | 23 | 1 | 0 | 0 | 24 |
 | Australia (AU) | 4 | 1 | 0 | 0 | 5 |
-| Malaysia (MY) | 4 | 0 | 0 | 0 | 4 |
-| Singapore (SG) | 3 | 0 | 0 | 0 | 3 |
 | United States (US) | 2 | 1 | 0 | 0 | 3 |
+| Malaysia (MY) | 3 | 0 | 0 | 0 | 3 |
+| Singapore (SG) | 2 | 0 | 0 | 0 | 2 |
 | United Arab Emirates (AE) | 1 | 1 | 0 | 0 | 2 |
 | Nigeria (NG) | 1 | 0 | 0 | 0 | 1 |
 | Norway (NO) | 1 | 0 | 0 | 0 | 1 |
@@ -43,12 +43,12 @@ All: **51** · International: **22** (≈ 3.1 a day; goal 30–50 a day)
 | Germany (DE) | 1 | 0 | 0 | 0 | 1 |
 | South Africa (ZA) | 1 | 0 | 0 | 0 | 1 |
 
-By page type (7 days): B2B / private-label pages 24 · Other pages 19 · Shop & product pages 5 · International pages 3
+By page type (7 days): B2B / private-label pages 20 · Other pages 17 · Shop & product pages 4 · International pages 3
 
 ### Top pages (7 days)
 
-- [/wholesale/](https://bahekurtiz.com/wholesale/) – 18 (IN 12, AU 2, SG 1, AE 1, US 1, DE 1)
-- [/work-with-us/](https://bahekurtiz.com/work-with-us/) – 13 (IN 10, AU 1, US 1, NO 1)
+- [/wholesale/](https://bahekurtiz.com/wholesale/) – 15 (IN 9, AU 2, SG 1, AE 1, US 1, DE 1)
+- [/work-with-us/](https://bahekurtiz.com/work-with-us/) – 12 (IN 9, AU 1, US 1, NO 1)
 - [/private-label-kurti-manufacturer-india/](https://bahekurtiz.com/private-label-kurti-manufacturer-india/) – 4 (IN 2, AE 1, US 1)
 - [/international-shipping/](https://bahekurtiz.com/international-shipping/) – 2 (NP 1, ZA 1)
 - [/shop/](https://bahekurtiz.com/shop/) – 2 (MY 1, AU 1)
