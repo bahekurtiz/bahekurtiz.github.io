@@ -26,6 +26,7 @@
 /blog/diwali-outfits-for-plus-size-women/
 /blog/diwali-party-outfits-for-the-office-usa-uk/
 /blog/diwali-puja-outfit-ideas-for-women/
+/blog/dusty-blue-kurta-set-why-it-suits-everyone-how-to-style/
 /blog/eid-outfit-ideas-anarkali-and-kurta-sets-abroad/
 /blog/emerald-and-bottle-green-outfits-for-indian-weddings/
 /blog/georgette-vs-chiffon-vs-organza/
@@ -240,6 +241,7 @@
 /products/coral-pink-chanderi-hand-embroidered-kurta-pant-dupatta-set/
 /products/coral-pink-hand-block-print-cotton-tunic-top/
 /products/coral-pink-ikat-print-cotton-tunic-top/
+/products/dusty-blue-floral-hand-block-print-cotton-v-neck-kurta-pant-kota-doria-dupatta-set/
 /products/green-embroidered-kurti/
 /products/grey-hand-block-print-cotton-kurta-pant-kota-doria-dupatta-set/
 /products/grey-pink-tie-dye-cotton-kurta-pant-dupatta-set/
@@ -302,10 +304,12 @@
 /ru/
 /shipping/
 /shop/
+/shop/blue-kurta-pant-dupatta-sets/
 /shop/college-tunics/
 /shop/embroidered-anarkali-suits/
 /shop/embroidered-kurta-pant-dupatta-sets/
 /shop/embroidered-tunics/
+/shop/floral-print-kurta-pant-dupatta-sets/
 /shop/gold-anarkali-suits/
 /shop/hand-block-print-kurta-pant-dupatta-sets/
 /shop/pink-kurta-pant-dupatta-sets/
