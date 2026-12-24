@@ -17,7 +17,7 @@
 > **From 29 Dec: 3 new demand pages per week** (6 in DOUBLE MODE) – January weddings, Valentine's, Holi, Eid, summer cotton, private label B2B by country. Upgrade an existing page when one already covers the search; new page only when nothing does and we have real products.
 > **Order tools (21 Dec, never remove):** product page "🎉 Need it for a wedding or event? Check your date" (✅ last safe order day / ⚠️ tight / ❌ too late → WhatsApp) and the same planner on wedding/festival guides above the shop-the-look photos – all from the same delivery numbers (bkEta in static/assets/app.js); the date goes into the order note; GA4 event `event_date_check`.
 > **Clarity fixes (22 Dec, keep):** guide first screen on phones = answer + shop-the-look photos (author line below them); /wholesale/ first screen = WhatsApp + Send requirement + 4 product photos; announcement strip, first-order offer, Myntra rating and homepage story photo are real links; WhatsApp sits inside the product sticky bar. Clarity 13–19 Dec baseline: 557 sessions, dead clicks 8.26%, quick backs 26.75%, scroll 35%, active 47 s – compare in the next Clarity screenshot.
-> Status 21 Dec: ~600/day (last 7–9 days, data 19 Dec) vs padaav 408 → **AHEAD**. DOUBLE MODE is still kept this week (21–27 Dec) on the owner's order (safe – no title changes until 28 Dec).
+> Status 21 Dec: ~600/day (last 7–9 days, data 19 Dec) vs padaav 408 → **AHEAD**. DOUBLE MODE is still kept this week (21–27 Dec) on the owner's order. Title freeze till 28 Dec was lifted by the owner live on 24 Dec for one careful batch (batch 5 in the CTR log) – other titles stay frozen till 28 Dec.
 
 अपनी वेबसाइट: अपना डोमेन, फ़्री होस्टिंग (Cloudflare), एडमिन पैनल, कार्ट, ऑनलाइन पेमेंट (Razorpay), ब्लॉग और सारे सोशल लिंक। COD नहीं है।
 
@@ -275,6 +275,22 @@ Owner खुद post करता है; Claude सिर्फ़ ready-to-pas
 **Baseline:** Search Console data 20 Nov 2026 (`content/keyword-map.json`)। Site CTR उस वक़्त owner के हिसाब से 1.8% था।
 **नापने की तारीख़:** 7 Jan 2027 – हर page के clicks, impressions और CTR देखो, फिर baseline से मिलाओ।
 **नियम:** इन 10 pages का title और description 7 Jan से पहले दोबारा नहीं बदलना।
+
+**24 Dec 2026 – batch 5 (owner live, 24 Dec: "SEO top level, title aur description wahi jo search bar mein likhte hain" – title freeze till 28 Dec owner ne khud tod di; सिर्फ़ वो pages जिनका title 3 हफ़्ते से नहीं बदला; batch 2/3/4 वाले pages नहीं छुए). नापो 14 Jan 2027, तब तक lock:**
+
+| Page | Old title | New title |
+|---|---|---|
+| /blog/what-to-wear-to-a-telugu-wedding-as-a-guest/ | What to Wear to a Telugu Wedding as a Guest \| Bahe Kurtiz | What to Wear to a Telugu Wedding as a Guest (Women, 2027) |
+| /blog/what-to-wear-to-a-marathi-wedding-as-a-guest/ | Marathi Wedding Guest Outfit: What to Wear \| Bahe Kurtiz | Marathi Wedding Guest Outfit: What to Wear to Each Ritual |
+| /blog/indian-wedding-guest-outfits-for-petite-women/ | Indian Wedding Guest Outfits for Petite Women \| Bahe Kurtiz | Indian Wedding Guest Outfits for Petite Women: What Flatters |
+| /blog/modest-hijabi-indian-wedding-guest-outfits/ | Modest & Hijabi Indian Wedding Guest Outfits \| Bahe Kurtiz | Modest Indian Wedding Guest Outfits: Hijab-Friendly Looks |
+| /blog/mother-of-the-bride-outfit-ideas-indian-wedding/ | Mother of the Bride Indian Outfit Ideas \| Bahe Kurtiz | Mother of the Bride Indian Outfit Ideas: Elegant & Comfortable |
+| /blog/indian-wedding-guest-outfits-under-60-dollars/ | Indian Wedding Guest Outfits Under $60 \| Bahe Kurtiz | Indian Wedding Guest Outfits Under $60 – Free Shipping |
+| /blog/one-anarkali-three-wedding-functions-restyle-guide/ | How to Repeat an Outfit at an Indian Wedding \| Bahe Kurtiz | How to Repeat an Outfit at an Indian Wedding: 1 Anarkali, 3 Looks |
+| /blog/what-to-wear-to-an-indian-wedding-in-the-uk/ | Indian Wedding Guest Clothes in the UK: What to Wear | What to Wear to an Indian Wedding in the UK (Winter & Summer) |
+| /products/dusty-blue-…-kota-doria-dupatta-set/ (new 22 Dec) | …Cotton Kurta Set, Kota Dupatta – Aasmani (68 chars) | Dusty Blue Hand Block Print Kurta Set, Kota Dupatta – Aasmani (61) |
+
+Logic: brand name (Google खुद site name दिखाता है) की जगह searcher का phrase / फ़ायदा; descriptions (6 pages) में सिर्फ़ page पर लिखी बातें (prices, free shipping, custom fit)। H1 नहीं बदले। Audit 24 Dec: 324 indexable pages – 0 missing/duplicate title, description, canonical; 1 H1 per page; robots + deploys OK. 23–24 Dec visitor drop = Christmas holidays in USA/UK/Canada (site में कोई गड़बड़ी नहीं मिली).
 
 **17 Dec 2026 – batch 2 (10 guides):**
 
