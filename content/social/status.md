@@ -1,6 +1,6 @@
 # Social kit – status
 
-Updated 2026-12-24 by `scripts/social-kit.py`.
+Updated 2026-12-25 by `scripts/social-kit.py`.
 
 - YouTube Shorts drafts: **66** (`content/social/youtube/`)
 - Instagram captions: **66** (`content/social/instagram/`)
