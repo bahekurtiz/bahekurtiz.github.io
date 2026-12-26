@@ -1961,6 +1961,30 @@ details.fit-promise>summary .fp-t{margin:0;font-size:.85rem}
   .hero-wrap.lux .hero-same .hero-text .lead{display:block!important;font-size:.95rem;max-width:36ch}
   .hero-wrap.lux .hero-same .hero-cta .btn{padding:13px 24px}
 }
+/* owner 26 Dec night: "banner par itna text nahi" – banner = photo + title + one button; proper phone / laptop proportions */
+.hero-wrap.lux .hero-same .hero-text .eyebrow,.hero-wrap.lux .hero-same .hero-text .lead{display:none!important}
+.hero-wrap.lux .hero-same .hero-cta{margin-top:14px}
+@media (max-width:900px){
+  .hero-wrap.lux .hero-same .hero-media img{height:min(125vw,calc(100svh - 200px))!important;min-height:420px;max-height:640px!important}
+  .hero-wrap.lux .hero-same .hero-text,.hero-wrap.lux .hero-same.hero-auto .hero-text{padding:90px 20px 40px!important}
+  .hero-wrap.lux .hero-same .hero-text .h1{font-size:clamp(1.8rem,8vw,2.3rem)!important;margin:0 0 4px}
+}
+@media (min-width:901px){
+  .hero-wrap.lux .hero-same .hero-media{height:min(calc(100vw / 3 * 1.25),calc(100vh - 140px),700px)!important;min-height:440px}
+  .hero-wrap.lux .hero-same .hero-text,.hero-wrap.lux .hero-same.hero-auto .hero-text{padding:120px clamp(22px,2.4vw,40px) clamp(26px,3vw,40px)!important}
+  .hero-wrap.lux .hero-same .hero-text .h1{font-size:clamp(1.6rem,2.2vw,2.4rem)!important;margin:0 0 4px}
+}
+/* owner 26 Dec night: home "simple aur attractive" – brand line = name + one short line + one button */
+.brand-intro.lux-intro .bi-eyebrow,.brand-intro.lux-intro .bi-rule,.brand-intro.lux-intro>p:not(.bi-eyebrow),.brand-intro.lux-intro .bi-cta .btn-ghost{display:none!important}
+.brand-intro.lux-intro{padding:34px 20px 34px!important}
+.lux-intro .bi-sub{text-transform:none!important;letter-spacing:.02em!important;font-size:clamp(.9rem,1.6vw,1rem)!important;margin-top:10px!important}
+.brand-intro.lux-intro .bi-cta{margin-top:20px!important}
+/* home trust box → one quiet line (owner 26 Dec night) */
+.trust-strip.trust-home{border:0!important;background:none!important;padding:8px 0!important;margin:10px auto!important;text-align:center}
+.trust-strip.trust-home .trust-h{display:none}
+.trust-strip.trust-home ul{display:flex!important;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0;padding:0;list-style:none}
+.trust-strip.trust-home li{font-size:.86rem!important}
+.trust-strip.trust-home .trust-note{font-size:.7rem!important;margin:4px 0 0!important;opacity:.8}
 /* brand statement under the banners */
 .brand-intro.lux-intro{padding:52px 20px 48px;background:var(--bg);border-bottom:1px solid var(--line)}
 .lux-intro .bi-eyebrow{font:500 .66rem/1.6 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
