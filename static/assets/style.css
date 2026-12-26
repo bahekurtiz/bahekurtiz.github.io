@@ -1926,3 +1926,57 @@ details.fit-promise>summary .fp-t{margin:0;font-size:.85rem}
 .sticky-buy .sb-wa{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;margin-left:auto}
 .sticky-buy .sb-wa svg{width:24px;height:24px}
 .sticky-buy>div{flex:1 1 auto}
+
+/* ===== LUX home (owner 26 Dec 2026: "website dekhte hi dil khush ho jaaye") – hero first, calm editorial type, no new motion ===== */
+.hero-wrap.lux{background:#140d0b}
+.hero-wrap.lux .hero-same .hero-text .eyebrow{font-family:var(--sans);font-weight:500;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:#ecd39f;margin:0 0 12px;line-height:1.5}
+.hero-wrap.lux .hero-same .hero-text .h1{font-family:var(--serif);font-weight:600;letter-spacing:.01em;line-height:1.02;color:#fff;margin:0 0 10px;text-wrap:balance}
+.hero-wrap.lux .hero-same .hero-text .lead{color:#eee3d6;line-height:1.5;margin:0;text-wrap:pretty}
+.hero-wrap.lux .hero-same .hero-cta{margin-top:20px;gap:10px}
+.hero-wrap.lux .hero-same .hero-cta .btn{background:#fbf7f1;color:#231815;border:1px solid #fbf7f1;border-radius:0;box-shadow:none;font-weight:500;font-size:.72rem;letter-spacing:.24em;padding:14px 26px;min-height:46px;white-space:nowrap}
+.hero-wrap.lux .hero-same .hero-cta .btn:hover{background:transparent;color:#fff}
+.hero-wrap.lux .hero-same .hero-cta .btn-ghost{display:none}
+.hero-wrap.lux .hero-dots button{width:6px;height:6px;background:rgba(255,255,255,.45);box-shadow:none}
+.hero-wrap.lux .hero-dots button.on{width:22px;border-radius:3px;background:#fff}
+@media (max-width:900px){
+  .hero-wrap.lux .hero-same .hero-media{height:auto!important;max-height:none!important;aspect-ratio:auto!important;display:block}
+  .hero-wrap.lux .hero-same .hero-media::before{content:none!important}
+  .hero-wrap.lux .hero-same .hero-media img{display:block;width:100%!important;height:calc(100svh - 176px)!important;min-height:460px;max-height:760px!important;object-fit:cover;object-position:center 16%}
+  .hero-wrap.lux .hero-same .hero-text,.hero-wrap.lux .hero-same.hero-auto .hero-text{position:absolute!important;inset:auto 0 0 0!important;transform:none!important;width:auto!important;height:auto!important;padding:150px 22px 48px!important;text-align:left;background:linear-gradient(180deg,rgba(16,10,8,0) 0%,rgba(16,10,8,.5) 38%,rgba(16,10,8,.9) 100%)!important}
+  .hero-wrap.lux .hero-same .hero-text .h1{font-size:clamp(2.05rem,9vw,2.7rem)!important}
+  .hero-wrap.lux .hero-same .hero-text .lead{display:block!important;font-size:.92rem;max-width:34ch}
+  .hero-wrap.lux:has(.hero-same) .hero-dots{left:22px!important;right:auto!important;bottom:20px!important;top:auto!important;transform:none!important;display:flex}
+  .hero-wrap.lux .hero-same.hero-clean .hero-text{padding:0 22px 48px!important;background:linear-gradient(180deg,rgba(16,10,8,0),rgba(16,10,8,.55))!important}
+}
+@media (min-width:901px){
+  .hero-wrap.lux:has(.hero-same){padding:0!important;background:#140d0b}
+  .hero-wrap.lux:has(.hero-same) .hero-track{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;gap:0!important;max-width:none!important;margin:0!important;transform:none!important}
+  .hero-wrap.lux .hero-track>.hero-slide:nth-child(n+4){display:none!important}
+  .hero-wrap.lux .hero-track>.hero-slide{border-radius:0!important;box-shadow:none!important;min-width:0}
+  .hero-wrap.lux .hero-track>.hero-slide+.hero-slide{border-left:1px solid rgba(255,255,255,.14)}
+  .hero-wrap.lux .hero-same .hero-media{aspect-ratio:auto!important;height:min(calc(100vh - 150px),780px)!important;min-height:520px;max-height:none!important}
+  .hero-wrap.lux .hero-same .hero-media img{object-position:center 16%}
+  .hero-wrap.lux .hero-same .hero-text,.hero-wrap.lux .hero-same.hero-auto .hero-text{inset:auto 0 0 0!important;transform:none!important;width:auto!important;padding:200px clamp(24px,2.6vw,44px) clamp(30px,3.4vw,48px)!important;background:linear-gradient(180deg,rgba(16,10,8,0) 0%,rgba(16,10,8,.45) 40%,rgba(16,10,8,.86) 100%)!important}
+  .hero-wrap.lux .hero-same .hero-text .h1{font-size:clamp(2rem,2.7vw,3rem)!important}
+  .hero-wrap.lux .hero-same .hero-text .lead{display:block!important;font-size:.95rem;max-width:36ch}
+  .hero-wrap.lux .hero-same .hero-cta .btn{padding:13px 24px}
+}
+/* brand statement under the banners */
+.brand-intro.lux-intro{padding:52px 20px 48px;background:var(--bg);border-bottom:1px solid var(--line)}
+.lux-intro .bi-eyebrow{font:500 .66rem/1.6 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.brand-intro.lux-intro h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.3rem,5vw,3.4rem);letter-spacing:.02em;line-height:1;margin:0;color:var(--ink)}
+.lux-intro .bi-sub{display:block;font-family:var(--sans);font-weight:400;font-size:clamp(.72rem,1.4vw,.82rem);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:16px;line-height:1.6}
+.lux-intro .bi-rule{display:block;width:48px;height:1px;background:var(--gold);margin:22px auto 18px;opacity:.7}
+.brand-intro.lux-intro p:not(.bi-eyebrow){font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.2vw,1.35rem);color:#4a3d37;max-width:34ch;line-height:1.45}
+.brand-intro.lux-intro .bi-cta{margin-top:26px;gap:6px 22px;align-items:center}
+.brand-intro.lux-intro .bi-cta .btn:first-child{border-radius:0;font-size:.74rem;letter-spacing:.24em;padding:15px 34px}
+.brand-intro.lux-intro .bi-cta .btn-ghost{background:none;border:0;box-shadow:none;padding:8px 2px;min-height:44px;font-size:.74rem;letter-spacing:.2em;color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px}
+@media (max-width:900px){.brand-intro.lux-intro{padding:40px 22px 36px}.brand-intro.lux-intro .bi-cta .btn:first-child{flex:1 1 100%;max-width:320px}}
+/* header: all 7 menu words fit between logo and icons (they overlapped at 1280–1920, 26 Dec) */
+@media (min-width:1181px){.main-nav{gap:16px!important}.main-nav>a,.main-nav .mega-trigger{letter-spacing:.08em!important;font-size:.72rem!important}}
+@media (min-width:901px) and (max-width:1000px){.main-nav{gap:7px!important}.main-nav>a,.main-nav .mega-trigger{letter-spacing:.02em!important;font-size:.64rem!important}}
+.hero-wrap.lux .hero-dots{gap:7px}
+.brand-intro.lux-intro .bi-eyebrow{margin:0 auto 14px!important;max-width:none!important;text-align:center}
+@media (max-width:900px){.hero-wrap.lux .hero-arrow{display:none!important}}
+/* iPhone SE (320px): sticky Add-to-Bag + ₹ price + WhatsApp fit on one line (₹2,400 pushed the button 3px off screen, 26 Dec) */
+@media (max-width:360px){.sticky-buy{gap:8px;padding-inline:12px}.sticky-buy .btn{padding:12px 14px;letter-spacing:.04em}.sticky-buy .sb-wa{flex-basis:40px;width:40px;height:40px}}
