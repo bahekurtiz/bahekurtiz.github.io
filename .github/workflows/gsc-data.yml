@@ -1,0 +1,27 @@
+# FREE Search Console data for the daily SEO run (owner, 26 Dec 2026: no paid connector).
+# One-time setup by the owner: Google Cloud service account → add its e-mail in Search Console as a Restricted user →
+# paste the JSON key as repo secret GSC_SERVICE_ACCOUNT_JSON. Until then this job exits quietly.
+# Output = artifact "gsc-data" (kept 14 days), never committed to git.
+name: Search Console data
+on:
+  schedule:
+    - cron: "15 5 * * *"   # 10:45 IST, before the 13:07 IST daily SEO run
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q google-auth google-api-python-client
+      - name: Pull summaries
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+        run: python3 .github/scripts/gsc_pull.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gsc-data
+          path: gsc-out/
+          retention-days: 14
+          if-no-files-found: ignore
