@@ -2009,3 +2009,45 @@ body.home .qa-bottom .qa,body.home .qa-bottom>*{border:0!important;background:no
 @media (max-width:900px){.hero-wrap.lux .hero-arrow{display:none!important}}
 /* iPhone SE (320px): sticky Add-to-Bag + ₹ price + WhatsApp fit on one line (₹2,400 pushed the button 3px off screen, 26 Dec) */
 @media (max-width:360px){.sticky-buy{gap:8px;padding-inline:12px}.sticky-buy .btn{padding:12px 14px;letter-spacing:.04em}.sticky-buy .sb-wa{flex-basis:40px;width:40px;height:40px}}
+
+/* ===== LUX 2 (owner 26 Dec 2026: "top brands se bhi next level") – research: top sites keep cards and the buy box quiet:
+   one price, one small note, hairlines instead of coloured boxes, no shouting red. Nothing removed – same facts, calmer look. ===== */
+:root{--sale:#7d2437}
+.sale-x{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;margin-top:2px;font-size:.78rem;color:var(--muted);line-height:1.35}
+.sale-x .sale-fin{color:var(--sale);font-weight:500;font-size:.92rem;letter-spacing:.01em}
+.sale-x .sale-pct{color:var(--sale);font-weight:400}
+.sale-x .sale-end{flex-basis:100%;color:var(--muted);font-size:.72rem;letter-spacing:.02em}
+.card-nm{font-family:var(--sans);font-size:.68rem!important;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)!important;margin:0 0 3px}
+.card-body h3{font-family:var(--sans);font-weight:400;font-size:.9rem;line-height:1.35;color:var(--ink);letter-spacing:.005em}
+.card-price .price{font-weight:500;letter-spacing:.01em}
+.card .card-img{border-radius:0!important}
+.card .badge,.card .card-badge{border-radius:0;font-size:.62rem;letter-spacing:.16em}
+/* product page buy box: one calm column, hairlines between the parts */
+body.pdp .buybox h1{font-weight:600;letter-spacing:.005em}
+body.pdp .pdp-price .price{font-size:1.45rem;font-weight:500;letter-spacing:.01em}
+body.pdp .size-row .size{border-radius:0;border-color:#d9cdbf;font-weight:400;letter-spacing:.04em}
+body.pdp .size-row .size[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+body.pdp .size-row .size-custom{border-style:solid;border-color:var(--gold);color:var(--gold)}
+body.pdp .buy-row .btn{border-radius:0;letter-spacing:.2em;font-size:.8rem;min-height:52px}
+body.pdp .buy-row .btn-dark{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+body.pdp .buy-row .btn-dark:hover{background:var(--ink);color:#fff}
+.pdp-ob{background:none!important;border-radius:0!important;padding:12px 0!important;margin:14px 0 12px!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.86rem;letter-spacing:.01em}
+.welcome-off{border:0!important;border-left:2px solid var(--gold)!important;border-radius:0!important;background:none!important;padding:2px 0 2px 12px!important;margin:16px 0 4px!important;font-size:.88rem!important}
+body.pdp .trust-strip,body.pdp .trust-pdp{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:14px 0!important;margin:18px 0!important;text-align:center}
+body.pdp .trust-strip .trust-h{font-family:var(--sans);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500}
+body.pdp .trust-strip .trust-note{font-size:.72rem!important}
+.deliv-box{border:0!important;border-radius:0!important;background:none!important;padding:4px 0 14px!important;margin:10px 0!important;border-bottom:1px solid var(--line)!important}
+.deliv-box .deliv-eta{font-size:.9rem}
+.pdp-trust{background:none!important;border:0!important;border-radius:0!important;padding:4px 0 14px!important;margin:10px 0!important;border-bottom:1px solid var(--line)!important;display:flex!important;flex-wrap:wrap;gap:6px 18px!important;font-size:.8rem!important;letter-spacing:.02em}
+.pdp-trust li{position:relative;padding-left:12px}
+.pdp-trust li::before{content:"";position:absolute;left:0;top:.6em;width:4px;height:4px;background:var(--gold);transform:rotate(45deg)}
+.fit-promise,details.fit-promise{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:6px 0 10px!important;margin:6px 0!important}
+.fit-promise .fp-h{font-family:var(--sans)!important;font-size:.74rem!important;letter-spacing:.22em!important;text-transform:uppercase;color:var(--ink)!important;font-weight:500!important}
+details.fit-promise>summary .fp-t{font-size:.74rem!important;letter-spacing:.04em!important;text-transform:none!important;color:var(--muted)}
+details.fit-promise>summary::after{color:var(--ink)!important;font-weight:300}
+/* phone product photos: bigger, like the top brands – next photo still peeks in */
+@media (max-width:760px){body.pdp .slide,body.pdp .slide:first-child{height:clamp(320px,60svh,580px)!important}}
+/* home trust strip: quiet text line instead of pills */
+.trust-home .trust-strip li,.trust-strip.trust-home li{background:none;border:0}
+/* season rows with 3 or 6 pieces: 3 big columns on laptop instead of a half-empty 4-column row */
+@media (min-width:901px){main .season-push .grid:has(>:nth-child(3):last-child),main .season-push .grid:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:32px 24px}}

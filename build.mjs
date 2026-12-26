@@ -964,7 +964,13 @@ function imgDims(src) { try { let rel = decodeURI(String(src || "")).replace(/^h
     else if (b.readUInt32BE(0) === 0x89504e47) out = [b.readUInt32BE(16), b.readUInt32BE(20)];
     else if (b[0] === 0xff && b[1] === 0xd8) { const buf = fs.readFileSync(f); let i = 2; while (i < buf.length) { if (buf[i] !== 0xff) break; const m = buf[i + 1], len = buf.readUInt16BE(i + 2); if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) { out = [buf.readUInt16BE(i + 7), buf.readUInt16BE(i + 5)]; break; } i += 2 + len; } } }
   if (out && !(out[0] > 0 && out[1] > 0)) out = null; IMG_DIMS.set(rel, out); return out; } catch { return null; } }
-const add = (file, html) => { if (!REMOVED.has(file)) pages.push([file, lcpPreload(withSrcset(html))]); };
+// LUX (owner 26 Dec 2026: "top brands se next level"): no colour emoji as icons on public pages – top brands use none, the words carry the meaning.
+// Only in visible text (never inside tags/attributes, <script>, <style>, <textarea>), only an emoji that sits in front of a word. Kept: ✅ ❌ ✓ ✔ ✦ ★ ☆, flags, arrows, and anything inside customer quotes (<blockquote>).
+const EMO_KEEP = new Set(["\u2705", "\u274C", "\u2713", "\u2714", "\u2726", "\u2605", "\u2606", "\u2715", "\u2717"]);
+const EMO_RE = /([\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{21A9}\u{21AA}]\u{FE0F}?(?:\u{200D}[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\u{FE0F}?)*)[ \u00A0]+(?=\S|$)/gu;
+const EMO_ICON = /<span(?=[^>]*aria-hidden="true")[^>]*>\s*[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}]\u{FE0F}?\s*<\/span>\s?/gu; // decorative emoji-only icon spans
+const calmEmoji = (file, html) => /^admin\//.test(file) || !/\.html$/.test(file) ? html : html.replace(EMO_ICON, (m) => ([...m].some((ch) => EMO_KEEP.has(ch)) ? m : "")).split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<textarea[\s\S]*?<\/textarea>|<blockquote[\s\S]*?<\/blockquote>|<[^>]+>)/).map((part, i) => (i % 2 ? part : part.replace(EMO_RE, (m, e) => (EMO_KEEP.has(e.replace(/\uFE0F/g, "")) ? m : "")))).join("");
+const add = (file, html) => { if (!REMOVED.has(file)) pages.push([file, lcpPreload(withSrcset(calmEmoji(file, html)))]); };
 
 // ---------- automatic weekly banner + "Trending this week" strip ----------
 // Calendar: content/banners/calendar/banner-calendar.json (themes by IST date; festival banners run 28 → 14 days before the festival). Preview another day: BANNER_DATE=2026-12-20 node build.mjs
