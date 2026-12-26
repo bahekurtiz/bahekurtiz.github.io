@@ -1,0 +1,36 @@
+# VIDEO SEO (owner, 26 Dec 2026: "website pe main ek-ek karke videos daalta rahunga").
+# When the owner adds or changes a product video in the dashboard: rename it to <product-slug>.mp4, set video_date,
+# make a real-frame 1280x720 thumbnail + duration (scripts/video-thumbs.mjs) – then the next build has VideoObject,
+# a proper poster and a video-sitemap.xml entry for every product video. Nothing else is changed.
+name: Video SEO
+on:
+  push:
+    branches: [main]
+    paths:
+      - "static/media/products/**"
+      - "content/products/**"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: video-seo
+  cancel-in-progress: false
+jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename uploaded videos to <product-slug>.mp4 + video_date
+        run: python3 .github/scripts/video_tidy.py
+      - name: Thumbnail + duration for each product video
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          node scripts/video-thumbs.mjs
+      - run: |
+          git config user.name "bahe-bot"
+          git config user.email "bot@bahekurtiz.com"
+          git add -A static/media/products static/images/video content/products content/video-meta.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Video SEO: product video renamed to <slug>.mp4 + thumbnail/duration"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep 10; done
+          exit 1

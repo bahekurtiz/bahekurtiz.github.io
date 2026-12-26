@@ -296,7 +296,7 @@ const videoText = (p) => { const cat = String(p.category || "outfit").toLowerCas
   return `Video of the ${p.title.split(" – ")[0]} ${cat}${p.fabric ? ` in ${String(p.fabric).toLowerCase()}` : ""}${work ? ` with ${work}` : ""}${p.color ? `, colour ${String(p.color).toLowerCase()}` : ""}. `
     + `See how the fabric falls and how the ${work || "colour"} looks in motion, made in our own unit in Jaipur.`; };
 const videoInfo = (p) => { const v = String(p.video || ""); if (!/\.mp4(\?|$)/i.test(v)) return null; let dec = v; try { dec = decodeURI(v); } catch {}
-  const d = String(p.video_date || (dec.match(/(20\d\d-\d\d-\d\d)/) || [])[1] || "").slice(0, 10); if (!/^\d{4}-\d\d-\d\d$/.test(d) || !p.images[0]) return null;
+  const d = String(p.video_date || (dec.match(/(20\d\d-\d\d-\d\d)/) || [])[1] || p.added_on || "").slice(0, 10); if (!/^\d{4}-\d\d-\d\d$/.test(d) || !p.images[0]) return null;
   const m = VIDEO_META[p.slug] && VIDEO_META[p.slug].video === v ? VIDEO_META[p.slug] : null;
   return { name: `${p.title} – product video`, desc: videoText(p), thumb: abs(m ? m.thumb : p.images[0]), thumbRel: m ? m.thumb : "", content: abs(encodeURI(dec)), src: encodeURI(dec), date: d + "T12:00:00+05:30", dur: m ? m.duration : 0, page: SITE_URL + "/" + p.url }; };
 const videoLd = (p) => { const v = videoInfo(p); return v ? { "@context": "https://schema.org", "@type": "VideoObject", "@id": v.page + "#video", name: v.name, description: v.desc, thumbnailUrl: [v.thumb], contentUrl: v.content, uploadDate: v.date, ...(v.dur ? { duration: isoDur(v.dur) } : {}), inLanguage: "en", isFamilyFriendly: true, publisher: { "@id": SITE_URL + "/#store" } } : null; };
