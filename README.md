@@ -276,6 +276,14 @@ Owner खुद post करता है; Claude सिर्फ़ ready-to-pas
 **नापने की तारीख़:** 7 Jan 2027 – हर page के clicks, impressions और CTR देखो, फिर baseline से मिलाओ।
 **नियम:** इन 10 pages का title और description 7 Jan से पहले दोबारा नहीं बदलना।
 
+**26 Dec 2026 – batch 6 (owner live, 26 Dec: "jin pages par views nahi aa rahe, title aur description top level; single orders bhi; koi brand start kare to contact sabse pehle hamara"). Only pages whose title was never in batches 2–5 and not changed in 3 weeks. नापो 16 Jan 2027, तब तक lock:**
+
+| Page | Old title | New title |
+|---|---|---|
+| /collections/co-ord-sets/ (new page guide: title, H1, description) | Co-ord Sets for Women – Made in Jaipur \| Bahe Kurtiz | Indian Co-ord Sets for Women: Cotton Kurta & Palazzo Sets |
+| /shop/ (build.mjs) | Shop Women's Kurtis & Dresses Online \| Bahe Kurtiz | Kurtis, Kurta Sets & Anarkali Suits Online for Women |
+| /work-with-us/ (+ description) | Work With Us – Private Label, Custom Kurti Design & Wholesale | Start a Clothing Brand: Private Label & Custom Kurti Maker |
+
 **24 Dec 2026 – batch 5 (owner live, 24 Dec: "SEO top level, title aur description wahi jo search bar mein likhte hain" – title freeze till 28 Dec owner ne khud tod di; सिर्फ़ वो pages जिनका title 3 हफ़्ते से नहीं बदला; batch 2/3/4 वाले pages नहीं छुए). नापो 14 Jan 2027, तब तक lock:**
 
 | Page | Old title | New title |
