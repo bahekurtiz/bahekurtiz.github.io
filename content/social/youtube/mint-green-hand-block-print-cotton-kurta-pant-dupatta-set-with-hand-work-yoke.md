@@ -4,7 +4,7 @@
 
 - **Product:** https://bahekurtiz.com/products/mint-green-hand-block-print-cotton-kurta-pant-dupatta-set-with-hand-work-yoke/
 - **Search words:** block print kurta set, kurta set for women, cotton kurta set, wedding guest outfit, hand block print, jaipur kurta set
-- **Video:** Reel already shot – upload it as a Short: https://bahekurtiz.com/media/products/WhatsApp Video 2026-10-16 at 15.13.05.mp4
+- **Video:** Reel already shot – upload it as a Short: https://bahekurtiz.com/media/products/mint-green-hand-block-print-cotton-kurta-pant-dupatta-set-with-hand-work-yoke.mp4
 
 ## Title (≤ 100 characters)
 

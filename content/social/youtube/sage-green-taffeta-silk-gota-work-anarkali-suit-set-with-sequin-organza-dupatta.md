@@ -4,7 +4,7 @@
 
 - **Product:** https://bahekurtiz.com/products/sage-green-taffeta-silk-gota-work-anarkali-suit-set-with-sequin-organza-dupatta/
 - **Search words:** anarkali suit, wedding guest outfit, indian wedding guest outfit, anarkali suit for women, mehendi outfit, haldi outfit, jaipur anarkali
-- **Video:** Reel already shot – upload it as a Short: https://bahekurtiz.com/media/products/WhatsApp Video 2026-10-16 at 15.36.37 (1).mp4
+- **Video:** Reel already shot – upload it as a Short: https://bahekurtiz.com/media/products/sage-green-taffeta-silk-gota-work-anarkali-suit-set-with-sequin-organza-dupatta.mp4
 
 ## Title (≤ 100 characters)
 

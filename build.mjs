@@ -288,7 +288,7 @@ const CRAFT = {
 
 const craftCount = (type, n) => products.filter((p) => (type === "fabric" ? p.fabric === n : p.print_work.includes(n))).length;
 const craftUrl = (n) => `craft/${slugify(n)}/`;
-// product videos: VideoObject schema + video sitemap. Upload date = product "video_date", else the date in the file name (WhatsApp Video 2026-10-16 …)
+// product videos: VideoObject schema + video sitemap. Upload date = product "video_date", else the date in the file name (YYYY-MM-DD); video files are named <product-slug>.mp4 (26 Dec)
 const VIDEO_META = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/video-meta.json"), "utf8")); } catch { return {}; } })();
 const isoDur = (n) => { n = Math.max(1, Math.round(num(n) || 0)); const m = Math.floor(n / 60), x = n % 60; return "PT" + (m ? m + "M" : "") + (x ? x + "S" : ""); };
 // the 2–3 lines under every product video (and its schema / sitemap description): product name, fabric, print / work, colour

@@ -4,7 +4,7 @@
 
 - **Product:** https://bahekurtiz.com/products/peach-embroidered-kurti/
 - **Search words:** short kurti for jeans, tunic top for women, jaipur kurti
-- **Video:** Reel already shot – upload it as a Short: https://bahekurtiz.com/media/products/WhatsApp Video 2026-10-16 at 15.20.43.mp4
+- **Video:** Reel already shot – upload it as a Short: https://bahekurtiz.com/media/products/peach-embroidered-kurti.mp4
 
 ## Title (≤ 100 characters)
 

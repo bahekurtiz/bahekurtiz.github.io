@@ -4,7 +4,7 @@
 
 - **Product:** https://bahekurtiz.com/products/white-blue-floral-cotton-halter-peplum-top-with-palazzo-co-ord-set/
 - **Search words:** co-ord set, indian co-ord set for women, block print co-ord set, hand block print, jaipur co-ord set
-- **Video:** Reel already shot – upload it as a Short: https://bahekurtiz.com/media/products/WhatsApp Video 2026-10-16 at 15.17.29 (1).mp4
+- **Video:** Reel already shot – upload it as a Short: https://bahekurtiz.com/media/products/white-blue-floral-cotton-halter-peplum-top-with-palazzo-co-ord-set.mp4
 
 ## Title (≤ 100 characters)
 

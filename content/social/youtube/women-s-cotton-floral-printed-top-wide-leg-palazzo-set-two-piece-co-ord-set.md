@@ -4,7 +4,7 @@
 
 - **Product:** https://bahekurtiz.com/products/women-s-cotton-floral-printed-top-wide-leg-palazzo-set-two-piece-co-ord-set/
 - **Search words:** co-ord set, indian co-ord set for women, block print co-ord set, hand block print, jaipur co-ord set
-- **Video:** Reel already shot – upload it as a Short: https://bahekurtiz.com/media/products/BAHE_KURTIZ_small_HD.mp4
+- **Video:** Reel already shot – upload it as a Short: https://bahekurtiz.com/media/products/women-s-cotton-floral-printed-top-wide-leg-palazzo-set-two-piece-co-ord-set.mp4
 
 ## Title (≤ 100 characters)
 

@@ -212,7 +212,7 @@ Sources: Metricool "Instagram trends 2026" (https://metricool.com/instagram-tren
 - **Product:** Malini – Sage Green Taffeta Silk Gota Work Anarkali Suit Set with Sequin Organza Dupatta – ₹2,699 / $52
 - **Link:** https://bahekurtiz.com/products/sage-green-taffeta-silk-gota-work-anarkali-suit-set-with-sequin-organza-dupatta/?utm_source=instagram&utm_medium=organic&utm_campaign=social-2026-12
 - **Hook:** Christmas outfit ideas – Indian ethnic wear
-- **Existing video:** static/media/products/WhatsApp Video 2026-10-16 at 15.36.37 (1).mp4 (on the site: https://bahekurtiz.com/media/products/WhatsApp%20Video%202026-10-16%20at%2015.36.37%20(1).mp4)
+- **Existing video:** static/media/products/sage-green-taffeta-silk-gota-work-anarkali-suit-set-with-sequin-organza-dupatta.mp4 (on the site: https://bahekurtiz.com/media/products/sage-green-taffeta-silk-gota-work-anarkali-suit-set-with-sequin-organza-dupatta.mp4)
 - **Shot list (15–20 s), quick edit in CapCut:**
   - 0–2 s: new shot – a small Christmas light string or a red ribbon on the hanger, text "Christmas outfit ideas – Indian ethnic wear".
   - 2–14 s: the existing Malini video.

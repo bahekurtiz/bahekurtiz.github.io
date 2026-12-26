@@ -38,7 +38,7 @@ Post the same video on Instagram Reels, Facebook Reels, TikTok and YouTube Short
   - 8–10 s: walk towards the camera
 - **Audio:** a trending 'glow-up' or transition sound from the Reels/TikTok audio tab (check it is marked trending this week)
 - **Cover text:** Saanjh – handmade in Jaipur
-- **Video already shot:** https://bahekurtiz.com/media/products/WhatsApp%20Video%202026-10-16%20at%2015.21.59.mp4
+- **Video already shot:** https://bahekurtiz.com/media/products/navy-floral-hand-block-print-cotton-maxi-dress.mp4
 
 ## Noor – format: 3 ways to style one piece
 
@@ -86,5 +86,5 @@ Post the same video on Instagram Reels, Facebook Reels, TikTok and YouTube Short
   - Full look
 - **Audio:** soft trending instrumental or the real rustle of the fabric
 - **Cover text:** Komal – handmade in Jaipur
-- **Video already shot:** https://bahekurtiz.com/media/products/WhatsApp%20Video%202026-10-16%20at%2015.20.43.mp4
+- **Video already shot:** https://bahekurtiz.com/media/products/peach-embroidered-kurti.mp4
 

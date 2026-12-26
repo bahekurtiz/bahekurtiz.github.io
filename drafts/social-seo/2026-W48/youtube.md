@@ -17,7 +17,7 @@
 
 ## Saanjh
 
-- **Video:** https://bahekurtiz.com/media/products/WhatsApp%20Video%202026-10-16%20at%2015.21.59.mp4 (reel already shot – upload as a Short)
+- **Video:** https://bahekurtiz.com/media/products/navy-floral-hand-block-print-cotton-maxi-dress.mp4 (reel already shot – upload as a Short)
 - **Title (≤ 70):** Navy Floral Hand Block Print Cotton Maxi Dress – Handmade in Jaipur #s
 - **Description:**
 
@@ -69,7 +69,7 @@
 
 ## Komal
 
-- **Video:** https://bahekurtiz.com/media/products/WhatsApp%20Video%202026-10-16%20at%2015.20.43.mp4 (reel already shot – upload as a Short)
+- **Video:** https://bahekurtiz.com/media/products/peach-embroidered-kurti.mp4 (reel already shot – upload as a Short)
 - **Title (≤ 70):** Peach Embroidered Kurti – Handmade in Jaipur #shorts
 - **Description:**
 

@@ -4,7 +4,7 @@
 
 - **Product:** https://bahekurtiz.com/products/navy-floral-hand-block-print-cotton-maxi-dress/
 - **Search words:** block print dress, cotton maxi dress, hand block print, jaipur dress
-- **Video:** Reel already shot – upload it as a Short: https://bahekurtiz.com/media/products/WhatsApp Video 2026-10-16 at 15.21.59.mp4
+- **Video:** Reel already shot – upload it as a Short: https://bahekurtiz.com/media/products/navy-floral-hand-block-print-cotton-maxi-dress.mp4
 
 ## Title (≤ 100 characters)
 
