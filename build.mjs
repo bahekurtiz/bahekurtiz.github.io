@@ -1216,10 +1216,24 @@ ${answersHtml("all")}
   </div>
 </section>
 <div class="wrap qa-bottom">${quickAnswer("brand", "", "qa-home")}</div>`;
+  // SIMPLE HOME (owner 26 Dec night: "top brands jaisa – simple, attractive, text nahi"): banner → categories → bestsellers → new arrivals → reviews → brand line.
+  // Pattern from Libas / Fabindia / Aza / House of Indya: image-led hero, category tiles right after it, product rows, little text. settings home_simple:false = old long home.
+  const secOf = (h, start) => { const i = h.indexOf(start); if (i < 0) return ""; const re = /<section\b|<\/section>/g; re.lastIndex = i; let d = 0, m; while ((m = re.exec(h))) { if (m[0] === "</section>") { d--; if (d === 0) return h.slice(i, re.lastIndex); } else d++; } return ""; };
+  const homeTiles = categories.filter((c) => c.items.length >= 3).sort((a, b) => b.items.length - a.items.length).slice(0, 6).map((c) => `<a class="tile" href="${u(c.url)}"><img decoding="async" src="${esc(u(rsHasW(c.items[0]?.images[0] || "", 720) ? rsPath(c.items[0].images[0], 720) : (c.items[0]?.images[0] || "")))}" alt="${esc(c.plural)} by ${esc(brand)}" width="1200" height="1800" loading="lazy"><span>${esc(c.plural)}</span></a>`).join("");
+  const simpleBody = S.home_simple === false ? "" : [
+    live.on && live.url ? `<a class="live-strip" href="#live"><span class="live-dot"></span> LIVE NOW · ${esc(live.title)} <b>Watch & shop →</b></a>` : "",
+    secOf(body, '<section class="hero-wrap lux"'),
+    homeTiles ? `<section class="wrap section home-cats"><div class="section-head"><div><h2>Shop by category</h2></div><a class="link" href="${u("collections/")}">View all →</a></div><div class="tiles">${homeTiles}</div></section>` : "",
+    secOf(body, '<section class="wrap section best">'),
+    secOf(body, '<section class="wrap section">\n  <div class="section-head"><div><p class="eyebrow">Just in</p>'),
+    secOf(body, '<section class="wrap section reviews">'),
+    secOf(body, '<section class="brand-intro lux-intro">'),
+    `<div class="wrap qa-bottom">${quickAnswer("brand", "", "qa-home")}</div>`,
+  ].filter(Boolean).join("\n");
   add("index.html", page({
     title: `Handmade Anarkali Suits & Kurta Sets, Jaipur | ${brand}`, // keyword-first, brand kept (SEO audit 26 Nov)
     description: clip(intlOn ? `${brand}: hand block printed kurta sets & Anarkalis from Jaipur, stitched to your size. Free shipping to the USA, UK, Canada, UAE & Australia.` : `Hand block printed kurtis, kurta sets and dresses from Jaipur by ${brand}. Secure prepaid payment and pan-India delivery.`),
-    pathname: "", body: `` + body, bodyClass: "home", alt: fs.existsSync(path.join(ROOT, "content/hi")) && fs.readdirSync(path.join(ROOT, "content/hi")).some((f) => f.endsWith(".json")) ? "hi/" : null,
+    pathname: "", body: `` + (simpleBody || body), bodyClass: "home", alt: fs.existsSync(path.join(ROOT, "content/hi")) && fs.readdirSync(path.join(ROOT, "content/hi")).some((f) => f.endsWith(".json")) ? "hi/" : null,
     ld: [{ "@context": "https://schema.org", "@type": "WebSite", "@id": SITE_URL + "/#website", name: brand, alternateName: ["Bahe Kurti", "Bahe Kurtis", "BaheKurtiz", "Bahe Kurtiz Jaipur", "बाहे कुर्तीज़"], url: SITE_URL + "/", publisher: { "@id": SITE_URL + "/#store" }, inLanguage: "en", potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE_URL + "/shop/?q={search_term_string}" }, "query-input": "required name=search_term_string" } }],
   }));
 }

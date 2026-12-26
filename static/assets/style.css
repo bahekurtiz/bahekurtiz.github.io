@@ -1985,6 +1985,11 @@ details.fit-promise>summary .fp-t{margin:0;font-size:.85rem}
 .trust-strip.trust-home ul{display:flex!important;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0;padding:0;list-style:none}
 .trust-strip.trust-home li{font-size:.86rem!important}
 .trust-strip.trust-home .trust-note{font-size:.7rem!important;margin:4px 0 0!important;opacity:.8}
+/* simple home: category tiles 3 across on laptop, 2 on phone; quiet brand note at the bottom */
+.home-cats .tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px}
+.home-cats .tile span{font-size:clamp(1.15rem,1.9vw,1.6rem)!important;padding:50px 16px 16px!important}
+@media (max-width:600px){.home-cats .tiles{grid-template-columns:1fr 1fr!important;gap:8px}.home-cats .tile span{font-size:1.05rem!important;padding:36px 10px 10px!important}}
+body.home .qa-bottom .qa,body.home .qa-bottom>*{border:0!important;background:none!important;box-shadow:none!important;font-size:.8rem;color:var(--muted);max-width:760px;margin:0 auto;text-align:center;padding:6px 0 26px}
 /* brand statement under the banners */
 .brand-intro.lux-intro{padding:52px 20px 48px;background:var(--bg);border-bottom:1px solid var(--line)}
 .lux-intro .bi-eyebrow{font:500 .66rem/1.6 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
