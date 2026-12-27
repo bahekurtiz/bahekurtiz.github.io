@@ -7,6 +7,23 @@ Until the first screenshot: last saved data = content/keyword-map.json (20 Nov 2
 
 <!-- new weekly blocks go below, newest first -->
 
+## 27 Dec 2026 – GSC export 17 Oct–25 Dec (owner)
+≈ 690 impressions/day (last 7 days, data until 2026-12-25 – owner's analysis of the export). Record day: 907 impressions on 22 Dec 2026.
+
+Findings the owner named (used on 27 Dec): www.bahekurtiz.com listed as a separate page (221 impr, pos 13 – 301 to the apex is live); ?size= / #size= product URLs get impressions (canonical = clean product URL); questions "What anarkali suit fabric works best for winter weddings?" 307, "Which anarkali suit styles suit tall women best?" 251, "How do I choose an anarkali suit for an engagement?" 174, "Are luxury anarkali suits worth buying for weddings?" 96, "Can I wear an anarkali to a mehendi?" 94; B2B "kurti manufacturer in jaipur" pos 75, "kurti wholesale" 65, "indian clothing wholesale" 67, /wholesale/ pos 12.7, private-label page CTR 14.8%; Basant Panchami guide pos 3.9; Lohri pages pos 12–29.
+
+| Page (CTR batch 5 list) | Impressions | CTR / position |
+|---|---:|---|
+| Nepali wedding guest guide | 1,069 | 1% |
+| Anarkali jewellery guide | 969 | 0.6% |
+| Size converter | 784 | 0.8% |
+| Sikh Anand Karaj guide | 540 | 0.6% |
+| How to choose an Anarkali | 515 | 0.2% |
+| Mehndi guest guide | 508 | pos 12.7 |
+| Velvet winter Anarkali | 444 | 0.2% |
+| Chinon guide | 366 | 0% |
+| Tall women guide | 169 + 273 | – |
+
 ## 21 Dec 2026 – last 7–9 days (owner's screenshots)
 | Period | Clicks | Impressions | CTR | Avg position |
 |---|---:|---:|---:|---:|
