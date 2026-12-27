@@ -984,6 +984,9 @@ const SEASON_WORDS = ["diwali", "navratri", "eid", "holi", "karwa", "raksha", "c
 const seasonOk = (slug) => { const w = SEASON_WORDS.find((k) => String(slug || "").toLowerCase().includes(k)); if (!w) return true; if (w === "black-friday") return SALES.some((x) => /black friday/i.test(x.n)); return CAL_EVENTS.some((e) => (e.id + " " + e.name).toLowerCase().includes(w) && e.date >= TODAY_IST && dPlus(TODAY_IST, 75) >= e.date); };
 const dPlus = (d, n) => new Date(Date.parse(d + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 const dShort = (d) => new Date(Date.parse(d + "T00:00:00Z")).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+// coming festivals with a real edit/guide (owner 27 Dec 2026) – used by the homepage strip and the "season over" note on past-festival guides
+const COMING_FEST = [["lohri", "festival/lohri/"], ["pongal-sankranti", "festival/pongal-makar-sankranti/"], ["republic-day", "blog/republic-day-outfit-ideas-white-tiranga-office-wear/"], ["basant-panchami", "blog/basant-panchami-outfit-ideas-yellow-kurta-sets/"], ["valentines", "festival/valentines-day/"], ["holi", "festival/holi/"], ["eid-al-fitr", "festival/eid/"]];
+const comingFest = (n = 5) => COMING_FEST.map(([id, href]) => { const e = CAL_EVENTS.find((x) => x.id === id && x.date >= TODAY_IST); return e ? { name: e.name, date: e.date, href } : null; }).filter(Boolean).slice(0, n);
 // safe "last order date": dispatch + slowest delivery (working days, counted as calendar days ×7/5) before the festival
 const orderBy = (date, aud, custom) => dPlus(date, -Math.ceil(((custom ? SHIP.cMax : SHIP.dMax) + (aud === "india" ? SHIP.inMax : SHIP.intlMax)) * 7 / 5));
 const BANNER_THEMES = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/banners/calendar/banner-calendar.json"), "utf8")).themes || []; } catch { return []; } })();
@@ -1230,9 +1233,8 @@ ${answersHtml("all")}
     live.on && live.url ? `<a class="live-strip" href="#live"><span class="live-dot"></span> LIVE NOW · ${esc(live.title)} <b>Watch & shop →</b></a>` : "",
     secOf(body, '<section class="hero-wrap lux"'),
     homeTiles ? `<section class="wrap section home-cats"><div class="section-head"><div><h2>Shop by category</h2></div><a class="link" href="${u("collections/")}">View all →</a></div><div class="tiles">${homeTiles}</div></section>` : "",
-    (() => { // coming festivals (owner 27 Dec: Lohri 13 Jan first) – dates from content/calendar.json, only future dates, links to the edit / guide
-      const F = [["lohri", "🔥", "festival/lohri/"], ["pongal-sankranti", "🪁", "festival/pongal-makar-sankranti/"], ["republic-day", "🇮🇳", "blog/republic-day-outfit-ideas-white-tiranga-office-wear/"], ["basant-panchami", "🌼", "blog/basant-panchami-outfit-ideas-yellow-kurta-sets/"], ["valentines", "💗", "festival/valentines-day/"]]
-        .map(([id, ic, href]) => { const e = CAL_EVENTS.find((x) => x.id === id && x.date >= TODAY_IST); return e ? `<a class="fest-chip" href="${u(href)}"><b>${esc(e.name)}</b><small>${dShort(e.date)}</small></a>` : ""; }).filter(Boolean);
+    (() => { // coming festivals (owner 27 Dec: Lohri 13 Jan first) – dates from content/calendar.json, only future dates
+      const F = comingFest(5).map((f) => `<a class="fest-chip" href="${u(f.href)}"><b>${esc(f.name)}</b><small>${dShort(f.date)}</small></a>`);
       return F.length >= 2 ? `<section class="wrap fest-strip" aria-label="Coming festivals"><p class="fest-h">Coming up – shop by festival</p><div class="fest-row">${F.join("")}</div></section>` : "";
     })(),
     secOf(body, '<section class="wrap section best">'),
@@ -2848,6 +2850,15 @@ for (const b of posts) { b.updated = String(b.updated || b.date).slice(0, 10); i
 const tagPages = [...tagName.keys()].map((slug) => ({ slug, name: tagName.get(slug), url: `blog/tag/${slug}/`, items: posts.filter((b) => b.tagSlugs.includes(slug)) })).filter((t) => t.slug && t.items.length >= 2).sort((a, b) => b.items.length - a.items.length || a.name.localeCompare(b.name));
 const tagLink = (t) => { const tp = tagPages.find((x) => x.slug === tagSlug(t)); return tp ? `<a href="${u(tp.url)}">${esc(t)}</a>` : esc(t); };
 // Season box inside the winter guides (owner, 5 Dec 2026): 2026–27 dates + order-by dates (festival engine orderBy), the other season guides, winter products – content/season-push.json → post_box
+// "Season over" note (owner 27 Dec 2026): guides for a festival that has passed say so, give next year's date (calendar.json or fixed) and link the festivals coming up now
+const PAST_FEST = [[/christmas/, "Christmas", "2026-12-25", "christmas", "2027-12-25", /winter-wedding/], [/diwali/, "Diwali", "2026-11-08", "diwali"], [/dhanteras/, "Dhanteras", "2026-11-06", "dhanteras"], [/bhai-dooj/, "Bhai Dooj", "2026-11-11", "bhai-dooj"], [/gurpurab|guru-nanak/, "Gurpurab", "2026-11-24", "gurpurab-2027"], [/thanksgiving/, "Thanksgiving", "2026-11-26", "thanksgiving-us", "2027-11-25"]];
+function pastFestBox(b) {
+  const r = PAST_FEST.find(([re, , , , , not]) => re.test(b.slug) && !(not && not.test(b.slug))); if (!r) return "";
+  const [, name, was, nextId, nextFixed] = r; if (TODAY_IST <= was) return "";
+  const nx = CAL_EVENTS.find((x) => x.id === nextId && x.date > was)?.date || nextFixed || "";
+  const cf = comingFest(5); if (!cf.length) return "";
+  return `<aside class="past-fest" aria-label="${esc(name)} is over for this year"><p><b>🗓️ ${esc(name)} ${was.slice(0, 4)} is over${nx ? ` – the next ${esc(name)} is on ${new Date(Date.parse(nx + "T00:00:00Z")).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}` : ""}.</b> Coming up now: ${cf.map((f) => `<a href="${u(f.href)}">${esc(f.name)} (${dShort(f.date)})</a>`).join(" · ")} – or see the <a href="${u("festival/")}">festival calendar</a>.</p></aside>`;
+}
 function seasonPostBox(b) { let x; try { x = JSON.parse(fs.readFileSync(path.join(ROOT, "content/season-push.json"), "utf8")).post_box; } catch { return ""; }
   if (!x || !(x.from <= today && today <= x.to) || !(x.posts || []).includes(b.slug)) return "";
   // order-by dates: the festival engine's orderBy() (ready size) – the same dates as the ticker, festival pages and guide text
@@ -2920,6 +2931,7 @@ for (const b of posts) {
 </header>
   ${rel.length ? `<aside class="shop-look" aria-label="Shop this look"><p class="shop-look-h"><b>Shop this look</b> <a class="link" href="${u("shop/")}">All styles →</a></p><div class="shop-look-row">${rel.slice(0, 4).map((p) => `<a class="shop-look-item" href="${u(p.url)}"><img src="${esc(u(tiny(p.images[0])))}" alt="${esc(`${p.title}${p.color ? ` in ${String(p.color).toLowerCase()}` : ""} – photo by ${brand}, Jaipur`)}" width="1200" height="1600" loading="lazy" decoding="async" fetchpriority="low"><span>${esc(p.title)}</span></a>`).join("")}</div></aside>` : ""}
   <p class="post-meta">By ${byTeam(b) ? `<a href="${u("about/")}" rel="author">${esc(TEAM)}</a>` : `<a href="${u("founder/")}" rel="author">${esc(FOUNDER)}</a>`} · <time datetime="${b.date}">${esc(niceDate(b.date))}</time>${b.updated > b.date ? ` · Updated <time datetime="${b.updated}">${esc(niceDate(b.updated))}</time>` : ""} · ${b.mins} min read</p>
+  ${pastFestBox(b)}
   ${b.cover ? (rel[0] ? `<a class="post-cover-link" href="${u(rel[0].url)}">` : "") + `<img decoding="async" class="post-cover" src="${esc(u(b.cover))}" alt="${esc(b.title)}" width="1200" height="800" fetchpriority="high">` + (rel[0] ? "</a>" : "") : ""}
   <div class="post-body prose">${withToc(md(postClean(b.body)))}</div>${(() => { const c = DC_CARDS.find((x) => x.guide === b.url); return c ? `<p class="dc-save"><a class="share-btn" href="${u("wedding-guest-dress-codes/")}#${esc(c.id)}">📌 Save the ${esc(c.name)} dress-code card</a> <a class="link" href="${u("wedding-guest-dress-codes/")}">All wedding dress codes →</a></p>` : ""; })()}
   ${seasonPostBox(b)}
