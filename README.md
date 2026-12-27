@@ -22,7 +22,7 @@
 > - Skip titles of Christmas / Gurpurab / Diwali / Thanksgiving pages (season over); they show the automatic "season over – next date + Jan festivals" note (build.mjs `pastFestBox`).
 > **Order tools (21 Dec, never remove):** product page "🎉 Need it for a wedding or event? Check your date" (✅ last safe order day / ⚠️ tight / ❌ too late → WhatsApp) and the same planner on wedding/festival guides above the shop-the-look photos – all from the same delivery numbers (bkEta in static/assets/app.js); the date goes into the order note; GA4 event `event_date_check`.
 > **Clarity fixes (22 Dec, keep):** guide first screen on phones = answer + shop-the-look photos (author line below them); /wholesale/ first screen = WhatsApp + Send requirement + 4 product photos; announcement strip, first-order offer, Myntra rating and homepage story photo are real links; WhatsApp sits inside the product sticky bar. Clarity 13–19 Dec baseline: 557 sessions, dead clicks 8.26%, quick backs 26.75%, scroll 35%, active 47 s – compare in the next Clarity screenshot.
-> Status 21 Dec: ~600/day (last 7–9 days, data 19 Dec) vs padaav 408 → **AHEAD**. DOUBLE MODE is still kept this week (21–27 Dec) on the owner's order. Title freeze till 28 Dec was lifted by the owner live on 24 Dec for one careful batch (batch 5 in the CTR log) – other titles stay frozen till 28 Dec.
+> Status 27 Dec: ~690/day (last 7 days, data 25 Dec; record 907 on 22 Dec) vs padaav 703 → **BEHIND by 13 → DOUBLE MODE this week** (28 Dec–3 Jan). Titles allowed again from 29 Dec (CTR batch 5 above).
 
 अपनी वेबसाइट: अपना डोमेन, फ़्री होस्टिंग (Cloudflare), एडमिन पैनल, कार्ट, ऑनलाइन पेमेंट (Razorpay), ब्लॉग और सारे सोशल लिंक। COD नहीं है।
 
