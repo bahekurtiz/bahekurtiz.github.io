@@ -3,9 +3,10 @@
 # paste the JSON key as repo secret GSC_SERVICE_ACCOUNT_JSON. Until then this job exits quietly.
 # Output = artifact "gsc-data" (kept 14 days), never committed to git.
 name: Search Console data
+# Schedule OFF (owner, 27 Dec 2026): the service account gets 403 – it has no access in Search Console yet.
+# The owner sends Search Console CSV exports instead (content/reports/). Manual run still possible; to turn the
+# daily run back on after access is given, put back:  schedule: - cron: "15 5 * * *"
 on:
-  schedule:
-    - cron: "15 5 * * *"   # 10:45 IST, before the 13:07 IST daily SEO run
   workflow_dispatch:
 permissions:
   contents: read
