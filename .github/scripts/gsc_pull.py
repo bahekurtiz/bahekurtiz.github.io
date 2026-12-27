@@ -27,7 +27,12 @@ def q(days, dims, name, limit=5000):
         w = csv.writer(f); w.writerow(dims + ["clicks", "impressions", "ctr", "position"])
         for x in rows: w.writerow(x["keys"] + [x["clicks"], x["impressions"], round(x["ctr"], 4), round(x["position"], 1)])
     print(name, len(rows), "rows", start, "→", end)
-q(28, ["date"], "daily-28d")
+try:
+    q(28, ["date"], "daily-28d")
+except Exception as e:
+    if "sufficient permission" in str(e) or "403" in str(e):
+        print("Search Console has not given gsc-reader access yet (add it in Search Console → Users and permissions). Nothing pulled."); sys.exit(0)
+    raise
 q(90, ["country"], "countries-3m")
 q(90, ["page"], "pages-3m")
 q(28, ["page"], "pages-28d")
