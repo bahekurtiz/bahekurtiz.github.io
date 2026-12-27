@@ -2051,3 +2051,10 @@ details.fit-promise>summary::after{color:var(--ink)!important;font-weight:300}
 .trust-home .trust-strip li,.trust-strip.trust-home li{background:none;border:0}
 /* season rows with 3 or 6 pieces: 3 big columns on laptop instead of a half-empty 4-column row */
 @media (min-width:901px){main .season-push .grid:has(>:nth-child(3):last-child),main .season-push .grid:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:32px 24px}}
+/* home: coming festivals strip (27 Dec 2026) */
+.fest-strip{padding-block:4px 18px}
+.fest-h{font-size:.85rem;font-weight:600;letter-spacing:.04em;margin:0 0 8px;color:var(--muted)}
+.fest-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.fest-chip{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface,#fff);text-decoration:none;color:var(--ink);font-size:.88rem;min-height:44px}
+.fest-chip b{font-weight:600}.fest-chip small{color:var(--muted);font-size:.8rem}
+.fest-chip:hover{border-color:var(--accent)}

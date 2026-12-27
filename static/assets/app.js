@@ -1010,7 +1010,7 @@
   // ---------- EVENT PLANNER on wedding / festival guides (21 Dec 2026): reader types the event date → "order by <date>" for their country (ready sizes, same bkEta numbers) ----------
   (function guideEvent() {
     const look = $(".shop-look"), body = $(".post-body");
-    if (!look || !body || !/wedding|mehndi|mehendi|sangeet|haldi|reception|engagement|shaadi|anand-karaj|nikah|eid|diwali|navratri|garba|karwa|lohri|pongal|sankranti|holi|teej|festival|party|christmas|new-year/i.test(location.pathname)) return;
+    if (!look || !body || !/wedding|mehndi|mehendi|sangeet|haldi|reception|engagement|shaadi|anand-karaj|nikah|eid|diwali|navratri|garba|karwa|lohri|pongal|sankranti|holi|teej|festival|party|christmas|new-year|basant|vasant|republic-day|valentine|galentine|date-night/i.test(location.pathname)) return;
     const box = document.createElement("div"); box.className = "ev-check ev-guide"; box.setAttribute("data-ev-guide", "");
     box.innerHTML = `<label class="ev-q" for="evg-date">When is your event? <span>We tell you the last day to order.</span></label><input id="evg-date" type="date" min="${isoDay(new Date())}"><p class="ev-out" aria-live="polite" hidden></p>`;
     look.parentNode.insertBefore(box, look.nextSibling); // after the photos – photos stay on the first screen (22 Dec)

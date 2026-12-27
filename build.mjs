@@ -1230,6 +1230,11 @@ ${answersHtml("all")}
     live.on && live.url ? `<a class="live-strip" href="#live"><span class="live-dot"></span> LIVE NOW · ${esc(live.title)} <b>Watch & shop →</b></a>` : "",
     secOf(body, '<section class="hero-wrap lux"'),
     homeTiles ? `<section class="wrap section home-cats"><div class="section-head"><div><h2>Shop by category</h2></div><a class="link" href="${u("collections/")}">View all →</a></div><div class="tiles">${homeTiles}</div></section>` : "",
+    (() => { // coming festivals (owner 27 Dec: Lohri 13 Jan first) – dates from content/calendar.json, only future dates, links to the edit / guide
+      const F = [["lohri", "🔥", "festival/lohri/"], ["pongal-sankranti", "🪁", "festival/pongal-makar-sankranti/"], ["republic-day", "🇮🇳", "blog/republic-day-outfit-ideas-white-tiranga-office-wear/"], ["basant-panchami", "🌼", "blog/basant-panchami-outfit-ideas-yellow-kurta-sets/"], ["valentines", "💗", "festival/valentines-day/"]]
+        .map(([id, ic, href]) => { const e = CAL_EVENTS.find((x) => x.id === id && x.date >= TODAY_IST); return e ? `<a class="fest-chip" href="${u(href)}"><b>${esc(e.name)}</b><small>${dShort(e.date)}</small></a>` : ""; }).filter(Boolean);
+      return F.length >= 2 ? `<section class="wrap fest-strip" aria-label="Coming festivals"><p class="fest-h">Coming up – shop by festival</p><div class="fest-row">${F.join("")}</div></section>` : "";
+    })(),
     secOf(body, '<section class="wrap section best">'),
     secOf(body, '<section class="wrap section">\n  <div class="section-head"><div><p class="eyebrow">Just in</p>'),
     secOf(body, '<section class="wrap section reviews">'),
@@ -1480,8 +1485,9 @@ if (intlOn) {
   }
 }
 {
-  const up = CAL_EVENTS.filter((e) => (e.end || e.date) >= TODAY_IST && e.kind !== "public");
-  const shopOf = (e) => { const f = FEST.find((x) => x.slug === e.page); if (f) return f.url; const th = BANNER_THEMES.find((t) => t.id === e.theme); const l = e.copy?.shop || th?.link || ""; const m = l.match(/^blog\/([^/]+)/); if (m) { try { const b = JSON.parse(fs.readFileSync(path.join(ROOT, "content/blog", m[1] + ".json"), "utf8")); if (b.draft === true || String(b.date || "").slice(0, 10) > TODAY_IST) return ""; } catch { return ""; } } return l; };
+  const PUB_GUIDE = { "republic-day": "blog/republic-day-outfit-ideas-white-tiranga-office-wear/" }; // public days that have a real outfit guide (owner 27 Dec: Republic Day on the festival hub)
+  const up = CAL_EVENTS.filter((e) => (e.end || e.date) >= TODAY_IST && (e.kind !== "public" || PUB_GUIDE[e.id]));
+  const shopOf = (e) => { if (PUB_GUIDE[e.id]) return PUB_GUIDE[e.id]; const f = FEST.find((x) => x.slug === e.page); if (f) return f.url; const th = BANNER_THEMES.find((t) => t.id === e.theme); const l = e.copy?.shop || th?.link || ""; const m = l.match(/^blog\/([^/]+)/); if (m) { try { const b = JSON.parse(fs.readFileSync(path.join(ROOT, "content/blog", m[1] + ".json"), "utf8")); if (b.draft === true || String(b.date || "").slice(0, 10) > TODAY_IST) return ""; } catch { return ""; } } return l; };
   const rows = up.map((e) => { const s = e.kind === "season", l = shopOf(e);
     return `<tr><td>${l ? `<a class="link" href="${u(l)}">${esc(e.name)}</a>` : esc(e.name)}${pubNote(e.note) ? `<br><small class="muted">${esc(pubNote(e.note))}</small>` : ""}</td><td>${s ? `${dShort(e.date)} – ${dShort(e.end || e.date)}` : new Date(Date.parse(e.date + "T00:00:00Z")).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}</td><td>${s || e.audience === "intl" && !intlOn ? "–" : e.audience === "intl" ? "–" : obCell(orderBy(e.date, "india"))}</td>${intlOn ? `<td>${s || e.audience === "india" ? "–" : obCell(orderBy(e.date, "intl"))}</td>` : ""}</tr>`; }).join("");
   const qs = [["How early should I order for a festival abroad?", `For the USA, UK, Canada, UAE and Australia, order ready sizes about ${Math.ceil((SHIP.dMax + SHIP.intlMax) * 7 / 5)} days before the festival, and custom-fit pieces about ${Math.ceil((SHIP.cMax + SHIP.intlMax) * 7 / 5)} days before. Shipping is free, with duties and taxes included.`],
