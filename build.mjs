@@ -581,7 +581,7 @@ const UNIT_PHOTOS = [
   ["images/site/bahe-unit-jaipur-4.webp", "Tailors stitching kurtas on the production floor of the Bahe Kurtiz unit in Jaipur"],
   ["images/bahe-block-1.webp", "Hand block printing on a long printing table in Sanganer, Jaipur"],
 ].filter(([f]) => fs.existsSync(path.join(ROOT, "static", f)));
-const B2B_LINKS = [["work-with-us/", "All ways to work with us"], ["wholesale/", "Wholesale"], ["wholesale/quote/", "Get a quote"], ["hand-block-print-kurti-manufacturer-jaipur/", "Manufacturer in Jaipur"], ["private-label-kurti-manufacturer-india/", "Private label & your own brand"], ["import-kurtis-from-india-wholesale/", "How to import from India"]];
+const B2B_LINKS = [["work-with-us/", "All ways to work with us"], ["wholesale/", "Wholesale"], ["wholesale/quote/", "Get a quote"], ["kurti-manufacturer-jaipur/", "Kurti manufacturer in Jaipur"], ["hand-block-print-kurti-manufacturer-jaipur/", "Hand block print production"], ["private-label-kurti-manufacturer-india/", "Private label & your own brand"], ["import-kurtis-from-india-wholesale/", "How to import from India"]];
 const b2bBlock = (l) => {
   const dt = /^\d{4}-\d{2}-\d{2}$/.test(String(l.updated || "")) ? String(l.updated) : "";
   const rows = [["Firm", `${esc(S.legal_name || brand)} (brand: ${esc(brand)}, since 2020) – GST registered · MSME (Udyam) registered · IEC holder (Import Export Code) – numbers shared with buyers on request`], ["Founder", `<a href="${u("founder/")}">Suresh Kumar Choudhary</a>`], ["Unit", `Our own unit – ${esc(S.address || "Sanganer, Jaipur, Rajasthan, India")}`], ["Phone", esc(S.phone || "") + " (WhatsApp)"],
@@ -2632,6 +2632,20 @@ ${(() => { const b = landings.filter((l) => /(import-kurtis|manufacturer|supplie
 <section class="wrap section"><div class="section-head center"><p class="eyebrow">How it works</p><h2>From enquiry to dispatch</h2></div>
   <ol class="steps">${steps.map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ol>
   <div class="terms-box"><p><strong>Minimum order:</strong> ${esc(S.wholesale_moq || "Depends on the design and fabric. Small boutique orders are welcome. Ask us on WhatsApp.")}</p><p><strong>Payment:</strong> ${esc(S.wholesale_payment || "Advance payment only (bank transfer / UPI in India, PayPal or wire transfer for international buyers). No cash on delivery.")}</p><p><strong>Prices:</strong> Shared as a written quotation after we understand your requirement.</p><p><strong>Shipping &amp; duties:</strong> Freight is quoted per order (air or sea). Import duties and taxes in your country are paid by the buyer – the free duties-paid shipping on our shop is for retail orders only.</p></div>
+</section>
+<section class="wrap section prose" id="terms"><h2>Kurti wholesale from our Jaipur unit: MOQ, samples and lead times</h2>
+  <p>We are the <a href="${u("kurti-manufacturer-jaipur/")}">kurti manufacturer in Jaipur</a>, not a trader – every wholesale order is printed, cut and stitched in our own unit in Sanganer. Boutiques, shops, online sellers and importers buy kurtis, kurta sets, Anarkalis and co-ords from us in small runs.</p>
+  <div class="tbl-scroll"><table><tbody>
+  <tr><th scope="row">Minimum order</th><td>15–20 pieces per design; sizes XS–3XL and colours can be mixed</td></tr>
+  <tr><th scope="row">Sample</th><td>7–8 days after you approve fabric photos; half of the sample cost is adjusted in your bulk invoice</td></tr>
+  <tr><th scope="row">Bulk production</th><td>About 10 days after sample approval, made exactly like the approved sample</td></tr>
+  <tr><th scope="row">Payment</th><td>${esc(S.wholesale_payment || "Advance payment")}</td></tr>
+  <tr><th scope="row">Prices</th><td>On a written quotation – in ₹ with a GST invoice in India; in US$ for export (PayPal or bank transfer)</td></tr>
+  <tr><th scope="row">Private label</th><td>Your neck label, hang tag and packaging – see <a href="${u("private-label-kurti-manufacturer-india/")}">private label kurti manufacturing</a></td></tr>
+  <tr><th scope="row">Export</th><td>USA, UK, Canada, Australia, UAE, Malaysia, Singapore and more – IEC holder, export paperwork included</td></tr>
+  </tbody></table></div>
+  <h3>Inside our unit in Sanganer, Jaipur</h3>
+  <p>Sanganer is Jaipur's hand block printing town. Our team prints the fabric (hand block or screen print – each product page names which), cuts, stitches and finishes every piece, and sends you photos and videos of your goods before dispatch. Read more about <a href="${u("hand-block-print-kurti-manufacturer-jaipur/")}">our hand block print production</a>.</p>
 </section>
 ${b2bBlock({ url: "wholesale/", updated: "2026-12-02" })}
 ${buyerQsHtml("wholesale/")}
