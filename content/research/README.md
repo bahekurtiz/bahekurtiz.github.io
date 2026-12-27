@@ -31,3 +31,5 @@ Impressions/clicks from the owner's Search Console screenshot → fill the log b
 ## Demand pages log
 | Built | URL | Topic | New / upgrade | Measure on | Impressions | Clicks | Note |
 |---|---|---|---|---|---:|---:|---|
+| 2026-12-27 | /kurti-manufacturer-jaipur/ | kurti manufacturer in jaipur (pos 75), kurti wholesale (65), indian clothing wholesale (67) | new (owner 27 Dec) | 2027-01-17 | | | links from /wholesale/, private-label India, hand-block Jaipur + all B2B pages |
+| 2026-12-27 | /wholesale/ | kurti wholesale / indian clothing wholesale (pos 12.7) | upgrade: MOQ & terms table, Sanganer unit section, 2 buyer questions | 2027-01-17 | | | |
