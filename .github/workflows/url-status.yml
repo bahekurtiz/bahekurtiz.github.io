@@ -1,0 +1,31 @@
+# Manual check: status code + redirect target for a list of URLs on the live site (GSC "Not found (404)" cleanup, owner 28 Dec 2026).
+# Run: gh workflow run url-status.yml --ref main  (optional input "paths": space-separated paths)
+name: URL status check
+on:
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: "Space-separated paths to check (default: GSC 404 list)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check status codes
+        env:
+          PATHS: ${{ github.event.inputs.paths }}
+        run: |
+          DEFAULT="/upload/8573182105.m3u8 /player?id=66175784&stream=hd /products/olive-green-silk-flared-anarkali-kurta-set-with-fully-flared-dupatta-for-womens /products/olive-green-silk-flared-anarkali-kurta-set-with-fully-flared-dupatta-for-womens/ /stories/day-wedding-vs-night-wedding-what-to-wear/ /blog/bandhani-anarkali-gown-styling-guide/ /stories/how-to-style-a-white-linen-dress/ /blog/tag/style-guide/ /occasion/mehendi/ /blog/buying-indian-clothes-online-from-india-shipping-customs-sizing/"
+          bad=0
+          for p in ${PATHS:-$DEFAULT}; do
+            out=$(curl -s -o /dev/null -A "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" -w "%{http_code} %{redirect_url}" "https://bahekurtiz.com$p")
+            code=${out%% *}; loc=${out#* }
+            final=""
+            if [ "$code" = "301" ] || [ "$code" = "308" ]; then final=$(curl -s -o /dev/null -L -w "%{http_code}" "https://bahekurtiz.com$p"); fi
+            echo "$code $p → ${loc:--}${final:+ (final $final)}"
+            case "$code" in 410) ;; 301|308) [ "$final" = "200" ] || bad=1 ;; *) bad=1 ;; esac
+          done
+          [ $bad = 0 ] && echo "ALL OK (every path is 410 or 301 → 200)" || { echo "SOME PATHS NOT OK"; exit 1; }
