@@ -2061,3 +2061,7 @@ details.fit-promise>summary::after{color:var(--ink)!important;font-weight:300}
 /* past-festival note on season guides (27 Dec 2026) */
 .past-fest{margin:0 0 20px;padding:10px 14px;border:1px dashed var(--line);border-radius:10px;background:#fbf8f4;font-size:.92rem;line-height:1.5}
 .past-fest p{margin:0}
+
+/* Arabic /ar/ pages (RTL): product cards keep English titles/prices left-to-right */
+[dir="rtl"] .card{direction:ltr;text-align:left}
+[dir="rtl"] .land-body table{direction:rtl}

@@ -155,7 +155,7 @@
 
 | हफ़्ता | शुरू | काम | नया या upgrade |
 |---|---|---|---|
-| 1 | 28 Dec 2026 | Arabic version `/ar/` (owner 18 Dec: 22 Dec के बाद पहला बड़ा काम) | नया (RTL) |
+| 1 | 28 Dec 2026 | Arabic version `/ar/` (owner 18 Dec: 22 Dec के बाद पहला बड़ा काम) | ✅ 28 Dec: `/ar/` (shop, twin /indian-clothes-online-uae/) + `/ar/jumla-malabis-hindiya-alama-khassa/` (B2B, twin /private-label-kurti-manufacturer-uae/), RTL content, hreflang ar↔en + x-default. Jalabiya page बाकी – owner से 52"+ / no slit / non-sheer पक्का होने तक नहीं |
 | 2 | 4 Jan 2027 | Size Converter | upgrade `/tools/indian-size-converter/` |
 | 3 | 11 Jan | Wedding Guest Outfit Finder | upgrade `/tools/indian-wedding-outfit-finder/` |
 | 4 | 18 Jan | Design Your Own Kurti builder | upgrade `/tools/design-your-own-block-print-kurta/` |

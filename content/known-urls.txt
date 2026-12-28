@@ -1,6 +1,8 @@
 /
 /about/
 /accessibility/
+/ar/
+/ar/jumla-malabis-hindiya-alama-khassa/
 /bahe-block/
 /bestsellers/
 /black-friday-indian-clothes-sale-usa-uk-canada/
