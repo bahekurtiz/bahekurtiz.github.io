@@ -24,5 +24,10 @@ Every week the Monday routine adds **5 real, free, relevant places** where the n
 | 2026-12 w2 | SourceBottle | Free expert profile + call-outs | ready – owner signs up | |
 | 2026-12 w2 | Gaatha | Craft story mention | ready – owner sends if contact listed | |
 | 2026-12 w2 | WedMeGood | Free vendor profile | ready – owner registers (free only) | |
+| 2026-12 w3 | IndiaHandmade.com (Govt of India) | Seller / brand profile | ready – owner registers (free only) | |
+| 2026-12 w3 | HARO (helpareporter.com) | Journalist requests (free) | ready – owner signs up | |
+| 2026-12 w3 | ExpertClick – Interview Click | Journalist questions (free tier) | ready – owner signs up | |
+| 2026-12 w3 | WeddingBazaar (ex-ShaadiSaga) | Vendor profile (free only) | ready – owner registers | |
+| 2026-12 w3 | FeedSpot ethnic wear blogs | Blog list (note) | ready – owner sends if contact listed | |
 
 Older list with more ideas (listings, craft, diaspora blogs, journalists): `drafts/backlinks-outreach.md`.
