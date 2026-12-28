@@ -45,7 +45,7 @@ WhatsApp: +91 7073350886
 
 ### Indian Wedding Guest Outfits
 
-Indian wedding guest outfits for every function – Anarkali suits, embroidered kurta sets and festive co-ords for the mehndi, sangeet, wedding and reception. Made and hand-finished in Jaipur by Bahe Kurtiz, sizes XS–3XL with free custom fit, shipped worldwide.
+Indian wedding guest outfits for every function – Anarkali suits, embroidered kurta sets and festive co-ords for the mehndi, sangeet, wedding and reception. Handmade in Jaipur by Bahe Kurtiz, sizes XS–3XL with free custom fit, shipped worldwide.
 
 ### Block Print Kurta Sets
 
@@ -53,7 +53,7 @@ Hand block print kurta sets from Sanganer, Jaipur – cotton kurta pant dupatta 
 
 ### Anarkali Suits
 
-Anarkali suits for women – georgette, chinon, taffeta silk and velvet Anarkalis with gota, sequin and zardozi work, for weddings, festivals and parties. Hand-finished in Jaipur, sizes XS–3XL with free custom fit.
+Anarkali suits for women – georgette, chinon, taffeta silk and velvet Anarkalis with gota, sequin and zardozi work, for weddings, festivals and parties. Handmade in Jaipur, sizes XS–3XL with free custom fit.
 
 ### Private Label Kurtis – Jaipur Manufacturer
 
@@ -73,4 +73,4 @@ Cotton and hand block print dresses – maxi, midi and summer dresses made in Ja
 
 ### Haldi & Mehendi Outfits
 
-Haldi and mehendi outfits for guests – yellow, green, pink and bandhani kurta sets and Anarkalis you can sit and dance in. Hand-finished in Jaipur.
+Haldi and mehendi outfits for guests – yellow, green, pink and bandhani kurta sets and Anarkalis you can sit and dance in. Handmade in Jaipur.
