@@ -30,7 +30,7 @@ Wholesale & private label: MOQ 15–20 pieces per design (sizes can be mixed), s
 
 ## Tags
 
-kurta set for women, wedding guest outfit, jaipur kurta set, Bahe Kurtiz, Bahe Kurtiz Jaipur, Chanderi, Embroidered, Mirror Work, indian ethnic wear, handmade in jaipur
+kurta set for women, wedding guest outfit, jaipur kurta set, Bahe Kurtiz, Bahe Kurtiz Jaipur, Chanderi, Embroidered, Mirror Work, indian ethnic wear, hand-finished in jaipur
 
 ## Playlist
 

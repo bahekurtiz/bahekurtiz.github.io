@@ -29,8 +29,8 @@ Last checked: 17 December 2026.
 | Payment | Prepaid only – cards, PayPal, UPI. No cash on delivery. |
 | India delivery | Dispatch 7–10 working days (custom fit 10–15), then 3–5 days delivery |
 | International delivery | 5–10 business days after dispatch, free express shipping with tracking |
-| Duties paid (DDP) to | USA, UK, Canada, UAE, Australia, New Zealand, Saudi Arabia, Qatar, Singapore, Malaysia, Ireland, Germany, Netherlands, Italy, Spain, South Africa |
-| Also ships to | France and Japan (import duties/VAT may apply on delivery, as per local rules) |
+| Free express shipping to | USA, UK, Canada, UAE, Australia, New Zealand, Saudi Arabia, Qatar, Singapore, Malaysia, Ireland, Germany, Netherlands, Italy, Spain, South Africa, France, Japan |
+| Import duties / VAT | Paid by the buyer in all countries, on delivery, as per local rules (no DDP) |
 | Wholesale | 15–20 pieces per design · samples in 7–8 days · bulk about 10 days after sample approval · private label available · prices on quote only |
 | Sizes | XS–3XL (4XL in linen & velvet styles) + free custom fit |
 | Ratings (checked Nov 2026) | Etsy shop "BaheKurtiz" 4.3★ (257 reviews) · Myntra "Bahe Kurtiz" 4.3★ (1.5K+ ratings) |
@@ -62,14 +62,14 @@ Bahe Kurtiz makes kurtis, kurta sets and Anarkali suits in its own unit in Sanga
 Bahe Kurtiz is a Jaipur clothing brand founded by Suresh Kumar Choudhary. In clothing since 2018, he started the brand during the 2020 lockdown. Every kurti, kurta set, Anarkali suit and dress is made in our own unit in Sanganer, Jaipur, and sold to customers in India and worldwide, and to boutiques as wholesale and private label.
 
 **Long (≈700 chars):**
-Bahe Kurtiz is a women's ethnic wear brand from Jaipur, India. Founder Suresh Kumar Choudhary has worked with clothing since 2018 and started Bahe Kurtiz during the 2020 lockdown with one promise: real craft and the best designs at a fair price. We design and stitch hand block print kurta sets, kurtis, Anarkali suits, co-ords and dresses in our own unit in Sanganer, Jaipur. We sell direct at bahekurtiz.com in India (INR) and worldwide (USD), with free express shipping and duties paid to the USA, UK, Canada, UAE, Australia and more. Boutiques and brands can order wholesale or private label from 15–20 pieces per design. Sizes XS–3XL plus free custom fit. Prepaid only.
+Bahe Kurtiz is a women's ethnic wear brand from Jaipur, India. Founder Suresh Kumar Choudhary has worked with clothing since 2018 and started Bahe Kurtiz during the 2020 lockdown with one promise: real craft and the best designs at a fair price. We design and stitch hand block print kurta sets, kurtis, Anarkali suits, co-ords and dresses in our own unit in Sanganer, Jaipur. We sell direct at bahekurtiz.com in India (INR) and worldwide (USD), with free express shipping to the USA, UK, Canada, UAE, Australia and more (import duties/VAT, if any, paid by the buyer). Boutiques and brands can order wholesale or private label from 15–20 pieces per design. Sizes XS–3XL plus free custom fit. Prepaid only.
 
 ---
 
 ## 3. Platform-ready text
 
 ### Google Business Profile – description (max 750 characters)
-Bahe Kurtiz is a women's clothing manufacturer and store in Sanganer, Jaipur. Founded by Suresh Kumar Choudhary (in clothing since 2018, brand started in 2020), we design and stitch hand block print kurta sets, kurtis, Anarkali suits and dresses in our own unit. Shop online at bahekurtiz.com in India and worldwide – free express shipping with duties paid to the USA, UK, Canada, UAE, Australia and more. Wholesale and private label for boutiques from 15–20 pieces per design, samples in 7–8 days. Sizes XS–3XL plus free custom fit. Visits Mon–Sat 10:00–19:00. WhatsApp +91 7073350886.
+Bahe Kurtiz is a women's clothing manufacturer and store in Sanganer, Jaipur. Founded by Suresh Kumar Choudhary (in clothing since 2018, brand started in 2020), we design and stitch hand block print kurta sets, kurtis, Anarkali suits and dresses in our own unit. Shop online at bahekurtiz.com in India and worldwide – free express shipping to the USA, UK, Canada, UAE, Australia and more (import duties/VAT, if any, paid by the buyer). Wholesale and private label for boutiques from 15–20 pieces per design, samples in 7–8 days. Sizes XS–3XL plus free custom fit. Visits Mon–Sat 10:00–19:00. WhatsApp +91 7073350886.
 
 ### Instagram bio (max 150 characters)
 Kurtis, kurta sets & Anarkalis from our own unit in Sanganer, Jaipur 🇮🇳 Ships worldwide · Wholesale & private label · WA +91 7073350886
@@ -84,7 +84,7 @@ Use **Story – Long** (section 2). Website: https://bahekurtiz.com · Phone: +9
 Bahe Kurtiz – kurtis, kurta sets & Anarkali suits made in our own unit in Sanganer, Jaipur. Ships worldwide. Wholesale & private label. bahekurtiz.com
 
 ### Pinterest – About (max 500 characters)
-Bahe Kurtiz makes hand block print kurta sets, kurtis, Anarkali suits and dresses in its own unit in Sanganer, Jaipur, India. Founded by Suresh Kumar Choudhary (in clothing since 2018, brand started in 2020). Shop at bahekurtiz.com – free express shipping with duties paid to the USA, UK, Canada, UAE, Australia and more. Sizes XS–3XL plus free custom fit. Wholesale and private label for boutiques.
+Bahe Kurtiz makes hand block print kurta sets, kurtis, Anarkali suits and dresses in its own unit in Sanganer, Jaipur, India. Founded by Suresh Kumar Choudhary (in clothing since 2018, brand started in 2020). Shop at bahekurtiz.com – free express shipping to the USA, UK, Canada, UAE, Australia and more (import duties/VAT, if any, paid by the buyer). Sizes XS–3XL plus free custom fit. Wholesale and private label for boutiques.
 
 ### YouTube – channel description (max 1,000 characters)
 Use **Story – Long** (section 2), then add:
@@ -131,7 +131,7 @@ Suresh Kumar Choudhary is the founder of Bahe Kurtiz, a women's ethnic wear bran
 2. Address, phone and website exactly as in section 1, on every profile. Google Business Profile still shows "Rampura Road, Jaipur, Rajasthan 302029" (7 Dec 2026) – update it there to this same address and fix the map pin; then add the pin coordinates to settings.json (geo_latitude / geo_longitude).
 3. Ratings: only quote them with the date they were checked; update when re-checked. Never copy them into a profile that has its own ratings.
 4. No wholesale prices anywhere public.
-5. Do not promise duties paid for France or Japan.
+5. Never promise duties paid / DDP / "nothing to pay on delivery" for any country: import duties/VAT are paid by the buyer everywhere. Never say "handmade" for every piece – say "hand-finished in Jaipur".
 6. Change a fact here only after it is changed in `content/settings.json` / on the website.
 
 ---

@@ -30,7 +30,7 @@ Wholesale & private label: MOQ 15–20 pieces per design (sizes can be mixed), s
 
 ## Tags
 
-short kurti for jeans, cotton tunic top, jaipur tunic, Bahe Kurtiz, Bahe Kurtiz Jaipur, Cotton, Geometric Print, indian ethnic wear, handmade in jaipur
+short kurti for jeans, cotton tunic top, jaipur tunic, Bahe Kurtiz, Bahe Kurtiz Jaipur, Cotton, Geometric Print, indian ethnic wear, hand-finished in jaipur
 
 ## Playlist
 

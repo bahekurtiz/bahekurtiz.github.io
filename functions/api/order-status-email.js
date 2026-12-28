@@ -27,7 +27,7 @@ const head = (kicker, title) => `<p style="margin:0 0 6px;font-size:12px;letter-
 const P = (t) => `<p style="margin:0 0 14px;font-size:15px;line-height:1.6">${t}</p>`;
 const firstName = (o) => esc(String(o.name || "").trim().split(/\s+/)[0] || "there");
 // France & Japan (owner 24 Nov 2026): no duties-paid promise until the courier service is confirmed
-export const noDdp = (o) => /^(france|fr|japan|jp)$/i.test(String(o.country || "").trim());
+export const noDdp = () => true; // owner 28 Dec 2026: import duties/VAT are paid by the buyer in every country
 export const track17 = (n) => "https://t.17track.net/en#nums=" + encodeURIComponent(String(n || "").trim());
 export const isIndia = (o) => !o.country || /^(india|in|bharat)$/i.test(String(o.country).trim());
 export function eta(o, ship = {}) {
@@ -43,7 +43,7 @@ export function paidEmail(o, ship = {}) {
   const d = `${Number(ship.dMin) || 7}–${Number(ship.dMax) || 10}`, c = `${Number(ship.cMin) || 10}–${Number(ship.cMax) || 15}`;
   return { subject: `Your Bahe Kurtiz order ${o.ref} is confirmed 💚`, tag: "order-paid", inner: head("ORDER CONFIRMED", `Thank you, ${firstName(o)}!`)
     + P(`Your payment is received and your order <b>${esc(o.ref)}</b> is confirmed. It is now being made in our own unit in Jaipur.`)
-    + P(`Ready sizes are dispatched in ${d} working days, custom fit in ${c} working days. Delivery then takes about ${eta(o, ship)}${isIndia(o) ? "" : " – duties and taxes are already paid"}. We will email you at every step.`) + foot(o) };
+    + P(`Ready sizes are dispatched in ${d} working days, custom fit in ${c} working days. Delivery then takes about ${eta(o, ship)}${isIndia(o) ? "" : " – import duties/VAT, if any, are paid by you on delivery, as per your country's rules"}. We will email you at every step.`) + foot(o) };
 }
 export function packedEmail(o) {
   return { subject: `Your Bahe Kurtiz order ${o.ref} is packed 📦`, tag: "order-packed", inner: head("PACKED", `Almost on its way, ${firstName(o)}!`)
@@ -53,7 +53,7 @@ export function packedEmail(o) {
 export function shippedEmail(o, ship = {}) {
   return { subject: `Your Bahe Kurtiz order ${o.ref} has shipped 🚚`, tag: "order-shipped", inner: head("ORDER SHIPPED", `It's on its way, ${firstName(o)}!`)
     + P(`Your order <b>${esc(o.ref)}</b> has left our Jaipur studio.`)
-    + `<p style="margin:0 0 16px;font-size:15px;line-height:1.7;background:#f3f8f6;padding:12px 14px;border-radius:8px">Courier: <b>${esc(o.courier)}</b><br>Tracking number: <b>${esc(o.tracking)}</b><br>Expected delivery: <b>${eta(o, ship)}</b> from today${isIndia(o) ? "" : noDdp(o) ? "<br>Import duties/VAT may apply on delivery, as per your country's rules." : " · duties & taxes paid"}</p>`
+    + `<p style="margin:0 0 16px;font-size:15px;line-height:1.7;background:#f3f8f6;padding:12px 14px;border-radius:8px">Courier: <b>${esc(o.courier)}</b><br>Tracking number: <b>${esc(o.tracking)}</b><br>Expected delivery: <b>${eta(o, ship)}</b> from today${isIndia(o) ? "" : noDdp(o) ? "<br>Import duties/VAT may apply on delivery, as per your country's rules." : ""}</p>`
     + (/^https:\/\//.test(o.tracking_url || "") ? btn(o.tracking_url, "TRACK WITH THE COURIER") + (String(o.tracking_url).includes(encodeURIComponent(o.tracking)) ? "" : `<p style="margin:-8px 0 16px;font-size:13px;color:#7a6f66;text-align:center">On the courier's page, enter your tracking number <b>${esc(o.tracking)}</b>.</p>`) : "")
     + (o.tracking ? `<p style="margin:0 0 16px;font-size:14px;text-align:center">Or track on <a href="${esc(track17(o.tracking))}" style="color:${TEAL}">17TRACK</a> (works for every courier).</p>` : "")
     + `<p style="margin:0 0 14px;font-size:13px;color:#7a6f66;line-height:1.6">The first tracking scan can take up to 24 hours to appear. Questions? <a href="${esc(WA + "?text=" + encodeURIComponent("Hi Bahe Kurtiz! I need help with my order " + o.ref))}" style="color:${TEAL}">WhatsApp us</a>.</p>` + foot(o) };
@@ -103,7 +103,7 @@ export async function onRequestPost({ request, env }) {
     status = label; // the Sheet log then says "Review mail ✓ …" for the delivered email
     const brevo = env.BREVO_API_KEY; if (!brevo) { await log(false, "no Brevo key"); return J({ ok: false, error: "no_brevo_key" }); }
     const m = buildEmail(o, settings, (cat && cat.products) || {});
-    const body = { sender: FROM, to: [{ email, name: String(o.name || "").slice(0, 60) || undefined }], replyTo: FROM, subject: m.subject, htmlContent: wrap(m.inner, `Handmade in Jaipur, India · <a href="${SITE}" style="color:#7a6f66">bahekurtiz.com</a>`), tags: [m.tag] };
+    const body = { sender: FROM, to: [{ email, name: String(o.name || "").slice(0, 60) || undefined }], replyTo: FROM, subject: m.subject, htmlContent: wrap(m.inner, `Hand-finished in Jaipur, India · <a href="${SITE}" style="color:#7a6f66">bahekurtiz.com</a>`), tags: [m.tag] };
     let sent = false; try { const x = await fetch(B + "/smtp/email", { method: "POST", headers: { "api-key": brevo, accept: "application/json", "content-type": "application/json" }, body: JSON.stringify(body) }); sent = x.ok; } catch {}
     if (sent) { SENT.set(dk, Date.now()); if (env.ORDERS) { try { await env.ORDERS.put(dk, "1", { expirationTtl: 7776000 }); } catch {} } }
     await log(sent, sent ? "" : "Brevo error");

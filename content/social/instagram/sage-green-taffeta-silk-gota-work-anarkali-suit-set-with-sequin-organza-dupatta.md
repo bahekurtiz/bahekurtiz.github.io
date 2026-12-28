@@ -10,7 +10,7 @@
 
 Anarkali suit: meet Malini – Sage Green Taffeta Silk Gota Work Anarkali Suit Set with Sequin Organza Dupatta.
 
-Malini means “one who makes garlands” – sage green and sequins, fresh as a garden. An elegant sage green Anarkali suit set in lustrous taffeta silk, finished with shimmering gota lace – handcrafted in Jaipur by Bahe Kurtiz. The Anarkali has a flattering V-neckline, full sleeves, a fitted bodice and a dramatic, full-flare skirt that twirls beautifully with every step.
+Malini means “one who makes garlands” – sage green and sequins, fresh as a garden. An elegant sage green Anarkali suit set in lustrous taffeta silk, finished with shimmering gota lace – made and hand-finished in Jaipur by Bahe Kurtiz. The Anarkali has a flattering V-neckline, full sleeves, a fitted bodice and a dramatic, full-flare skirt that twirls beautifully with every step.
 
 Taffeta Silk · Embroidered · Gota Patti · sizes XS–3XL + free custom fit · made in our own unit in Sanganer, Jaipur · ships worldwide from Jaipur.
 Shop: link in bio, or bahekurtiz.com/products/sage-green-taffeta-silk-gota-work-anarkali-suit-set-with-sequin-organza-dupatta/

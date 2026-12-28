@@ -67,7 +67,7 @@ function itemsTable(o, owner) {
 <td style="${td};text-align:right;white-space:nowrap"><b>${money(i.line, o.currency)}</b></td></tr>`).join("");
   const tr = (l, v, b) => `<tr><td colspan="2" style="padding:4px 6px;text-align:right;font-size:14px;${b ? "font-weight:bold;color:" + TEAL : "color:#555"}">${l}</td><td style="padding:4px 6px;text-align:right;font-size:14px;white-space:nowrap;${b ? "font-weight:bold;color:" + TEAL : ""}">${v}</td></tr>`;
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:8px 0 16px">${rows}
-${tr("Subtotal", money(o.sub, o.currency))}${o.discount ? tr("Discount", "−" + money(o.discount, o.currency)) : ""}${o.coupon ? tr("Coupon", esc(o.coupon)) : ""}${tr(o.currency === "USD" ? "Shipping (duties included)" : "Shipping", o.shipping ? money(o.shipping, o.currency) : "Free")}${tr("Total paid", money(o.total, o.currency) + " " + o.currency, true)}</table>`;
+${tr("Subtotal", money(o.sub, o.currency))}${o.discount ? tr("Discount", "−" + money(o.discount, o.currency)) : ""}${o.coupon ? tr("Coupon", esc(o.coupon)) : ""}${tr(o.currency === "USD" ? "Shipping" : "Shipping", o.shipping ? money(o.shipping, o.currency) : "Free")}${tr("Total paid", money(o.total, o.currency) + " " + o.currency, true)}</table>`;
 }
 const notes = (o) => [o.note ? `<b>Note:</b> ${esc(o.note)}` : "", /Referred by:/.test(o.note || "") ? `<b>Referral:</b> after delivery (and no return), send the referrer their thank-you code THANKYOU10 on WhatsApp.` : "", fitText(o) ? `<b>Custom measurements (inches):</b> ${esc(fitText(o))}` : "", o.gift_to || o.gift_msg ? `<b>🎁 Gift</b>${o.gift_to ? " for " + esc(o.gift_to) : ""}${o.gift_msg ? ` – card: “${esc(o.gift_msg)}”` : ""}${o.gift_hide ? " – <b>do NOT put price/invoice in parcel</b>" : ""}` : ""].filter(Boolean);
 
@@ -100,7 +100,7 @@ ${itemsTable(o, false)}
 <h2 style="margin:18px 0 6px;font-size:15px;color:${TEAL}">Shipping to</h2><p style="margin:0 0 12px;font-size:14px;line-height:1.5">${addrHtml(o)}</p>
 ${fitText(o) ? `<p style="margin:0 0 12px;font-size:14px"><b>Your measurements:</b> ${esc(fitText(o))} (inches)</p>` : ""}
 <h2 style="margin:18px 0 8px;font-size:15px;color:${TEAL}">What happens next</h2>
-<ol style="margin:0 0 16px;padding-left:20px;font-size:14px;line-height:1.6">${li("We start making your piece in our own Jaipur unit – ready sizes are dispatched in 7–10 working days, custom fit in 10–15 working days.")}${li("Before it ships, we send you photos of your actual piece.")}${li(intl ? "Duties-paid express delivery: usually <b>5–10 business days after dispatch</b> – no customs bills at your door." : "Tracked delivery to your door – we share the tracking link as soon as it ships.")}</ol>
+<ol style="margin:0 0 16px;padding-left:20px;font-size:14px;line-height:1.6">${li("We start making your piece in our own Jaipur unit – ready sizes are dispatched in 7–10 working days, custom fit in 10–15 working days.")}${li("Before it ships, we send you photos of your actual piece.")}${li(intl ? "Free express delivery (import duties/VAT, if any, paid by you on delivery): usually <b>5–10 business days after dispatch</b> – import duties/VAT, if any, are paid by you on delivery." : "Tracked delivery to your door – we share the tracking link as soon as it ships.")}</ol>
 <p style="margin:0 0 14px;font-size:13px;line-height:1.6;color:#7a6f66">${intl ? `Ready sizes can be returned within 14 days of delivery for a full refund; custom-fit pieces are remade free if we got them wrong. <a href="${SITE}/international-returns/" style="color:${TEAL}">Returns policy</a>` : `Returns and exchanges within 7 days of delivery for unused pieces with tags. <a href="${SITE}/returns/" style="color:${TEAL}">Returns policy</a>`}</p>
 <p style="margin:0 0 22px;text-align:center"><a href="${SITE}/track/?ref=${encodeURIComponent(o.ref)}" style="background:${TEAL};color:#ffffff;text-decoration:none;padding:13px 28px;border-radius:6px;font-size:14px;letter-spacing:1px;display:inline-block">TRACK MY ORDER</a></p>
 <p style="margin:0 0 6px;font-size:14px;line-height:1.6"><b>Need help?</b> <a href="${SITE}/help/?ref=${encodeURIComponent(o.ref)}" style="color:${TEAL}">Get help with this order</a>.</p>
@@ -108,7 +108,7 @@ ${fitText(o) ? `<p style="margin:0 0 12px;font-size:14px"><b>Your measurements:<
 <p style="margin:0 0 6px;font-size:14px;line-height:1.6">Once your order has arrived, we would be grateful for your honest review on Google – it helps a small Jaipur studio a lot: <a href="${REVIEW}" style="color:${TEAL}">Review us on Google</a></p>
 <p style="margin:18px 0 26px;font-size:14px">With love from Jaipur,<br>Team Bahe Kurtiz</p>`;
   return { sender: FROM, to: [{ email: o.email, name: first }], replyTo: FROM, subject: confirmed ? `Your Bahe Kurtiz order ${o.ref} is confirmed 💚` : `We received your Bahe Kurtiz order ${o.ref}`,
-    htmlContent: wrap(inner, `Handmade in Jaipur, India · <a href="${SITE}" style="color:#7a6f66">bahekurtiz.com</a>`), tags: ["order-confirmation"] };
+    htmlContent: wrap(inner, `Hand-finished in Jaipur, India · <a href="${SITE}" style="color:#7a6f66">bahekurtiz.com</a>`), tags: ["order-confirmation"] };
 }
 
 // Was the payment real? Razorpay: signature check. PayPal: API check only when PAYPAL_CLIENT_ID + PAYPAL_SECRET are set.

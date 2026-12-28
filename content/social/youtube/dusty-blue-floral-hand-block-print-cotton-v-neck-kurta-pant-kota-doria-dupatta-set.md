@@ -30,7 +30,7 @@ Wholesale & private label: MOQ 15–20 pieces per design (sizes can be mixed), s
 
 ## Tags
 
-block print kurta set, kurta set for women, cotton kurta set, hand block print, jaipur kurta set, Bahe Kurtiz, Bahe Kurtiz Jaipur, Cotton, Floral Print, indian ethnic wear, handmade in jaipur
+block print kurta set, kurta set for women, cotton kurta set, hand block print, jaipur kurta set, Bahe Kurtiz, Bahe Kurtiz Jaipur, Cotton, Floral Print, indian ethnic wear, hand-finished in jaipur
 
 ## Playlist
 

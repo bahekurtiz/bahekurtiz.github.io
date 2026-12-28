@@ -29,7 +29,7 @@ Wholesale & private label: MOQ 15–20 pieces per design (sizes can be mixed), s
 
 ## Tags
 
-co-ord set, indian co-ord set for women, jaipur co-ord set, Bahe Kurtiz, Bahe Kurtiz Jaipur, Cotton, Floral Print, indian ethnic wear, handmade in jaipur
+co-ord set, indian co-ord set for women, jaipur co-ord set, Bahe Kurtiz, Bahe Kurtiz Jaipur, Cotton, Floral Print, indian ethnic wear, hand-finished in jaipur
 
 ## Playlist
 

@@ -30,7 +30,7 @@ Wholesale & private label: MOQ 15–20 pieces per design (sizes can be mixed), s
 
 ## Tags
 
-indian summer dress, jaipur dress, Bahe Kurtiz, Bahe Kurtiz Jaipur, Linen, Solid, indian ethnic wear, handmade in jaipur
+indian summer dress, jaipur dress, Bahe Kurtiz, Bahe Kurtiz Jaipur, Linen, Solid, indian ethnic wear, hand-finished in jaipur
 
 ## Playlist
 

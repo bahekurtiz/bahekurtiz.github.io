@@ -19,7 +19,7 @@ Anarkali Suit: Lavender Taffeta Silk Gota Work Anarkali Suit Set with Organza Du
 
 Anarkali suit – Lavanya by Bahe Kurtiz, made in our own unit in Sanganer, Jaipur.
 
-Lavanya means “grace” – soft lavender with a gentle shine, for graceful festive days. A dreamy lavender Anarkali suit set in rich taffeta silk with shimmering gota lace – handcrafted in Jaipur by Bahe Kurtiz.
+Lavanya means “grace” – soft lavender with a gentle shine, for graceful festive days. A dreamy lavender Anarkali suit set in rich taffeta silk with shimmering gota lace – made and hand-finished in Jaipur by Bahe Kurtiz.
 
 Taffeta · Gota Patti · sizes XS–3XL + free custom fit · made in our own unit in Sanganer, Jaipur · ships worldwide from Jaipur.
 Shop: https://bahekurtiz.com/products/lavender-taffeta-silk-gota-work-anarkali-suit-set-with-organza-dupatta/?utm_source=youtube&utm_medium=social&utm_campaign=shorts
@@ -29,7 +29,7 @@ Wholesale & private label: MOQ 15–20 pieces per design (sizes can be mixed), s
 
 ## Tags
 
-anarkali suit, wedding guest outfit, indian wedding guest outfit, anarkali suit for women, jaipur anarkali, Bahe Kurtiz, Bahe Kurtiz Jaipur, Taffeta, Gota Patti, indian ethnic wear, handmade in jaipur
+anarkali suit, wedding guest outfit, indian wedding guest outfit, anarkali suit for women, jaipur anarkali, Bahe Kurtiz, Bahe Kurtiz Jaipur, Taffeta, Gota Patti, indian ethnic wear, hand-finished in jaipur
 
 ## Playlist
 

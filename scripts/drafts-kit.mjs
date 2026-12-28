@@ -34,7 +34,7 @@ const inr = (n) => "₹" + Number(n).toLocaleString("en-IN");
 const list = (a) => (Array.isArray(a) ? a : []).filter(Boolean);
 const lc = (s) => String(s || "").toLowerCase();
 const utm = (url, src, med) => `${url}${url.includes("?") ? "&" : "?"}utm_source=${src}&utm_medium=${med}&utm_campaign=kit-${WEEK.toLowerCase()}`;
-const dispatch = S.dispatch_note || "Handmade in Jaipur";
+const dispatch = S.dispatch_note || "Hand-finished in Jaipur";
 const wa = S.whatsapp ? `https://wa.me/91${String(S.whatsapp).replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "")}` : "";
 // Instagram tests a 3-hashtag cap (since late 2025): brand + the 2 most specific tags only
 const tags = (p) => ["BaheKurtiz", ...list(p.craft).slice(0, 1), ...list(p.occasion).slice(0, 1), p.category, "HandmadeInJaipur"]
@@ -42,7 +42,7 @@ const tags = (p) => ["BaheKurtiz", ...list(p.craft).slice(0, 1), ...list(p.occas
 
 function block(p, n) {
   const craft = list(p.craft).join(", "), occ = list(p.occasion).slice(0, 3).join(", ");
-  const usd = p.ships_internationally && p.price_usd ? ` · $${p.price_usd} abroad (free shipping, duties included)` : "";
+  const usd = p.ships_internationally && p.price_usd ? ` · $${p.price_usd} abroad (free express shipping)` : "";
   const what = `${lc(p.fabric)} ${lc(p.category)}`.trim();
   return `## ${n}. ${p.title}
 
@@ -51,7 +51,7 @@ Price: ${inr(p.price_inr)} in India${usd}
 Photos: ${p.images.slice(0, 4).join(" · ")}
 
 ### Instagram / Facebook caption (search-friendly – Google indexes public Instagram posts)
-${cap([lc(p.color || "").split(" with")[0], lc(p.fabric), lc(p.category)].filter(Boolean).join(" "))}${list(p.occasion)[0] ? ` for ${lc(list(p.occasion)[0])}` : ""} – handmade in Jaipur
+${cap([lc(p.color || "").split(" with")[0], lc(p.fabric), lc(p.category)].filter(Boolean).join(" "))}${list(p.occasion)[0] ? ` for ${lc(list(p.occasion)[0])}` : ""} – hand-finished in Jaipur
 ${p.title} ✨
 ${craft ? `${craft} on ${lc(p.fabric) || "fabric"}` : cap(what)}, designed and stitched in our own unit in Sanganer, Jaipur.
 Made for: ${occ || "everyday and festive wear"}.
@@ -66,12 +66,12 @@ ${tags(p)}
 2. 3–10s: hand on the fabric, show the ${lc(p.fabric) || "fabric"} texture in daylight
 3. 10–25s: full look on model, front and back
 4. 25–40s: twirl or walk; text: "Made in our Jaipur unit"
-5. 40–55s: text: "${inr(p.price_inr)}${p.ships_internationally && p.price_usd ? ` · $${p.price_usd} worldwide, duties included` : ""} – link in bio"
+5. 40–55s: text: "${inr(p.price_inr)}${p.ships_internationally && p.price_usd ? ` · $${p.price_usd} worldwide` : ""} – link in bio"
 Use original audio or a licensed track from the Instagram library. Do not repost others' videos.
 
 ### Pinterest – 3 pin ideas (post from your Pinterest account)
 - Title: ${p.title.slice(0, 95)}
-  Description: ${cap(what)}${craft ? ` with ${lc(craft)}` : ""}, handmade in Jaipur. ${occ ? `For ${lc(occ)}.` : ""} Free custom fit.
+  Description: ${cap(what)}${craft ? ` with ${lc(craft)}` : ""}, hand-finished in Jaipur. ${occ ? `For ${lc(occ)}.` : ""} Free custom fit.
   Link: ${utm(p.url, "pinterest", "organic")}
 - Title: ${occ ? `${list(p.occasion)[0]} outfit idea: ${lc(p.color || "").split(" with")[0]} ${lc(p.category)}`.slice(0, 95) : `${p.category} from Jaipur`}
   Link: ${utm(p.url, "pinterest", "organic")}

@@ -30,7 +30,7 @@ Wholesale & private label: MOQ 15–20 pieces per design (sizes can be mixed), s
 
 ## Tags
 
-anarkali suit, wedding guest outfit, indian wedding guest outfit, anarkali suit for women, jaipur anarkali, Bahe Kurtiz, Bahe Kurtiz Jaipur, Chinon, Embroidered, Sequin Work, indian ethnic wear, handmade in jaipur
+anarkali suit, wedding guest outfit, indian wedding guest outfit, anarkali suit for women, jaipur anarkali, Bahe Kurtiz, Bahe Kurtiz Jaipur, Chinon, Embroidered, Sequin Work, indian ethnic wear, hand-finished in jaipur
 
 ## Playlist
 

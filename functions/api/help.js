@@ -27,7 +27,7 @@ const flood = (ip, n = 20) => { const now = Date.now(), l = (HITS.get(ip) || [])
 import { inqTag } from "../_lib/inq.js";
 async function send(key, to, subject, inner, tag, replyTo) {
   if (!key || !okMail(to)) return false;
-  try { const r = await fetch(B + "/smtp/email", { method: "POST", headers: { "api-key": key, accept: "application/json", "content-type": "application/json" }, body: JSON.stringify({ sender: FROM, to: [{ email: to }], replyTo: replyTo && okMail(replyTo) ? { email: replyTo } : FROM, subject, htmlContent: wrap(inner, `Handmade in Jaipur, India · <a href="${SITE}" style="color:#7a6f66">bahekurtiz.com</a>`), tags: [].concat(tag).filter(Boolean) }) }); return r.ok; } catch { return false; }
+  try { const r = await fetch(B + "/smtp/email", { method: "POST", headers: { "api-key": key, accept: "application/json", "content-type": "application/json" }, body: JSON.stringify({ sender: FROM, to: [{ email: to }], replyTo: replyTo && okMail(replyTo) ? { email: replyTo } : FROM, subject, htmlContent: wrap(inner, `Hand-finished in Jaipur, India · <a href="${SITE}" style="color:#7a6f66">bahekurtiz.com</a>`), tags: [].concat(tag).filter(Boolean) }) }); return r.ok; } catch { return false; }
 }
 // email to the owner (Gmail) from other functions (new review etc.); owner = env OWNER_EMAIL or the shop email in settings
 export async function mailOwner(env, request, subject, inner, tag, replyTo) {

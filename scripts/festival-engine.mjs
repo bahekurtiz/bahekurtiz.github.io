@@ -29,7 +29,7 @@ function draft(e) {
   const prods = (e.products || []).slice(0, 3), wa = P.whatsapp ? `https://wa.me/${P.whatsapp}` : "";
   const pLines = prods.map((p) => `- ${p.title} – ${inr(p.price)}${p.price_usd ? ` / $${p.price_usd}` : ""}: ${p.url}`).join("\n");
   const when = season ? `${short(e.date)} – ${short(e.end || e.date)}` : nice(e.date);
-  const order = [obI && `India: order by ${short(obI)}`, obX && `USA, UK, Canada, UAE & Australia: order by ${short(obX)} (free shipping, duties paid)`].filter(Boolean);
+  const order = [obI && `India: order by ${short(obI)}`, obX && `USA, UK, Canada, UAE & Australia: order by ${short(obX)} (free express shipping)`].filter(Boolean);
   const orderTxt = order.length ? order.join(" · ") : "Ask us on WhatsApp for the delivery time to your city.";
   const H = tag([...new Set([...(c.hashtags || []).slice(0, 2), "BaheKurtiz"])].slice(0, 3)); // Instagram cap: max 3 hashtags (lint-claims)
   const x280 = (() => { let t = `${c.hook}. ${cap(c.wear)} – stitched to your size in Jaipur. ${obX ? `Abroad? Order by ${short(obX)}.` : obI ? `Order by ${short(obI)}.` : ""} ${shop}`; return t.replace(/\s+/g, " ").trim().slice(0, 280); })();
@@ -52,7 +52,7 @@ Shop: ${shop}
 
 ## Instagram caption (use 3–5 product photos or a Reel)
 ${c.hook} ✨
-${cap(c.wear)} – handmade in Jaipur, stitched to your size.
+${cap(c.wear)} – hand-finished in Jaipur, stitched to your size.
 
 🎨 Colours: ${(c.colours || []).join(" · ")}
 📦 ${orderTxt}
