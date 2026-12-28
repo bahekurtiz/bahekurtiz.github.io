@@ -413,3 +413,6 @@
 # GSC 404 cleanup (owner, 28 Dec 2026): old olive green silk flared Anarkali listing → closest live piece (green taffeta silk flared Anarkali)
 /products/olive-green-silk-flared-anarkali-kurta-set-with-fully-flared-dupatta-for-womens/ /products/sage-green-taffeta-silk-gota-work-anarkali-suit-set-with-sequin-organza-dupatta/ 301
 /products/olive-green-silk-flared-anarkali-kurta-set-with-fully-flared-dupatta-for-womens /products/sage-green-taffeta-silk-gota-work-anarkali-suit-set-with-sequin-organza-dupatta/ 301
+# GSC 404 cleanup page 2 (owner, 28 Dec 2026): broken link "/'>" (a stray quote+bracket after the home URL) → home
+/'%3E / 301
+/'> / 301
