@@ -2076,3 +2076,4 @@ details.fit-promise>summary::after{color:var(--ink)!important;font-weight:300}
 @media print{.bq-float{display:none!important}}
 [dir=rtl] .bq-float{left:auto;right:12px}
 .reg-strip{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 12px;margin:10px 0;border:1px solid var(--line,#e5ddd3);border-radius:12px;background:#fffaf3;font-size:14px}.reg-strip li{margin:0}
+.related-reach .rel-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 18px}.related-reach .rel-list a{text-decoration:underline;text-underline-offset:3px}

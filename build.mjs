@@ -3944,6 +3944,36 @@ const curText = (html, file = "") => {
   }
   return html.slice(0, bi) + parts.join("");
 };
+// REACH MODE (owner 28 Dec 2026): reach flows from the strongest pages (content/reach.json, from GSC exports) to the weakest.
+// Weak = indexable English content pages with the fewest in-content links (header/nav/footer not counted). Each weak page gets up to 3 links
+// from the best-matching top pages; every top page shows 5. Recomputed on every build, so pages that gain links make room for the next ones.
+const REACH = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/reach.json"), "utf8")); } catch { return null; } })();
+const REACH_LOG = { links: 0, weak: 0 };
+if (REACH && Array.isArray(REACH.top)) {
+  const pOf = (file) => "/" + file.replace(/index\.html$/, ""), idx = new Map(pages.map(([f, h], i) => [pOf(f), i]));
+  const SKIP = /^\/(accessibility|terms|privacy|refund|returns|shipping|international-returns|review-policy|widget|help|contact|edit|checkout|wishlist|cart|account|admin|dash|dashboard|api|feed|mirror|404|search|login|gift-card|refer|tools\/$|hi\/|ru\/|ar\/|de\/|fr\/|ja\/|es\/|it\/)/;
+  const inb = new Map(), meta = new Map();
+  for (const [f, h] of pages) { if (!/\.html$/.test(f)) continue; const src = pOf(f);
+    const ok = !/<meta name="robots" content="[^"]*noindex/i.test(h) && !SKIP.test(src) && src !== "/";
+    const tt = (h.match(/<title>([^<]*)<\/title>/) || [])[1] || ""; if (ok) meta.set(src, tt.replace(/\s*[|–]\s*Bahe Kurtiz.*$/, "").replace(/&amp;/g, "&").trim());
+    const body = h.replace(/<(header|footer|nav)\b[\s\S]*?<\/\1>/g, "");
+    for (const m of new Set([...body.matchAll(/href="\/([^"#?]*)"/g)].map((x) => "/" + x[1]))) if (m !== src) inb.set(m, (inb.get(m) || 0) + 1); }
+  const words = (s) => new Set(String(s).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !/^(with|from|what|wear|your|guide|ideas|outfit|outfits|women|indian|online|blog|shop)$/.test(w)));
+  const sim = (a, b) => { const A = words(a), B = words(b); let n = 0; for (const w of A) if (B.has(w)) n++; return n; };
+  const tops = REACH.top.filter((t) => idx.has(t)), slots = new Map(tops.map((t) => [t, []]));
+  const weak = [...meta.keys()].filter((u) => !tops.includes(u) && meta.get(u)).sort((a, b) => (inb.get(a) || 0) - (inb.get(b) || 0) || a.localeCompare(b));
+  const tTitle = (t) => t + " " + ((pages[idx.get(t)][1].match(/<title>([^<]*)/) || [])[1] || "");
+  for (const w of weak) { if ([...slots.values()].every((s) => s.length >= 5)) break;
+    const want = (inb.get(w) || 0) < 3 ? 3 : 1;
+    const cand = tops.filter((t) => slots.get(t).length < 5 && !pages[idx.get(t)][1].includes(`href="${w}"`)).sort((a, b) => sim(tTitle(b), w + " " + meta.get(w)) - sim(tTitle(a), w + " " + meta.get(w)));
+    const pick = cand.slice(0, want); if (pick.length) REACH_LOG.weak++;
+    for (const t of pick) slots.get(t).push(w); }
+  for (const [t, ws] of slots) { if (!ws.length) continue; const i = idx.get(t), [f, h] = pages[i], at = h.indexOf('<footer');
+    if (at < 0) continue; REACH_LOG.links += ws.length;
+    const blk = `<section class="wrap section related-reach" aria-label="Related pages"><h2>Related</h2><ul class="rel-list">${ws.map((w) => `<li><a href="${w}">${esc(meta.get(w))}</a></li>`).join("")}</ul></section>\n`;
+    pages[i] = [f, h.slice(0, at) + blk + h.slice(at)]; }
+  console.log(`reach: ${REACH_LOG.links} Related links on ${[...slots.values()].filter((s) => s.length).length} top pages → ${REACH_LOG.weak} weaker pages`);
+}
 for (const [file, html] of pages) {
   const f = path.join(OUT, file);
   fs.mkdirSync(path.dirname(f), { recursive: true });

@@ -1,0 +1,10 @@
+{
+ "_help": "REACH MODE (owner 28 Dec 2026): the strongest pages by Search Console impressions (owner's exports). Each gets a 'Related' block with 5 weaker pages, chosen at build time by fewest in-content internal links + topic match (build.mjs REACH). Update this list from each new GSC export.",
+ "top": [
+  "/", "/shop/", "/blog/what-to-wear-to-a-nepali-wedding-as-a-guest/", "/blog/jewellery-to-wear-with-an-anarkali/", "/tools/indian-size-converter/",
+  "/blog/what-to-wear-to-a-sikh-anand-karaj-as-a-guest/", "/blog/how-to-choose-an-anarkali-for-a-wedding/", "/blog/what-to-wear-to-a-mehndi-as-a-guest/",
+  "/blog/velvet-anarkali-for-winter-weddings-how-to-choose-style-and-care/", "/blog/what-is-chinon-fabric-and-how-to-style-a-chinon-anarkali/",
+  "/blog/indian-wedding-guest-outfits-for-tall-women/", "/wholesale/", "/private-label-kurti-manufacturer-india/", "/blog/basant-panchami-outfit-ideas-yellow-kurta-sets/",
+  "/blog/lohri-outfit-ideas-2027-kurti-co-ord-suit/", "/festival/lohri/", "/collections/anarkali-suits/", "/indian-wedding-guest-outfits/", "/occasion/mehndi/", "/blog/what-to-wear-for-lohri-outfit-ideas/"
+ ]
+}
