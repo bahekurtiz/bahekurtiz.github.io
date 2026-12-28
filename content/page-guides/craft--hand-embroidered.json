@@ -1,0 +1,47 @@
+{
+ "_help": "Guide for /craft/hand-embroidered/ (≤10 impressions, reach sprint 28 Dec 2026). Only products whose print_work lists 'Hand Embroidered'. Prices must match content/products (scripts/price-check.py).",
+ "intro": "Hand embroidered Anarkalis and co-ord sets – zardozi, thread work and mirror detail – made in our own unit in Jaipur",
+ "heading": "About our hand embroidered styles",
+ "sections": [
+  {
+   "h": "Quick answer",
+   "p": [
+    "This page shows our styles with hand embroidery – zardozi necklines on georgette Anarkalis, hand-worked yokes with mirrors on cotton, and a hand embroidered cotton co-ord set. They are made in our own unit in Sanganer, Jaipur, in sizes XS–3XL or a free custom fit, with free delivery in India and tracked worldwide shipping (import duties/VAT paid by the buyer)."
+   ]
+  },
+  {
+   "h": "How to choose hand embroidery",
+   "list": [
+    "Wedding night or reception: [Rani – magenta angrakha with zardozi hand work](/products/magenta-georgette-angrakha-anarkali-suit-set-zardozi-handwork-dupatta/) – ₹2,699 / US$62.",
+    "Sangeet: [Ruhani – lavender georgette with zardozi and gota lace](/products/lavender-georgette-anarkali-suit-zardozi-handwork-gota-lace-dupatta/) – ₹2,599 / US$62.",
+    "Mehndi or a puja: [Gulmohar – rust red cotton Anarkali with mirror and hand embroidery](/products/rust-red-kalamkari-print-cotton-anarkali-suit-set-kota-doria-dupatta/) – ₹2,399 / US$52.",
+    "Brunch, office or travel: [Rangrez – hand embroidered cotton halter co-ord with pockets](/products/halter-neck-hand-embroidered-cotton-a-line-kurta-palazzo-co-ord-set-with-pockets/) – ₹1,999 / US$49.",
+    "Care: dry clean the georgette styles; hand wash cotton in cold water, inside out, and never scrub the embroidery."
+   ]
+  },
+  {
+   "h": "Related pages",
+   "list": [
+    "[What is zardozi work](/blog/what-is-zardozi-work-and-how-to-style-a-zardozi-anarkali/)",
+    "[What is an angrakha Anarkali](/blog/what-is-an-angrakha-anarkali-and-how-to-style-it/)",
+    "[All Anarkali suits & gowns](/collections/anarkali-suits/)",
+    "[All crafts and prints](/craft/)",
+    "[Wedding wear – outfits for every function](/occasion/wedding/)"
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What is hand embroidery?",
+   "Embroidery stitched by hand with a needle rather than on a machine – each piece varies slightly, and the work sits raised on the fabric."
+  ],
+  [
+   "Which hand embroidered outfit is good for a wedding?",
+   "For evening functions choose a georgette Anarkali with zardozi, such as Rani or Ruhani; for day functions, a cotton Anarkali like Gulmohar."
+  ],
+  [
+   "How do I wash hand embroidered clothes?",
+   "Dry clean georgette and zardozi pieces. Cotton pieces can be hand washed in cold water, inside out, without scrubbing the embroidery; dry in shade."
+  ]
+ ]
+}
