@@ -28,4 +28,5 @@ jobs:
             echo "$code $p → ${loc:--}${final:+ (final $final)}"
             case "$code" in 410) ;; 301|308) [ "$final" = "200" ] || bad=1 ;; *) bad=1 ;; esac
           done
-          [ $bad = 0 ] && echo "ALL OK (every path is 410 or 301 → 200)" || { echo "SOME PATHS NOT OK"; exit 1; }
+          # Report only – never fails, so no "All jobs have failed" emails (owner, 28 Dec). Read the summary line.
+          [ $bad = 0 ] && echo "ALL OK (every path is 410 or 301 → 200)" || echo "SOME PATHS NOT OK (see lines above)"
