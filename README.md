@@ -1,5 +1,20 @@
 # Bahe Kurtiz – वेबसाइट (bahekurtiz.com)
 
+> ## 🌍 WORLD #1 MODE (owner, 28 Dec 2026 – PERMANENT, every day; overrides older weekly page caps below)
+> Goal: Bahe Kurtiz = the #1 Indian ethnic-wear brand + manufacturer worldwide on Google + AI search, for retail AND B2B (15 → 1,000+ pcs, private label, manufacturing, stitching/CMT, export). Quality > quantity, never break old work. Use subagents in parallel (up to 10) for independent parts – e.g. audits/research in parallel, edits to different files; one agent per file, the main round merges, builds, checks and pushes.
+> **Every day (daily rounds AND Monday):**
+> 1. **HUBS** – 1 category hub per day from the CATEGORY #1 PLAN queue below until all are done; then upgrade the weakest hub each day.
+> 2. **DEMAND** – 1 new high-quality page per day from real searches (owner GSC exports, autocomplete/demand file, People Also Ask, AI questions). Wedding-guest + B2B clusters first. Upgrade an existing page instead when one already covers the search.
+> 3. **B2B** – 1 B2B or country page per day (manufacturer, bulk, CMT/stitching, exporter, country supplier). Real facts only (MOQ 15–20/design, sample 7–8 days, bulk ~10 days after sample, price on quote, USD quotes by PayPal/bank, IEC/GST/MSME registered – numbers never public). Upgrade first if a page covers it.
+> 4. **REFRESH** – 2 old pages per day with low CTR / position 5–15 (titles: max 10/day, 3-week lock, CTR log; never title AND body of one page in the same week).
+> 5. **AI SEARCH** – every new/changed page: 40–60 word answer-first block + FAQ schema + content/demand-qa.json entry (→ llms.txt, agents.md); keep brand-facts.json and "Categories we make" in sync.
+> 6. **MERCHANT + IMAGES** – feed titles, shipping for every country we ship to, image alt text, image sitemap.
+> 7. **TECH** – indexing (not-indexed list from the owner → fix or noindex), Core Web Vitals, 404/redirects, internal links, hreflang (/fr/ /de/ /ja/ /ru/ /ar/ ↔ English twins).
+> 8. **TRUST** – real factory/process content, GST·IEC·MSME (no numbers), policies. NO fake reviews, NO fake numbers, NO claim the owner has not confirmed – ask the owner once and skip that part until confirmed.
+> 9. **BUYER-EYE** – `python3 scripts/buyer-eye.py --pages <url>` on every changed page.
+> 10. **Monday report** – impressions/day vs milestone, pages added, B2B queries, inquiries by country; if BEHIND → double that week.
+> **Limits (anti-spam, always):** max 2 brand-new URLs per day (DEMAND + B2B share them), no category×country doorway pages, no bulk/thin pages. Saavdhani: git pull, small commits, build check (0 broken links, price mismatch 0), push.
+>
 > ## 🎯 TARGET (owner, 21 Dec 2026 – non-negotiable): 10,000 impressions/day by 31 March 2027
 >
 > | Milestone | Impressions/day |
