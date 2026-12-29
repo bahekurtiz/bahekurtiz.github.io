@@ -1,16 +1,17 @@
 # Daily inquiries (WhatsApp / quote form / enquiry form)
 
-Updated: 2026-12-28 04:20 IST · Goal: 30–50 international inquiries a day.
+Updated: 2026-12-29 07:50 IST · Goal: 30–50 international inquiries a day.
 
 What counts: a tap on a WhatsApp button to our number, a sent quote form, a sent enquiry form. Country comes from the visitor's connection (Cloudflare). Nothing personal is stored in this report.
 
-Source: Brevo email log (93 emails in 14 days → 74 tagged inquiries + 5 older WhatsApp alerts read from the subject)
+Source: Brevo email log (83 emails in 14 days → 70 tagged inquiries + 0 older WhatsApp alerts read from the subject)
 
 ## Day by day
 
 | Day (IST) | WhatsApp | Quote form | Enquiry form | Email tap | Total | International (not India) | Top countries |
 |---|---:|---:|---:|---:|---:|---:|---|
-| 2026-12-28 (today so far) | 0 | 0 | 0 | 0 | 0 | **0** | – |
+| 2026-12-29 (today so far) | 0 | 0 | 0 | 0 | 0 | **0** | – |
+| 2026-12-28 | 5 | 1 | 0 | 0 | 6 | **0** | IN 6 |
 | 2026-12-27 | 2 | 0 | 0 | 0 | 2 | **1** | SA 1, IN 1 |
 | 2026-12-26 | 5 | 0 | 0 | 0 | 5 | **2** | IN 3, AE 1, BH 1 |
 | 2026-12-25 | 2 | 0 | 0 | 0 | 2 | **0** | IN 2 |
@@ -23,35 +24,32 @@ Source: Brevo email log (93 emails in 14 days → 74 tagged inquiries + 5 older 
 | 2026-12-18 | 7 | 0 | 0 | 0 | 7 | **3** | IN 4, US 1, NO 1, AE 1 |
 | 2026-12-17 | 9 | 1 | 0 | 0 | 10 | **3** | IN 7, NP 1, DE 1, ZA 1 |
 | 2026-12-16 | 11 | 2 | 0 | 0 | 13 | **8** | IN 5, AU 4, MY 3, US 1 |
-| 2026-12-15 | 6 | 1 | 0 | 0 | 7 | **2** | IN 5, SG 1, MY 1 |
 
-## Last 7 full days by country (2026-12-21 → 2026-12-27)
+## Last 7 full days by country (2026-12-22 → 2026-12-28)
 
-All: **18** · International: **6** (≈ 0.9 a day; goal 30–50 a day)
+All: **19** · International: **4** (≈ 0.6 a day; goal 30–50 a day)
 
 | Country | WhatsApp | Quote form | Enquiry form | Email tap | Total |
 |---|---:|---:|---:|---:|---:|
-| India (IN) | 12 | 0 | 0 | 0 | 12 |
-| Singapore (SG) | 2 | 0 | 0 | 0 | 2 |
+| India (IN) | 14 | 1 | 0 | 0 | 15 |
 | Saudi Arabia (SA) | 1 | 0 | 0 | 0 | 1 |
 | United Arab Emirates (AE) | 1 | 0 | 0 | 0 | 1 |
 | Bahrain (BH) | 1 | 0 | 0 | 0 | 1 |
 | Germany (DE) | 0 | 0 | 1 | 0 | 1 |
 
-By page type (7 days): B2B / private-label pages 10 · Other pages 4 · Shop & product pages 4
+By page type (7 days): B2B / private-label pages 9 · Other pages 6 · Shop & product pages 4
 
 ### Top pages (7 days)
 
-- [/wholesale/](https://bahekurtiz.com/wholesale/) – 7 (IN 4, AE 1, BH 1, SG 1)
+- [/wholesale/](https://bahekurtiz.com/wholesale/) – 6 (IN 4, AE 1, BH 1)
+- [/work-with-us/](https://bahekurtiz.com/work-with-us/) – 5 (IN 5)
 - [/private-label-kurti-manufacturer-india/](https://bahekurtiz.com/private-label-kurti-manufacturer-india/) – 2 (SA 1, IN 1)
-- [/work-with-us/](https://bahekurtiz.com/work-with-us/) – 2 (IN 2)
+- [/products/beige-maroon-floral-hand-block-print-cotton-kurta-pant-kota-doria-dupatta-set/](https://bahekurtiz.com/products/beige-maroon-floral-hand-block-print-cotton-kurta-pant-kota-doria-dupatta-set/) – 1 (IN 1)
 - [/hand-block-print-kurti-manufacturer-jaipur/](https://bahekurtiz.com/hand-block-print-kurti-manufacturer-jaipur/) – 1 (IN 1)
 - [/products/baby-pink-bird-embroidered-cotton-kurta-pant-set/](https://bahekurtiz.com/products/baby-pink-bird-embroidered-cotton-kurta-pant-set/) – 1 (IN 1)
 - [/products/pink-cotton-anarkali-suit-pearl-mirror-hand-work-printed-organza-cutwork-dupatta](https://bahekurtiz.com/products/pink-cotton-anarkali-suit-pearl-mirror-hand-work-printed-organza-cutwork-dupatta) – 1 (IN 1)
 - [/about/](https://bahekurtiz.com/about/) – 1 (DE 1)
 - [/bestsellers/](https://bahekurtiz.com/bestsellers/) – 1 (IN 1)
-- [/tools/design-your-own-block-print-kurta/](https://bahekurtiz.com/tools/design-your-own-block-print-kurta/) – 1 (IN 1)
-- [/products/black-velvet-anarkali-kurta-gold-brocade-palazzo-set/](https://bahekurtiz.com/products/black-velvet-anarkali-kurta-gold-brocade-palazzo-set/) – 1 (SG 1)
 
 ## Test inquiries (not counted above)
 
