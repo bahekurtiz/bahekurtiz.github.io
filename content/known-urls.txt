@@ -1,6 +1,7 @@
 /
 /about/
 /accessibility/
+/anushka-creation/
 /ar/
 /ar/jumla-malabis-hindiya-alama-khassa/
 /bahe-block/
@@ -141,6 +142,7 @@
 /collections/kurta-palazzo-sets/
 /collections/kurta-pant-dupatta-sets/
 /collections/kurtis/
+/collections/premium-collection/
 /collections/tunics/
 /contact/
 /cotton-tunic-tops-short-kurtis-for-jeans/
