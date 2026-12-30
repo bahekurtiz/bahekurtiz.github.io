@@ -1,153 +1,313 @@
 {
- "_help": "Guide for /collections/kurta-pant-dupatta-sets/ – the 'kurti set / kurta set / cotton kurti set / kurta pant dupatta set' cluster (palazzo and pant sets included).",
- "h1": "Kurta Sets for Women: Kurta Pant Dupatta Sets",
- "title": "Kurta Pant Dupatta Sets for Women Online – USA, UK & India",
- "description": "Cotton kurta pant dupatta sets in Jaipur hand block print, chanderi and kota doria. XS–3XL or free custom fit; free express shipping to the USA & UK, ₹ prices in India.",
- "intro": "Three-piece kurta, pant and dupatta sets – plus palazzo and pant sets – made in Jaipur",
- "extra_categories": [
-  "Kurta Palazzo Set",
-  "Kurta Pant Set"
- ],
- "heading": "Choosing a kurta set",
- "sections": [
-  {
-   "h": "Quick answer",
-   "p": [
-    "A kurta set (also called a kurti set or suit set) is a matching kurta with pants or palazzo – and usually a dupatta. It is the most versatile Indian outfit: simple cotton sets work for the office and everyday, embroidered or block print sets with a kota doria or organza dupatta work for pujas, festivals and day weddings. Every set here is stitched in our own Jaipur unit, in sizes XS–3XL (4XL in our velvet styles) or to your measurements for free.",
-    "Looking for a kurta set for women in India? Our sets cost ₹1,199 to ₹2,400 with free delivery across India. For winter (December to February) pick cotton or cotton flex sets you can layer with a shawl in the north, and light kota doria or block print sets for the milder south and west. Every Jaipuri print here is printed by hand in Sanganer, not machine printed."
-   ]
-  },
-  {
-   "h": "Kurta set for which occasion – our sets and prices",
-   "p": [
-    "Pick by where you will wear it. All of these are three-piece or palazzo sets from our own unit, in sizes XS–3XL; prices are for India with free delivery. Want only hand block print? See our [Jaipur hand block print kurta sets](/hand-block-print-kurta-sets/)."
-   ],
-   "table": {
-    "head": [
-     "Occasion",
-     "What works",
-     "Our kurta set for it"
+  "_help": "Guide for /collections/kurta-pant-dupatta-sets/ – the 'kurti set / kurta set / cotton kurti set / kurta pant dupatta set' cluster (palazzo and pant sets included). 30 Dec 2026: extended to a full hub (quick answer, prices, style table, by fabric, by colour/print, how to choose, guides, bulk FAQ, hub) – h1/title/description unchanged (CTR lock); existing sections kept.",
+  "h1": "Kurta Sets for Women: Kurta Pant Dupatta Sets",
+  "title": "Kurta Pant Dupatta Sets for Women Online – USA, UK & India",
+  "description": "Cotton kurta pant dupatta sets in Jaipur hand block print, chanderi and kota doria. XS–3XL or free custom fit; free express shipping to the USA & UK, ₹ prices in India.",
+  "intro": "Three-piece kurta, pant and dupatta sets – plus palazzo and pant sets – made in Jaipur",
+  "extra_categories": [
+    "Kurta Palazzo Set",
+    "Kurta Pant Set"
+  ],
+  "heading": "Choosing a kurta set",
+  "sections": [
+    {
+      "h": "Quick answer",
+      "p": [
+        "A kurta pant dupatta set is a matching kurta, straight pants or palazzo and a dupatta. Ours come in hand block print cotton, kota doria, chanderi, embroidered cotton, tie-dye and velvet, priced ₹1,199 / US$36 to ₹2,400 / US$52, cut, stitched and hand-finished in our own unit in Sanganer, Jaipur, in XS–3XL or free custom fit.",
+        "A kurta set (also called a kurti set or suit set) is a matching kurta with pants or palazzo – and usually a dupatta. It is the most versatile Indian outfit: simple cotton sets work for the office and everyday, embroidered or block print sets with a kota doria or organza dupatta work for pujas, festivals and day weddings. Every set here is stitched in our own Jaipur unit, in sizes XS–3XL (4XL in our velvet styles) or to your measurements for free.",
+        "Looking for a kurta set for women in India? Our sets cost ₹1,199 to ₹2,400 with free delivery across India. For winter (December to February) pick cotton or cotton flex sets you can layer with a shawl in the north, and light kota doria or block print sets for the milder south and west. Every Jaipuri print here is printed by hand in Sanganer, not machine printed."
+      ]
+    },
+    {
+      "h": "Prices at a glance",
+      "p": [
+        "Our kurta sets cost ₹1,199 / US$36 to ₹2,400 / US$52. The Mayuri sage teal block print palazzo set is ₹1,199 / US$36; the embroidered cotton sets Kokila, Rajvi and Jhilmil are ₹1,599 / US$48; Bahaar is ₹1,899 / US$49 and the Tara kota doria set ₹1,899 / US$52; the hand block print sets (Mitti, Aasmani, Megha, Nabha, Pankhuri), the Neelima kota doria set and the Shubhra and Gulnaz embroidered sets are ₹1,999 / US$52; the tie-dye sets Barkha, Saanjh and Gulaal are ₹1,999 / US$50; Sheetal is ₹2,199 / US$48, the Usha chanderi set ₹2,199 / US$52 and the Yamini black velvet Anarkali set ₹2,400 / US$52. Free custom fit costs nothing extra; orders abroad ship free with tracking, and any import duties/VAT are paid by the buyer."
+      ]
+    },
+    {
+      "h": "Kurta set styles at a glance",
+      "table": {
+        "head": [
+          "Style",
+          "Fabric",
+          "Print / work",
+          "Occasion",
+          "Price"
+        ],
+        "rows": [
+          [
+            "[Mayuri – sage teal halter kurta & palazzo](/products/sage-teal-block-print-cotton-kurta-palazzo-set/)",
+            "Cotton",
+            "Hand block print",
+            "Office, vacation, Navratri, festive",
+            "₹1,199 / US$36"
+          ],
+          [
+            "[Kokila – baby pink bird-embroidered kurta & pants](/products/baby-pink-bird-embroidered-cotton-kurta-pant-set/)",
+            "Cotton",
+            "Thread embroidery, tassels",
+            "Office, festive, gifting, wedding guest",
+            "₹1,599 / US$48"
+          ],
+          [
+            "[Rajvi – plum purple embroidered 3-piece suit](/products/plum-purple-embroidered-cotton-3-piece-suit/)",
+            "Cotton",
+            "Embroidered yoke and hem",
+            "Diwali, festive, office, wedding guest",
+            "₹1,599 / US$48"
+          ],
+          [
+            "[Jhilmil – violet Nyra-cut sequin suit](/products/violet-nyra-cut-sequin-embroidered-cotton-3-piece-suit/)",
+            "Cotton",
+            "Thread embroidery with sequins, Bandhani-style print panels",
+            "Diwali, Navratri, festive, wedding guest",
+            "₹1,599 / US$48"
+          ],
+          [
+            "[Bahaar – blue & red sleeveless kurta set](/products/blue-red-floral-hand-block-print-sleeveless-cotton-kurta-set-kota-dupatta/)",
+            "Cotton, kota doria dupatta",
+            "Hand block print, floral",
+            "Daily, office, vacation, festive",
+            "₹1,899 / US$49"
+          ],
+          [
+            "[Tara – navy kota doria embroidered set](/products/navy-blue-kota-doria-embroidered-kurta-pant-dupatta-set/)",
+            "Kota doria with cotton lining, cotton pants",
+            "White thread embroidery",
+            "Festive, wedding, daily, college",
+            "₹1,899 / US$52"
+          ],
+          [
+            "[Neelima – indigo kota doria set](/products/indigo-hand-block-print-kota-doria-kurta-pant-dupatta-set/)",
+            "Kota doria with cotton lining, cotton pants",
+            "Hand block print, indigo dabu",
+            "Office, daily, festive, vacation",
+            "₹1,999 / US$52"
+          ],
+          [
+            "[Aasmani – dusty blue V-neck kurta set](/products/dusty-blue-floral-hand-block-print-cotton-v-neck-kurta-pant-kota-doria-dupatta-set/)",
+            "Cotton, kota doria dupatta",
+            "Hand block print, floral",
+            "Office, puja, brunch, festive",
+            "₹1,999 / US$52"
+          ],
+          [
+            "[Saanjh – navy & mustard shibori set](/products/navy-mustard-shibori-tie-dye-cotton-kurta-pant-dupatta-set/)",
+            "Cotton",
+            "Shibori tie-dye, dyed by hand",
+            "Daily, office, haldi & mehndi, puja",
+            "₹1,999 / US$50"
+          ],
+          [
+            "[Shubhra – off-white embroidered set, organza dupatta](/products/off-white-embroidered-cotton-flex-kurta-pant-organza-dupatta-set/)",
+            "Cotton flex, organza dupatta",
+            "Thread embroidery, cutwork border",
+            "Festive, office, Diwali, wedding guest",
+            "₹1,999 / US$52"
+          ],
+          [
+            "[Usha – coral pink chanderi set](/products/coral-pink-chanderi-hand-embroidered-kurta-pant-dupatta-set/)",
+            "Chanderi with cotton lining, cotton pants",
+            "Hand-embroidered yoke, mirror, gota",
+            "Festive, Diwali, wedding guest, office",
+            "₹2,199 / US$52"
+          ],
+          [
+            "[Yamini – black velvet Anarkali & gold brocade palazzo](/products/black-velvet-anarkali-kurta-gold-brocade-palazzo-set/)",
+            "Velvet (lined), brocade palazzo",
+            "Zari work, potli buttons",
+            "Wedding guest, sangeet, party, Diwali",
+            "₹2,400 / US$52"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Kurta set for which occasion – our sets and prices",
+      "p": [
+        "Pick by where you will wear it. All of these are three-piece or palazzo sets from our own unit, in sizes XS–3XL; prices are for India with free delivery. Want only hand block print? See our [Jaipur hand block print kurta sets](/hand-block-print-kurta-sets/)."
+      ],
+      "table": {
+        "head": [
+          "Occasion",
+          "What works",
+          "Our kurta set for it"
+        ],
+        "rows": [
+          [
+            "Office and daily wear",
+            "Block print cotton, kota doria",
+            "[Powder blue block print cotton set](/products/powder-blue-floral-hand-block-print-cotton-kurta-set-kota-dupatta/) – ₹1,999; [indigo dabu kota doria set](/products/indigo-hand-block-print-kota-doria-kurta-pant-dupatta-set/) – ₹1,999"
+          ],
+          [
+            "Everyday, on a budget",
+            "Cotton palazzo or pant set",
+            "[Sage teal block print palazzo set](/products/sage-teal-block-print-cotton-kurta-palazzo-set/) – ₹1,199; [mint green block print set with dupatta](/products/mint-green-hand-block-print-cotton-kurta-pant-dupatta-set-with-hand-work-yoke/) – ₹2,199"
+          ],
+          [
+            "Puja, Lohri, Makar Sankranti",
+            "Chanderi, embroidered cotton",
+            "[Coral pink chanderi embroidered set](/products/coral-pink-chanderi-hand-embroidered-kurta-pant-dupatta-set/) – ₹2,199; [violet Nyra-cut sequin suit](/products/violet-nyra-cut-sequin-embroidered-cotton-3-piece-suit/) – ₹1,599"
+          ],
+          [
+            "Day wedding, haldi, mehndi",
+            "Embroidered cotton flex with organza dupatta",
+            "[Off-white embroidered set](/products/off-white-embroidered-cotton-flex-kurta-pant-organza-dupatta-set/) – ₹1,999; [peach pink embroidered set](/products/peach-pink-embroidered-cotton-flex-kurta-pant-organza-dupatta-set/) – ₹1,999"
+          ],
+          [
+            "Winter evening function",
+            "Velvet",
+            "[Black velvet kurta with gold brocade palazzo](/products/black-velvet-anarkali-kurta-gold-brocade-palazzo-set/) – ₹2,400 (XS–4XL)"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Pants, palazzo or dupatta?",
+      "list": [
+        "Straight pants: the neatest look for office and travel.",
+        "Palazzo: wide and breezy – best for summer and long sitting.",
+        "With a dupatta: adds the festive touch for pujas and functions; without one it is easy everyday wear."
+      ]
+    },
+    {
+      "h": "Salwar kameez, salwar suit or Punjabi suit?",
+      "p": [
+        "A kurta set – kurta, pants and dupatta – is what most shops in Canada and the UK call a salwar kameez or salwar suit, and many Punjabi families abroad simply call it a Punjabi suit. In Malaysia the same outfit is often called a baju Punjabi. The names change from country to country; the three pieces are the same.",
+        "Our sets come with straight pants or a palazzo – we do not make the gathered patiala salwar. If you want a particular kurta or pant length, choose free custom fit: we stitch the set to your measurements in our Jaipur unit at no extra cost."
+      ]
+    },
+    {
+      "h": "By fabric",
+      "list": [
+        "[Cotton](/craft/cotton/): breathable and easy to wash – everyday and office. Most of our sets are cotton: the hand block print, tie-dye and embroidered sets, and the pants of every set except Yamini.",
+        "[Kota doria](/craft/kota-doria/): light and slightly sheer with a checked weave – the Neelima and Tara kurtas (cotton-lined) and the dupattas of our block print sets.",
+        "[Chanderi](/craft/chanderi/): soft sheen for festive day events – the Usha kurta (cotton-lined) and dupatta.",
+        "[Cotton flex](/craft/cotton-flex/) and embroidered cotton: a dressier look that still breathes – Shubhra and Gulnaz, with organza dupattas.",
+        "[Velvet](/craft/velvet/): for winter evening functions – the Yamini Anarkali, with a gold brocade palazzo.",
+        "[Fabric guide](/fabrics/) – every fabric we stitch, with prices, care and comparisons"
+      ]
+    },
+    {
+      "h": "By colour and print",
+      "list": [
+        "Colour: [blue](/shop/blue-kurta-pant-dupatta-sets/), [pink](/shop/pink-kurta-pant-dupatta-sets/) and [grey](/shop/grey-kurta-pant-dupatta-sets/) kurta pant dupatta sets.",
+        "Print and work: [hand block print](/shop/hand-block-print-kurta-pant-dupatta-sets/), [Sanganeri print](/shop/sanganeri-print-kurta-pant-dupatta-sets/), [floral print](/shop/floral-print-kurta-pant-dupatta-sets/), [embroidered](/shop/embroidered-kurta-pant-dupatta-sets/) and [thread work](/shop/thread-work-kurta-pant-dupatta-sets/) sets; all [cotton sets](/shop/cotton-kurta-pant-dupatta-sets/).",
+        "Occasion: [office](/shop/office-kurta-pant-dupatta-sets/), [daily](/shop/daily-kurta-pant-dupatta-sets/), [festive](/shop/festive-kurta-pant-dupatta-sets/), [Diwali](/shop/diwali-kurta-pant-dupatta-sets/), [wedding guest](/shop/wedding-guest-kurta-pant-dupatta-sets/), [vacation](/shop/vacation-kurta-pant-dupatta-sets/) and [gifting](/shop/gifting-kurta-pant-dupatta-sets/) sets."
+      ]
+    },
+    {
+      "h": "Wearing a kurta set in winter",
+      "list": [
+        "North India (December–January): wear thin thermals or a skin-tone inner under a cotton set and a shawl or long cardigan on top – see [how to layer a kurta set for winter](/blog/how-to-layer-indian-outfits-in-winter-abroad/).",
+        "Mumbai, Bengaluru, Chennai and the south: light kota doria, chanderi and block print sets stay comfortable all winter.",
+        "Festivals coming up: Lohri on 13 January and Makar Sankranti / Pongal on 15 January 2027. Bright mustard, red, rani pink and green suit both – ideas in our [Lohri outfit guide](/blog/what-to-wear-for-lohri-outfit-ideas/).",
+        "The safe order dates for Lohri have passed (23 December for a ready size, 16 December for a custom fit). A ready size ordered now usually reaches you in time for Republic Day (26 January) and Basant Panchami (11 February); for Lohri, WhatsApp us first and we will tell you honestly whether it can still arrive."
+      ]
+    },
+    {
+      "h": "Buying in India: delivery, returns and payment",
+      "list": [
+        "Free delivery across India. Ready sizes are dispatched from Jaipur in 7–10 working days and reach you 3–5 working days after dispatch; tracking comes on WhatsApp/SMS.",
+        "Free custom fit: stitched to your measurements in 10–15 working days. We confirm your measurements on WhatsApp before cutting – here is [how to measure yourself](/blog/how-to-measure-yourself-for-a-custom-kurta-set/).",
+        "For a function, order a ready size at least 3 weeks before and a custom fit at least 4 weeks before.",
+        "Returns: unused ready-size pieces with original tags can be returned or exchanged within 7 days of delivery. Custom-fit pieces are made only for you and are not returned for a change of mind – if we stitch them wrong to your confirmed measurements, we remake them free. Full details on our [returns page](/returns/).",
+        "Payment is prepaid only – UPI, cards and netbanking via Razorpay. Cash on delivery is not available."
+      ]
+    },
+    {
+      "h": "How to choose a kurta set",
+      "list": [
+        "Fit: most sets are a regular straight fit; Mayuri, Gulaal and Jhilmil are flowy A-line; Yamini has a fitted bodice with a flared Anarkali. Sizes are XS–3XL (Yamini XS–4XL), or send your measurements for a free custom fit.",
+        "Dupatta: the block print sets (Mitti, Bahaar, Megha, Nabha, Pankhuri, Aasmani) come with a kota doria dupatta; Shubhra and Gulnaz with an embroidered organza dupatta; Usha with a chanderi dupatta with a scalloped cutwork edge; Barkha, Saanjh and Gulaal with a cotton tie-dye dupatta. Kokila, Mayuri and Yamini are two-piece sets without a dupatta.",
+        "Occasion: block print and tie-dye sets for office, daily wear and travel; embroidered cotton, cotton flex and chanderi sets for pujas, Diwali and day weddings; Saanjh and Gulaal for haldi and mehndi; Yamini for winter evening functions and the sangeet.",
+        "Care: block print and tie-dye cotton – hand wash separately in cold water (tie-dye colours may bleed a little at first), do not soak or bleach, dry inside out in shade. Embroidered sets – dry clean for the first wash, then gentle cold hand wash, iron on the reverse. Usha chanderi – dry clean recommended. Yamini velvet – dry clean only, do not press flat."
+      ]
+    },
+    {
+      "h": "How our kurta sets are made",
+      "p": [
+        "Every set is cut, stitched and hand-finished in our own unit in Sanganer, Jaipur. The block print sets are hand block printed with wooden blocks, the Saanjh shibori set is dyed by hand, the Usha yoke is hand-embroidered and the Jhilmil sequins are placed by hand – so small differences from piece to piece are normal."
+      ]
+    },
+    {
+      "h": "Guides for kurta sets",
+      "list": [
+        "[Lohri outfit ideas 2027: kurti, co-ord or suit](/blog/lohri-outfit-ideas-2027-kurti-co-ord-suit/) and [Makar Sankranti & Pongal ethnic wear](/blog/makar-sankranti-pongal-ethnic-wear-guide/)",
+        "[Haldi & mehendi kurta set guide for January weddings](/blog/haldi-mehendi-kurta-set-guide-january-weddings/)",
+        "[Republic Day 2027 outfit ideas: white, tiranga colours & office wear](/blog/republic-day-outfit-ideas-white-tiranga-office-wear/)",
+        "[Basant Panchami outfit ideas: yellow kurta sets](/blog/basant-panchami-outfit-ideas-yellow-kurta-sets/)",
+        "[Eid outfit ideas: Anarkali and kurta sets abroad](/blog/eid-outfit-ideas-anarkali-and-kurta-sets-abroad/)",
+        "Summer and fabrics: [cotton kurta sets – a fabric guide](/blog/cotton-kurta-sets-for-women-fabric-guide/), [linen vs cotton for hot weather](/blog/linen-vs-cotton-dresses-which-is-better-for-hot-weather/), [what is kota doria?](/blog/what-is-kota-doria-fabric-styling-and-care/) and [what is chanderi?](/blog/what-is-chanderi-fabric-how-to-style-a-chanderi-kurta-set/)",
+        "[Tie-dye cotton suits: Bandhani vs Leheriya vs Shibori](/blog/tie-dye-cotton-suits-for-women-styling-and-care-guide/) and [velvet Anarkali for winter weddings](/blog/velvet-anarkali-for-winter-weddings-how-to-choose-style-and-care/)",
+        "[Co-ord sets](/collections/co-ord-sets/), [wedding wear](/occasion/wedding/) and the [Premium & Exclusive Collection](/collections/premium-collection/)"
+      ]
+    }
+  ],
+  "faq": [
+    [
+      "What is the difference between a kurti set and a kurta set?",
+      "They mean the same thing in most shops: a kurta (or kurti) with matching bottoms, often with a dupatta. 'Kurti' sometimes refers to a shorter kurta."
     ],
-    "rows": [
-     [
-      "Office and daily wear",
-      "Block print cotton, kota doria",
-      "[Powder blue block print cotton set](/products/powder-blue-floral-hand-block-print-cotton-kurta-set-kota-dupatta/) – ₹1,999; [indigo dabu kota doria set](/products/indigo-hand-block-print-kota-doria-kurta-pant-dupatta-set/) – ₹1,999"
-     ],
-     [
-      "Everyday, on a budget",
-      "Cotton palazzo or pant set",
-      "[Sage teal block print palazzo set](/products/sage-teal-block-print-cotton-kurta-palazzo-set/) – ₹1,199; [mint green block print set with dupatta](/products/mint-green-hand-block-print-cotton-kurta-pant-dupatta-set-with-hand-work-yoke/) – ₹2,199"
-     ],
-     [
-      "Puja, Lohri, Makar Sankranti",
-      "Chanderi, embroidered cotton",
-      "[Coral pink chanderi embroidered set](/products/coral-pink-chanderi-hand-embroidered-kurta-pant-dupatta-set/) – ₹2,199; [violet Nyra-cut sequin suit](/products/violet-nyra-cut-sequin-embroidered-cotton-3-piece-suit/) – ₹1,599"
-     ],
-     [
-      "Day wedding, haldi, mehndi",
-      "Embroidered cotton flex with organza dupatta",
-      "[Off-white embroidered set](/products/off-white-embroidered-cotton-flex-kurta-pant-organza-dupatta-set/) – ₹1,999; [peach pink embroidered set](/products/peach-pink-embroidered-cotton-flex-kurta-pant-organza-dupatta-set/) – ₹1,999"
-     ],
-     [
-      "Winter evening function",
-      "Velvet",
-      "[Black velvet kurta with gold brocade palazzo](/products/black-velvet-anarkali-kurta-gold-brocade-palazzo-set/) – ₹2,400 (XS–4XL)"
-     ]
+    [
+      "Is a kurta set the same as a salwar kameez or Punjabi suit?",
+      "Yes, in practice. A salwar kameez (also called a salwar suit or Punjabi suit) is a long top with matching bottoms and a dupatta – the same three pieces as our kurta pant dupatta sets. Ours come with straight pants or a palazzo rather than a patiala salwar."
+    ],
+    [
+      "Do you make patiala salwar suits?",
+      "No. Our sets come with straight pants or a palazzo. Any set can be stitched to your measurements for free, including the kurta and pant length, and orders to Canada, the UK and Malaysia ship free with tracking (import duties/VAT, if any, paid by the buyer)."
+    ],
+    [
+      "Which kurta set is best for summer?",
+      "Cotton, kota doria or chanderi sets with a palazzo or straight pants – they let air through and stay comfortable in heat."
+    ],
+    [
+      "Can I wear a kurta set to a wedding?",
+      "Yes, for day functions such as haldi, mehndi or a puja – choose an embroidered or block print set with a festive dupatta."
+    ],
+    [
+      "Do kurta sets come with a dupatta?",
+      "Kurta pant dupatta sets include the dupatta; palazzo and pant sets on this page may not – each product page lists exactly what is in the set."
+    ],
+    [
+      "What is the price of a kurta set for women in India?",
+      "Our kurta sets cost ₹1,199 to ₹2,400 in India, with free delivery. Cotton palazzo sets start at ₹1,199, kurta pant dupatta sets are ₹1,599–₹2,199, and the velvet palazzo set is ₹2,400."
+    ],
+    [
+      "Are these real Jaipuri kurta sets?",
+      "Yes. They are stitched in our own unit in Sanganer, Jaipur, and the block prints are printed by hand with wooden blocks by local karigars."
+    ],
+    [
+      "Which kurta set is best for winter?",
+      "Cotton or cotton flex sets layered with thermals and a shawl for North Indian winters, and the black velvet palazzo set for evening functions. In the south and west, kota doria and chanderi sets are comfortable all winter."
+    ],
+    [
+      "How many days does delivery take in India?",
+      "Delivery is free across India. Ready sizes are dispatched in 7–10 working days and reach you 3–5 working days after dispatch; custom fit takes 10–15 working days to stitch before dispatch."
+    ],
+    [
+      "Is cash on delivery available?",
+      "No. Orders in India are prepaid only, by UPI, card or netbanking through Razorpay."
+    ],
+    [
+      "Can I return or exchange a kurta set?",
+      "Yes, in India within 7 days of delivery for unused ready-size pieces with original tags. Custom-fit pieces cannot be returned for a change of mind, but we remake them free if we stitched them wrong to your confirmed measurements. Orders abroad have 14-day returns on unused ready-size pieces – see [international returns](/international-returns/)."
+    ],
+    [
+      "Can boutiques order your kurta pant dupatta sets in bulk?",
+      "Yes. Boutiques and online stores order our kurta sets in bulk from our own unit in Jaipur – see [wholesale](/wholesale/) for minimum order, sampling and how to order, and [bulk kurti manufacturing in India](/bulk-kurti-manufacturer-india/) for larger runs."
+    ],
+    [
+      "Can you make kurta sets under my own brand label?",
+      "Yes. We make kurta pant dupatta sets in hand block print, tie-dye and embroidered cotton under your own label – see [private label kurti manufacturing](/private-label-kurti-manufacturer-india/)."
+    ],
+    [
+      "Can I get a sample before a bulk kurta set order?",
+      "Yes, a sample is made first so you can check fabric, fit, print and finish before the bulk run. Ask on the [wholesale](/wholesale/) page; wholesale prices are on quote only."
     ]
-   }
-  },
-  {
-   "h": "Pants, palazzo or dupatta?",
-   "list": [
-    "Straight pants: the neatest look for office and travel.",
-    "Palazzo: wide and breezy – best for summer and long sitting.",
-    "With a dupatta: adds the festive touch for pujas and functions; without one it is easy everyday wear."
-   ]
-  },
-  {
-   "h": "Salwar kameez, salwar suit or Punjabi suit?",
-   "p": [
-    "A kurta set – kurta, pants and dupatta – is what most shops in Canada and the UK call a salwar kameez or salwar suit, and many Punjabi families abroad simply call it a Punjabi suit. In Malaysia the same outfit is often called a baju Punjabi. The names change from country to country; the three pieces are the same.",
-    "Our sets come with straight pants or a palazzo – we do not make the gathered patiala salwar. If you want a particular kurta or pant length, choose free custom fit: we stitch the set to your measurements in our Jaipur unit at no extra cost."
-   ]
-  },
-  {
-   "h": "Fabrics",
-   "list": [
-    "Cotton and pure cotton: breathable, easy to wash – everyday and office.",
-    "Kota doria and chanderi: light and slightly sheer – festive day events in summer.",
-    "Cotton flex and embroidered cotton: a dressier look that still breathes."
-   ]
-  },
-  {
-   "h": "Wearing a kurta set in winter",
-   "list": [
-    "North India (December–January): wear thin thermals or a skin-tone inner under a cotton set and a shawl or long cardigan on top – see [how to layer a kurta set for winter](/blog/how-to-layer-indian-outfits-in-winter-abroad/).",
-    "Mumbai, Bengaluru, Chennai and the south: light kota doria, chanderi and block print sets stay comfortable all winter.",
-    "Festivals coming up: Lohri on 13 January and Makar Sankranti / Pongal on 15 January 2027. Bright mustard, red, rani pink and green suit both – ideas in our [Lohri outfit guide](/blog/what-to-wear-for-lohri-outfit-ideas/).",
-    "The safe order dates for Lohri have passed (23 December for a ready size, 16 December for a custom fit). A ready size ordered now usually reaches you in time for Republic Day (26 January) and Basant Panchami (11 February); for Lohri, WhatsApp us first and we will tell you honestly whether it can still arrive."
-   ]
-  },
-  {
-   "h": "Buying in India: delivery, returns and payment",
-   "list": [
-    "Free delivery across India. Ready sizes are dispatched from Jaipur in 7–10 working days and reach you 3–5 working days after dispatch; tracking comes on WhatsApp/SMS.",
-    "Free custom fit: stitched to your measurements in 10–15 working days. We confirm your measurements on WhatsApp before cutting – here is [how to measure yourself](/blog/how-to-measure-yourself-for-a-custom-kurta-set/).",
-    "For a function, order a ready size at least 3 weeks before and a custom fit at least 4 weeks before.",
-    "Returns: unused ready-size pieces with original tags can be returned or exchanged within 7 days of delivery. Custom-fit pieces are made only for you and are not returned for a change of mind – if we stitch them wrong to your confirmed measurements, we remake them free. Full details on our [returns page](/returns/).",
-    "Payment is prepaid only – UPI, cards and netbanking via Razorpay. Cash on delivery is not available."
-   ]
+  ],
+  "hub": {
+    "name": "Kurta pant dupatta sets",
+    "bulk": "Boutiques and brands order our kurta sets – hand block print cotton, kota doria, chanderi, tie-dye and embroidered cotton – in bulk or under their own label; fabric, fit and finish are confirmed on the sample."
   }
- ],
- "faq": [
-  [
-   "What is the difference between a kurti set and a kurta set?",
-   "They mean the same thing in most shops: a kurta (or kurti) with matching bottoms, often with a dupatta. 'Kurti' sometimes refers to a shorter kurta."
-  ],
-  [
-   "Is a kurta set the same as a salwar kameez or Punjabi suit?",
-   "Yes, in practice. A salwar kameez (also called a salwar suit or Punjabi suit) is a long top with matching bottoms and a dupatta – the same three pieces as our kurta pant dupatta sets. Ours come with straight pants or a palazzo rather than a patiala salwar."
-  ],
-  [
-   "Do you make patiala salwar suits?",
-   "No. Our sets come with straight pants or a palazzo. Any set can be stitched to your measurements for free, including the kurta and pant length, and orders to Canada, the UK and Malaysia ship free with tracking (import duties/VAT, if any, paid by the buyer)."
-  ],
-  [
-   "Which kurta set is best for summer?",
-   "Cotton, kota doria or chanderi sets with a palazzo or straight pants – they let air through and stay comfortable in heat."
-  ],
-  [
-   "Can I wear a kurta set to a wedding?",
-   "Yes, for day functions such as haldi, mehndi or a puja – choose an embroidered or block print set with a festive dupatta."
-  ],
-  [
-   "Do kurta sets come with a dupatta?",
-   "Kurta pant dupatta sets include the dupatta; palazzo and pant sets on this page may not – each product page lists exactly what is in the set."
-  ],
-  [
-   "What is the price of a kurta set for women in India?",
-   "Our kurta sets cost ₹1,199 to ₹2,400 in India, with free delivery. Cotton palazzo sets start at ₹1,199, kurta pant dupatta sets are ₹1,599–₹2,199, and the velvet palazzo set is ₹2,400."
-  ],
-  [
-   "Are these real Jaipuri kurta sets?",
-   "Yes. They are stitched in our own unit in Sanganer, Jaipur, and the block prints are printed by hand with wooden blocks by local karigars."
-  ],
-  [
-   "Which kurta set is best for winter?",
-   "Cotton or cotton flex sets layered with thermals and a shawl for North Indian winters, and the black velvet palazzo set for evening functions. In the south and west, kota doria and chanderi sets are comfortable all winter."
-  ],
-  [
-   "How many days does delivery take in India?",
-   "Delivery is free across India. Ready sizes are dispatched in 7–10 working days and reach you 3–5 working days after dispatch; custom fit takes 10–15 working days to stitch before dispatch."
-  ],
-  [
-   "Is cash on delivery available?",
-   "No. Orders in India are prepaid only, by UPI, card or netbanking through Razorpay."
-  ],
-  [
-   "Can I return or exchange a kurta set?",
-   "Yes, in India within 7 days of delivery for unused ready-size pieces with original tags. Custom-fit pieces cannot be returned for a change of mind, but we remake them free if we stitched them wrong to your confirmed measurements. Orders abroad have 14-day returns on unused ready-size pieces – see [international returns](/international-returns/)."
-  ]
- ]
 }
