@@ -151,6 +151,7 @@
 /cotton-tunic-tops-short-kurtis-for-jeans/
 /craft/
 /craft/bandhani/
+/craft/cotton/
 /craft/gota-patti/
 /craft/hand-embroidered/
 /craft/mirror-work/
@@ -159,6 +160,7 @@
 /de/anarkali-kleid-indisch/
 /de/tunika-indisch-baumwolle-damen/
 /diwali-outfits-for-women/
+/fabrics/
 /festival/
 /festival/christmas-new-year/
 /festival/eid/
