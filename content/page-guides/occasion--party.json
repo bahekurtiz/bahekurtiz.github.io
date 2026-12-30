@@ -1,0 +1,214 @@
+{
+ "_help": "Guide for /occasion/party/ – Party Wear hub (30 Dec 2026): quick answer, prices, style table, by party type, by fabric, how to choose, guides, FAQ, hub block. h1/title/description not set here (CTR lock). Prices copied from content/products/*.json; price-check verifies them.",
+ "intro": "Georgette, chiffon, velvet, chinon and jam silk Anarkalis, sequin sets, embroidered kurtis and dresses for New Year's Eve, cocktails, birthdays and receptions – hand-finished in our own unit in Jaipur",
+ "heading": "Choosing Indian party wear",
+ "sections": [
+  {
+   "h": "Quick answer",
+   "p": [
+    "For an Indian party, choose a fabric that moves and catches the light: georgette or chiffon if you will dance, velvet for winter nights, chinon or jam silk with sequins for a reception. Ours run from ₹599 / US$25 kurtis to ₹4,000 / US$79 sequin sets, hand-finished in Jaipur, XS–3XL or free custom fit."
+   ]
+  },
+  {
+   "h": "Prices at a glance",
+   "p": [
+    "Our party pieces cost ₹599 / US$25 to ₹5,499 / US$85. Embroidered georgette kurtis are ₹599 / US$25; cotton maxi and midi dresses are ₹1,699 / US$50; velvet Anarkalis are ₹2,400 / US$52; georgette, chiffon and jam silk Anarkalis are ₹2,399 / US$52 to ₹3,200 / US$72; the mauve chinon sequin Anarkali is ₹3,900 / US$74 and the wine sequin peplum & palazzo set ₹4,000 / US$79; linen midi dresses for day parties are ₹4,999 / US$80 to ₹5,499 / US$85. Every style can be stitched to your measurements at no extra cost."
+   ]
+  },
+  {
+   "h": "Party styles at a glance",
+   "table": {
+    "head": [
+     "Style",
+     "Fabric",
+     "Work",
+     "Party type",
+     "Price"
+    ],
+    "rows": [
+     [
+      "[Komal – peach embroidered kurti with side tie-up](/products/peach-embroidered-kurti/)",
+      "Georgette, lined bodice",
+      "Thread embroidery",
+      "Office party, birthday, casual evening",
+      "₹599 / US$25"
+     ],
+     [
+      "[Pari – rani pink embroidered kurti with side tie-up](/products/rani-pink-embroidered-kurti/)",
+      "Georgette",
+      "Embroidery",
+      "Office party, birthday",
+      "₹599 / US$25"
+     ],
+     [
+      "[Saanjh – navy floral cotton maxi dress](/products/navy-floral-hand-block-print-cotton-maxi-dress/)",
+      "Cotton",
+      "Hand block print (Sanganeri)",
+      "Day party, house party, holiday",
+      "₹1,699 / US$50"
+     ],
+     [
+      "[Gulnar – wine velvet Anarkali with organza dupatta](/products/wine-velvet-anarkali-suit-set-organza-dupatta/)",
+      "Velvet, lined; organza dupatta",
+      "Silver-gold lace",
+      "Christmas & New Year party, sangeet",
+      "₹2,400 / US$52"
+     ],
+     [
+      "[Yamini – black velvet Anarkali with gold brocade palazzo](/products/black-velvet-anarkali-kurta-gold-brocade-palazzo-set/)",
+      "Velvet, brocade palazzo",
+      "Zari work",
+      "New Year's Eve, winter party",
+      "₹2,400 / US$52"
+     ],
+     [
+      "[Meera – royal blue georgette Anarkali](/products/royal-blue-georgette-anarkali-suit-gota-handwork-dupatta/)",
+      "Georgette",
+      "Gota patti, zari, embroidery",
+      "Festive party, Diwali, wedding guest",
+      "₹2,399 / US$52"
+     ],
+     [
+      "[Saanvi – teal Bandhani chiffon Anarkali gown with belt](/products/teal-bandhani-chiffon-anarkali-gown-with-belt/)",
+      "Chiffon, Kota lining",
+      "Bandhani, shimmer lace belt",
+      "Sangeet, dance party, birthday",
+      "₹2,400 / US$59"
+     ],
+     [
+      "[Ira – purple Bandhani chiffon Anarkali suit](/products/purple-bandhani-chiffon-anarkali-suit-set/)",
+      "Chiffon",
+      "Bandhani, hand embroidery, sequins",
+      "Sangeet, mehndi, festive party",
+      "₹2,499 / US$52"
+     ],
+     [
+      "[Ruhani – lavender georgette Anarkali](/products/lavender-georgette-anarkali-suit-zardozi-handwork-gota-lace-dupatta/)",
+      "Georgette",
+      "Zardozi, gota patti",
+      "Sangeet, evening party",
+      "₹2,599 / US$62"
+     ],
+     [
+      "[Jamuni – wine jam silk Anarkali](/products/wine-jam-silk-anarkali-suit-set-hand-embroidered-organza-cutwork-dupatta/)",
+      "Jam silk; organza cutwork dupatta",
+      "Hand embroidery, sequins",
+      "Reception, evening party",
+      "₹2,699 / US$64"
+     ],
+     [
+      "[Aaina – purple georgette mirror work Anarkali](/products/purple-georgette-mirror-work-anarkali-suit-set-cotton-pants-dupatta/)",
+      "Georgette, cotton pants",
+      "Mirror work",
+      "Reception, sangeet, party",
+      "₹3,200 / US$72"
+     ],
+     [
+      "[Sitara – mauve chinon sequin Anarkali with deep back](/products/mauve-chinon-sequin-embroidered-anarkali-suit-set-deep-back-dupatta/)",
+      "Chinon, cotton pants",
+      "Sequin butis",
+      "Reception, cocktail, New Year's Eve",
+      "₹3,900 / US$74"
+     ],
+     [
+      "[Sharbat – wine sequin peplum top, palazzo & dupatta](/products/wine-georgette-golden-sequin-embroidered-peplum-top-palazzo-dupatta-set/)",
+      "Georgette, lined top",
+      "Sequin and thread embroidery",
+      "Cocktail, reception, New Year's Eve",
+      "₹4,000 / US$79"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "By party type",
+   "list": [
+    "House party or birthday: an easy embroidered georgette kurti (Komal, Pari) with jeans or palazzo, or a cotton maxi dress (Saanjh) for a day party. See [casual wear](/occasion/casual/).",
+    "Cocktail party: a sequin set that catches the light – Sharbat (peplum top & palazzo) or Sitara (chinon Anarkali). See [cocktail outfits](/occasion/cocktail/) and the [cocktail night guide](/blog/cocktail-night-indo-western-outfits-for-indian-weddings/).",
+    "New Year's Eve: velvet for a cold night (Yamini black velvet with gold brocade, Gulnar wine velvet) or sequins (Sitara, Sharbat). See the [New Year's Eve Indian party outfit ideas](/blog/new-years-eve-indian-party-outfit-ideas/).",
+    "Office or Christmas party: a kurti or a simpler Anarkali you can sit in all evening – Komal, Pari or Meera. See [office wear](/occasion/office/) and the [office Christmas party guide](/blog/office-christmas-party-indo-western-outfit-ideas/).",
+    "Sangeet or dance night: light chiffon or georgette with a full flare – Saanvi, Ira or Ruhani. See [sangeet outfits](/occasion/sangeet/).",
+    "Reception: jam silk, chinon or mirror work in a deep colour – Jamuni, Sitara or Aaina. See [reception outfits](/occasion/reception/) and [festive wear](/occasion/festive/)."
+   ]
+  },
+  {
+   "h": "By fabric",
+   "list": [
+    "[Georgette](/craft/georgette/) – fluid, flowy and good for dancing; carries sequins, zardozi and mirror work (Meera, Ruhani, Aaina, Sharbat, Komal, Pari).",
+    "[Chiffon](/craft/chiffon/) – the lightest; our chiffon gowns are lined so they are not see-through (Saanvi, Ira).",
+    "[Velvet](/craft/velvet/) – plush and warm, for winter evenings and New Year's Eve (Gulnar, Yamini).",
+    "[Chinon](/craft/chinon/) – soft with a gentle sheen and a fluid flare (Sitara).",
+    "[Jam silk](/craft/jam-silk/) – a silky sheen for receptions (Jamuni); for a crisp evening look see [taffeta](/craft/taffeta/).",
+    "All fabrics we work with: [fabric guide](/fabrics/) · [georgette vs chiffon vs organza](/blog/georgette-vs-chiffon-vs-organza/)."
+   ]
+  },
+  {
+   "h": "How to choose party wear",
+   "list": [
+    "Fabric: georgette and chiffon are light and move well; velvet is warm for winter nights; chinon and jam silk have a soft sheen for evening functions. Cotton and linen dresses suit day parties and warm weather.",
+    "Colour under lights: deep wine, purple, royal blue and black look rich under evening lights, and sequin butis (Sitara, Sharbat), mirror work (Aaina) and zari brocade (Yamini) catch the light. Soft peach and pastels look prettiest in daylight.",
+    "Comfort for dancing: Saanvi opens into a full circle and is light enough to dance in; Sharbat's wide georgette palazzo moves like a sharara; Sitara has a full, fluid flare. Choose a size that leaves room to move, or send your measurements for a free custom fit.",
+    "Coverage and warmth: velvet Anarkalis are lined; Sharbat's top is fully lined; the chiffon gown has a soft Kota lining. Komal has a lined bodice with a sheer lower panel.",
+    "Care: velvet – dry clean only, store on a padded hanger, do not press flat, steam lightly from the inside. Sequin, mirror and zardozi pieces – dry clean only, store folded with tissue over the work, never iron directly on sequins or mirrors. Embroidered georgette kurtis – gentle hand wash or dry clean. Cotton dresses – gentle cold hand wash, dry in shade."
+   ]
+  },
+  {
+   "h": "How our party wear is made",
+   "p": [
+    "Every piece is cut, stitched and hand-finished in our own unit in Sanganer, Jaipur. The zardozi on Ruhani, the gota and handwork on Meera and the hand embroidery on Jamuni and Ira are done by hand, so small differences from piece to piece are normal. Ready sizes are XS–3XL (some styles to 4XL), or we stitch to your measurements at no extra cost."
+   ]
+  },
+  {
+   "h": "Party outfit guides",
+   "list": [
+    "[New Year's Eve Indian party outfit ideas](/blog/new-years-eve-indian-party-outfit-ideas/)",
+    "[Cocktail party Indo-Western outfit ideas for an Indian wedding](/blog/cocktail-night-indo-western-outfits-for-indian-weddings/)",
+    "[Office Christmas party: Indo-Western outfit ideas](/blog/office-christmas-party-indo-western-outfit-ideas/)",
+    "[Lohri outfit ideas 2027: kurti, co-ord or suit](/blog/lohri-outfit-ideas-2027-kurti-co-ord-suit/)",
+    "[Valentine's Day Indian outfit ideas for women](/blog/valentines-day-indian-outfit-ideas-for-women/)",
+    "[Reception outfit ideas for women](/blog/reception-outfit-ideas-for-women/)",
+    "[Velvet Anarkali for winter weddings: how to choose, style & care](/blog/velvet-anarkali-for-winter-weddings-how-to-choose-style-and-care/)",
+    "[Georgette vs chiffon vs organza](/blog/georgette-vs-chiffon-vs-organza/)",
+    "[Wedding wear](/occasion/wedding/), the [Premium & Exclusive Collection](/collections/premium-collection/), [Anarkali suits](/collections/anarkali-suits/) and [co-ord sets](/collections/co-ord-sets/)"
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What should I wear to an Indian party?",
+   "Pick by the party: an embroidered georgette kurti for a house party or office party, a sequin set or chinon Anarkali for a cocktail or reception, velvet for a winter night and a light chiffon Anarkali if you will dance."
+  ],
+  [
+   "How much does your party wear cost?",
+   "From ₹599 / US$25 for embroidered georgette kurtis to ₹4,000 / US$79 for the wine sequin peplum & palazzo set; velvet Anarkalis are ₹2,400 / US$52 and linen midi dresses ₹4,999 / US$80 to ₹5,499 / US$85."
+  ],
+  [
+   "What should I wear to a New Year's Eve party?",
+   "A velvet Anarkali (Yamini or Gulnar) for a cold night, or sequins that catch the light – the Sitara chinon Anarkali or the Sharbat peplum set. See our [New Year's Eve outfit ideas](/blog/new-years-eve-indian-party-outfit-ideas/)."
+  ],
+  [
+   "Which sizes are available, and do you ship abroad?",
+   "XS–3XL ready sizes (some styles to 4XL), or free custom fit to your measurements. We ship worldwide from Jaipur; import duties and VAT in your country, if any, are paid by the buyer."
+  ],
+  [
+   "How do I care for sequin or velvet party wear?",
+   "Dry clean only. Store sequin and mirror pieces folded with tissue over the work and never iron directly on sequins; hang velvet on a padded hanger, do not press it flat, and steam lightly from the inside."
+  ],
+  [
+   "Can boutiques buy your party wear styles for the festive and wedding season?",
+   "Yes. Boutiques and online stores order our party and festive styles from our own unit in Jaipur – see [wholesale](/wholesale/) for minimum order, sampling and how to order. Wholesale prices are on quote only."
+  ],
+  [
+   "Can you manufacture party kurtis or Anarkalis in bulk to my design?",
+   "Yes, we take bulk runs on our designs or yours, with a sample first to confirm fabric, fit and handwork – see [bulk kurti manufacturer India](/bulk-kurti-manufacturer-india/)."
+  ],
+  [
+   "Can my brand sell your party wear under its own label?",
+   "Yes – see [private label kurti manufacturing](/private-label-kurti-manufacturer-india/) for your neck label, hang tag and packaging on our party styles."
+  ]
+ ],
+ "hub": {
+  "name": "Party wear",
+  "bulk": "Boutiques and brands order our party styles – georgette, chiffon, velvet, chinon and jam silk with sequin, mirror and zardozi work – in bulk or under their own label; fabric, fit and handwork are confirmed on the sample."
+ }
+}

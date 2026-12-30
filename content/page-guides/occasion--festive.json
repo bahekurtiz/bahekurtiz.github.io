@@ -1,0 +1,208 @@
+{
+ "_help": "Guide for /occasion/festive/ – Festive Wear hub (30 Dec 2026): quick answer, prices, style table, by festival (next dates from content/calendar.json), by fabric, how to choose, guides, FAQ, hub. h1/title/description not set here (unchanged). Prices copied from content/products/*.json; price-check verifies them.",
+ "intro": "Kurta sets, Anarkalis and co-ords for Lohri, Sankranti, Holi, Eid, Navratri and every festival in between – cut, stitched and hand-finished in our own unit in Sanganer, Jaipur",
+ "heading": "About our festive wear",
+ "sections": [
+  {
+   "h": "Quick answer",
+   "p": [
+    "For a festival, choose a kurta set or Anarkali that suits the day and the weather: hand block print or embroidered cotton for daytime pujas and Holi, georgette, chiffon or taffeta with gota or sequins for evening parties, and velvet for cold Lohri nights. Ours are hand-finished in Jaipur, in XS–3XL or free custom fit."
+   ]
+  },
+  {
+   "h": "Prices at a glance",
+   "p": [
+    "Our festive styles cost ₹1,199 / US$36 to ₹4,000 / US$79. Hand block print and embroidered cotton kurta sets are ₹1,199 / US$36 to ₹1,999 / US$52; the ivory cutwork co-ords are ₹2,499 / US$59; georgette, chiffon, taffeta, velvet, chinon and jam silk Anarkalis are ₹1,999 / US$52 to ₹3,900 / US$74; and the wine georgette sequin peplum set is ₹4,000 / US$79. Every style can be stitched to your measurements at no extra cost."
+   ]
+  },
+  {
+   "h": "Festive styles at a glance",
+   "table": {
+    "head": [
+     "Style",
+     "Fabric",
+     "Work",
+     "Festival",
+     "Price"
+    ],
+    "rows": [
+     [
+      "[Mayuri – sage teal block print kurta & palazzo](/products/sage-teal-block-print-cotton-kurta-palazzo-set/)",
+      "Cotton",
+      "Hand block print",
+      "Lohri day, Makar Sankranti, Navratri",
+      "₹1,199 / US$36"
+     ],
+     [
+      "[Jhilmil – violet sequin cotton 3-piece suit](/products/violet-nyra-cut-sequin-embroidered-cotton-3-piece-suit/)",
+      "Cotton",
+      "Embroidery, sequins, Bandhani",
+      "Navratri, Diwali, festive lunches",
+      "₹1,599 / US$48"
+     ],
+     [
+      "[Shubhra – off-white embroidered kurta set, organza dupatta](/products/off-white-embroidered-cotton-flex-kurta-pant-organza-dupatta-set/)",
+      "Cotton flex, organza dupatta",
+      "Thread embroidery",
+      "Republic Day, Holi puja, Eid",
+      "₹1,999 / US$52"
+     ],
+     [
+      "[Raas – red aari Anarkali or straight kurta set](/products/red-aari-embroidered-cotton-suit-set-anarkali-or-straight-kurta-mulmul-dupatta/)",
+      "Cotton, mulmul dupatta",
+      "Aari embroidery",
+      "Lohri, Navratri, Diwali",
+      "₹1,999 / US$52"
+     ],
+     [
+      "[Usha – coral pink Chanderi kurta pant dupatta](/products/coral-pink-chanderi-hand-embroidered-kurta-pant-dupatta-set/)",
+      "Chanderi",
+      "Embroidery, mirror work, gota patti",
+      "Raksha Bandhan, Eid, Diwali",
+      "₹2,199 / US$52"
+     ],
+     [
+      "[Swarna – mustard floral Anarkali, Kota dupatta](/products/mustard-floral-print-cotton-anarkali-suit-set-kota-doria-dupatta/)",
+      "Cotton, Kota Doria dupatta",
+      "Floral print, embroidery, patch work",
+      "Basant Panchami, Makar Sankranti, puja",
+      "₹2,399 / US$52"
+     ],
+     [
+      "[Meera – royal blue georgette Anarkali](/products/royal-blue-georgette-anarkali-suit-gota-handwork-dupatta/)",
+      "Georgette",
+      "Gota patti, zari",
+      "Eid, festive parties, Diwali",
+      "₹2,399 / US$52"
+     ],
+     [
+      "[Gulnar – wine velvet Anarkali](/products/wine-velvet-anarkali-suit-set-organza-dupatta/)",
+      "Velvet, organza dupatta",
+      "Lace",
+      "Lohri night, winter festive parties",
+      "₹2,400 / US$52"
+     ],
+     [
+      "[Ira – purple Bandhani chiffon Anarkali](/products/purple-bandhani-chiffon-anarkali-suit-set/)",
+      "Chiffon",
+      "Bandhani, sequins, thread work",
+      "Navratri, sangeet, festive parties",
+      "₹2,499 / US$52"
+     ],
+     [
+      "[Chandni – ivory cutwork kurta & palazzo](/products/ivory-cutwork-embroidered-cotton-sleeveless-kurta-palazzo-co-ord-set/)",
+      "Cotton, lined",
+      "Cutwork embroidery",
+      "Eid, puja, Republic Day",
+      "₹2,499 / US$59"
+     ],
+     [
+      "[Malini – sage green taffeta gota Anarkali](/products/sage-green-taffeta-silk-gota-work-anarkali-suit-set-with-sequin-organza-dupatta/)",
+      "Taffeta silk, sequin organza dupatta",
+      "Gota patti, embroidery",
+      "Navratri, haldi & mehndi",
+      "₹2,699 / US$52"
+     ],
+     [
+      "[Kaudi – rani pink Bandhani long jacket & pants](/products/rani-pink-bandhani-print-chiffon-long-jacket-kurta-pant-co-ord-set-cowrie-shell-mirror-lace/)",
+      "Bandhani print chiffon, cotton lining",
+      "Cowrie shell & mirror lace",
+      "Navratri, haldi & mehndi",
+      "₹2,899 / US$69"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "By festival – the next dates",
+   "list": [
+    "Lohri – Wed 13 Jan 2027: warm reds and mustard, velvet or layered cotton by the bonfire – [Lohri outfits](/festival/lohri/), [Lohri outfit ideas 2027](/blog/lohri-outfit-ideas-2027-kurti-co-ord-suit/) and [what to wear for Lohri abroad](/blog/what-to-wear-for-lohri-outfit-ideas/).",
+    "Makar Sankranti & Pongal – Fri 15 Jan 2027 (Bhogi 14 Jan): yellow, green and bright cotton for the day – [Pongal & Makar Sankranti outfits](/festival/pongal-makar-sankranti/) and the [Sankranti & Pongal ethnic wear guide](/blog/makar-sankranti-pongal-ethnic-wear-guide/).",
+    "Republic Day – Tue 26 Jan 2027: white, saffron and green, office-friendly kurta sets – [Republic Day outfit ideas](/blog/republic-day-outfit-ideas-white-tiranga-office-wear/).",
+    "Basant Panchami – Thu 11 Feb 2027: yellow and mustard – [Basant Panchami yellow kurta sets](/blog/basant-panchami-outfit-ideas-yellow-kurta-sets/).",
+    "Eid al-Fitr – expected Tue 9 Mar 2027 (or 10 Mar – moon sighting decides): pastel and jewel-tone Anarkalis with full sleeves or a dupatta – [Eid outfits](/festival/eid/) and [Eid outfit ideas for women abroad](/blog/eid-outfit-ideas-anarkali-and-kurta-sets-abroad/).",
+    "Holi – Mon 22 Mar 2027: white or light cotton you do not mind colouring – [Holi outfits](/festival/holi/), [Holi outfit ideas 2027](/blog/holi-outfit-ideas-for-women/) and [white kurta outfits for Holi](/blog/what-to-wear-for-holi-white-kurta-outfits/).",
+    "Raksha Bandhan – Tue 17 Aug 2027: soft pinks and pastels in Chanderi or embroidered cotton for a family day.",
+    "Navratri – from Thu 30 Sep 2027: Bandhani, mirror work and a different colour each night – [Navratri outfits](/occasion/navratri/)."
+   ]
+  },
+  {
+   "h": "By fabric",
+   "list": [
+    "[Cotton](/craft/cotton/) – hand block print, embroidered and cutwork kurta sets for daytime festivals, puja, Holi and warm weather.",
+    "[Georgette](/craft/georgette/) – flowing Anarkalis with gota, zardozi or sequins for Eid and evening parties.",
+    "[Chiffon](/craft/chiffon/) – light Bandhani Anarkalis and co-ords for Navratri, sangeet and mehndi.",
+    "[Velvet](/craft/velvet/) – rich Anarkalis for Lohri nights and winter festive parties.",
+    "Also [taffeta](/craft/taffeta/) and [Kota Doria](/craft/kota-doria/) – or see [all fabrics we work with](/fabrics/)."
+   ]
+  },
+  {
+   "h": "How to choose festive wear",
+   "list": [
+    "Colour by festival: red, maroon and mustard for Lohri; yellow for Basant Panchami and Sankranti; white with saffron or green for Republic Day; white or light colours for Holi; pastels and jewel tones for Eid; a different colour each night for Navratri.",
+    "Comfort: cotton is soft and breathable for long pujas, family lunches and dancing; georgette and chiffon flow and feel light; velvet is warm for outdoor evenings in January. Velvet and many Anarkalis have a fitted bodice with a flared skirt, while most kurta sets are a regular fit.",
+    "Size: every festive style comes in XS–3XL (some up to 4XL), or send your measurements for a free custom fit – order early if a festival date is close.",
+    "Care: block print cotton – gentle hand wash separately in cold water, dry in shade, iron on the reverse; indigo may release a little colour in the first washes. Velvet – dry clean only, do not press flat, steam lightly from the inside. Georgette, taffeta and chinon with gota or sequins – dry clean only, store folded with tissue. Bandhani chiffon – dry clean recommended, do not wring."
+   ]
+  },
+  {
+   "h": "How our festive wear is made",
+   "p": [
+    "Every piece is cut, stitched and hand-finished in our own unit in Sanganer, Jaipur. Our hand block prints are printed by hand with wooden blocks, and hand-embroidered, aari and cutwork details are worked by hand – so small differences from piece to piece are normal."
+   ]
+  },
+  {
+   "h": "Guides for festive wear",
+   "list": [
+    "[Lohri outfit ideas 2027: kurti, co-ord or suit](/blog/lohri-outfit-ideas-2027-kurti-co-ord-suit/)",
+    "[Makar Sankranti & Pongal 2027: ethnic wear guide](/blog/makar-sankranti-pongal-ethnic-wear-guide/)",
+    "[Republic Day 2027 outfit ideas](/blog/republic-day-outfit-ideas-white-tiranga-office-wear/)",
+    "[Basant Panchami outfit ideas: yellow kurta sets](/blog/basant-panchami-outfit-ideas-yellow-kurta-sets/)",
+    "[Eid outfit ideas: Anarkali and kurta sets abroad](/blog/eid-outfit-ideas-anarkali-and-kurta-sets-abroad/)",
+    "[Holi outfit ideas for women 2027](/blog/holi-outfit-ideas-for-women/)",
+    "[Temple and puja outfits for women abroad](/blog/temple-and-puja-outfits-for-women-abroad/)",
+    "[What is mirror work?](/blog/what-is-mirror-work-and-how-to-style-a-mirror-work-anarkali/) and [what is Bandhani?](/blog/what-is-bandhani-how-to-style-a-bandhani-anarkali/)",
+    "[Georgette vs chiffon vs organza](/blog/georgette-vs-chiffon-vs-organza/)",
+    "[Wedding wear](/occasion/wedding/), [party wear](/occasion/party/), [kurta, pant & dupatta sets](/collections/kurta-pant-dupatta-sets/) and the [Premium & Exclusive Collection](/collections/premium-collection/)"
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What should I wear for an Indian festival?",
+   "A kurta set or Anarkali in a colour that suits the festival – cotton for daytime pujas, Holi and warm days; georgette, chiffon or taffeta for evening parties; velvet for cold winter nights like Lohri."
+  ],
+  [
+   "How much does your festive wear cost?",
+   "From ₹1,199 / US$36 for a hand block print cotton kurta & palazzo set to ₹4,000 / US$79 for the wine georgette sequin peplum set. Most Anarkalis are ₹1,999 / US$52 to ₹2,699 / US$64."
+  ],
+  [
+   "Which sizes are available?",
+   "Every festive style comes in XS–3XL, some up to 4XL, or we stitch it to your measurements at no extra cost."
+  ],
+  [
+   "Will my outfit arrive before the festival?",
+   "Order before the last order date on each festival page – for example [Lohri](/festival/lohri/) or [Holi](/festival/holi/) – which adds our dispatch and delivery time. Custom fit takes a few days more."
+  ],
+  [
+   "Do you ship festive wear outside India?",
+   "Yes, we ship worldwide from Jaipur. Prices are shown in ₹ and US$; import duties and VAT in your country, if any, are paid by the buyer on delivery."
+  ],
+  [
+   "Can boutiques stock your festive styles before Navratri, Eid or Diwali?",
+   "Yes. Boutiques and online stores order our festive styles in bulk from our own unit in Jaipur – plan the order a few weeks before the festival. See [wholesale](/wholesale/) for minimum order, sampling and how to order; wholesale prices are on quote only."
+  ],
+  [
+   "Do you manufacture festive kurtis and suit sets in bulk?",
+   "Yes, from small boutique runs to large orders – see [bulk kurti manufacturer India](/bulk-kurti-manufacturer-india/) for quantities, the sample step and timelines."
+  ],
+  [
+   "Can you make festive wear under my own brand?",
+   "Yes. We make festive kurta sets and Anarkalis under your own label, on our designs or yours – see [private label kurti manufacturing](/private-label-kurti-manufacturer-india/)."
+  ]
+ ],
+ "hub": {
+  "name": "Festive wear",
+  "bulk": "Boutiques and brands order our festive styles – block print and embroidered cotton kurta sets, gota, Bandhani and velvet Anarkalis – ahead of each festival season, in small runs or under their own label; fabric, colour and handwork are confirmed on the sample."
+ }
+}
