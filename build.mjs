@@ -1256,6 +1256,7 @@ ${answersHtml("all")}
       const F = comingFest(5).map((f) => `<a class="fest-chip" href="${u(f.href)}"><b>${esc(f.name)}</b><small>${dShort(f.date)}</small></a>`);
       return F.length >= 2 ? `<section class="wrap fest-strip" aria-label="Coming festivals"><p class="fest-h">Coming up – shop by festival</p><div class="fest-row">${F.join("")}</div></section>` : "";
     })(),
+    secOf(body, '<section class="wrap section season-push"'), // season block (content/season-push.json – New Year's Eve until 1 Jan, Lohri 2–14 Jan): owner 30 Dec "homepage se link"
     secOf(body, '<section class="wrap section best">'),
     secOf(body, '<section class="wrap section">\n  <div class="section-head"><div><p class="eyebrow">Just in</p>'),
     secOf(body, '<section class="wrap section reviews">'),
@@ -3969,6 +3970,9 @@ if (REACH && Array.isArray(REACH.top)) {
     const cand = tops.filter((t) => slots.get(t).length < 5 && !pages[idx.get(t)][1].includes(`href="${w}"`)).sort((a, b) => sim(tTitle(b), w + " " + meta.get(w)) - sim(tTitle(a), w + " " + meta.get(w)));
     const pick = cand.slice(0, want); if (pick.length) REACH_LOG.weak++;
     for (const t of pick) slots.get(t).push(w); }
+  // season link (owner 30 Dec: "New Year page – links from the homepage + top pages"): the first guide of today's season-push block (New Year's Eve until 1 Jan, Lohri 2–14 Jan …) leads every top page's Related block
+  const SEA = (() => { try { const bl = (JSON.parse(fs.readFileSync(path.join(ROOT, "content/season-push.json"), "utf8")).blocks || []).find((x) => x.from <= today && today <= x.to); const g = bl && (bl.guides || []).find((x) => typeof x === "string"); return g && meta.get("/" + g) ? "/" + g : ""; } catch { return ""; } })();
+  if (SEA) for (const [t, ws] of slots) if (t !== SEA && !pages[idx.get(t)][1].includes(`href="${SEA}"`)) ws.unshift(SEA);
   for (const [t, ws] of slots) { if (!ws.length) continue; const i = idx.get(t), [f, h] = pages[i], at = h.indexOf('<footer');
     if (at < 0) continue; REACH_LOG.links += ws.length;
     const blk = `<section class="wrap section related-reach" aria-label="Related pages"><h2>Related</h2><ul class="rel-list">${ws.map((w) => `<li><a href="${w}">${esc(meta.get(w))}</a></li>`).join("")}</ul></section>\n`;
