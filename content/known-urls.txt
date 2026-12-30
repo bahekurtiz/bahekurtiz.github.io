@@ -152,8 +152,10 @@
 /craft/
 /craft/bandhani/
 /craft/cotton/
+/craft/georgette/
 /craft/gota-patti/
 /craft/hand-embroidered/
+/craft/linen/
 /craft/mirror-work/
 /custom-stitched-indian-suits-made-to-measure/
 /de/
@@ -226,12 +228,15 @@
 /ja/india-men-tunic/
 /ja/one-piece-anarkali/
 /kurti-manufacturer-jaipur/
+/occasion/festive/
 /occasion/haldi/
 /occasion/mehendi/
 /occasion/mehndi/
 /occasion/navratri/
 /occasion/office/
+/occasion/party/
 /occasion/summer/
+/occasion/wedding/
 /plus-size-indian-outfits/
 /press/
 /privacy/
