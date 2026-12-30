@@ -574,7 +574,7 @@ const noindexRule = (p) => { p = String(p || "").replace(/^\//, "");
   if ((Array.isArray(S.noindex_paths) ? S.noindex_paths : []).map((x) => String(x).replace(/^\//, "")).includes(p)) return true; // owner list in settings
   if (/^blog\/tag\//.test(p)) return true; // tag archives: thin lists, kept for readers only
   if (/\/page\/\d+\/$/.test(p)) return true; // blog page 2, 3… (same H1, lists only) – followed, not indexed
-  const o = p.match(/^occasion\/([^/]+)\/$/); if (o && !OCC_GUIDES.has(o[1])) return true; // occasion pages without a written guide repeat the shop
+  const o = p.match(/^occasion\/([^/]+)\/$/); if (o && !OCC_GUIDES.has(o[1]) && !(() => { try { const g = JSON.parse(fs.readFileSync(path.join(ROOT, "content/page-guides", "occasion--" + o[1] + ".json"), "utf8")); return Array.isArray(g.sections) && g.sections.length >= 3; } catch { return false; } })()) return true; // occasion pages without a written guide repeat the shop (a hub page-guide with 3+ sections counts – owner 30 Dec: wedding/party/festive hubs were noindex)
   return false; };
 // ---------- Buyer questions (content/buyer-questions.json, keyed by page path): long real buyer questions, first sentence = the answer.
 // Shown as visible text and added to the page's single FAQPage schema. Owner, 2 Dec 2026 (December core update: long, complex questions).
