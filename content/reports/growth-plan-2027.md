@@ -30,7 +30,7 @@ Fabric pages and category hubs continue from the README queues.
 
 ## B. Owner decisions (business facts – only the owner can decide)
 1. **Ready-to-ship stock:** which styles/sizes are in stock to dispatch in 48 hours? Those get "Ready to ship – dispatched in 2 days" and a shorter delivery date (biggest conversion gap vs Lashkaraa/Kalki).
-2. **COD in India:** yes/no, fee?
+2. **COD in India: NO (owner 31 Dec)** – do not add COD.
 3. **Apple Pay / Google Pay / PayPal Pay Later:** switch on in PayPal and Razorpay dashboards.
 4. **Fabrics for bulk:** rayon, modal, khadi, cambric, crepe, mulmul, muslin, organza, silk blends?
 
