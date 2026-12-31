@@ -7,7 +7,7 @@ Checked live 31 Dec: checkout works (India Razorpay "Pay securely", abroad PayPa
 ## A. Site work (done by the daily run, no owner account needed)
 
 **New pages, max 2/day, in this order (publish 6–8 weeks before the date; each = answer-first, real products only, FAQ schema, linked from hubs):**
-1. Ramadan & iftar outfits (Ramadan ≈ 8 Feb 2027) – ✅ 31 Dec
+1. ✅ Ramadan & iftar outfits (Ramadan ≈ 8 Feb 2027) – live 31 Dec
 2. Mother's Day gift guide (UK 7 Mar, US/IN 9 May 2027)
 3. Vaisakhi 14 Apr 2027 (Canada/UK/US) – Punjabi cluster with Lohri/Gurpurab
 4. Indian wedding guest outfits for summer (US/UK Apr–Aug) – heat-by-city table
