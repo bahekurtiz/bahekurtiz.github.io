@@ -1,0 +1,5 @@
+{
+  "_help": "Matching rule for /occasion/casual/: products tagged 'Casual' first, then everyday styles in breathable fabrics (cotton, linen, kota doria). Hub text lives in content/page-guides/occasion--casual.json.",
+  "match_fabric": "cotton|linen|kota",
+  "exclude_category": "anarkali|gown|lehenga"
+}

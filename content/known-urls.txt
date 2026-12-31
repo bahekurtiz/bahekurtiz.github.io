@@ -154,12 +154,14 @@
 /cotton-tunic-tops-short-kurtis-for-jeans/
 /craft/
 /craft/bandhani/
+/craft/chiffon/
 /craft/cotton/
 /craft/georgette/
 /craft/gota-patti/
 /craft/hand-embroidered/
 /craft/linen/
 /craft/mirror-work/
+/craft/velvet/
 /custom-stitched-indian-suits-made-to-measure/
 /de/
 /de/anarkali-kleid-indisch/
@@ -231,6 +233,7 @@
 /ja/india-men-tunic/
 /ja/one-piece-anarkali/
 /kurti-manufacturer-jaipur/
+/occasion/casual/
 /occasion/festive/
 /occasion/haldi/
 /occasion/mehendi/

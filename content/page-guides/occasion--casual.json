@@ -1,0 +1,206 @@
+{
+ "_help": "Guide for /occasion/casual/ – Casual Wear hub (31 Dec 2026): quick answer, prices, style table, by fabric, everyday looks, how to choose, guides, FAQ, hub block. h1/title/description not set here (CTR lock). Prices copied from content/products/*.json; price-check verifies them.",
+ "intro": "Cotton tunics for jeans, easy co-ord sets, block printed maxi dresses, kota doria sets and linen midi dresses for college, brunch, travel, work-from-home and every day – hand-finished in our own unit in Jaipur",
+ "heading": "Choosing Indian casual wear",
+ "sections": [
+  {
+   "h": "Quick answer",
+   "p": [
+    "For everyday Indian casual wear, choose breathable cotton, kota doria or linen in an easy cut: a short cotton tunic with jeans, a two-piece kurta and palazzo co-ord, or a flowy maxi dress. Ours run from ₹499 / US$27 tunics to ₹5,499 / US$85 linen dresses, hand-finished in Jaipur, XS–3XL."
+   ]
+  },
+  {
+   "h": "Prices at a glance",
+   "p": [
+    "Our casual pieces cost ₹499 / US$27 to ₹5,499 / US$85. Cotton tunic tops for jeans are ₹499 / US$27; embroidered georgette kurtis are ₹599 / US$25; cotton co-ord sets are ₹1,199 / US$36 (Noor), ₹1,399 / US$36 (Chandrika) and ₹1,999 / US$49 (Rangrez, Neel); cotton maxi dresses are ₹1,699 / US$50 (Saanjh) and ₹1,799 / US$52 (Sundari); the indigo kota doria kurta set is ₹1,999 / US$52; pure linen midi dresses are ₹4,999 / US$80 to ₹5,499 / US$85. Every style can be stitched to your measurements at no extra cost."
+   ]
+  },
+  {
+   "h": "Casual styles at a glance",
+   "table": {
+    "head": [
+     "Style",
+     "Fabric",
+     "Print / work",
+     "Wear it for",
+     "Price"
+    ],
+    "rows": [
+     [
+      "[Gulabo – coral pink ikat print cotton tunic top](/products/coral-pink-ikat-print-cotton-tunic-top/)",
+      "100% cotton",
+      "Ikat-style print",
+      "College, jeans days, travel",
+      "₹499 / US$27"
+     ],
+     [
+      "[Nira – aqua leaf cotton pintuck tunic top](/products/aqua-leaf-hand-block-print-cotton-pintuck-tunic-top/)",
+      "100% cotton",
+      "Hand block print, pintucks",
+      "Work-from-home, office, weekends",
+      "₹499 / US$27"
+     ],
+     [
+      "[Sindoori – white cotton tunic with red embroidered yoke](/products/white-red-floral-embroidered-cotton-tunic-top/)",
+      "100% cotton",
+      "Thread embroidery",
+      "College, daily wear with jeans",
+      "₹499 / US$27"
+     ],
+     [
+      "[Harita – bottle green embroidered kurti with side tie-up](/products/green-embroidered-kurti/)",
+      "Georgette, lined bodice",
+      "Thread embroidery",
+      "College, office, casual evening",
+      "₹599 / US$25"
+     ],
+     [
+      "[Noor – navy floral cotton sleeveless kurta & palazzo co-ord](/products/navy-floral-print-cotton-sleeveless-kurta-palazzo-co-ord-set/)",
+      "Cotton",
+      "Floral print",
+      "Brunch, summer days, travel",
+      "₹1,199 / US$36"
+     ],
+     [
+      "[Chandrika – cotton floral peplum top & wide-leg palazzo](/products/women-s-cotton-floral-printed-top-wide-leg-palazzo-set-two-piece-co-ord-set/)",
+      "Cotton",
+      "Floral print, lace trim",
+      "Daily wear, outings, vacation",
+      "₹1,399 / US$36"
+     ],
+     [
+      "[Rangrez – halter neck cotton kurta & palazzo co-ord with pockets](/products/halter-neck-hand-embroidered-cotton-a-line-kurta-palazzo-co-ord-set-with-pockets/)",
+      "Textured cotton",
+      "Hand embroidery",
+      "Work day, weekend brunch",
+      "₹1,999 / US$49"
+     ],
+     [
+      "[Neel – indigo crop shirt & white khadi skirt co-ord](/products/indigo-hand-block-discharge-print-crop-shirt-top-white-khadi-cotton-skirt-co-ord-set/)",
+      "Cotton top, khadi cotton skirt",
+      "Hand block discharge print",
+      "Brunch, travel, summer festival",
+      "₹1,999 / US$49"
+     ],
+     [
+      "[Saanjh – navy floral cotton maxi dress](/products/navy-floral-hand-block-print-cotton-maxi-dress/)",
+      "Cotton",
+      "Hand block print (Sanganeri)",
+      "Holidays, sightseeing, brunch",
+      "₹1,699 / US$50"
+     ],
+     [
+      "[Sundari – ivory floral tiered cotton maxi dress](/products/ivory-floral-print-cotton-sleeveless-v-neck-tiered-maxi-dress/)",
+      "Cotton",
+      "Floral print",
+      "Vacation, beach, garden lunch",
+      "₹1,799 / US$52"
+     ],
+     [
+      "[Neelima – indigo kota doria kurta, pants & dupatta](/products/indigo-hand-block-print-kota-doria-kurta-pant-dupatta-set/)",
+      "Kota doria with cotton lining, cotton pants",
+      "Hand block print, dabu-style pants",
+      "Work, brunch, summer gatherings",
+      "₹1,999 / US$52"
+     ],
+     [
+      "[Shweta – white linen shirt-collar midi dress with pockets](/products/white-linen-collar-button-down-midi-dress/)",
+      "Pure linen, cotton lining",
+      "Solid",
+      "Holidays, long lunches, sunny days",
+      "₹5,499 / US$85"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "By fabric",
+   "list": [
+    "[Cotton](/craft/cotton/) – soft, breathable and easy to wash; most of our casual pieces are cotton (Gulabo, Nira, Sindoori, Noor, Chandrika, Rangrez, Neel, Saanjh, Sundari).",
+    "[Linen](/craft/linen/) – crisp and airy for the hottest days; our linen midi dresses have a soft cotton lining (Shweta and the other white linen midis).",
+    "[Kota doria](/craft/kota-doria/) – a light, airy Rajasthani weave with a fine checked texture; Neelima is lined with cotton so it is not see-through.",
+    "All fabrics we work with: [fabric guide](/fabrics/) · [linen vs cotton dresses for hot weather](/blog/linen-vs-cotton-dresses-which-is-better-for-hot-weather/)."
+   ]
+  },
+  {
+   "h": "Everyday looks",
+   "list": [
+    "College: a short cotton tunic with jeans (Gulabo, Sindoori) or the Harita kurti with jeans. See [college wear](/occasion/college/) and [how to style a tunic with jeans](/blog/how-to-style-a-short-tunic-top-with-jeans/).",
+    "Brunch: a co-ord that looks put together with no effort – Noor, Rangrez or Neel's crop shirt and swirling white skirt. See [brunch outfits](/occasion/brunch/).",
+    "Travel and holidays: a cotton maxi that hides creases (Saanjh in navy, Sundari's tiered florals) or a linen midi for sunny days. See [vacation wear](/occasion/vacation/) and the [cotton maxi dress for vacation guide](/blog/cotton-maxi-dress-for-vacation-how-to-style-a-floral-tiered-maxi/).",
+    "Work-from-home: a soft cotton tunic like Nira with leggings or jeans, or Rangrez's halter co-ord with real side pockets. For office days see [office wear](/occasion/office/).",
+    "Daily wear: Chandrika's peplum top and palazzo or the Neelima kota doria set for errands, family lunches and warm afternoons. See [daily wear](/occasion/daily/)."
+   ]
+  },
+  {
+   "h": "How to choose casual wear",
+   "list": [
+    "Fit: our tunics are a regular, easy fit; Noor and Chandrika have a relaxed fit; Saanjh is flowy with a fitted bodice and a tiered flare. Choose your usual size (XS–3XL; Shweta also comes in 4XL), or send your measurements for a free custom fit.",
+    "Fabric for heat: cotton, kota doria and linen breathe and stay comfortable on hot, humid days. Pockets help on busy days – Noor, Rangrez and Shweta have side pockets.",
+    "Length: tunic tops are hip length to wear over jeans; Chandrika's top is about 28 inches; the kurta sets are calf length; Saanjh and Sundari are full-length maxis and the linen dresses are midi length.",
+    "Hand block print: Nira, Neel, Saanjh and Neelima are printed by hand with wooden blocks, so small differences from piece to piece are normal.",
+    "Care: cotton tunics – gentle cold hand wash, separately for the first wash, dry in shade, iron on the reverse. Indigo and printed pieces – wash separately, inside out, for the first few washes. Kota doria – gentle cold hand wash or dry clean, do not wring, iron on low heat from the reverse. Linen – gentle hand wash or cold delicate machine wash, iron while slightly damp. Georgette kurtis – gentle hand wash or dry clean."
+   ]
+  },
+  {
+   "h": "How our casual wear is made",
+   "p": [
+    "Every piece is cut, stitched and hand-finished in our own unit in Sanganer, Jaipur. Ready sizes are XS–3XL (some styles to 4XL), or we stitch to your measurements at no extra cost."
+   ]
+  },
+  {
+   "h": "Casual outfit guides",
+   "list": [
+    "[How to style a short tunic top with jeans: 7 easy Indo-Western looks](/blog/how-to-style-a-short-tunic-top-with-jeans/)",
+    "[Indo-Western outfits with a kurti: 8 easy combinations](/blog/indo-western-outfits-with-a-kurti/)",
+    "[Cotton maxi dress for vacation: how to style a floral tiered maxi](/blog/cotton-maxi-dress-for-vacation-how-to-style-a-floral-tiered-maxi/)",
+    "[Linen vs cotton dresses: which is better for hot weather?](/blog/linen-vs-cotton-dresses-which-is-better-for-hot-weather/)",
+    "[4 linen midi dress styles compared](/blog/linen-midi-dress-styles-compared/)",
+    "[Cotton kurta sets for women: mulmul vs cambric vs kota doria vs block print](/blog/cotton-kurta-sets-for-women-fabric-guide/)",
+    "[Halter neck kurta set: who it suits, colours & how to style it](/blog/halter-neck-kurta-set-who-it-suits-colours-how-to-style/)",
+    "[What is discharge print? Indigo block printing explained](/blog/what-is-discharge-print-indigo-block-printing-explained/)",
+    "[What is kota doria? Styling and care](/blog/what-is-kota-doria-fabric-styling-and-care/)",
+    "[Indian outfits for work in the USA](/blog/indian-outfits-for-work-in-the-usa/)",
+    "[Co-ord sets](/collections/co-ord-sets/), [kurta pant dupatta sets](/collections/kurta-pant-dupatta-sets/), [kurtis](/collections/kurtis/) and [office wear](/occasion/office/)"
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "Which fabric is coolest for Indian casual wear in hot weather?",
+   "Cotton, linen and kota doria. All three breathe and stay comfortable in heat and humidity; linen is the crispest, cotton the easiest to wash, and kota doria the lightest weave."
+  ],
+  [
+   "How much does your casual wear cost?",
+   "From ₹499 / US$27 for cotton tunic tops to ₹5,499 / US$85 for the Shweta linen midi dress; cotton co-ord sets are ₹1,199 / US$36 to ₹1,999 / US$49 and cotton maxi dresses ₹1,699 / US$50 to ₹1,799 / US$52."
+  ],
+  [
+   "What can I wear with jeans?",
+   "A short cotton tunic top – Gulabo, Nira or Sindoori – or the Harita georgette kurti. See [how to style a tunic top with jeans](/blog/how-to-style-a-short-tunic-top-with-jeans/)."
+  ],
+  [
+   "Which sizes are available, and do you ship abroad?",
+   "XS–3XL ready sizes (some styles to 4XL), or free custom fit to your measurements. We ship worldwide from Jaipur; import duties and VAT in your country, if any, are paid by the buyer."
+  ],
+  [
+   "How do I wash cotton and block printed casual wear?",
+   "Gentle hand wash in cold water, separately for the first few washes, and dry in shade. Iron on medium heat on the reverse side; do not bleach or soak."
+  ],
+  [
+   "Can boutiques buy your casual kurtis, tunics and co-ord sets?",
+   "Yes. Boutiques and online stores order our casual styles from our own unit in Jaipur – see [wholesale](/wholesale/) for minimum order, sampling and how to order. Wholesale prices are on quote only."
+  ],
+  [
+   "Can you manufacture cotton tunics or co-ord sets in bulk to my design?",
+   "Yes, we take bulk runs on our designs or yours, with a sample first to confirm fabric, print and fit – see [bulk kurti manufacturer India](/bulk-kurti-manufacturer-india/)."
+  ],
+  [
+   "Can my brand sell your casual wear under its own label?",
+   "Yes – see [private label kurti manufacturing](/private-label-kurti-manufacturer-india/) for your neck label, hang tag and packaging on our casual styles."
+  ]
+ ],
+ "hub": {
+  "name": "Casual wear",
+  "bulk": "Boutiques and brands order our casual styles – cotton tunics, kurtis, co-ord sets, maxi dresses, kota doria and linen – in bulk or under their own label; fabric, print and fit are confirmed on the sample."
+ }
+}
