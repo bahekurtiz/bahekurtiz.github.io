@@ -18,7 +18,7 @@ Checked live 31 Dec: checkout works (India Razorpay "Pay securely", abroad PayPa
 9. Jaipur & Sanganer block-print shopping guide (we are a real Sanganer unit – link magnet)
 10. Raksha Bandhan (sister abroad → gift to India), Hariyali Teej (Jaipur's own festival)
 11. Price pages ("kurta sets under ₹1,500 / under $50") only if ≥ 12 real styles fit
-Fabric pages and category hubs continue from the README queues.
+Fabric pages and category hubs continue from the README queues (31 Dec: ✅ chiffon, velvet; ✅ Casual, Office hubs).
 
 **B2B buyer kit:** one trade hub linking all country private-label pages; MOQ table, sample policy, lead times, Incoterms box, lookbook/line-sheet PDF **without wholesale prices** (prices only in the quote), RFQ form, FAQ schema. New country/intent pages: "indian clothing wholesale supplier USA", "kurti wholesaler for boutiques", "boutique starter pack". Note: India–UK trade deal (in force 15 Jul 2026) removed UK duty on qualifying Indian garments – mention on the UK B2B page only with an official source link.
 
