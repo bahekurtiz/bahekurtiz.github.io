@@ -1393,7 +1393,9 @@ const moneyLinks = (text, self = "", max = 3) => MONEY.filter(([re, url]) => re.
 const moneyBox = (text, self) => { const l = moneyLinks(text, self); return l.length ? `<p class="money-links"><span class="muted small">Shop the edit:</span> ${l.map(([, url, t]) => `<a class="pill" href="${u(url)}">${esc(t)}</a>`).join(" ")}</p>` : ""; };
 function listing({ file, pathname, h1, intro, items, title, description, crumbs, seo = "", links = [], guide = null, top = "" }) {
   const PG = PAGE_GUIDE[pathname];
-  if (PG) { if (PG.h1) h1 = PG.h1; if (PG.title) title = `${PG.title} | ${brand}`; if (PG.description) description = clip(PG.description); if (PG.intro) intro = PG.intro; if (PG.sections) guide = PG.hub ? { ...PG, faq: [...(PG.faq || []), ...hubFaq(PG.hub)] } : PG;
+  if (PG) { if (PG.h1) h1 = PG.h1; if (PG.title) title = `${PG.title} | ${brand}`; if (PG.description) description = clip(PG.description); if (PG.intro) intro = PG.intro; if (PG.sections) { const base = /^occasion\//.test(pathname) && guide && Array.isArray(guide.sections) ? guide : null; // occasion page with its own occasion guide: keep that guide's sections + FAQ after the hub (owner 31 Dec: never lose earlier work)
+      const g0 = base ? { ...PG, sections: [...PG.sections, ...base.sections.filter((x) => !PG.sections.some((y) => y.h === x.h))], faq: [...(PG.faq || []), ...(base.faq || []).filter(([q]) => !(PG.faq || []).some(([q2]) => q2 === q))] } : PG;
+      guide = PG.hub ? { ...g0, faq: [...(g0.faq || []), ...hubFaq(PG.hub)] } : g0; }
     if (Array.isArray(PG.extra_categories)) items = [...items, ...products.filter((p) => !items.includes(p) && !p.coming && PG.extra_categories.includes(p.category))]; }
   const thin = ((/^(shop|craft|occasion)\/[^/]+\/$/.test(pathname) && items.length < 4 || DUP_SHOP.has(pathname)) && !(guide && guideWords(guide) >= 250)) || (/^collections\/[^/]+\/$/.test(pathname) && items.length < 3); if (thin) THIN.add(pathname);
   let body = `

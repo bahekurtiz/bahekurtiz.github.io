@@ -1,0 +1,195 @@
+{
+ "_help": "Hub guide for /occasion/office/ – Office Wear hub (31 Dec 2026): quick answer, prices, style table, by office setting, by fabric, guides, FAQ, hub block. Complements content/occasion-guides/office.json (no repeated text). h1/title/description/intro not set here (occasion guide supplies them). Prices copied from content/products/*.json; price-check verifies them.",
+ "heading": "Office wear at a glance",
+ "sections": [
+  {
+   "h": "Quick answer",
+   "p": [
+    "For a working week, rotate three things: a hand block print cotton kurta set for meetings, a short cotton tunic with trousers or jeans for lighter days, and one embroidered set for ethnic days. Ours run from ₹499 / US$27 tunics to ₹2,499 / US$59 cutwork co-ords, hand-finished in Jaipur, XS–3XL or free custom fit."
+   ]
+  },
+  {
+   "h": "Prices at a glance",
+   "p": [
+    "Our office pieces cost ₹499 / US$27 to ₹5,499 / US$85. Short cotton tunics are ₹499 / US$27; embroidered georgette kurtis for the office party are ₹599 / US$25; cotton kurta and palazzo co-ords are ₹1,199 / US$36 to ₹1,399 / US$36; kurta pant dupatta sets in cotton, cotton flex and kota doria are ₹1,599 / US$48 to ₹2,499 / US$59; the coral chanderi set is ₹2,199 / US$52 and ivory cutwork co-ords ₹2,499 / US$59; white linen midi dresses are ₹4,999 / US$80 to ₹5,499 / US$85. Every style can be stitched to your measurements at no extra cost."
+   ]
+  },
+  {
+   "h": "Office styles at a glance",
+   "table": {
+    "head": [
+     "Style",
+     "Fabric",
+     "Print / work",
+     "Office setting",
+     "Price"
+    ],
+    "rows": [
+     [
+      "[Megha – grey hand block print kurta set with kota doria dupatta](/products/grey-hand-block-print-cotton-kurta-pant-kota-doria-dupatta-set/)",
+      "Cotton; kota doria dupatta",
+      "Hand block print",
+      "Corporate office, client meeting",
+      "₹1,999 / US$52"
+     ],
+     [
+      "[Aasmani – dusty blue V-neck kurta set, 3/4 sleeves](/products/dusty-blue-floral-hand-block-print-cotton-v-neck-kurta-pant-kota-doria-dupatta-set/)",
+      "Cotton; kota doria dupatta",
+      "Floral hand block print",
+      "Corporate office, air-conditioned floors",
+      "₹1,999 / US$52"
+     ],
+     [
+      "[Mitti – beige & maroon floral kurta set](/products/beige-maroon-floral-hand-block-print-cotton-kurta-pant-kota-doria-dupatta-set/)",
+      "Cotton; kota doria dupatta",
+      "Sanganeri hand block print",
+      "Teaching, everyday desk wear",
+      "₹1,999 / US$52"
+     ],
+     [
+      "[Neelima – indigo kota doria kurta set, full sleeves](/products/indigo-hand-block-print-kota-doria-kurta-pant-dupatta-set/)",
+      "Kota doria; printed cotton pants",
+      "Indigo dabu hand block print",
+      "Bank or government office, formal day",
+      "₹1,999 / US$52"
+     ],
+     [
+      "[Shubhra – off-white embroidered set with organza dupatta](/products/off-white-embroidered-cotton-flex-kurta-pant-organza-dupatta-set/)",
+      "Cotton flex; organza dupatta",
+      "Thread embroidery",
+      "Republic Day, ethnic day, office puja",
+      "₹1,999 / US$52"
+     ],
+     [
+      "[Usha – coral pink chanderi kurta set](/products/coral-pink-chanderi-hand-embroidered-kurta-pant-dupatta-set/)",
+      "Chanderi; cutwork dupatta",
+      "Hand embroidered yoke, gota, mirror",
+      "Annual day, festive day at work",
+      "₹2,199 / US$52"
+     ],
+     [
+      "[Mogra – ivory pintuck cutwork co-ord, 3/4 sleeves](/products/ivory-pintuck-cutwork-embroidered-cotton-kurta-pant-co-ord-set-three-quarter-sleeves/)",
+      "Cotton",
+      "Cutwork, thread embroidery",
+      "Client meeting, presentation day",
+      "₹2,499 / US$59"
+     ],
+     [
+      "[Mayuri – sage teal kurta palazzo set](/products/sage-teal-block-print-cotton-kurta-palazzo-set/)",
+      "Cotton",
+      "Hand block print",
+      "Creative studio, summer workdays",
+      "₹1,199 / US$36"
+     ],
+     [
+      "[Lehar – indigo zigzag cotton tunic](/products/indigo-blue-zigzag-print-cotton-tunic-top/)",
+      "Cotton",
+      "Geometric print",
+      "Casual Friday, start-up, with jeans",
+      "₹499 / US$27"
+     ],
+     [
+      "[Vyoma – sky blue block print cotton tunic](/products/sky-blue-hand-block-print-cotton-tunic-top/)",
+      "Cotton",
+      "Jaipuri hand block print",
+      "Creative office, with trousers",
+      "₹499 / US$27"
+     ],
+     [
+      "[Komal – peach embroidered georgette kurti](/products/peach-embroidered-kurti/)",
+      "Georgette, lined bodice",
+      "Thread embroidery",
+      "Office party, team dinner",
+      "₹599 / US$25"
+     ],
+     [
+      "[Shweta – white linen collar midi dress with pockets](/products/white-linen-collar-button-down-midi-dress/)",
+      "Linen",
+      "Solid",
+      "Creative office, summer, work abroad",
+      "₹5,499 / US$85"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "By office setting",
+   "list": [
+    "Corporate office: a 3-piece hand block print set in grey, dusty blue or indigo (Megha, Aasmani, Neelima) – browse all [kurta pant dupatta sets](/collections/kurta-pant-dupatta-sets/).",
+    "Creative studio or start-up: a short printed tunic with jeans (Lehar, Vyoma) or a palazzo co-ord (Mayuri) – see [how to style a short tunic with jeans](/blog/how-to-style-a-short-tunic-top-with-jeans/), [casual wear](/occasion/casual/) and [co-ord sets](/collections/co-ord-sets/).",
+    "Teaching: soft cotton that takes daily washing and a long day standing (Mitti, Mayuri) – see [daily wear](/occasion/daily/) and our [cotton kurta set fabric guide](/blog/cotton-kurta-sets-for-women-fabric-guide/).",
+    "Client meeting or presentation: a clean ivory cutwork co-ord (Mogra) or a quiet block print with full sleeves (Neelima); abroad, see [Indian outfits for work in the USA](/blog/indian-outfits-for-work-in-the-usa/).",
+    "Office party: an embroidered georgette kurti (Komal) or something from [party wear](/occasion/party/) – ideas in the [office Christmas party guide](/blog/office-christmas-party-indo-western-outfit-ideas/) and [Diwali party outfits for the office](/blog/diwali-party-outfits-for-the-office-usa-uk/).",
+    "Republic Day or ethnic day: white, off-white or tiranga colours (Shubhra, Usha) – see [Republic Day 2027 outfit ideas](/blog/republic-day-outfit-ideas-white-tiranga-office-wear/) and [festive wear](/occasion/festive/)."
+   ]
+  },
+  {
+   "h": "By fabric",
+   "list": [
+    "[Cotton](/craft/cotton/) – the everyday office fabric: breathable, easy to wash and holds a hand block print (Megha, Mitti, Mayuri, Lehar, Vyoma).",
+    "[Kota doria](/craft/kota-doria/) – a light, open check weave for hot days; used for Neelima's kurta and for dupattas you can pin out of the way. More in [what is kota doria](/blog/what-is-kota-doria-fabric-styling-and-care/).",
+    "[Linen](/craft/linen/) – crisp and cool for summer and work abroad (Shweta); compare in [linen vs cotton dresses](/blog/linen-vs-cotton-dresses-which-is-better-for-hot-weather/) and see [summer wear](/occasion/summer/).",
+    "[Cotton flex](/craft/cotton-flex/) and [chanderi](/craft/chanderi/) – a smarter finish for ethnic days (Shubhra, Usha).",
+    "All fabrics we work with: [fabric guide](/fabrics/)."
+   ]
+  },
+  {
+   "h": "How our office wear is made",
+   "p": [
+    "Every piece is cut, stitched and hand-finished in our own unit in Sanganer, Jaipur. The block prints on Megha, Mitti and Neelima are printed by hand, so small shifts in colour and motif from piece to piece are normal. Ready sizes are XS–3XL, or we stitch to your measurements at no extra cost. We ship worldwide; import duties and VAT in your country, if any, are paid by the buyer."
+   ]
+  },
+  {
+   "h": "Office outfit guides",
+   "list": [
+    "[Republic Day 2027 outfit ideas: white, tiranga colours & office wear](/blog/republic-day-outfit-ideas-white-tiranga-office-wear/)",
+    "[Office Christmas party: Indo-Western outfit ideas](/blog/office-christmas-party-indo-western-outfit-ideas/)",
+    "[Diwali party outfits for the office: easy looks for the USA and UK](/blog/diwali-party-outfits-for-the-office-usa-uk/)",
+    "[How to style a short tunic top with jeans: 7 easy Indo-Western looks](/blog/how-to-style-a-short-tunic-top-with-jeans/)",
+    "[Indian outfits for work in the USA](/blog/indian-outfits-for-work-in-the-usa/)",
+    "[Linen vs cotton dresses: which is better for hot weather?](/blog/linen-vs-cotton-dresses-which-is-better-for-hot-weather/)",
+    "[Cotton kurta sets for women: mulmul vs cambric vs kota doria vs block print](/blog/cotton-kurta-sets-for-women-fabric-guide/)",
+    "[What is kota doria? Styling and care](/blog/what-is-kota-doria-fabric-styling-and-care/)",
+    "[Casual wear](/occasion/casual/), [kurta pant dupatta sets](/collections/kurta-pant-dupatta-sets/) and [co-ord sets](/collections/co-ord-sets/)"
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "How many office outfits do I need for a five-day week?",
+   "Three or four pieces cover most weeks: two hand block print kurta sets for meeting days, one or two short cotton tunics to wear with trousers or jeans, and one embroidered set kept for ethnic or festive days."
+  ],
+  [
+   "How much do your office wear pieces cost?",
+   "From ₹499 / US$27 for short cotton tunics to ₹2,499 / US$59 for ivory cutwork co-ords; kurta pant dupatta sets are ₹1,599 / US$48 to ₹2,499 / US$59 and white linen midi dresses ₹4,999 / US$80 to ₹5,499 / US$85."
+  ],
+  [
+   "What should I wear for Republic Day or ethnic day at the office?",
+   "White or off-white with a touch of saffron or green works well – an embroidered set with an organza dupatta (Shubhra) or a coral chanderi set (Usha). See our [Republic Day 2027 outfit ideas](/blog/republic-day-outfit-ideas-white-tiranga-office-wear/)."
+  ],
+  [
+   "What can I wear to an office party in Indian wear?",
+   "Something a step up from your desk look but easy to sit in all evening – an embroidered georgette kurti (Komal) with straight pants or jeans, or a light set from our [party wear](/occasion/party/)."
+  ],
+  [
+   "Do you ship office wear abroad, and who pays duties?",
+   "Yes, we ship worldwide from Jaipur, with US$ prices on every product. Import duties and VAT in your country, if any, are paid by the buyer."
+  ],
+  [
+   "Can you make office kurta sets in bulk as a staff uniform?",
+   "Yes. Companies, schools and hotels order kurta sets for staff from our own unit in Jaipur, in one colour or print across all sizes, with a sample first to confirm fabric and fit – see [bulk kurti manufacturer India](/bulk-kurti-manufacturer-india/). Prices are on quote only."
+  ],
+  [
+   "Can boutiques stock your office wear styles?",
+   "Yes. Boutiques and online stores order our block print sets, tunics and co-ords for resale – see [wholesale](/wholesale/) for minimum order, sampling and how to order. Wholesale prices are on quote only."
+  ],
+  [
+   "Can my brand sell your office kurta sets under its own label?",
+   "Yes – see [private label kurti manufacturing](/private-label-kurti-manufacturer-india/) for your neck label, hang tag and packaging on our office styles or your own designs."
+  ]
+ ],
+ "hub": {
+  "name": "Office wear",
+  "bulk": "Companies, schools and boutiques order our office styles – hand block print cotton and kota doria kurta sets, tunics and co-ords – in bulk, as staff uniforms or under their own label; fabric, colour and fit are confirmed on the sample."
+ }
+}
