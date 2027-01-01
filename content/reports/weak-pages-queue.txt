@@ -123,3 +123,4 @@ content/blog/sangeet-outfit-ideas-for-guests.json
 content/blog/what-to-wear-to-a-pakistani-wedding-as-a-guest.json
 content/blog/sanganeri-bagru-and-dabu-print-a-simple-guide-to-jaipur-block-prints.json
 content/landing/import-kurtis-from-india-wholesale.jsoncontent/blog/what-to-wear-if-you-are-performing-at-a-sangeet.json  (hold: title 30 Dec → body after 6 Jan)
+content/landing/work-with-us.json  (hold: title 26 Dec → body from 3 Jan)
