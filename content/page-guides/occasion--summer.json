@@ -1,0 +1,187 @@
+{
+ "_help": "Hub guide for /occasion/summer/ – Summer Wear hub (1 Jan 2027): quick answer, prices, style table, summer by climate, by fabric, guides, FAQ, hub block. Complements content/occasion-guides/summer.json (no repeated text or headings). h1/title/description/intro not set here (occasion guide supplies them). Prices copied from content/products/*.json; price-check verifies them.",
+ "heading": "Summer wear at a glance",
+ "sections": [
+  {
+   "h": "Quick answer: what to wear in the heat",
+   "p": [
+    "Start with fabric, then cut. Pure linen midi dresses and sleeveless cotton co-ords are coolest for holidays and brunch; hand block print cotton kurta sets with a kota doria dupatta carry you through work and day functions. Ours cost ₹499 / US$27 to ₹5,499 / US$85, hand-finished in Jaipur, in XS–3XL or free custom fit."
+   ]
+  },
+  {
+   "h": "Prices at a glance",
+   "p": [
+    "Our summer pieces cost ₹499 / US$27 to ₹5,499 / US$85. Short cotton tunics are ₹499 / US$27; cotton Anarkali midi and tiered maxi dresses are ₹1,699 / US$50 to ₹1,799 / US$52; cotton and kota doria kurta sets run ₹1,899 / US$49 to ₹2,199 / US$48; the indigo discharge print skirt co-ord is ₹1,999 / US$49 and the ivory cutwork palazzo co-ord ₹2,499 / US$59; white linen midi dresses are ₹4,999 / US$80 to ₹5,499 / US$85. Stitching to your measurements costs nothing extra."
+   ]
+  },
+  {
+   "h": "Summer styles at a glance",
+   "table": {
+    "head": [
+     "Style",
+     "Fabric",
+     "Print / work",
+     "Wear it for",
+     "Price"
+    ],
+    "rows": [
+     [
+      "[Kumud – white linen square-neck midi sundress](/products/white-linen-square-neck-button-front-midi-sundress/)",
+      "Linen",
+      "Solid",
+      "Beach holiday, brunch, 40-degree afternoons",
+      "₹4,999 / US$80"
+     ],
+     [
+      "[Titli – white linen flutter-sleeve midi dress](/products/white-linen-flutter-sleeve-button-front-midi-dress/)",
+      "Linen",
+      "Solid",
+      "Summer wedding day event abroad, city sightseeing",
+      "₹4,999 / US$80"
+     ],
+     [
+      "[Nabha – powder blue kurta set with tasselled kota doria dupatta](/products/powder-blue-floral-hand-block-print-cotton-kurta-set-kota-dupatta/)",
+      "Cotton; kota doria dupatta",
+      "Floral Sanganeri hand block print",
+      "Office, day puja, family lunch",
+      "₹1,999 / US$52"
+     ],
+     [
+      "[Bahaar – blue & red sleeveless kurta set with kota doria dupatta](/products/blue-red-floral-hand-block-print-sleeveless-cotton-kurta-set-kota-dupatta/)",
+      "Cotton; kota doria dupatta",
+      "Floral Jaipuri hand block print",
+      "Humid days, mehndi or haldi in the heat",
+      "₹1,899 / US$49"
+     ],
+     [
+      "[Tara – navy kota doria embroidered kurta set](/products/navy-blue-kota-doria-embroidered-kurta-pant-dupatta-set/)",
+      "Kota doria, cotton lining; cotton pants",
+      "Embroidered",
+      "Summer evening function, temple visit",
+      "₹1,899 / US$52"
+     ],
+     [
+      "[Saanjh – navy & mustard shibori kurta set, sleeveless](/products/navy-mustard-shibori-tie-dye-cotton-kurta-pant-dupatta-set/)",
+      "Cotton",
+      "Shibori tie-dye",
+      "Weekend outings, casual get-togethers",
+      "₹1,999 / US$50"
+     ],
+     [
+      "[Sheetal – mint green kurta set with hand work yoke](/products/mint-green-hand-block-print-cotton-kurta-pant-dupatta-set-with-hand-work-yoke/)",
+      "Cotton; kota-check cotton dupatta",
+      "Sanganeri hand block print, hand work yoke",
+      "Day wedding function, summer festival",
+      "₹2,199 / US$48"
+     ],
+     [
+      "[Neel – indigo crop shirt & white khadi skirt co-ord](/products/indigo-hand-block-discharge-print-crop-shirt-top-white-khadi-cotton-skirt-co-ord-set/)",
+      "Cotton; khadi cotton skirt",
+      "Hand block discharge print",
+      "Garden party, holiday dinner",
+      "₹1,999 / US$49"
+     ],
+     [
+      "[Chandni – ivory cutwork sleeveless kurta palazzo co-ord](/products/ivory-cutwork-embroidered-cotton-sleeveless-kurta-palazzo-co-ord-set/)",
+      "Cotton",
+      "Cutwork, thread embroidery",
+      "White-dress-code brunch, daytime party",
+      "₹2,499 / US$59"
+     ],
+     [
+      "[Sundari – ivory floral tiered maxi dress, sleeveless](/products/ivory-floral-print-cotton-sleeveless-v-neck-tiered-maxi-dress/)",
+      "Cotton",
+      "Floral print",
+      "Resort holiday, beach evening",
+      "₹1,799 / US$52"
+     ],
+     [
+      "[Feroza – teal floral cotton Anarkali midi dress](/products/teal-floral-print-cotton-anarkali-midi-dress/)",
+      "Cotton",
+      "Floral screen print",
+      "Outdoor lunch, summer birthday",
+      "₹1,699 / US$50"
+     ],
+     [
+      "[Arunima – coral pink block print cotton tunic](/products/coral-pink-hand-block-print-cotton-tunic-top/)",
+      "Cotton",
+      "Jaipuri hand block print",
+      "With jeans or shorts, college, errands",
+      "₹499 / US$27"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Summer by climate",
+   "list": [
+    "Indian summer (dry 40-degree heat in Jaipur or Delhi, monsoon humidity later): hand block print cotton sets with straight pants (Nabha, Sheetal) for work, sleeveless cotton (Bahaar, Saanjh) for weekends – see our [cotton kurta set fabric guide](/blog/cotton-kurta-sets-for-women-fabric-guide/) and [daily wear](/occasion/daily/).",
+    "Dubai and the UAE (strong sun outdoors, cold air-conditioning indoors): a kota doria or cotton kurta set with a dupatta to cover shoulders in malls and mosques (Tara, Nabha), linen for the beach (Kumud) – see [Indian wedding guest outfits in Dubai and Abu Dhabi](/blog/indian-wedding-guest-outfits-in-dubai-and-abu-dhabi/) and [Indian clothes online in the UAE](/indian-clothes-online-uae/).",
+    "US and UK summer weddings (June–August, warm days, cooler evenings, often outdoors): a cotton Anarkali midi (Feroza) or a kota doria set for the mehndi and day events, a linen dress for the brunch (Titli), and a light layer for the evening – see [what to wear to an Indian wedding in the UK](/blog/what-to-wear-to-an-indian-wedding-in-the-uk/), [Indian clothes online in the USA](/indian-clothes-online-usa/) and [in the UK](/indian-clothes-online-uk/).",
+    "Singapore and Malaysia (humid all year, frequent rain): loose sleeveless cotton that dries quickly (Bahaar, Saanjh, Sundari) and short tunics with jeans (Arunima); avoid lined or heavy pieces for outdoor days – see [Indian clothes online in Singapore](/indian-clothes-online-singapore/) and [in Malaysia](/indian-clothes-online-malaysia/)."
+   ]
+  },
+  {
+   "h": "By fabric",
+   "list": [
+    "[Cotton](/craft/cotton/) – the everyday summer fabric: absorbs sweat, holds a hand block print and takes frequent washing (Nabha, Bahaar, Saanjh, Sheetal, Neel, Arunima).",
+    "[Linen](/craft/linen/) – the coolest choice for dry heat and holidays, crisp rather than clingy (Kumud, Titli); compare styles in [4 linen midi dress styles compared](/blog/linen-midi-dress-styles-compared/).",
+    "[Kota doria](/craft/kota-doria/) – an open check weave from Rajasthan that lets air through; used for Tara's kurta and the dupattas on Nabha and Bahaar.",
+    "All fabrics we work with: [fabric guide](/fabrics/)."
+   ]
+  },
+  {
+   "h": "Summer outfit guides",
+   "list": [
+    "[Cotton maxi dress for vacation: how to style a floral tiered maxi 4 ways](/blog/cotton-maxi-dress-for-vacation-how-to-style-a-floral-tiered-maxi/)",
+    "[4 linen midi dress styles compared: which one should you buy?](/blog/linen-midi-dress-styles-compared/)",
+    "[Linen vs cotton dresses: which is better for hot weather?](/blog/linen-vs-cotton-dresses-which-is-better-for-hot-weather/)",
+    "[What is discharge print? Indigo block printing explained](/blog/what-is-discharge-print-indigo-block-printing-explained/)",
+    "[Tie-dye cotton suits: bandhani vs leheriya vs shibori, styling and care](/blog/tie-dye-cotton-suits-for-women-styling-and-care-guide/)",
+    "[Pastel kurta sets for day events: white, peach pink & grey](/blog/pastel-kurta-sets-for-day-events-white-peach-grey/)",
+    "[Indian destination wedding outfits: Goa, Udaipur and Jaipur](/blog/destination-wedding-outfits-goa-udaipur-jaipur/)",
+    "[Indian wedding guest outfits in Dubai and Abu Dhabi](/blog/indian-wedding-guest-outfits-in-dubai-and-abu-dhabi/)",
+    "[Mint green block print kurta set: style guide](/blog/mint-green-block-print-kurta-set-style-guide/)",
+    "[Casual wear](/occasion/casual/), [office wear](/occasion/office/) and [co-ord sets](/collections/co-ord-sets/)"
+   ]
+  }
+ ],
+ "faq": [
+  [
+   "What should I pack for a summer holiday in Indian wear?",
+   "Three or four light pieces cover a week: one linen midi dress, one cotton co-ord or maxi dress, one cotton kurta set for a temple or family visit, and a short tunic to wear with jeans. Cotton and linen crease, so pack them rolled."
+  ],
+  [
+   "How much do your summer outfits cost?",
+   "From ₹499 / US$27 for short cotton tunics to ₹5,499 / US$85 for white linen midi dresses; cotton and kota doria kurta sets are ₹1,899 / US$49 to ₹2,199 / US$48."
+  ],
+  [
+   "Are sleeveless kurta sets OK for a temple or gurdwara in summer?",
+   "Carry the dupatta: drape it over your shoulders inside, and over your head where that is asked. Sets like Bahaar and Saanjh come with one, or pick a three-quarter sleeve set such as Nabha or Sheetal."
+  ],
+  [
+   "Is a linen dress see-through?",
+   "White linen can be slightly sheer in strong sun. Our pure linen midi dresses have a cotton lining; wear nude-tone innerwear for outdoor events."
+  ],
+  [
+   "Will block print colours fade in the summer sun?",
+   "Hand-printed colours soften a little over time, which is normal. Dry the garment inside out in the shade and wash it in cold water to keep the print bright for longer."
+  ],
+  [
+   "Can boutiques stock your summer collection?",
+   "Yes. Boutiques and online stores order our cotton kurta sets, linen dresses, co-ords and tunics for resale ahead of their summer season – see [wholesale](/wholesale/) for minimum order, sampling and how to order. Wholesale prices are on quote only."
+  ],
+  [
+   "Can you make summer kurta sets in bulk for a store or an event?",
+   "Yes – retailers, resorts and event organisers order cotton and kota doria sets in one print across all sizes from our own unit in Jaipur, with a sample first to confirm fabric and fit. See [bulk kurti manufacturer India](/bulk-kurti-manufacturer-india/); prices are on quote only."
+  ],
+  [
+   "Can my brand launch a summer line under its own label?",
+   "Yes – see [private label kurti manufacturing](/private-label-kurti-manufacturer-india/) for your neck label, hang tag and packaging on our summer styles or your own designs in cotton, linen and kota doria."
+  ]
+ ],
+ "hub": {
+  "name": "Summer wear",
+  "bulk": "Boutiques, online stores and resorts order our summer styles – hand block print cotton and kota doria kurta sets, linen dresses, co-ords and tunics – in bulk or under their own label; fabric, colour and fit are confirmed on the sample."
+ }
+}
