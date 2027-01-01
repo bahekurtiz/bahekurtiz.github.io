@@ -122,4 +122,4 @@ content/blog/eid-outfit-ideas-anarkali-and-kurta-sets-abroad.json
 content/blog/sangeet-outfit-ideas-for-guests.json
 content/blog/what-to-wear-to-a-pakistani-wedding-as-a-guest.json
 content/blog/sanganeri-bagru-and-dabu-print-a-simple-guide-to-jaipur-block-prints.json
-content/landing/import-kurtis-from-india-wholesale.json
+content/landing/import-kurtis-from-india-wholesale.jsoncontent/blog/what-to-wear-if-you-are-performing-at-a-sangeet.json  (hold: title 30 Dec → body after 6 Jan)
