@@ -164,6 +164,7 @@
 /craft/kota-doria/
 /craft/linen/
 /craft/mirror-work/
+/craft/taffeta/
 /craft/velvet/
 /custom-stitched-indian-suits-made-to-measure/
 /de/
