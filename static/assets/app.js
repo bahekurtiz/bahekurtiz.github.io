@@ -1327,10 +1327,12 @@
     if (!u0?.phone) { openLogin(); const t = $("[data-login-title]"); if (t) t.textContent = "Follow Bahe Kurtiz"; const c = $("[data-login-form] [name=consent]"); if (c) c.checked = true; try { localStorage.setItem("bk_follow_pending", "1"); } catch {} return; }
     try { localStorage.setItem("bk_follow", "1"); } catch {} sendSheet({ type: "follow", name: u0.name, phone: u0.phone, email: u0.email || "", consent: "yes" }); paintFollow(); toast("Following! New drops will reach you first 💚"); track("Subscribe", {}); };
   const pushFollow = async () => {
+    const kr = await fetch("/api/push?op=key").then((r) => r.json()).catch(() => ({})); // server ready? (storage bound) – else no permission prompt at all
+    if (!kr.key) { oldFollow(); return; }
     const perm = await Notification.requestPermission();
     if (perm !== "granted") { toast("Notifications are off – we'll keep you posted on WhatsApp instead"); oldFollow(); return; }
     const reg = (await navigator.serviceWorker.getRegistration()) || (await navigator.serviceWorker.register(url("sw.js"))); await navigator.serviceWorker.ready;
-    const key = (await (await fetch("/api/push?op=key")).json()).key;
+    const key = kr.key;
     const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(key) }));
     const d = await (await fetch("/api/push", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ op: "sub", sub: sub.toJSON(), lang: document.documentElement.lang || "" }) })).json();
     if (!d.ok) throw new Error("sub");

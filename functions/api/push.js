@@ -10,7 +10,9 @@
 //      -> { ok, sent, removed, next }  (40 followers per call; call again with cursor=next until next is null)
 //
 // Pushes carry no payload (no encryption needed): the service worker fetches op=latest and shows it.
-// KV: the inquiries namespace (same fallback as /api/inq), keys prefixed "push:" – nothing else is touched.
+// KV: binding PUSH or INQ (same namespace as /api/inq is fine), keys prefixed "push:" – nothing else is touched.
+// Owner setup once (Cloudflare → Workers & Pages → KV → Create namespace "bahe-data" → Pages project bahekurtiz → Settings → Bindings → Add → KV namespace → Variable name INQ → bahe-data → Save → Retry deployment).
+// Until then the 🔔 button falls back to the WhatsApp/number follow (no notification prompt).
 const kvOf = (env) => env.PUSH || env.INQ || env.VOTES || env.ORDERS || null;
 const json = (o, s = 200, cache = "no-store") => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "cache-control": cache } });
 const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");

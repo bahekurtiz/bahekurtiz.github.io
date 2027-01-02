@@ -46,6 +46,7 @@ Fabric pages and category hubs continue from the README queues (31 Dec: ✅ chif
 9. **Micro creators abroad (5k–50k):** 3–5 gifted pieces/week, honest content, paid-partnership tag, own code + UTM.
 10. **B2B:** AEPC buyer-seller meet London 25–26 Jan 2027; IHGF Delhi Fair Spring 15–19 Mar 2027 (EPCH membership); LinkedIn outreach 20–30 boutiques/week with the buyer kit; check Faire "Apply to sell" for India-based brands. Not: IndiaMART (owner rule), Tundra/Abound (closed), Ankorstore (EU only).
 11. **Mentions:** Sanganeri GI authorised-user registration (then "GI craft" claim + ODOP listing); Jaipur travel guides (update requests + unit visit); Maharani Weddings styled shoot; Jaipur city press (founder story); wedding planners abroad (free dress-code card tool).
+13. **🔔 Follow system + inquiry counter (2 min, once):** Cloudflare → Workers & Pages → KV → Create namespace "bahe-data" → Pages project → Settings → Bindings → Add → KV namespace → name INQ → bahe-data → Save → Retry deployment. Check: https://bahekurtiz.com/api/push?op=count shows {"followers":0}.
 12. **Wikidata** item for Anushka Creation / Bahe Kurtiz with checkable facts only.
 
 ## D. Measure (Monday report)
