@@ -1,0 +1,4 @@
+{
+  "_help": "Manual 🔔 Follow notifications (owner 2 Jan 2027). Add {\"id\": \"unique-id\", \"date\": \"YYYY-MM-DD\", \"title\": \"max 60 chars\", \"body\": \"max 160 chars\", \"url\": \"/path/\", \"skip_cc\": [\"IN\"] (optional)}. The 'Follow notifications' workflow sends it that evening (~18:01 IST). Max 1 notification per day in total; manual messages go first. Truth rules apply: no fake offers, real prices only.",
+  "messages": []
+}

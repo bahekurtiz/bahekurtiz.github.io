@@ -1,0 +1,35 @@
+name: Follow notifications
+# Every day ~18:01 IST: sends at most one 🔔 notification to followers (manual message > sale starting today > new products)
+# and logs the real follower count in content/reports/followers-daily.md. Uses the existing INQ_KEY secret.
+on:
+  schedule:
+    - cron: "31 12 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: push-notify
+  cancel-in-progress: false
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 100
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Send and log
+        env:
+          INQ_KEY: ${{ secrets.INQ_KEY }}
+        run: node scripts/push-notify.mjs
+      - name: Commit report
+        run: |
+          git config user.name "bahe-bot"
+          git config user.email "bot@bahekurtiz.com"
+          git add content/reports/followers-daily.md
+          git diff --cached --quiet && { echo "No change"; exit 0; }
+          git commit -m "report: followers $(date -u +%F)"
+          git pull --rebase
+          git push
