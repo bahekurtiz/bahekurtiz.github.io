@@ -1146,7 +1146,7 @@ body{background:#fff}
 .announce{background:var(--accent);color:#fff;letter-spacing:.06em;font-size:.76rem;padding:9px 12px;justify-content:center;text-align:center}
 .announce-track{animation:none!important;display:block;padding:0;flex:none;overflow:hidden;text-overflow:ellipsis}
 .announce-track>span:not(:first-child){display:none}
-.announce-cta{display:none!important}
+.announce{display:flex;align-items:center;gap:8px}.announce-track{flex:1;min-width:0}.announce-cta{background:none;padding:0}.announce-cta .ann-trade{display:none} /* owner 2 Jan 2027: 🔔 Follow visible on every page, phone too */
 /* header */
 .site-header,header.site{background:#fff;border-bottom:1px solid var(--line)}
 /* home: no instagram circles, no wholesale block, short "shop by" */

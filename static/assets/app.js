@@ -1314,13 +1314,35 @@
 
   // ---------- Follow Bahe Kurtiz ----------
   const isFollow = () => { try { return localStorage.getItem("bk_follow") === "1"; } catch { return false; } };
-  const paintFollow = () => $$("[data-follow-label]").forEach((el) => (el.textContent = isFollow() ? "✓ Following" : el.closest(".mnav") ? "＋ Follow Bahe Kurtiz" : "＋ Follow"));
+  // 🔔 Follow = web push (owner 2 Jan 2027): one tap → "Allow notifications" → new drops/deals reach the phone; real follower count on the button.
+  const pushOK = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window && location.protocol === "https:";
+  const FMIN = Number(document.documentElement.dataset.followMin || 50);
+  const kfmt = (n) => (n >= 1000 ? (Math.round(n / 100) / 10).toString().replace(/\.0$/, "") + "K" : String(n));
+  let followers = 0; try { followers = Number(sessionStorage.getItem("bk_fcount") || 0); } catch {}
+  const paintFollow = () => $$("[data-follow-label]").forEach((el) => { const big = el.closest(".mnav"); const c = followers >= FMIN ? ` · ${kfmt(followers)}` : ""; el.textContent = isFollow() ? `✓ Following${c}` : big ? `🔔 Follow Bahe Kurtiz${followers >= FMIN ? ` · ${kfmt(followers)} followers` : ""}` : `🔔 Follow${c}`; });
   paintFollow();
+  if (!sessionStorage.getItem("bk_fcount")) fetch("/api/push?op=count").then((r) => r.json()).then((d) => { if (Number.isFinite(d.followers)) { followers = d.followers; try { sessionStorage.setItem("bk_fcount", String(followers)); } catch {} paintFollow(); } }).catch(() => {});
+  const u8 = (b) => { const p = "=".repeat((4 - (b.length % 4)) % 4), r = atob((b + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from([...r].map((c) => c.charCodeAt(0))); };
+  const oldFollow = () => { const u0 = getUser();
+    if (!u0?.phone) { openLogin(); const t = $("[data-login-title]"); if (t) t.textContent = "Follow Bahe Kurtiz"; const c = $("[data-login-form] [name=consent]"); if (c) c.checked = true; try { localStorage.setItem("bk_follow_pending", "1"); } catch {} return; }
+    try { localStorage.setItem("bk_follow", "1"); } catch {} sendSheet({ type: "follow", name: u0.name, phone: u0.phone, email: u0.email || "", consent: "yes" }); paintFollow(); toast("Following! New drops will reach you first 💚"); track("Subscribe", {}); };
+  const pushFollow = async () => {
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") { toast("Notifications are off – we'll keep you posted on WhatsApp instead"); oldFollow(); return; }
+    const reg = (await navigator.serviceWorker.getRegistration()) || (await navigator.serviceWorker.register(url("sw.js"))); await navigator.serviceWorker.ready;
+    const key = (await (await fetch("/api/push?op=key")).json()).key;
+    const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(key) }));
+    const d = await (await fetch("/api/push", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ op: "sub", sub: sub.toJSON(), lang: document.documentElement.lang || "" }) })).json();
+    if (!d.ok) throw new Error("sub");
+    try { localStorage.setItem("bk_follow", "1"); localStorage.setItem("bk_push", "1"); if (Number.isFinite(d.followers)) { followers = d.followers; sessionStorage.setItem("bk_fcount", String(followers)); } } catch {}
+    paintFollow(); toast("🔔 Following! New drops and deals will reach this phone first"); track("Subscribe", {});
+  };
+  const iOS = /iP(hone|ad|od)/.test(navigator.userAgent) && !window.navigator.standalone;
   $$("[data-follow]").forEach((b) => b.addEventListener("click", () => {
     if (isFollow()) { toast("You are following – thank you 💚"); return; }
-    const u0 = getUser();
-    if (!u0?.phone) { openLogin(); const t = $("[data-login-title]"); if (t) t.textContent = "Follow Bahe Kurtiz"; const c = $("[data-login-form] [name=consent]"); if (c) c.checked = true; try { localStorage.setItem("bk_follow_pending", "1"); } catch {} return; }
-    try { localStorage.setItem("bk_follow", "1"); } catch {} sendSheet({ type: "follow", name: u0.name, phone: u0.phone, email: u0.email || "", consent: "yes" }); paintFollow(); toast("Following! New drops will reach you first 💚"); track("Subscribe", {});
+    if (pushOK && Notification.permission !== "denied") { pushFollow().catch(() => oldFollow()); return; }
+    if (iOS) toast("iPhone: tap Share → Add to Home Screen, open Bahe Kurtiz from there and tap 🔔 Follow. Or follow on WhatsApp below.");
+    oldFollow();
   }));
   lf?.addEventListener("submit", () => setTimeout(() => { try { if (localStorage.getItem("bk_follow_pending") === "1" && getUser()?.phone && lf.consent?.checked) { localStorage.removeItem("bk_follow_pending"); localStorage.setItem("bk_follow", "1"); sendSheet({ type: "follow", name: getUser().name, phone: getUser().phone, consent: "yes" }); paintFollow(); } } catch {} }, 80));
 
